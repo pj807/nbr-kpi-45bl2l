@@ -1,7 +1,7 @@
 {
  "version": 1,
- "updated_at": "2026-11-29T05:56:48.500035-05:00",
- "updated_label": "Sun Nov 29, 5:56 AM ET",
+ "updated_at": "2026-11-29T11:55:15.139474-05:00",
+ "updated_label": "Sun Nov 29, 11:55 AM ET",
  "today": "2026-11-29",
  "yesterday": "2026-11-28",
  "api_source": "previous-run",
@@ -17,7 +17,7 @@
   "headline": "Email is not healthy: bounces 24.7% (7 days).",
   "win": "No win to report today.",
   "watch": "GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.",
-  "text": "NBR daily KPIs, Sun Nov 29, 5:56 AM ET\nHeadline: Email is not healthy: bounces 24.7% (7 days).\nWin: No win to report today.\nWatch: GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.\nEmail RED | Buyer access GREY | Money AMBER | Next sends RED\nSales: yesterday 0 ($0), 7 days 0 ($0), 30 days 1 ($2,000)"
+  "text": "NBR daily KPIs, Sun Nov 29, 11:55 AM ET\nHeadline: Email is not healthy: bounces 24.7% (7 days).\nWin: No win to report today.\nWatch: GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.\nEmail RED | Buyer access GREY | Money AMBER | Next sends RED\nSales: yesterday 0 ($0), 7 days 0 ($0), 30 days 1 ($2,000)"
  },
  "mail": {
   "status": "red",
@@ -392,17 +392,6 @@
   "status": "red",
   "rows": [
    {
-    "at": "2026-11-29T07:00:00-05:00",
-    "date": "Sun Nov 29",
-    "time": "7:00 am",
-    "name": "[ISLA] BFCM Email 6 - Make The Switch - 11.29.26",
-    "brand": "ISLA",
-    "channel": "Email",
-    "audience": 4427,
-    "audience_note": "about, from Email 1 list (Nov 23), same filter",
-    "overdue": false
-   },
-   {
     "at": "2026-11-30T07:00:00-05:00",
     "date": "Mon Nov 30",
     "time": "7:00 am",
@@ -417,7 +406,7 @@
   "flags": [
    {
     "level": "red",
-    "text": "2 sends over 3,000 contacts (about 4,427 each) are scheduled while email is red: Sun Nov 29, Mon Nov 30. First: [ISLA] BFCM Email 6 - Make The Switch - 11.29.26 at 7:00 am."
+    "text": "[ISLA] BFCM Email 7 - Last Day - 11.30.26 (Mon Nov 30, 7:00 am) goes to about 4,427 contacts while email is red."
    },
    {
     "level": "amber",
