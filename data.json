@@ -1,9 +1,9 @@
 {
  "version": 1,
- "updated_at": "2026-11-28T17:49:39.774240-05:00",
- "updated_label": "Sat Nov 28, 5:49 PM ET",
- "today": "2026-11-28",
- "yesterday": "2026-11-27",
+ "updated_at": "2026-11-29T00:13:58.778320-05:00",
+ "updated_label": "Sun Nov 29, 12:13 AM ET",
+ "today": "2026-11-29",
+ "yesterday": "2026-11-28",
  "api_source": "previous-run",
  "api_origin": "chrome-bootstrap",
  "api_read_at": "2026-11-24T06:15:00-05:00",
@@ -14,46 +14,38 @@
   "next": "red"
  },
  "report": {
-  "headline": "Email is not healthy: bounces 7.8% (7 days).",
+  "headline": "Email is not healthy: bounces 24.7% (7 days).",
   "win": "No win to report today.",
   "watch": "GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.",
-  "text": "NBR daily KPIs, Sat Nov 28, 5:49 PM ET\nHeadline: Email is not healthy: bounces 7.8% (7 days).\nWin: No win to report today.\nWatch: GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.\nEmail RED | Buyer access GREY | Money AMBER | Next sends RED\nSales: yesterday 0 ($0), 7 days 0 ($0), 30 days 1 ($2,000)"
+  "text": "NBR daily KPIs, Sun Nov 29, 12:13 AM ET\nHeadline: Email is not healthy: bounces 24.7% (7 days).\nWin: No win to report today.\nWatch: GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.\nEmail RED | Buyer access GREY | Money AMBER | Next sends RED\nSales: yesterday 0 ($0), 7 days 0 ($0), 30 days 1 ($2,000)"
  },
  "mail": {
   "status": "red",
   "yesterday": null,
   "last7": {
-   "sent": 4329,
-   "delivered": 3916,
-   "opened": 820,
-   "clicked": 4,
-   "bounced": 338,
-   "failed": 8148,
+   "sent": 1000,
+   "delivered": 752,
+   "opened": 125,
+   "clicked": 0,
+   "bounced": 247,
+   "failed": 7627,
    "complained": 0,
-   "unsubscribed": 1,
+   "unsubscribed": 0,
    "blocks": null,
-   "days_found": 3,
+   "days_found": 2,
    "days_needed": 7,
    "src": "ui",
-   "delivered_pct": 90.5,
-   "bounce_pct": 7.8,
+   "delivered_pct": 75.2,
+   "bounce_pct": 24.7,
    "complaint_pct": 0.0,
    "block_pct": null
   },
-  "yesterday_date": "2026-11-27",
+  "yesterday_date": "2026-11-28",
   "window": [
-   "2026-11-21",
-   "2026-11-27"
+   "2026-11-22",
+   "2026-11-28"
   ],
   "trend": [
-   {
-    "d": "2026-11-14",
-    "sent": 2309,
-    "delivered_pct": 96.4,
-    "bounce_pct": 3.6,
-    "failed": 0,
-    "src": "ui"
-   },
    {
     "d": "2026-11-15",
     "sent": 2775,
@@ -138,7 +130,7 @@
    {
     "metric": "Bounces",
     "period": "7 days",
-    "value": 7.8,
+    "value": 24.7,
     "level": "red",
     "rule": "amber over 2% / red over 4%"
    },
@@ -181,7 +173,7 @@
   "worst": {
    "metric": "Bounces",
    "period": "7 days",
-   "value": 7.8,
+   "value": 24.7,
    "level": "red",
    "rule": "amber over 2% / red over 4%"
   },
@@ -289,8 +281,8 @@
   "paid": 0,
   "unmatched": 0,
   "window": [
-   "2026-11-21",
-   "2026-11-27"
+   "2026-11-22",
+   "2026-11-28"
   ],
   "within_hours": 24
  },
@@ -388,7 +380,7 @@
   ],
   "zero_orders": 1,
   "failed_payments_30d": 2,
-  "days_since_sale": 10,
+  "days_since_sale": 11,
   "clicks": [],
   "clicks_state": "waiting_for_token",
   "shopify": {
@@ -429,7 +421,7 @@
    },
    {
     "level": "amber",
-    "text": "No sends scheduled for 5 days (Mon Nov 30 to Sat Dec 5)."
+    "text": "No sends scheduled for 6 days (Mon Nov 30 to Sun Dec 6)."
    }
   ],
   "window_days": 7,
