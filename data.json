@@ -1,7 +1,7 @@
 {
  "version": 1,
- "updated_at": "2026-11-30T12:10:49.796162-05:00",
- "updated_label": "Mon Nov 30, 12:10 PM ET",
+ "updated_at": "2026-11-30T18:18:10.947271-05:00",
+ "updated_label": "Mon Nov 30, 6:18 PM ET",
  "today": "2026-11-30",
  "yesterday": "2026-11-29",
  "api_source": "previous-run",
@@ -17,7 +17,7 @@
   "headline": "Email is not healthy: bounces 20.0% (7 days).",
   "win": "No win to report today.",
   "watch": "GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.",
-  "text": "NBR daily KPIs, Mon Nov 30, 12:10 PM ET\nHeadline: Email is not healthy: bounces 20.0% (7 days).\nWin: No win to report today.\nWatch: GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.\nEmail RED | Buyer access GREY | Money AMBER | Next sends AMBER\nSales: yesterday 0 ($0), 7 days 0 ($0), 30 days 1 ($2,000)"
+  "text": "NBR daily KPIs, Mon Nov 30, 6:18 PM ET\nHeadline: Email is not healthy: bounces 20.0% (7 days).\nWin: No win to report today.\nWatch: GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.\nEmail RED | Buyer access GREY | Money AMBER | Next sends AMBER\nSales: yesterday 0 ($0), 7 days 0 ($0), 30 days 1 ($2,000)"
  },
  "mail": {
   "status": "red",
@@ -372,7 +372,7 @@
   ],
   "zero_orders": 1,
   "failed_payments_30d": 2,
-  "days_since_sale": 12,
+  "days_since_sale": 13,
   "clicks": [],
   "clicks_state": "waiting_for_token",
   "shopify": {
