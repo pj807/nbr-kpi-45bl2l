@@ -1,5 +1,5 @@
-NBR daily KPIs, Mon Nov 30, 6:18 PM ET
-Headline: Email is not healthy: bounces 20.0% (7 days).
+NBR daily KPIs, Tue Dec 1, 1:28 AM ET
+Headline: Email is not healthy: GHL sending status blocked.
 Win: No win to report today.
 Watch: GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.
 Email RED | Buyer access GREY | Money AMBER | Next sends AMBER

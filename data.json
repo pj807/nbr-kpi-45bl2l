@@ -1,9 +1,9 @@
 {
  "version": 1,
- "updated_at": "2026-11-30T18:18:10.947271-05:00",
- "updated_label": "Mon Nov 30, 6:18 PM ET",
- "today": "2026-11-30",
- "yesterday": "2026-11-29",
+ "updated_at": "2026-12-01T01:28:17.316687-05:00",
+ "updated_label": "Tue Dec 1, 1:28 AM ET",
+ "today": "2026-12-01",
+ "yesterday": "2026-11-30",
  "api_source": "previous-run",
  "api_origin": "chrome-bootstrap",
  "api_read_at": "2026-11-24T06:15:00-05:00",
@@ -14,46 +14,21 @@
   "next": "amber"
  },
  "report": {
-  "headline": "Email is not healthy: bounces 20.0% (7 days).",
+  "headline": "Email is not healthy: GHL sending status blocked.",
   "win": "No win to report today.",
   "watch": "GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.",
-  "text": "NBR daily KPIs, Mon Nov 30, 6:18 PM ET\nHeadline: Email is not healthy: bounces 20.0% (7 days).\nWin: No win to report today.\nWatch: GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.\nEmail RED | Buyer access GREY | Money AMBER | Next sends AMBER\nSales: yesterday 0 ($0), 7 days 0 ($0), 30 days 1 ($2,000)"
+  "text": "NBR daily KPIs, Tue Dec 1, 1:28 AM ET\nHeadline: Email is not healthy: GHL sending status blocked.\nWin: No win to report today.\nWatch: GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.\nEmail RED | Buyer access GREY | Money AMBER | Next sends AMBER\nSales: yesterday 0 ($0), 7 days 0 ($0), 30 days 1 ($2,000)"
  },
  "mail": {
   "status": "red",
   "yesterday": null,
-  "last7": {
-   "sent": 500,
-   "delivered": 400,
-   "opened": 95,
-   "clicked": 0,
-   "bounced": 100,
-   "failed": 4733,
-   "complained": 0,
-   "unsubscribed": 0,
-   "blocks": null,
-   "days_found": 1,
-   "days_needed": 7,
-   "src": "ui",
-   "delivered_pct": 80.0,
-   "bounce_pct": 20.0,
-   "complaint_pct": 0.0,
-   "block_pct": null
-  },
-  "yesterday_date": "2026-11-29",
+  "last7": null,
+  "yesterday_date": "2026-11-30",
   "window": [
-   "2026-11-23",
-   "2026-11-29"
+   "2026-11-24",
+   "2026-11-30"
   ],
   "trend": [
-   {
-    "d": "2026-11-16",
-    "sent": 3224,
-    "delivered_pct": 94.7,
-    "bounce_pct": 5.3,
-    "failed": 0,
-    "src": "ui"
-   },
    {
     "d": "2026-11-17",
     "sent": 3665,
@@ -122,8 +97,8 @@
    {
     "metric": "Bounces",
     "period": "7 days",
-    "value": 20.0,
-    "level": "red",
+    "value": null,
+    "level": "grey",
     "rule": "amber over 2% / red over 4%"
    },
    {
@@ -136,8 +111,8 @@
    {
     "metric": "Complaints",
     "period": "7 days",
-    "value": 0.0,
-    "level": "green",
+    "value": null,
+    "level": "grey",
     "rule": "amber over 0.1% / red over 0.3%"
    },
    {
@@ -163,11 +138,11 @@
    }
   ],
   "worst": {
-   "metric": "Bounces",
-   "period": "7 days",
-   "value": 20.0,
+   "metric": "GHL sending status",
+   "period": "now",
+   "value": "blocked",
    "level": "red",
-   "rule": "amber over 2% / red over 4%"
+   "rule": "blocked = red, limited = amber"
   },
   "sending": {
    "state": "blocked",
@@ -273,8 +248,8 @@
   "paid": 0,
   "unmatched": 0,
   "window": [
-   "2026-11-23",
-   "2026-11-29"
+   "2026-11-24",
+   "2026-11-30"
   ],
   "within_hours": 24
  },
@@ -386,7 +361,7 @@
   "flags": [
    {
     "level": "amber",
-    "text": "No sends scheduled for 7 days (Mon Nov 30 to Mon Dec 7)."
+    "text": "No sends scheduled for 7 days (Tue Dec 1 to Tue Dec 8)."
    },
    {
     "level": "amber",
