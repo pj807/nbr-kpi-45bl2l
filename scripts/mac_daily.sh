@@ -1,6 +1,6 @@
 #!/bin/bash
 # NBR KPI dashboard: the daily read-only GHL read on PJ's Mac, then publish.
-# Started by launchd (scripts/com.nbr.kpi.daily.plist) several times each evening Manila time; the first start
+# Started by launchd (scripts/com.nbr.kpi.daily.plist, through scripts/mac_daily.command in Terminal) several times each evening Manila time; the first start
 # at or after 6:25 AM ET does the read, later starts that day exit at once. Run by hand: scripts/mac_daily.sh --now
 #
 # What it does (read-only, NBR only):
@@ -22,8 +22,8 @@ log() { echo "$(TZ=America/New_York date '+%F %H:%M:%S ET') $*" >> "$LOG"; }
 notify() { osascript -e "display notification \"$1\" with title \"NBR KPI dashboard\"" >/dev/null 2>&1 || true; }
 
 if [ "${1:-}" != "--now" ]; then
-  [ -f "$DONE" ] && exit 0                          # already read today
-  [ $((10#$HM)) -lt 625 ] && exit 0                 # before 6:25 AM ET
+  [ -f "$DONE" ] && { log "skip: already read today"; exit 0; }
+  [ $((10#$HM)) -lt 625 ] && { log "skip: before 6:25 AM ET"; exit 0; }
 fi
 log "start (ET $HM)"
 

@@ -59,7 +59,9 @@ counter part-way through.
 ## How it updates
 
 **1. Daily GHL read on the Mac, 6:30 AM ET (the main source).** A launchd job (`scripts/com.nbr.kpi.daily.plist`, installed
-in `~/Library/LaunchAgents/`) starts `scripts/mac_daily.sh` at 6:30, 7:30, 8:30, 9:30 and 11:00 PM Manila time. The first start at
+in `~/Library/LaunchAgents/`) starts `scripts/mac_daily.sh` at 6:30, 7:30, 8:30, 9:30 and 11:00 PM Manila time. It opens
+`scripts/mac_daily.command` in Terminal (a Terminal window appears for about a minute), because macOS doesn't let background jobs
+read the iCloud Drive folder and Terminal already can. The first start at
 or after 6:25 AM ET (7:30 PM Manila until Mar 8, 2027; 6:30 PM after) does the read; later starts that day exit at once
 (they're retries). It works without Claude Code open:
 1. `scripts/receive.py` listens on 127.0.0.1 only, on a one-time secret path.
@@ -88,7 +90,7 @@ GHL's email reporting, Bounce Classification, sending notice and Postmaster aren
 
 ## Files
 `index.html` page · `data.json` totals · `report.txt` daily report · `config.json` rules · `ui.json` totals from the Mac read ·
-`scripts/ghl_read.js` the read-only GHL read · `scripts/receive.py` local receiver · `scripts/mac_daily.sh` + `scripts/mac_daily_prompt.md`
+`scripts/ghl_read.js` the read-only GHL read · `scripts/receive.py` local receiver · `scripts/mac_daily.sh` + `scripts/mac_daily.command` + `scripts/mac_daily_prompt.md`
 the daily Mac run · `scripts/ui_update.py` merge a read · `scripts/pull.py` build (+ optional API) · `scripts/privacy_scan.py` publish check ·
 `.github/workflows/daily-refresh.yml` schedule · `refresh.sh` publish from the Mac.
 `data/raw/` is a private cache on the Mac only (blocked by `.gitignore` and by the scan). The launchd plist stays local (it has the Mac's home path).
