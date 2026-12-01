@@ -1,501 +1,941 @@
 {
- "version": 1,
- "updated_at": "2026-12-01T13:02:29.960636-05:00",
- "updated_label": "Tue Dec 1, 1:02 PM ET",
+ "version": 2,
+ "updated_at": "2026-12-01T17:31:23.385166-05:00",
+ "updated_label": "Tue Dec 1, 5:31 PM ET",
  "today": "2026-12-01",
  "yesterday": "2026-11-30",
- "api_source": "previous-run",
- "api_origin": "chrome-bootstrap",
- "api_read_at": "2026-11-24T06:15:00-05:00",
+ "parts": [
+  {
+   "key": "ghl",
+   "label": "GHL email numbers",
+   "read_at": "2026-12-01T22:20:47.681Z",
+   "read_label": "Tue Dec 1, 5:20 PM ET",
+   "stale": false,
+   "how": "Read daily on the Mac at 6:30 AM ET"
+  },
+  {
+   "key": "gmail",
+   "label": "Google Postmaster",
+   "read_at": "2026-12-01T22:18:31.527Z",
+   "read_label": "Tue Dec 1, 5:18 PM ET",
+   "stale": false,
+   "how": "Google updates once a day, 1–2 days late"
+  },
+  {
+   "key": "api",
+   "label": "GHL API (scheduled sends)",
+   "read_at": null,
+   "read_label": "not set up (no GHL_TOKEN secret)",
+   "stale": true,
+   "how": "GitHub Action, about every 6 hours"
+  }
+ ],
+ "stale_hours": 26,
  "status": {
   "mail": "red",
-  "access": "grey",
-  "money": "amber",
-  "next": "amber"
+  "reach": "red",
+  "gmail": "amber",
+  "next": "red"
  },
  "report": {
-  "headline": "Email is not healthy: GHL sending status blocked.",
-  "win": "No win to report today.",
-  "watch": "GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.",
-  "text": "NBR daily KPIs, Tue Dec 1, 1:02 PM ET\nHeadline: Email is not healthy: GHL sending status blocked.\nWin: No win to report today.\nWatch: GHL sending is blocked: notice says sending resumes Tue Nov 24, 10:04 AM ET.\nEmail RED | Buyer access GREY | Money AMBER | Next sends AMBER\nSales: yesterday 0 ($0), 7 days 0 ($0), 30 days 1 ($2,000)"
+  "headline": "Email is blocked in GHL until Wed Dec 2, 8:05 AM ET.",
+  "win": "[ISLA] BFCM Email 6 - Make The Switch - 11.29.26 (Sun Nov 29) reached 93% (4,120 of 4,429).",
+  "watch": "5,798 emails failed yesterday (GHL suspended sending (policy))."
  },
  "mail": {
-  "status": "red",
-  "yesterday": null,
-  "last7": null,
-  "yesterday_date": "2026-11-30",
-  "window": [
-   "2026-11-24",
-   "2026-11-30"
+  "rate_day": "2026-11-30",
+  "rate_label": "Yesterday",
+  "yesterday_read": true,
+  "sending": {
+   "state": "blocked",
+   "title": "Email sending is blocked due to a high number of spam blocks from email providers. The services will resume at 02/12/2026 01:05 PM UTC.",
+   "until": "2026-12-02T13:05:00+00:00",
+   "until_label": "Wed Dec 2, 8:05 AM ET",
+   "read_label": "Tue Dec 1, 5:20 PM ET",
+   "expired": false,
+   "stale": false
+  },
+  "tiles_day": {
+   "sent": 1899,
+   "delivered": 1727,
+   "failed": 5798,
+   "tried": 7697,
+   "complaint_pct": 0.0,
+   "bounce_pct": 9.16,
+   "hard_pct": 9.16,
+   "soft_pct": 0.0,
+   "block_pct": 6.32,
+   "unsub_pct": 0.0,
+   "click_pct": 0.0,
+   "failed_pct": 75.3,
+   "complained": 0,
+   "unsubscribed": 0,
+   "blocks": 120,
+   "hard": 174,
+   "soft": 0,
+   "clicked": 0
+  },
+  "tiles_7d": {
+   "sent": 19019,
+   "delivered": 17840,
+   "failed": 6089,
+   "tried": 25108,
+   "complaint_pct": 0.0,
+   "bounce_pct": 6.2,
+   "hard_pct": 6.2,
+   "soft_pct": 0.0,
+   "block_pct": 5.18,
+   "unsub_pct": 0.022,
+   "click_pct": 0.34,
+   "failed_pct": 24.3,
+   "complained": 0,
+   "unsubscribed": 4,
+   "blocks": 985,
+   "hard": 1180,
+   "soft": 0,
+   "clicked": 60,
+   "days": 7,
+   "from": "2026-11-24",
+   "to": "2026-11-30"
+  },
+  "metrics": [
+   {
+    "key": "complaint_pct",
+    "label": "Spam complaint rate",
+    "how": "GHL complaints ÷ delivered",
+    "value": 0.0,
+    "level": "green",
+    "thresholds": "green under 0.1% · amber 0.1–0.3% · red over 0.3%",
+    "note": "0 complaints",
+    "source": "GHL email reporting (daily Mac read)"
+   },
+   {
+    "key": "gmail_spam_pct",
+    "label": "Gmail spam rate",
+    "how": "Google Postmaster: user-reported spam ÷ Gmail inbox mail",
+    "value": 0,
+    "level": "green",
+    "thresholds": "green under 0.1% · amber 0.1–0.3% · red over 0.3%",
+    "note": "Google's figure for Mon Nov 30 (Google reports 1–2 days late)",
+    "source": "Google Postmaster, through GHL's Postmaster connection"
+   },
+   {
+    "key": "bounce_pct",
+    "label": "Bounce rate (hard + soft)",
+    "how": "GHL hard + soft bounces ÷ emails GHL sent",
+    "value": 9.16,
+    "level": "red",
+    "thresholds": "green under 2% · amber 2–4% · red over 4%",
+    "note": "hard 9.16% · soft 0.0%",
+    "source": "GHL email reporting (daily Mac read)"
+   },
+   {
+    "key": "block_pct",
+    "label": "Provider block rate",
+    "how": "emails Gmail, Outlook etc. blocked ÷ emails GHL sent",
+    "value": 6.32,
+    "level": "red",
+    "thresholds": "red over 1%",
+    "note": "120 blocked by Gmail, Outlook and others",
+    "source": "GHL email reporting (daily Mac read)"
+   },
+   {
+    "key": "unsub_pct",
+    "label": "Unsubscribe rate",
+    "how": "unsubscribes ÷ delivered",
+    "value": 0.0,
+    "level": "green",
+    "thresholds": "green under 0.5% · amber 0.5–1% · red over 1%",
+    "note": "0 unsubscribes",
+    "source": "GHL email reporting (daily Mac read)"
+   },
+   {
+    "key": "failed_pct",
+    "label": "Failed sends",
+    "how": "emails GHL did not send ÷ emails GHL tried",
+    "value": 75.3,
+    "level": "red",
+    "thresholds": "green under 1% · amber 1–5% · red over 5%",
+    "note": "5,798 of 7,697 emails GHL tried were not sent",
+    "source": "GHL email reporting (daily Mac read)"
+   },
+   {
+    "key": "click_pct",
+    "label": "Click rate",
+    "how": "clicks ÷ delivered. Trend only: opens are inflated by Apple Mail Privacy, so clicks are the better signal.",
+    "value": 0.0,
+    "level": "grey",
+    "thresholds": "trend only",
+    "note": "0 clicks · trend only",
+    "source": "GHL email reporting (daily Mac read)"
+   }
   ],
   "trend": [
    {
-    "d": "2026-11-17",
-    "sent": 3665,
-    "delivered_pct": 96.5,
-    "bounce_pct": 3.5,
+    "date": "2026-11-17",
+    "label": "Tue Nov 17",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 3967,
+    "delivered": 3778,
     "failed": 0,
-    "src": "ui"
+    "tried": 3967,
+    "complaint_pct": 0.0,
+    "bounce_pct": 2.9,
+    "hard_pct": 2.9,
+    "soft_pct": 0.0,
+    "block_pct": 2.32,
+    "unsub_pct": 0.0,
+    "click_pct": 0.45,
+    "failed_pct": 0.0
    },
    {
-    "d": "2026-11-18",
-    "sent": 3939,
-    "delivered_pct": 95.8,
-    "bounce_pct": 2.4,
+    "date": "2026-11-18",
+    "label": "Wed Nov 18",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 4048,
+    "delivered": 3962,
     "failed": 0,
-    "src": "ui"
+    "tried": 4048,
+    "complaint_pct": 0.0,
+    "bounce_pct": 1.73,
+    "hard_pct": 1.73,
+    "soft_pct": 0.0,
+    "block_pct": 1.11,
+    "unsub_pct": 0.05,
+    "click_pct": 0.33,
+    "failed_pct": 0.0
    },
    {
-    "d": "2026-11-19",
-    "sent": 3997,
-    "delivered_pct": 97.8,
-    "bounce_pct": 1.8,
+    "date": "2026-11-19",
+    "label": "Thu Nov 19",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 3924,
+    "delivered": 3625,
     "failed": 0,
-    "src": "ui"
+    "tried": 3924,
+    "complaint_pct": 0.028,
+    "bounce_pct": 2.01,
+    "hard_pct": 2.01,
+    "soft_pct": 0.0,
+    "block_pct": 1.2,
+    "unsub_pct": 0.028,
+    "click_pct": 0.25,
+    "failed_pct": 0.0
    },
    {
-    "d": "2026-11-20",
-    "sent": 3878,
-    "delivered_pct": 92.4,
-    "bounce_pct": 1.9,
+    "date": "2026-11-20",
+    "label": "Fri Nov 20",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 4074,
+    "delivered": 3927,
     "failed": 0,
-    "src": "ui"
+    "tried": 4074,
+    "complaint_pct": 0.0,
+    "bounce_pct": 1.79,
+    "hard_pct": 1.79,
+    "soft_pct": 0.0,
+    "block_pct": 0.52,
+    "unsub_pct": 0.051,
+    "click_pct": 0.23,
+    "failed_pct": 0.0
    },
    {
-    "d": "2026-11-21",
-    "sent": 3329,
-    "delivered_pct": 95.0,
-    "bounce_pct": 2.7,
-    "failed": 521,
-    "src": "ui"
+    "date": "2026-11-21",
+    "label": "Sat Nov 21",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 506,
+    "delivered": 471,
+    "failed": 2886,
+    "tried": 3392,
+    "complaint_pct": 0.0,
+    "bounce_pct": 6.92,
+    "hard_pct": 6.92,
+    "soft_pct": 0.0,
+    "block_pct": 5.93,
+    "unsub_pct": 0.0,
+    "click_pct": 0.21,
+    "failed_pct": 85.1
    },
    {
-    "d": "2026-11-22",
-    "sent": 500,
-    "delivered_pct": 70.4,
-    "bounce_pct": 29.4,
-    "failed": 2894,
-    "src": "ui"
+    "date": "2026-11-22",
+    "label": "Sun Nov 22",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 502,
+    "delivered": 354,
+    "failed": 3113,
+    "tried": 3615,
+    "complaint_pct": 0.0,
+    "bounce_pct": 29.28,
+    "hard_pct": 29.28,
+    "soft_pct": 0.0,
+    "block_pct": 28.49,
+    "unsub_pct": 0.282,
+    "click_pct": 0.0,
+    "failed_pct": 86.1
    },
    {
-    "d": "2026-11-23",
-    "sent": 500,
-    "delivered_pct": 80.0,
-    "bounce_pct": 20.0,
-    "failed": 4733,
-    "src": "ui"
+    "date": "2026-11-23",
+    "label": "Mon Nov 23",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 564,
+    "delivered": 464,
+    "failed": 3329,
+    "tried": 3893,
+    "complaint_pct": 0.0,
+    "bounce_pct": 17.73,
+    "hard_pct": 17.73,
+    "soft_pct": 0.0,
+    "block_pct": 17.55,
+    "unsub_pct": 0.0,
+    "click_pct": 0.0,
+    "failed_pct": 85.5
+   },
+   {
+    "date": "2026-11-24",
+    "label": "Tue Nov 24",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 4,
+    "delivered": 2,
+    "failed": 291,
+    "tried": 295,
+    "complaint_pct": 0.0,
+    "bounce_pct": 50.0,
+    "hard_pct": 50.0,
+    "soft_pct": 0.0,
+    "block_pct": 0.0,
+    "unsub_pct": 0.0,
+    "click_pct": 0.0,
+    "failed_pct": 98.6
+   },
+   {
+    "date": "2026-11-25",
+    "label": "Wed Nov 25",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 4349,
+    "delivered": 4014,
+    "failed": 0,
+    "tried": 4349,
+    "complaint_pct": 0.0,
+    "bounce_pct": 7.7,
+    "hard_pct": 7.7,
+    "soft_pct": 0.0,
+    "block_pct": 6.9,
+    "unsub_pct": 0.05,
+    "click_pct": 0.4,
+    "failed_pct": 0.0
+   },
+   {
+    "date": "2026-11-26",
+    "label": "Thu Nov 26",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 6,
+    "delivered": 3,
+    "failed": 0,
+    "tried": 6,
+    "complaint_pct": 0.0,
+    "bounce_pct": 50.0,
+    "hard_pct": 50.0,
+    "soft_pct": 0.0,
+    "block_pct": 0.0,
+    "unsub_pct": 0.0,
+    "click_pct": 0.0,
+    "failed_pct": 0.0
+   },
+   {
+    "date": "2026-11-27",
+    "label": "Fri Nov 27",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 4106,
+    "delivered": 3863,
+    "failed": 0,
+    "tried": 4106,
+    "complaint_pct": 0.0,
+    "bounce_pct": 5.89,
+    "hard_pct": 5.89,
+    "soft_pct": 0.0,
+    "block_pct": 5.07,
+    "unsub_pct": 0.026,
+    "click_pct": 0.36,
+    "failed_pct": 0.0
+   },
+   {
+    "date": "2026-11-28",
+    "label": "Sat Nov 28",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 4312,
+    "delivered": 4108,
+    "failed": 0,
+    "tried": 4312,
+    "complaint_pct": 0.0,
+    "bounce_pct": 4.73,
+    "hard_pct": 4.73,
+    "soft_pct": 0.0,
+    "block_pct": 3.94,
+    "unsub_pct": 0.024,
+    "click_pct": 0.41,
+    "failed_pct": 0.0
+   },
+   {
+    "date": "2026-11-29",
+    "label": "Sun Nov 29",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 4343,
+    "delivered": 4123,
+    "failed": 0,
+    "tried": 4343,
+    "complaint_pct": 0.0,
+    "bounce_pct": 5.07,
+    "hard_pct": 5.07,
+    "soft_pct": 0.0,
+    "block_pct": 4.31,
+    "unsub_pct": 0.0,
+    "click_pct": 0.32,
+    "failed_pct": 0.0
+   },
+   {
+    "date": "2026-11-30",
+    "label": "Mon Nov 30",
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 1899,
+    "delivered": 1727,
+    "failed": 5798,
+    "tried": 7697,
+    "complaint_pct": 0.0,
+    "bounce_pct": 9.16,
+    "hard_pct": 9.16,
+    "soft_pct": 0.0,
+    "block_pct": 6.32,
+    "unsub_pct": 0.0,
+    "click_pct": 0.0,
+    "failed_pct": 75.3
    }
   ],
-  "lines": [
+  "reasons": [
    {
-    "metric": "Bounces",
-    "period": "yesterday",
-    "value": null,
-    "level": "grey",
-    "rule": "amber over 2% / red over 4%"
-   },
-   {
-    "metric": "Bounces",
-    "period": "7 days",
-    "value": null,
-    "level": "grey",
-    "rule": "amber over 2% / red over 4%"
-   },
-   {
-    "metric": "Complaints",
-    "period": "yesterday",
-    "value": null,
-    "level": "grey",
-    "rule": "amber over 0.1% / red over 0.3%"
-   },
-   {
-    "metric": "Complaints",
-    "period": "7 days",
-    "value": null,
-    "level": "grey",
-    "rule": "amber over 0.1% / red over 0.3%"
-   },
-   {
-    "metric": "Provider blocks",
-    "period": "yesterday",
-    "value": null,
-    "level": "grey",
-    "rule": "red over 1%"
-   },
-   {
-    "metric": "Provider blocks",
-    "period": "7 days",
-    "value": null,
-    "level": "grey",
-    "rule": "red over 1%"
-   },
-   {
-    "metric": "GHL sending status",
-    "period": "now",
-    "value": "blocked",
-    "level": "red",
-    "rule": "blocked = red, limited = amber"
+    "reason": "GHL suspended sending (policy)",
+    "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
+    "est": 6089,
+    "share": 100.0
    }
   ],
-  "worst": {
-   "metric": "GHL sending status",
-   "period": "now",
-   "value": "blocked",
-   "level": "red",
-   "rule": "blocked = red, limited = amber"
+  "reason_sample": {
+   "sampled": 791,
+   "total": 6089
   },
-  "sending": {
-   "state": "blocked",
-   "title": "Email sending is blocked due to a high number of spam blocks from email providers.",
-   "until": "2026-11-24T10:04:00-05:00",
-   "note": "Read Nov 24 about 6 AM ET: GHL shows sending blocked until 10:04 AM ET today. BFCM Email 2 is scheduled for 7:00 AM ET.",
-   "until_label": "notice says sending resumes Tue Nov 24, 10:04 AM ET"
-  },
-  "today_so_far": {
-   "date": "2026-11-24",
-   "sent": 0,
-   "failed": 1179,
-   "as_of": "about 6 AM ET"
-  },
-  "ui_read_at": "2026-11-24T06:05:00-05:00",
-  "ui_stale": true,
-  "top_blocks": [
-   [
-    "Gmail",
-    "550 5.7.1 Low Domain Reputation",
-    70
+  "fails_by_day": [
+   {
+    "date": "2026-11-17",
+    "label": "Tue Nov 17",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-11-18",
+    "label": "Wed Nov 18",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-11-19",
+    "label": "Thu Nov 19",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-11-20",
+    "label": "Fri Nov 20",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-11-21",
+    "label": "Sat Nov 21",
+    "failed": 2886,
+    "top": null
+   },
+   {
+    "date": "2026-11-22",
+    "label": "Sun Nov 22",
+    "failed": 3113,
+    "top": null
+   },
+   {
+    "date": "2026-11-23",
+    "label": "Mon Nov 23",
+    "failed": 3329,
+    "top": null
+   },
+   {
+    "date": "2026-11-24",
+    "label": "Tue Nov 24",
+    "failed": 291,
+    "top": "GHL suspended sending (policy)"
+   },
+   {
+    "date": "2026-11-25",
+    "label": "Wed Nov 25",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-11-26",
+    "label": "Thu Nov 26",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-11-27",
+    "label": "Fri Nov 27",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-11-28",
+    "label": "Sat Nov 28",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-11-29",
+    "label": "Sun Nov 29",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-11-30",
+    "label": "Mon Nov 30",
+    "failed": 5798,
+    "top": "GHL suspended sending (policy)"
+   }
+  ],
+  "bounces": {
+   "yesterday": [
+    {
+     "provider": "Gmail",
+     "category": "Low Domain Reputation",
+     "code": "550 5.7.1",
+     "kind": "provider block",
+     "count": 95,
+     "share": 54.9
+    },
+    {
+     "provider": "Outlook US",
+     "category": "Uncategorized",
+     "code": "550 5.7.1",
+     "kind": "provider block",
+     "count": 25,
+     "share": 14.5
+    },
+    {
+     "provider": "Unknown Email Provider",
+     "category": "Uncategorized",
+     "code": "554 5.2.2",
+     "kind": "bounce",
+     "count": 21,
+     "share": 12.1
+    },
+    {
+     "provider": "Yahoo US",
+     "category": "Uncategorized",
+     "code": "552 5.2.2",
+     "kind": "bounce",
+     "count": 14,
+     "share": 8.1
+    },
+    {
+     "provider": "Apple",
+     "category": "Mailbox Full/Unavailable",
+     "code": "552 5.2.2",
+     "kind": "bounce",
+     "count": 7,
+     "share": 4.0
+    },
+    {
+     "provider": "Gmail",
+     "category": "Mailbox Full/Unavailable",
+     "code": "452 4.2.2",
+     "kind": "bounce",
+     "count": 6,
+     "share": 3.5
+    }
    ],
-   [
-    "Outlook US",
-    "550 5.7.1 Uncategorized",
-    28
+   "last7": [
+    {
+     "provider": "Outlook US",
+     "category": "Uncategorized",
+     "code": "550 5.7.1",
+     "kind": "provider block",
+     "count": 781,
+     "share": 66.8
+    },
+    {
+     "provider": "Gmail",
+     "category": "Low Domain Reputation",
+     "code": "550 5.7.1",
+     "kind": "provider block",
+     "count": 178,
+     "share": 15.2
+    },
+    {
+     "provider": "Yahoo US",
+     "category": "Uncategorized",
+     "code": "552 5.2.2",
+     "kind": "bounce",
+     "count": 57,
+     "share": 4.9
+    },
+    {
+     "provider": "Unknown Email Provider",
+     "category": "Uncategorized",
+     "code": "554 5.2.2",
+     "kind": "bounce",
+     "count": 40,
+     "share": 3.4
+    },
+    {
+     "provider": "Gmail",
+     "category": "Mailbox Full/Unavailable",
+     "code": "452 4.2.2",
+     "kind": "bounce",
+     "count": 39,
+     "share": 3.3
+    },
+    {
+     "provider": "Apple",
+     "category": "Mailbox Full/Unavailable",
+     "code": "552 5.2.2",
+     "kind": "bounce",
+     "count": 26,
+     "share": 2.2
+    }
    ]
-  ],
-  "postmaster": {
-   "state": "not_connected",
-   "text": "Not connected yet"
   }
  },
- "access": {
-  "status": "grey",
+ "gmail": {
+  "connected": true,
+  "direct_access": false,
+  "domain": "mail.nbrtribe.com",
+  "compliance": "COMPLIANT",
+  "verdict": "NEEDS_WORK",
+  "verdict_reason": "USER_FEEDBACK_NEGATIVE",
+  "requirements": [
+   {
+    "req": "SPF and DKIM",
+    "status": "COMPLIANT"
+   },
+   {
+    "req": "DMARC alignment (From header)",
+    "status": "COMPLIANT"
+   },
+   {
+    "req": "DMARC policy",
+    "status": "COMPLIANT"
+   },
+   {
+    "req": "Encryption (TLS)",
+    "status": "COMPLIANT"
+   },
+   {
+    "req": "Spam rate under 0.3%",
+    "status": "COMPLIANT"
+   },
+   {
+    "req": "DNS records (PTR)",
+    "status": "COMPLIANT"
+   }
+  ],
+  "requirements_domain": [
+   {
+    "req": "SPF and DKIM",
+    "status": "COMPLIANT"
+   },
+   {
+    "req": "DMARC alignment (From header)",
+    "status": "COMPLIANT"
+   },
+   {
+    "req": "DMARC policy",
+    "status": "COMPLIANT"
+   },
+   {
+    "req": "Encryption (TLS)",
+    "status": "COMPLIANT"
+   },
+   {
+    "req": "Spam rate under 0.3%",
+    "status": "COMPLIANT"
+   },
+   {
+    "req": "DNS records (PTR)",
+    "status": "COMPLIANT"
+   }
+  ],
+  "one_click_unsub": "COMPLIANT",
+  "spam_pct": {
+   "date": "2026-11-30",
+   "pct": 0
+  },
+  "error_rate_pct": 11.93,
+  "error_rate_date": "2026-11-30",
+  "level": "amber",
+  "refreshed_label": "Tue Dec 1, 5:18 PM ET"
+ },
+ "reach": {
   "rows": [
    {
-    "key": "cert",
-    "label": "NBR Certification",
-    "brand": "NBR",
-    "workflow": "1.0 - NBR Cert Purchase",
-    "workflow_status": "published",
-    "paid": 0,
-    "matched": 0,
-    "unmatched": 0,
-    "proof": "first email",
-    "open_orders": "https://app.gohighlevel.com/v2/location/JResmiMkYCKiyhmQ3Aa3/payments/v2/orders",
-    "open_workflow": "https://app.gohighlevel.com/location/JResmiMkYCKiyhmQ3Aa3/workflow/bdd159eb-a135-4a8e-b724-149c9d15d999"
+    "kind": "warmup",
+    "name": "WU 5 – Warm-up Sequence",
+    "date": "2026-12-01",
+    "label": "Tue Dec 1",
+    "time": "today so far",
+    "scheduled": false,
+    "status": "partial",
+    "meant": 2997,
+    "reached": 533,
+    "not_reached": 2464,
+    "why": {
+     "ghl": 2443,
+     "ghl_failed": 2443,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 15,
+     "provider": 35,
+     "skipped": null
+    },
+    "clicked": 0
    },
    {
-    "key": "hsc",
-    "label": "Home Study Course",
-    "brand": "NBR",
-    "workflow": "1.2 HSC: Access, Tags & Welcome",
-    "workflow_status": "published",
-    "paid": 0,
-    "matched": 0,
-    "unmatched": 0,
-    "proof": "first email",
-    "open_orders": "https://app.gohighlevel.com/v2/location/JResmiMkYCKiyhmQ3Aa3/payments/v2/orders",
-    "open_workflow": "https://app.gohighlevel.com/location/JResmiMkYCKiyhmQ3Aa3/workflow/3c764ce3-bbdf-4151-8b3b-05a2dcde487c"
+    "kind": "campaign",
+    "name": "[ISLA] BFCM Email 7 - Last Day - 11.30.26",
+    "date": "2026-11-30",
+    "label": "Mon Nov 30",
+    "time": "6:00 AM",
+    "scheduled": false,
+    "status": "complete",
+    "meant": 4429,
+    "reached": 0,
+    "not_reached": 4429,
+    "why": {
+     "ghl": 4239,
+     "ghl_failed": 4239,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 0,
+     "provider": 0,
+     "skipped": 89
+    },
+    "clicked": 0,
+    "processed": 4429,
+    "accepted": 0
    },
    {
-    "key": "bms",
-    "label": "BMS Academy",
-    "brand": "BMS",
-    "workflow": "1.1: BMS Access, Tags & Welcome",
-    "workflow_status": "published",
-    "paid": 0,
-    "matched": 0,
-    "unmatched": 0,
-    "proof": "first email",
-    "open_orders": "https://app.gohighlevel.com/v2/location/JResmiMkYCKiyhmQ3Aa3/payments/v2/orders",
-    "open_workflow": "https://app.gohighlevel.com/location/JResmiMkYCKiyhmQ3Aa3/workflow/fbdb4f61-441f-4327-8fb4-91f869c153e3"
+    "kind": "warmup",
+    "name": "WU 5 – Warm-up Sequence",
+    "date": "2026-11-30",
+    "label": "Mon Nov 30",
+    "time": "all day",
+    "scheduled": false,
+    "status": "done",
+    "meant": 3455,
+    "reached": 1727,
+    "not_reached": 1728,
+    "why": {
+     "ghl": 1557,
+     "ghl_failed": 1557,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 54,
+     "provider": 120,
+     "skipped": null
+    },
+    "clicked": 0
    },
    {
-    "key": "mm",
-    "label": "Mastermind",
-    "brand": "NBR",
-    "workflow": "Mastermind Order Submitted",
-    "workflow_status": "published",
-    "paid": 0,
-    "matched": 0,
-    "unmatched": 0,
-    "proof": "first email",
-    "open_orders": "https://app.gohighlevel.com/v2/location/JResmiMkYCKiyhmQ3Aa3/payments/v2/orders",
-    "open_workflow": "https://app.gohighlevel.com/location/JResmiMkYCKiyhmQ3Aa3/workflow/b1fe7cb2-f598-4d94-98d9-29b15e431143"
+    "kind": "campaign",
+    "name": "[ISLA] BFCM Email 6 - Make The Switch - 11.29.26",
+    "date": "2026-11-29",
+    "label": "Sun Nov 29",
+    "time": "6:00 AM",
+    "scheduled": false,
+    "status": "complete",
+    "meant": 4429,
+    "reached": 4120,
+    "not_reached": 309,
+    "why": {
+     "ghl": 0,
+     "ghl_failed": 0,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 33,
+     "provider": 187,
+     "skipped": 89
+    },
+    "clicked": 13,
+    "processed": 4429,
+    "accepted": 4340
    },
    {
-    "key": "wig",
-    "label": "Wigs",
-    "brand": "ISLA",
-    "workflow": "When Purchase Wig, then add tag",
-    "workflow_status": "published",
-    "paid": 0,
-    "matched": 0,
-    "unmatched": 0,
-    "proof": "tag",
-    "open_orders": "https://app.gohighlevel.com/v2/location/JResmiMkYCKiyhmQ3Aa3/payments/v2/orders",
-    "open_workflow": "https://app.gohighlevel.com/location/JResmiMkYCKiyhmQ3Aa3/workflow/229caed8-5af1-40dd-aecf-c84a851d33ec"
+    "kind": "campaign",
+    "name": "[ISLA] BFCM Email 5 - 87 Grams On My Row - 11.28.26",
+    "date": "2026-11-28",
+    "label": "Sat Nov 28",
+    "time": "6:00 AM",
+    "scheduled": false,
+    "status": "complete",
+    "meant": 4429,
+    "reached": 4107,
+    "not_reached": 322,
+    "why": {
+     "ghl": 0,
+     "ghl_failed": 0,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 33,
+     "provider": 170,
+     "skipped": 88
+    },
+    "clicked": 17,
+    "processed": 4429,
+    "accepted": 4310
+   },
+   {
+    "kind": "campaign",
+    "name": "[ISLA] BFCM Email 4 - Genius vs Volume Genius - 11.27.26",
+    "date": "2026-11-27",
+    "label": "Fri Nov 27",
+    "time": "6:00 AM",
+    "scheduled": false,
+    "status": "complete",
+    "meant": 4429,
+    "reached": 3855,
+    "not_reached": 574,
+    "why": {
+     "ghl": 0,
+     "ghl_failed": 0,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 32,
+     "provider": 208,
+     "skipped": 86
+    },
+    "clicked": 13,
+    "processed": 4429,
+    "accepted": 4096
+   },
+   {
+    "kind": "campaign",
+    "name": "[ISLA] BFCM Email 3 - Volume Genius Weft - 11.25.26",
+    "date": "2026-11-25",
+    "label": "Wed Nov 25",
+    "time": "6:00 AM",
+    "scheduled": false,
+    "status": "complete",
+    "meant": 4429,
+    "reached": 4012,
+    "not_reached": 417,
+    "why": {
+     "ghl": 0,
+     "ghl_failed": 0,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 32,
+     "provider": 300,
+     "skipped": 85
+    },
+    "clicked": 16,
+    "processed": 4429,
+    "accepted": 4344
+   },
+   {
+    "kind": "campaign",
+    "name": "[ISLA] BFCM Email 2 - Color Inventory - 11.24.26",
+    "date": "2026-11-24",
+    "label": "Tue Nov 24",
+    "time": "6:00 AM",
+    "scheduled": false,
+    "status": "paused",
+    "meant": 4429,
+    "reached": 0,
+    "not_reached": 4429,
+    "why": {
+     "ghl": 4419,
+     "ghl_failed": 290,
+     "not_sent": 4129,
+     "sender": 0,
+     "bounced": 0,
+     "provider": 0,
+     "skipped": 10
+    },
+    "clicked": 0,
+    "processed": 300,
+    "accepted": 0
    }
   ],
-  "paid": 0,
-  "unmatched": 0,
-  "window": [
-   "2026-11-24",
-   "2026-11-30"
-  ],
-  "within_hours": 24
- },
- "money": {
-  "status": "amber",
-  "totals": {
-   "y": [
-    0,
-    0
-   ],
-   "d7": [
-    0,
-    0
-   ],
-   "d30": [
-    1,
-    2000.0
-   ]
+  "email1": {
+   "name": "[ISLA] BFCM Email 1 - Sale Launch - 11.23.26",
+   "meant": 4427,
+   "processed": 3900,
+   "accepted": 564,
+   "delivered": 464,
+   "hard": 100,
+   "failed": 3324,
+   "skipped": 78,
+   "not_processed": 527
   },
-  "brands": {
-   "NBR": {
-    "y": [
-     0,
-     0
-    ],
-    "d7": [
-     0,
-     0
-    ],
-    "d30": [
-     0,
-     0
-    ]
-   },
-   "BMS": {
-    "y": [
-     0,
-     0
-    ],
-    "d7": [
-     0,
-     0
-    ],
-    "d30": [
-     0,
-     0
-    ]
-   },
-   "ISLA": {
-    "y": [
-     0,
-     0
-    ],
-    "d7": [
-     0,
-     0
-    ],
-    "d30": [
-     1,
-     2000.0
-    ]
-   },
-   "Other": {
-    "y": [
-     0,
-     0
-    ],
-    "d7": [
-     0,
-     0
-    ],
-    "d30": [
-     0,
-     0
-    ]
-   }
+  "list": {
+   "total": 26984,
+   "can_email": 17945,
+   "email_dnd": 8509,
+   "invalid_email": 476,
+   "invalid_and_dnd": 19,
+   "no_email": 72,
+   "dnd_all": 1,
+   "valid_checked": 18321,
+   "cant": 9039,
+   "read_label": "Tue Dec 1, 5:20 PM ET"
   },
-  "products": [
-   {
-    "name": "WIGS",
-    "brand": "ISLA",
-    "y": [
-     0,
-     0
-    ],
-    "d7": [
-     0,
-     0
-    ],
-    "d30": [
-     1,
-     2000.0
-    ]
-   }
-  ],
-  "zero_orders": 1,
-  "failed_payments_30d": 2,
-  "days_since_sale": 13,
-  "clicks": [],
-  "clicks_state": "waiting_for_token",
-  "shopify": {
-   "state": "not_connected",
-   "text": "Shopify not connected yet"
-  }
+  "level": "red"
  },
  "next": {
-  "status": "amber",
   "rows": [],
   "flags": [
    {
     "level": "amber",
-    "text": "No sends scheduled for 7 days (Tue Dec 1 to Tue Dec 8)."
+    "text": "No campaign scheduled for 7 days of the next 7."
    },
    {
-    "level": "amber",
-    "text": "Nothing scheduled in the next 7 days."
+    "level": "red",
+    "text": "WU 5 – Warm-up Sequence is published and still sending while GHL blocks email (1,557 of its emails failed yesterday)."
    }
   ],
-  "window_days": 7,
-  "sms_note": "Scheduled SMS (Bulk Actions) can't be read by the API yet; check GHL if any are planned."
- },
- "_src": {
-  "payments": [
-   {
-    "at": "2026-11-17T18:14:39-05:00",
-    "amount": 2000,
-    "items": [
-     [
-      "WIGS",
-      4,
-      500
-     ]
-    ],
-    "access": {
-     "wig": "tag"
-    }
-   },
-   {
-    "at": "2026-11-17T17:02:24-05:00",
-    "amount": 0,
-    "items": [
-     [
-      "WIGS",
-      3,
-      500
-     ]
-    ],
-    "access": {
-     "wig": "tag"
-    }
-   },
-   {
-    "at": "2026-10-26T15:35:27-04:00",
-    "amount": 1800,
-    "items": [
-     [
-      "NBR Certification",
-      1,
-      1800
-     ]
-    ],
-    "access": {}
-   },
-   {
-    "at": "2026-10-25T15:24:38-04:00",
-    "amount": 995,
-    "items": [
-     [
-      "NBR® Home Study Course",
-      1,
-      995
-     ]
-    ],
-    "access": {}
+  "warmup": {
+   "name": "WU 5 – Warm-up Sequence",
+   "status": "published",
+   "changed_label": "Mon Nov 30, 12:59 AM ET",
+   "yesterday": {
+    "total": 3455,
+    "delivered": 1727,
+    "failed": 1557
    }
-  ],
-  "failed_payments_30d": 2,
-  "campaigns": [
-   {
-    "name": "[ISLA] BFCM Email 2 - Color Inventory - 11.24.26",
-    "status": "active",
-    "emailStatus": "scheduled",
-    "next_ms": 1795521600000,
-    "total": null,
-    "processed": 0
-   },
-   {
-    "name": "[ISLA] BFCM Email 3 - Volume Genius Weft - 11.25.26",
-    "status": "active",
-    "emailStatus": "scheduled",
-    "next_ms": 1795608000000,
-    "total": null,
-    "processed": 0
-   },
-   {
-    "name": "[ISLA] BFCM Email 4 - Genius vs Volume Genius - 11.27.26",
-    "status": "active",
-    "emailStatus": "scheduled",
-    "next_ms": 1795780800000,
-    "total": null,
-    "processed": 0
-   },
-   {
-    "name": "[ISLA] BFCM Email 5 - 87 Grams On My Row - 11.28.26",
-    "status": "active",
-    "emailStatus": "scheduled",
-    "next_ms": 1795867200000,
-    "total": null,
-    "processed": 0
-   },
-   {
-    "name": "[ISLA] BFCM Email 6 - Make The Switch - 11.29.26",
-    "status": "active",
-    "emailStatus": "scheduled",
-    "next_ms": 1795953600000,
-    "total": null,
-    "processed": 0
-   },
-   {
-    "name": "[ISLA] BFCM Email 7 - Last Day - 11.30.26",
-    "status": "active",
-    "emailStatus": "scheduled",
-    "next_ms": 1796040000000,
-    "total": null,
-    "processed": 0
-   },
-   {
-    "name": "[ISLA] BFCM Email 1 - Sale Launch - 11.23.26",
-    "status": "pause",
-    "emailStatus": "paused",
-    "next_ms": 1795456260000,
-    "total": 4427,
-    "processed": 3900
-   }
-  ],
-  "workflows_live": {
-   "1.0 - NBR Cert Purchase": "published",
-   "1.2 HSC: Access, Tags & Welcome": "published",
-   "1.1 HSC w/ Feedback: Access, Tags & Welcome": "published",
-   "1.1: BMS Access, Tags & Welcome": "published",
-   "Mastermind Order Submitted": "published",
-   "When Purchase Wig, then add tag": "published"
   },
-  "email_days": {},
-  "sends": [],
-  "read_at": "2026-11-24T06:15:00-05:00",
-  "origin": "chrome-bootstrap"
+  "window_days": 7
+ },
+ "compare": {
+  "state": "no token",
+  "note": "The GHL_TOKEN secret isn't set in the repo yet, so the API can't be compared."
  }
 }

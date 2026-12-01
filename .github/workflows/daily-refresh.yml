@@ -30,8 +30,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Read-only NBR GHL key, stored as the repo secret GHL_TOKEN. Never printed. Until it exists, the run
-      # keeps the last API numbers (the page says so) and only rolls the dates forward.
+      # Read-only NBR GHL key, stored as the repo secret GHL_TOKEN. Never printed. Until it exists, the run rebuilds
+      # the page from ui.json (the Mac's daily GHL read): dates roll forward and old parts turn amber.
       - name: Pull fresh numbers from GHL (read-only)
         env:
           GHL_TOKEN: ${{ secrets.GHL_TOKEN }}
@@ -41,7 +41,7 @@ jobs:
 
       # If anything private slipped in, the run stops here and nothing is published.
       - name: Privacy scan
-        run: python3 -I scripts/privacy_scan.py index.html data.json report.txt config.json ui.json README.md scripts/pull.py scripts/ui_update.py
+        run: python3 -I scripts/privacy_scan.py index.html data.json report.txt config.json ui.json README.md scripts/pull.py scripts/ui_update.py scripts/ghl_read.js
 
       - name: Publish
         run: |
@@ -53,3 +53,18 @@ jobs:
           git commit -q -m "Numbers $(date -u '+%Y-%m-%d %H:%M') UTC"
           git pull -q --rebase -X theirs
           git push
+
+      # The GHL email numbers come from the Mac's daily read. If it is more than 26 hours old, this step fails
+      # AFTER publishing, so the page still updates (and shows amber) and GitHub emails the repo owner.
+      - name: Check the Mac's daily GHL read is fresh
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from datetime import datetime, timezone
+          ui = json.load(open("ui.json"))
+          at = ui.get("read_at")
+          age = (datetime.now(timezone.utc) - datetime.fromisoformat(at.replace("Z", "+00:00"))).total_seconds() / 3600 if at else 1e9
+          print(f"Mac GHL read: {at} ({age:.1f} h old)")
+          if age > 26:
+              sys.exit("The Mac's daily GHL read is over 26 hours old: check the Mac (awake, Chrome open, GHL logged in). See README.")
+          PY

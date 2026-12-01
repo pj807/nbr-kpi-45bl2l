@@ -1,65 +1,94 @@
-# NBR daily KPIs
+# NBR email health
 
-A private-link dashboard for NBR Education (GHL location "Natural Beaded Rows (NBR)" only).
+A private-link dashboard for NBR Education's email (GHL location "Natural Beaded Rows (NBR)" only).
 Page: https://pj807.github.io/nbr-kpi-45bl2l/ (not indexed: robots.txt + noindex).
+v2 (Dec 2, 2026): email only. Payments and the buyer-access check were removed (v1 is in `archive/2026-12-02_nbr-kpi-v1/` in the NBR folder).
 
-**Read-only.** `scripts/pull.py` only reads GHL. Its guard refuses any call that is not a GET (the one exception
-is the read-only contact search) and any request for a location other than NBR. Nothing in GHL is created, edited,
-saved, published, paused, scheduled or sent. Only totals are published: no names, emails, phone numbers,
-contact or order IDs, coupon codes or keys. `scripts/privacy_scan.py` checks every file before each publish
-and stops the publish if it finds any.
+**Read-only.** Nothing in GHL is created, edited, saved, published, paused, scheduled or sent.
+- `scripts/ghl_read.js` (the daily Mac read) runs only on app.gohighlevel.com, location `JResmiMkYCKiyhmQ3Aa3`, with
+  "Natural Beaded Rows (NBR)" on screen. It makes GET requests, plus the two read-only searches GHL's own report
+  screens use (bounce report, contact count). It refuses any other POST and any request that names another location.
+- `scripts/pull.py` (GitHub Action) refuses any API call that is not a GET.
+- Only totals are published: no names, emails, phone numbers, contact or order IDs, coupon codes or keys.
+  `scripts/privacy_scan.py` checks every file before each publish and stops the publish if it finds any.
 
 ## What each number means and where it comes from
 
-Time zone: America/New_York. "Yesterday" = the full day before today, set by the ~6 AM run.
-"Last 7 days" = the 7 full days before today. Today's sales and sends show up tomorrow.
+Days are Eastern Time. "Yesterday" = the full ET day before today. GHL's own Email Analytics screen uses the browser's
+time zone (Manila on PJ's Mac), so its day totals differ from the page; for the same window they match (checked Dec 1:
+Nov 25–Dec 1 Manila days = 19,603 sent, 8,242 failed, 60 clicks on both).
 
-| Section | Number | Source |
+| Section | Number | Source (all read by the daily Mac read unless noted) |
 |---|---|---|
-| 1 Email | Sent, delivered, opened, clicked, bounced, failed per day | GHL **Email Analytics** screen (UI-only). Once the token exists, days not yet read on the screen are filled from the API message export. |
-| 1 Email | Complaints, unsubscribes per day | Email Analytics screen (UI-only) |
-| 1 Email | Provider blocks (ESP/ISP blocks), top block reasons | **Bounce Classification** screen (UI-only) |
-| 1 Email | GHL sending status (normal / limited / blocked + until when) | The red notice GHL shows in the app (UI-only, read in the logged-in GHL session) |
-| 1 Email | Gmail domain reputation | Not connected yet (GHL shows it under Postmaster Tools; Google Postmaster later) |
-| 2 Buyers | Paid orders in the last 7 days per product, matched to the access automation | API: payments transactions + order details; proof = the automation's first email reached the buyer within 24 h (message export, any status), or its tag is on the contact (wigs) |
-| 3 Money | Sales count + revenue by brand and product, yesterday / 7 / 30 days | API: payments transactions (paid, live, minus refunds); $0 orders and failed payments are listed but not counted |
-| 3 Money | Email clicks per send, last 7 days | API: message export, grouped by subject |
-| 3 Money | ISLA store sales (islahair.com) | Shopify not connected yet |
-| 4 Next | Scheduled email campaigns, next 7 days: date, time, name, brand, audience | API: email campaigns schedule. GHL fixes a campaign's list when it starts, so audience = "about N" from `config.json` `audience_hints` until then |
-| 4 Next | Scheduled SMS | Not readable through the API (Bulk Actions) |
+| 1 Email | GHL tried / reached (delivered) / not sent (failed) / bounced hard+soft / blocked by providers / complaints / unsubscribes / clicks, per ET day | GHL email reporting (`conversations-reporting/emails/aggregate`, the numbers behind Email Analytics) |
+| 1 Email | GHL sending status (blocked / limited + until when) | GHL's own banner notice (`email-blocked-status`) |
+| 1 Email | Failed sends: top reasons | GHL's error text on failed emails (sample of up to 500 a day, scaled to the day's total) |
+| 1 Email | Top bounce and block reasons | GHL Bounce Classification (`bounce-classification/get-data-v2`) |
+| 1 Email | Health numbers + 14-day trends | computed from the rows above, thresholds in `config.json` → `health` |
+| 1 Email | Gmail spam rate, SPF/DKIM/DMARC | Google Postmaster through GHL's Postmaster connection (Email Services → Postmaster Tools) |
+| 2 Reach | Per campaign: meant for / reached / didn't reach, and why | GHL campaign stats (`emails/schedule` + each campaign's bulk-send stats) |
+| 2 Reach | Warm-up per day | GHL email reporting filtered to the WU 5 workflow |
+| 2 Reach | The whole list: can email vs can't | GHL contact search counts (email exists; email DND; invalid email; no email; DND all channels) |
+| 3 Gmail | Compliance, verdict, requirements, delivery error rate | Google Postmaster through GHL's connection. PJ's own Google login has no access to mail.nbrtribe.com yet: "Not connected yet". |
+| 4 Next | Scheduled campaigns, next 7 days | GHL campaign schedule (the GHL API instead, once `GHL_TOKEN` exists) |
 
-Rates use GHL's own Email Analytics base (per email sent). GHL's Bounce Classification "delivery rate" also counts
-failed (blocked) emails, so it is lower; the page shows failed separately.
+**Reasons in "Who is getting our emails"**
+- *Blocked by GHL / sending paused* = GHL's "failed" (it didn't send; the error text says why) + contacts a paused campaign never got to.
+- *Sender not allowed* = failed emails whose GHL error mentions the sender (none so far).
+- *Bounced* = hard + soft bounces, minus provider blocks.
+- *Rejected by Gmail, Outlook…* = provider blocks (ESP/ISP) + GHL "rejected".
+- *Skipped* = contacts GHL skipped (unsubscribed, DND, invalid). Workflows don't report skips.
+GHL's parts can add up to slightly more than "didn't reach" because GHL counts some retries twice.
+
+**BFCM Email 1:** the number actually delivered is **464**. GHL processed 3,900 of 4,427 (the "3,900"); 564 were handed to
+providers; 464 delivered, 100 bounced, 3,324 failed, 78 skipped, 527 never processed (paused). "400 sent" was GHL's sent
+counter part-way through.
 
 ### Status colours (rules in `config.json`)
-- **Email** = the worst of: bounces >2% amber, >4% red · complaints >0.1% amber, >0.3% red · provider blocks >1% red ·
-  GHL sending blocked = red, limited = amber. Each is checked for yesterday and for 7 days. Days with fewer than 50 sent are not rated.
-- **Buyer access**: red if any buyer in 7 days has no access automation; green if all matched; grey if no buyers.
-- **Money**: green with a sale in 7 days, amber with none in 7 days, red with none in 30 days.
-- **Next sends**: red if a send over 3,000 contacts is scheduled while email is amber/red; amber for a gap of more
-  than 5 days with no send, a send that is overdue, or nothing scheduled.
+- **Email** = the worst of: spam complaints (green <0.1%, amber 0.1–0.3%, red >0.3%), Gmail spam rate (same), bounces
+  (green <2%, amber 2–4%, red >4%), provider blocks (red >1%), unsubscribes (green <0.5%, amber 0.5–1%, red >1%),
+  failed sends (amber ≥1%, red >5%, [CONFIRM]), GHL sending blocked = red, Gmail not compliant = red / "needs work" = amber.
+  Rated on yesterday; days with fewer than 50 emails sent aren't rated. Click rate is a trend only (opens are inflated by Apple Mail).
+- **Who is getting our emails**: red if a send in the last 7 days reached under 50% of the people it was meant for, amber under 90% ([CONFIRM]).
+- **Next sends**: red if a send over 3,000 contacts is scheduled while email is amber/red, or the warm-up keeps sending while GHL blocks;
+  amber for a gap of more than 5 days with no campaign.
+- **Last updated**: each part shows its own read time and turns amber when older than 26 hours (Google Postmaster: 50 hours,
+  because Google reports a day or two late). Old numbers keep their own date and are never labelled as today's.
 - **Daily report** (Headline / Win / Watch): fixed rules in `config.json` → `report_rules`. "Copy daily report" copies `report.txt`.
 
 ## How it updates
-- **GitHub Action "Daily refresh"**: about 6 AM, noon, 6 PM and midnight ET (starts ~45 min early). If a pull fails it
-  waits 3 minutes and tries once more; if it fails again nothing is published, the last good numbers stay, and
-  GitHub emails the repo owner. Run it by hand: repo → Actions → Daily refresh → Run workflow.
-  - Daylight saving: the cron times are UTC for EST. After Mar 8, 2027 (EDT), move each cron one hour earlier.
-- **UI-only numbers** (email screens, provider blocks, sending notice) can't be read by the Action. Re-read them on the Mac:
-  in Claude Code in the "Claude NBR" folder say **"nbr kpi: read the GHL email screens"**. Claude opens Settings → Email
-  Services on the NBR location in Chrome (view only: it only changes date filters), saves the totals to
-  `data/raw/ui_read_<date>.json` and runs `./refresh.sh --ui data/raw/ui_read_<date>.json`. The page shows when these were last read.
-- **Manual run on the Mac**: `./refresh.sh` (uses the Keychain item `ghl-nbr-kpi` if you add the token there; otherwise the last API read).
+
+**1. Daily GHL read on the Mac, 6:30 AM ET (the main source).** A launchd job (`scripts/com.nbr.kpi.daily.plist`, installed
+in `~/Library/LaunchAgents/`) starts `scripts/mac_daily.sh` at 6:30, 7:30, 8:30, 9:30 and 11:00 PM Manila time. The first start at
+or after 6:25 AM ET (7:30 PM Manila until Mar 8, 2027; 6:30 PM after) does the read; later starts that day exit at once
+(they're retries). It works without Claude Code open:
+1. `scripts/receive.py` listens on 127.0.0.1 only, on a one-time secret path.
+2. `claude -p --chrome` (headless Claude Code) follows `scripts/mac_daily_prompt.md`: it opens the NBR Email Services page in Chrome,
+   runs `scripts/ghl_read.js` and closes the tab. It may only use the Chrome tab, navigate and JavaScript tools (no clicks, no Bash, no file edits).
+3. The read goes to `data/raw/ghl_read_<date>.txt` (private). `scripts/ui_update.py` checks it (the `#check` line must match) and merges
+   totals into `ui.json`; `./refresh.sh` rebuilds, privacy-scans and publishes.
+
+What has to be on: the Mac awake and logged in, Chrome open with the Claude extension connected, and GHL logged in
+(Chrome profile "WUW"). If the Mac is asleep at a start time, macOS runs the job once when it wakes. If it is shut down or Chrome
+is closed for all five starts, that day is skipped: the page keeps the last numbers, turns amber after 26 hours, and the GitHub
+Action's last step fails, which makes GitHub email the repo owner. Log: `data/raw/mac_daily.log`. Run by hand: `scripts/mac_daily.sh --now`.
+Turn off: `launchctl bootout gui/$(id -u)/com.nbr.kpi.daily`.
+
+**2. GitHub Action "Daily refresh"** at about 6 AM, noon, 6 PM and midnight ET (cron 10:15, 16:15, 22:15, 04:15 UTC; GitHub
+often starts 0–60 min late). It rebuilds the page (dates roll forward, old parts turn amber) and, once the `GHL_TOKEN` secret exists,
+reads the scheduled campaigns and yesterday's email statuses from the API. If a step fails it waits 3 minutes and retries once;
+if it fails again nothing is published (the last good numbers stay) and GitHub emails the repo owner.
+- Daylight saving: the crons are UTC for EST. After Mar 8, 2027 (EDT), move each one hour earlier.
+- Run by hand: repo → Actions → Daily refresh → Run workflow.
+
+**The API token (optional, for the Action).** Create a GHL Private Integration in the NBR sub-account with only: View Email Schedule,
+View Conversation Messages (and View Conversations, View Workflows, View Contacts if wanted). Add it as the repo secret `GHL_TOKEN`
+(Settings → Secrets and variables → Actions). The Action uses only `/emails/schedule` and `/conversations/messages/export`.
+GHL's email reporting, Bounce Classification, sending notice and Postmaster aren't in GHL's public API, so they stay on the Mac read.
 
 ## Files
-`index.html` page · `data.json` totals · `report.txt` daily report · `config.json` rules and product map ·
-`ui.json` UI-only totals · `scripts/pull.py` read + build · `scripts/ui_update.py` merge a UI read ·
-`scripts/privacy_scan.py` publish check · `.github/workflows/daily-refresh.yml` schedule · `refresh.sh` Mac run.
-`data/raw/` is a private cache on the Mac only (blocked by `.gitignore` and by the scan).
-
-## Adding later
-- **Shopify (ISLA store)**: create a custom app in Shopify admin with the `read_orders` scope only, add its Admin API token as the
-  repo secret `SHOPIFY_TOKEN`, set `config.json` → `shopify.enabled: true`, then add the Shopify read in `pull.py` (one GET to
-  `/admin/api/<version>/orders.json?status=any&created_at_min=…`), totals only.
-- **Google Postmaster**: needs a Google Cloud service account with Postmaster Tools read access for the sending domain;
-  store its key as a repo secret, set `config.json` → `postmaster.enabled: true`.
+`index.html` page · `data.json` totals · `report.txt` daily report · `config.json` rules · `ui.json` totals from the Mac read ·
+`scripts/ghl_read.js` the read-only GHL read · `scripts/receive.py` local receiver · `scripts/mac_daily.sh` + `scripts/mac_daily_prompt.md`
+the daily Mac run · `scripts/ui_update.py` merge a read · `scripts/pull.py` build (+ optional API) · `scripts/privacy_scan.py` publish check ·
+`.github/workflows/daily-refresh.yml` schedule · `refresh.sh` publish from the Mac.
+`data/raw/` is a private cache on the Mac only (blocked by `.gitignore` and by the scan). The launchd plist stays local (it has the Mac's home path).

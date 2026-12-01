@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>NBR Daily KPIs</title>
+<title>NBR Email Health</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
@@ -13,22 +13,22 @@
   --bg:#f6f7f9;--panel:#fff;--ink:#161a22;--muted:#5b6372;--line:#dfe3ea;--soft:#eef0f3;
   --blue:#2f6fd6;--blue-bg:#e8f0fc;--green:#23804a;--green-bg:#e3f3e8;--amber:#a8610a;--amber-bg:#fbf0dd;
   --red:#b3261e;--red-bg:#fbe7e5;--grey:#6b7280;--grey-bg:#eef0f3;
-  --c1:#2f6fd6;--c2:#c2410c;
+  --c1:#2f6fd6;--miss:#c9ced8;
   --display:"Newsreader",Georgia,serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f141d;--panel:#171d28;--ink:#e8ebf1;--muted:#9aa3b2;--line:#2b3342;--soft:#1f2633;
   --blue:#7fb0f5;--blue-bg:#1a2a44;--green:#6fd394;--green-bg:#15321f;--amber:#f0b45c;--amber-bg:#3a2a12;
-  --red:#f28b82;--red-bg:#3d1c1a;--grey:#9aa3b2;--grey-bg:#1f2633;--c1:#7fb0f5;--c2:#fb923c;color-scheme:dark}}
+  --red:#f28b82;--red-bg:#3d1c1a;--grey:#9aa3b2;--grey-bg:#1f2633;--c1:#7fb0f5;--miss:#3b4455;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f141d;--panel:#171d28;--ink:#e8ebf1;--muted:#9aa3b2;--line:#2b3342;--soft:#1f2633;
   --blue:#7fb0f5;--blue-bg:#1a2a44;--green:#6fd394;--green-bg:#15321f;--amber:#f0b45c;--amber-bg:#3a2a12;
-  --red:#f28b82;--red-bg:#3d1c1a;--grey:#9aa3b2;--grey-bg:#1f2633;--c1:#7fb0f5;--c2:#fb923c;color-scheme:dark}
+  --red:#f28b82;--red-bg:#3d1c1a;--grey:#9aa3b2;--grey-bg:#1f2633;--c1:#7fb0f5;--miss:#3b4455;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
-main{max-width:980px;margin:0 auto;padding:28px 16px 80px;display:grid;gap:34px}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px;display:grid;gap:34px}
 h1,h2{font-family:var(--display);font-weight:500;margin:0;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:clamp(28px,5vw,38px);line-height:1.15}
 h2{font-size:24px}
@@ -36,38 +36,39 @@ h3{font-size:14px;margin:0;font-weight:600}
 p{margin:0}
 a{color:var(--blue)}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:flex-end}
-.stamp{font-size:13px;color:var(--muted);text-align:right}
-.stamp b{color:var(--ink);font-weight:600}
-@media (max-width:620px){.stamp{text-align:left}}
+.top{display:grid;gap:14px}
+.parts{display:flex;flex-wrap:wrap;gap:8px}
+.part{display:inline-flex;flex-direction:column;gap:1px;font-size:12.5px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 11px;min-width:0}
+.part b{font-weight:600;font-size:13px}
+.part.stale{border-color:var(--amber);background:var(--amber-bg);color:var(--amber)}
+.part .h{color:var(--muted)}.part.stale .h{color:inherit;opacity:.85}
 .note{color:var(--muted);font-size:13px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .pad{padding:16px 18px}
 section{display:grid;gap:14px;scroll-margin-top:12px}
 .shead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .shead .l{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-/* status */
 .rag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .rag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .rag.red{background:var(--red-bg);color:var(--red)}.rag.amber{background:var(--amber-bg);color:var(--amber)}
 .rag.green{background:var(--green-bg);color:var(--green)}.rag.grey{background:var(--grey-bg);color:var(--grey)}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media (max-width:760px){.strip{grid-template-columns:1fr 1fr}}
-.strip a{display:grid;gap:8px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.strip a{display:grid;gap:8px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
 .strip a:hover{border-color:var(--muted)}
 .strip .t{font-size:13px;color:var(--muted)}
-/* report */
 .report{border-left:4px solid var(--blue)}
 .report dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
 .report dt{font-weight:600;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
-.report dd{margin:0}
+.report dd{margin:0;overflow-wrap:anywhere}
 @media (max-width:520px){.report dl{grid-template-columns:1fr;gap:2px}.report dd{margin-bottom:8px}}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--ink);color:var(--panel);border-radius:8px;padding:9px 14px;font:600 13px var(--body);cursor:pointer}
-.btn:hover{opacity:.9}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
-/* stats */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid3{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:10px 12px;border-bottom:1px solid var(--line)}
 td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
@@ -77,37 +78,45 @@ table.lt th.r,table.lt td.r{text-align:right}
 tr:last-child td{border-bottom:0}
 td .s{display:block;font-size:12px;color:var(--muted)}
 .lvl{font-weight:600}.lvl.red{color:var(--red)}.lvl.amber{color:var(--amber)}.lvl.green{color:var(--green)}.lvl.grey{color:var(--grey)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media (max-width:520px){.tiles{grid-template-columns:1fr}}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.tile .k{font-size:13px;color:var(--muted)}
-.tile .v{font-size:30px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
-.tile .n{font-size:13px;color:var(--muted)}
-.callout{border-radius:12px;padding:14px 16px;font-size:14px}
+.callout{border-radius:12px;padding:14px 16px;font-size:14px;overflow-wrap:anywhere}
 .callout.red{background:var(--red-bg);color:var(--red)}.callout.amber{background:var(--amber-bg);color:var(--amber)}
 .callout.green{background:var(--green-bg);color:var(--green)}.callout.grey{background:var(--grey-bg);color:var(--muted)}
 .callout b{font-weight:600}
-.ph{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .flags{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.flags li{border-radius:10px;padding:10px 12px;font-size:14px}
+.flags li{border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
 .flags li.red{background:var(--red-bg);color:var(--red)}.flags li.amber{background:var(--amber-bg);color:var(--amber)}
-.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--muted);margin-left:4px;white-space:nowrap}
-.wrapname{overflow-wrap:anywhere}
 .src{font-size:12px;color:var(--muted)}
-/* chart */
-.chart{position:relative}
-.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}
-.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:4px}
+.wrapname{overflow-wrap:anywhere}
+/* metric cards */
+.card{padding:14px 16px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .top2{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card .k{font-size:13.5px;font-weight:600}
+.card .v{font-size:28px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.card .how,.card .th{font-size:12px;color:var(--muted)}
+.spark{position:relative;margin-top:4px}
+.spark svg{display:block;width:100%;height:auto;touch-action:pan-y}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--panel);font-size:12.5px;line-height:1.45;padding:7px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:3}
 .tip b{font-weight:600}
-@media (max-width:520px){
+/* reach */
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--soft);gap:2px;min-width:90px}
+.bar i{display:block;height:100%}
+.bar .ok{background:var(--c1);border-radius:4px 0 0 4px}.bar .no{background:var(--miss);border-radius:0 4px 4px 0}
+.bar .ok:last-child{border-radius:4px}.bar .no:first-child{border-radius:4px}
+.why{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted)}
+.why b{color:var(--ink);font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.req{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
+.req li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.req li:last-child{border-bottom:0}
+@media (max-width:620px){
   .stack thead{display:none}
   .stack tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
   .stack tr:last-child{border-bottom:0}
   .stack td{border:0;padding:2px 12px;text-align:left}
   .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px}
   .stack td.first{grid-column:1/-1;font-weight:600}
+  .stack td.full{grid-column:1/-1}
 }
 footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
 </style>
@@ -116,10 +125,10 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
 <main id="app">
   <header class="top">
     <div>
-      <p class="eyebrow">NBR Education · internal</p>
-      <h1>Daily KPIs</h1>
+      <p class="eyebrow">NBR Education · internal · totals only</p>
+      <h1>Email health</h1>
     </div>
-    <div class="stamp" id="stamp">Loading…</div>
+    <div class="parts" id="parts">Loading…</div>
   </header>
   <noscript>This page needs JavaScript to show the numbers.</noscript>
 </main>
@@ -127,176 +136,221 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
 const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const n = (v) => v == null ? '–' : Number(v).toLocaleString('en-US');
-const p = (v, d=1) => v == null ? '–' : `${Number(v).toFixed(d)}%`;
-const usd = (v) => v == null ? '–' : '$' + Math.round(v).toLocaleString('en-US');
-const rag = (s, label) => `<span class="rag ${s}">${esc(label || {red:'Red',amber:'Amber',green:'Green',grey:'No data'}[s] || s)}</span>`;
-const when = (iso) => { if (!iso) return 'never'; const d = new Date(iso);
-  return d.toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) + ' ET'; };
-const ago = (iso) => { if (!iso) return ''; const h = (Date.now() - new Date(iso)) / 36e5; return h < 1 ? 'under an hour ago' : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h/24)} days ago`; };
+const p = (v, d = 1) => v == null ? '–' : `${Number(v).toFixed(d)}%`;
+const RAG = {red:'Red', amber:'Amber', green:'Green', grey:'No rating'};
+const rag = (s, label) => `<span class="rag ${s}">${esc(label || RAG[s] || s)}</span>`;
 const day = (s) => new Date(s + 'T12:00:00').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+const ago = (iso) => { if (!iso) return ''; const h = (Date.now() - new Date(iso)) / 36e5; return h < 1 ? 'under an hour ago' : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`; };
 
-fetch('data.json?t=' + Date.now()).then(r => r.json()).then(render).catch(e => {
-  document.getElementById('stamp').textContent = 'Could not load data.json';
-});
+fetch('data.json?t=' + Date.now()).then(r => r.json()).then(render).catch(() => { document.getElementById('parts').textContent = 'Could not load data.json'; });
 
 function render(D) {
-  const app = document.getElementById('app'), E = D.mail, A = D.access, M = D.money, X = D.next;
-  const src0 = D.api_source === 'previous-run' ? (D.api_origin || 'api') : D.api_source;
-  const apiLabel = {api:'GHL API', 'chrome-bootstrap':'one-off Chrome read (API token not set up yet)', none:'not read'}[src0] || src0;
-  document.getElementById('stamp').innerHTML =
-    `Last updated <b>${when(D.updated_at)}</b><br>Payments, buyers, campaigns: ${esc(apiLabel)}, ${when(D.api_read_at)}<br>` +
-    `GHL email screens (UI-only): read ${when(E.ui_read_at)} <span class="${E.ui_stale ? 'lvl amber' : ''}">(${ago(E.ui_read_at)}${E.ui_stale ? ', stale' : ''})</span>`;
+  const app = document.getElementById('app'), M = D.mail, G = D.gmail, R = D.reach, X = D.next, S = D.status;
+  // "Last updated" for each part; amber when older than the limit (checked again in the browser, so an old page also turns amber)
+  const partsHtml = D.parts.map(pt => {
+    const old = pt.stale || (pt.read_at && (Date.now() - new Date(pt.read_at)) / 36e5 > D.stale_hours + (pt.key === 'gmail' ? 24 : 0));
+    return `<span class="part ${old ? 'stale' : ''}"><b>${esc(pt.label)}</b><span>${pt.read_at ? 'Last updated ' + esc(pt.read_label) + ' · ' + ago(pt.read_at) : esc(pt.read_label || 'never')}${old && pt.read_at ? ' · out of date' : ''}</span><span class="h">${esc(pt.how)}</span></span>`;
+  }).join('');
+  document.getElementById('parts').innerHTML = partsHtml + `<span class="part"><b>Page built</b><span>${esc(D.updated_label)}</span><span class="h">amber = older than ${D.stale_hours} h</span></span>`;
 
-  const S = D.status;
   app.append($(`<nav class="strip" aria-label="Section status">
     <a href="#email"><span class="t">1 · Is email working?</span>${rag(S.mail)}</a>
-    <a href="#access"><span class="t">2 · Did buyers get access?</span>${rag(S.access)}</a>
-    <a href="#money"><span class="t">3 · Is it making money?</span>${rag(S.money)}</a>
+    <a href="#reach"><span class="t">2 · Who is getting our emails</span>${rag(S.reach)}</a>
+    <a href="#gmail"><span class="t">3 · Gmail checks</span>${rag(S.gmail)}</a>
     <a href="#next"><span class="t">4 · What's going out next</span>${rag(S.next)}</a></nav>`));
 
-  const R = D.report;
+  const Rp = D.report;
   const rep = $(`<section class="panel pad report" aria-label="Daily report"><dl>
-    <dt>Headline</dt><dd>${esc(R.headline)}</dd><dt>Win</dt><dd>${esc(R.win)}</dd><dt>Watch</dt><dd>${esc(R.watch)}</dd></dl>
+    <dt>Headline</dt><dd>${esc(Rp.headline)}</dd><dt>Win</dt><dd>${esc(Rp.win)}</dd><dt>Watch</dt><dd>${esc(Rp.watch)}</dd></dl>
     <div class="row"><span class="note">Daily report for ${day(D.today)} · rules fixed in config.json</span>
     <button class="btn" type="button" id="copy">Copy daily report</button></div></section>`);
   app.append(rep);
   rep.querySelector('#copy').onclick = async (ev) => {
-    let txt = R.text; try { txt = (await (await fetch('report.txt?t=' + Date.now())).text()).trim(); } catch (e) {}
-    try { await navigator.clipboard.writeText(txt); ev.target.textContent = 'Copied'; }
-    catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); ev.target.textContent = 'Copied'; }
-    setTimeout(() => ev.target.textContent = 'Copy daily report', 1800);
+    let txt = `${Rp.headline}\n${Rp.win}\n${Rp.watch}`; try { txt = (await (await fetch('report.txt?t=' + Date.now())).text()).trim(); } catch (e) {}
+    try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    ev.target.textContent = 'Copied'; setTimeout(() => ev.target.textContent = 'Copy daily report', 1800);
   };
 
-  /* ---------- 1. email */
-  const Y = E.yesterday || {}, W = E.last7 || {};
-  const s = E.sending || {};
-  const sendTxt = {blocked:'Blocked', limited:'Limited', normal:'Normal', unknown:'Not read'}[s.state] || s.state;
-  const row = (label, a, b, sub) => `<tr><td>${label}${sub ? `<span class="s">${sub}</span>` : ''}</td><td>${a}</td><td>${b}</td></tr>`;
-  const blk = (t) => t && t.blocks != null ? `${n(t.blocks)}<span class="s">${p(t.block_pct)}</span>` : '<span class="s">not read</span>';
-  const em = $(`<section id="email">
-    <div class="shead"><div class="l"><h2>1 · Is email working?</h2>${rag(E.status)}</div>
-      <span class="src">Source: GHL Email Analytics + Bounce Classification (UI-only)</span></div>
-    <div class="callout ${s.state === 'blocked' ? 'red' : s.state === 'limited' ? 'amber' : s.state === 'normal' ? 'green' : 'grey'}">
-      <b>GHL sending status: ${esc(sendTxt)}</b>${s.until_label ? ` · ${esc(s.until_label)}` : ''}<br>${esc(s.title || '')}
-      ${s.note ? `<br><span style="opacity:.85">${esc(s.note)}</span>` : ''}</div>
+  /* ---------- 1. Is email working? */
+  const s = M.sending;
+  const sendBox = s ? `<div class="callout ${s.expired || s.stale ? 'amber' : s.state === 'blocked' ? 'red' : s.state === 'limited' ? 'amber' : 'green'}">
+      <b>GHL sending: ${esc({blocked:'Blocked', limited:'Limited', normal:'Normal'}[s.state] || s.state)}</b>${s.until_label && s.state !== 'normal' ? ` until ${esc(s.until_label)}` : ''}
+      <br>${esc(s.title || 'No notice in GHL.')}
+      <br><span style="opacity:.85">GHL notice as read ${esc(s.read_label)}${s.expired ? '. That time has passed; the next read will confirm whether sending is back.' : ''}${s.stale ? '. This read is out of date.' : ''}</span></div>`
+    : `<div class="callout grey"><b>GHL sending status: not read yet</b></div>`;
+  const T1 = M.tiles_day, T7 = M.tiles_7d;
+  const cell = (t, f) => t ? f(t) : '<span class="s">not read yet</span>';
+  const trow = (label, f, sub) => `<tr><td>${label}${sub ? `<span class="s">${sub}</span>` : ''}</td><td>${cell(T1, f)}</td><td>${cell(T7, f)}</td></tr>`;
+  app.append($(`<section id="email">
+    <div class="shead"><div class="l"><h2>1 · Is email working?</h2>${rag(S.mail)}</div>
+      <span class="src">Source: GHL email reporting (the numbers behind Email Analytics and Bounce Classification), read daily on the Mac</span></div>
+    ${sendBox}
+    <div class="panel"><table>
+      <thead><tr><th>Emails</th><th>Yesterday<br><span style="text-transform:none;letter-spacing:0;font-weight:500">${M.yesterday_read ? day(D.yesterday) : 'not read yet'}</span></th>
+        <th>Last 7 days<br><span style="text-transform:none;letter-spacing:0;font-weight:500">${T7 ? `${day(T7.from)} – ${day(T7.to)}${T7.days < 7 ? ` (${T7.days} days read)` : ''}` : ''}</span></th></tr></thead>
+      <tbody>
+        ${trow('GHL tried to send', t => n(t.tried))}
+        ${trow('Reached people', t => `${n(t.delivered)}<span class="s">${p(t.tried ? 100 * t.delivered / t.tried : null)} of tried</span>`, 'delivered')}
+        ${trow('Didn’t reach', t => `${n(t.tried - t.delivered)}`)}
+        ${trow('· Not sent by GHL', t => `${n(t.failed)}<span class="s">${p(t.failed_pct)}</span>`, 'failed: blocked or suspended')}
+        ${trow('· Bounced', t => `${n(t.hard + t.soft)}<span class="s">hard ${n(t.hard)} · soft ${n(t.soft)}</span>`)}
+        ${trow('· Blocked by Gmail, Outlook…', t => `${n(t.blocks)}<span class="s">${p(t.block_pct, 2)} of sent</span>`, 'provider blocks (part of bounced)')}
+        ${trow('Spam complaints', t => `${n(t.complained)}<span class="s">${p(t.complaint_pct, 3)}</span>`)}
+        ${trow('Unsubscribes', t => `${n(t.unsubscribed)}<span class="s">${p(t.unsub_pct, 2)}</span>`)}
+        ${trow('Clicks', t => `${n(t.clicked)}<span class="s">${p(t.click_pct, 2)} of reached</span>`)}
+      </tbody></table></div>
+    ${M.yesterday_read ? '' : `<p class="note">Yesterday hasn't been read yet (the Mac read runs at 6:30 AM ET). The ratings below use ${esc(M.rate_label || 'no day')}.</p>`}
+    <div><h3 style="margin-bottom:8px">Health numbers · rated on ${esc(M.rate_label || '–')} · 14-day trend (hover or tap a day)</h3>
+    <div class="grid3" id="cards"></div></div>
     <div class="grid2">
-      <div class="panel"><table>
-        <thead><tr><th>Email</th><th>Yesterday<br><span style="text-transform:none;letter-spacing:0;font-weight:500">${day(E.yesterday_date)}</span></th><th>Last 7 days<br><span style="text-transform:none;letter-spacing:0;font-weight:500">${day(E.window[0])} – ${day(E.window[1])}</span></th></tr></thead>
-        <tbody>
-          ${row('Sent', n(Y.sent), n(W.sent))}
-          ${row('Delivered', `${p(Y.delivered_pct)}<span class="s">${n(Y.delivered)}</span>`, `${p(W.delivered_pct)}<span class="s">${n(W.delivered)}</span>`)}
-          ${row('Bounces', `${p(Y.bounce_pct)}<span class="s">${n(Y.bounced)}</span>`, `${p(W.bounce_pct)}<span class="s">${n(W.bounced)}</span>`)}
-          ${row('Provider blocks', blk(Y), blk(W), 'ESP/ISP blocks')}
-          ${row('Complaints', `${n(Y.complained)}<span class="s">${p(Y.complaint_pct, 2)}</span>`, `${n(W.complained)}<span class="s">${p(W.complaint_pct, 2)}</span>`)}
-          ${row('Unsubscribes', n(Y.unsubscribed), n(W.unsubscribed))}
-          ${row('Failed', n(Y.failed), n(W.failed), 'not sent by GHL (blocked)')}
+      <div class="panel pad"><h3>Failed sends per day (GHL didn’t send)</h3><div class="spark" id="failchart"></div>
+        <p class="note" style="margin-top:6px">Top reasons, last 7 days (GHL’s own error text${M.reason_sample.sampled ? `, from ${n(M.reason_sample.sampled)} of ${n(M.reason_sample.total)} failed emails` : ''}):</p>
+        <ul class="flags" style="margin-top:6px">${M.reasons.length ? M.reasons.map(r => `<li class="red"><b>${esc(r.reason)}</b> · about ${n(r.est)} (${p(r.share)})<br><span style="opacity:.85">“${esc(r.ghl_text)}”</span></li>`).join('') : '<li class="note" style="padding:0">No failed sends in the last 7 days.</li>'}</ul></div>
+      <div class="panel"><div class="pad" style="padding-bottom:4px"><h3>Top bounce and block reasons, last 7 days</h3></div>
+        <table class="stack lt"><thead><tr><th>Provider</th><th>Reason</th><th class="r">Count</th></tr></thead><tbody>
+        ${M.bounces.last7.length ? M.bounces.last7.map(b => `<tr><td class="first">${esc(b.provider)}</td><td data-l="Reason">${esc(b.category)}<span class="s">${esc(b.kind)} · code ${esc(b.code)}</span></td><td data-l="Count" class="r">${n(b.count)}<span class="s">${p(b.share)}</span></td></tr>`).join('') : '<tr><td colspan="3">No bounces.</td></tr>'}
         </tbody></table></div>
-      <div class="panel"><table class="stack">
-        <thead><tr><th>Check</th><th>Value</th><th>Status</th></tr></thead>
-        <tbody>${E.lines.map(l => `<tr><td class="first">${esc(l.metric)} <span class="s" style="display:inline">· ${esc(l.period)}</span></td>
-          <td data-l="Value">${typeof l.value === 'number' ? p(l.value, l.metric === 'Complaints' ? 2 : 1) : esc(l.value ?? '–')}</td>
-          <td><span class="lvl ${l.level}">${esc({red:'Red',amber:'Amber',green:'Green',grey:'–'}[l.level])}</span><span class="s">${esc(l.rule)}</span></td></tr>`).join('')}</tbody></table></div>
     </div>
-    <div class="panel pad chart"><h3>Last 14 days: delivered % and bounce %</h3>
-      <div class="legend" style="margin-top:8px"><span><i style="background:var(--c1)"></i>Delivered % of sent</span><span><i style="background:var(--c2)"></i>Bounce % of sent</span></div>
-      <div id="chart"></div><div class="tip" id="tip"></div>
-      <p class="note" style="margin-top:6px">Hover or tap a day. Bars under the line show emails sent. Days that failed in GHL (blocked) are not counted as sent.</p></div>
-    ${E.today_so_far ? `<p class="note">Today so far (${esc(E.today_so_far.as_of || '')}): ${n(E.today_so_far.sent)} sent, ${n(E.today_so_far.failed)} failed.</p>` : ''}
-    ${E.top_blocks ? `<p class="note">Top provider blocks yesterday: ${E.top_blocks.map(b => `${esc(b[0])} (${esc(b[1])}): ${n(b[2])}`).join(' · ')}</p>` : ''}
-    <div class="ph"><span>Gmail domain reputation (Google Postmaster)</span><b>Not connected yet</b></div>
-  </section>`);
-  app.append(em);
-  drawChart(E.trend || []);
+  </section>`));
+  const cards = document.getElementById('cards');
+  M.metrics.forEach((m, i) => {
+    const unitD = ['complaint_pct', 'gmail_spam_pct', 'unsub_pct'].includes(m.key) ? 3 : 2;
+    const c = $(`<div class="panel card"><div class="top2"><span class="k">${esc(m.label)}</span>${rag(m.level, m.key === 'click_pct' ? 'Trend only' : null)}</div>
+      <div class="v">${p(m.value, unitD)}</div><div class="how">${esc(m.note || '')}</div>
+      <div class="spark" id="sp${i}"></div>
+      <div class="th">${esc(m.how || '')} · ${esc(m.thresholds)}</div><div class="th">Source: ${esc(m.source)}</div></div>`);
+    cards.append(c);
+    spark(c.querySelector('#sp' + i), D.mail.trend, m.key, unitD, m.key === 'gmail_spam_pct' ? 'No Gmail figure' : 'Not read');
+  });
+  // the auth card: SPF / DKIM / DMARC as GHL shows them (Gmail compliance)
+  const auth = G.requirements.filter(r => /SPF|DMARC|DNS/.test(r.req));
+  cards.append($(`<div class="panel card"><div class="top2"><span class="k">SPF / DKIM / DMARC · ${esc(G.domain)}</span>${rag(auth.length ? (auth.every(r => r.status === 'COMPLIANT') ? 'green' : 'red') : 'grey', auth.length ? null : 'Not read')}</div>
+    <ul class="req">${auth.map(r => `<li><span>${esc(r.req)}</span><b class="lvl ${r.status === 'COMPLIANT' ? 'green' : 'red'}">${r.status === 'COMPLIANT' ? '✓ Pass' : '✗ ' + esc(r.status)}</b></li>`).join('') || '<li>Not read yet</li>'}</ul>
+    <div class="th">Source: Gmail compliance in GHL’s Postmaster connection${G.refreshed_label ? ', updated ' + esc(G.refreshed_label) : ''}</div></div>`));
+  bars(document.getElementById('failchart'), M.fails_by_day);
 
-  /* ---------- 2. access */
-  app.append($(`<section id="access">
-    <div class="shead"><div class="l"><h2>2 · Did every buyer get their access?</h2>${rag(A.status, A.paid ? null : 'No buyers')}</div>
-      <span class="src">Paid orders ${day(A.window[0])} – ${day(A.window[1])} · matched = the access automation reached them within ${A.within_hours} h</span></div>
-    <div class="panel"><table class="stack lt">
-      <thead><tr><th>Product</th><th>Access automation</th><th class="r">Matched</th><th></th></tr></thead>
-      <tbody>${A.rows.map(r => `<tr><td class="first">${esc(r.label)}<span class="tag">${esc(r.brand)}</span></td>
-        <td data-l="Automation" class="wrapname">${esc(r.workflow)}<span class="s">${esc(r.workflow_status)} · proof: ${esc(r.proof)}</span></td>
-        <td data-l="Matched" class="r">${r.paid ? `<span class="lvl ${r.unmatched ? 'red' : 'green'}">${r.matched} of ${r.paid}</span>` : '<span class="s" style="display:inline">no buyers</span>'}</td>
-        <td>${r.unmatched ? `<a href="${esc(r.open_orders)}" target="_blank" rel="noopener">Open orders in GHL</a><span class="s"><a href="${esc(r.open_workflow)}" target="_blank" rel="noopener">Open workflow</a></span>` : ''}</td></tr>`).join('')}</tbody></table></div>
-    <p class="note">Counts only. No names, emails or contact IDs are stored on this page.</p>
+  /* ---------- 2. Who is getting our emails */
+  const L = R.list, E1 = R.email1;
+  const whyTxt = (w) => !w ? '' : [
+    w.ghl ? `<span>Blocked by GHL / sending paused <b>${n(w.ghl)}</b>${w.not_sent ? ` <span>(${n(w.not_sent)} never sent: paused)</span>` : ''}</span>` : '',
+    w.sender ? `<span>Sender not allowed <b>${n(w.sender)}</b></span>` : '',
+    w.bounced ? `<span>Bounced <b>${n(w.bounced)}</b></span>` : '',
+    w.provider ? `<span>Rejected by Gmail, Outlook… <b>${n(w.provider)}</b></span>` : '',
+    w.skipped ? `<span>Skipped (unsubscribed, DND, invalid) <b>${n(w.skipped)}</b></span>` : ''].filter(Boolean).join('');
+  const rowsHtml = R.rows.map(r => {
+    if (r.scheduled) return `<tr><td class="first">${esc(r.label)}, ${esc(r.time)}<span class="s">scheduled</span></td><td data-l="Send" class="wrapname">${esc(r.name)}</td>
+      <td data-l="Meant for" class="r">${r.meant ? (r.meant_note ? '~' : '') + n(r.meant) : '–'}<span class="s">${esc(r.meant_note || '')}</span></td><td data-l="Reached" class="r">not sent yet</td><td class="full"></td></tr>`;
+    const pc = r.meant ? Math.round(100 * r.reached / r.meant) : 0;
+    return `<tr><td class="first">${esc(r.label)}<span class="s">${esc(r.time)}</span></td>
+      <td data-l="Send" class="wrapname">${esc(r.name)}<span class="s">${r.kind === 'warmup' ? 'warm-up workflow, this day' : 'campaign'}</span></td>
+      <td data-l="Meant for" class="r">${n(r.meant)}</td>
+      <td data-l="Reached" class="r">${n(r.reached)}<span class="s">${pc}% · ${n(r.not_reached)} didn’t</span></td>
+      <td class="full" style="min-width:200px"><div class="bar" role="img" aria-label="${pc}% reached"><i class="ok" style="width:${pc}%"></i><i class="no" style="width:${100 - pc}%"></i></div><div class="why" style="margin-top:6px">${whyTxt(r.why)}</div></td></tr>`;
+  }).join('');
+  app.append($(`<section id="reach">
+    <div class="shead"><div class="l"><h2>2 · Who is getting our emails</h2>${rag(S.reach)}</div>
+      <span class="src">Per send: last 7 days and the next 7 · source: GHL campaign stats and email reporting (daily Mac read)</span></div>
+    <div class="legend"><span><i style="background:var(--c1)"></i>Reached (delivered)</span><span><i style="background:var(--miss)"></i>Didn’t reach</span></div>
+    <div class="panel"><table class="stack lt"><thead><tr><th>When (ET)</th><th>Send</th><th class="r">Meant for</th><th class="r">Reached</th><th>Reached vs didn’t, and why</th></tr></thead>
+      <tbody>${rowsHtml || '<tr><td colspan="5">No sends in this window.</td></tr>'}</tbody></table></div>
+    <p class="note">“Blocked by GHL” = GHL didn’t send the email (its error text says why, see section 1). “Rejected by Gmail, Outlook…” = provider blocks. Warm-up rows are one per day for the WU 5 workflow. GHL’s parts can add up to a few more than “didn’t reach” because GHL counts some retries twice.</p>
+    ${E1 ? `<div class="callout amber"><b>BFCM Email 1 check: ${n(E1.delivered)} emails were actually delivered.</b><br>
+      Meant for ${n(E1.meant)} · GHL processed ${n(E1.processed)} (that’s the “3,900”) · ${n(E1.accepted)} were handed to email providers · <b>${n(E1.delivered)} reached people</b> · ${n(E1.hard)} bounced · ${n(E1.failed)} failed (GHL didn’t send) · ${n(E1.skipped)} skipped · ${n(E1.not_processed)} never processed (paused). The “400 sent” in the Nov 23 audit was GHL’s sent counter part-way through the send.</div>` : ''}
+    ${L ? `<div class="panel pad"><h3>The whole list, today: who we can email</h3>
+      <div class="bar" style="height:14px;margin:10px 0 8px" role="img" aria-label="${Math.round(100 * L.can_email / L.total)}% can be emailed"><i class="ok" style="width:${100 * L.can_email / L.total}%"></i><i class="no" style="width:${100 - 100 * L.can_email / L.total}%"></i></div>
+      <table class="lt" style="font-size:14px"><tbody>
+        <tr><td><b>Can email now</b></td><td class="r"><b>${n(L.can_email)}</b> of ${n(L.total)} contacts (${p(100 * L.can_email / L.total, 0)})</td></tr>
+        <tr><td>Email DND on (includes everyone who unsubscribed)</td><td class="r">${n(L.email_dnd)}</td></tr>
+        <tr><td>Email marked invalid (hard-bounced or failed GHL’s check)</td><td class="r">${n(L.invalid_email)}${L.invalid_and_dnd ? `<span class="s">${n(L.invalid_and_dnd)} also have DND on</span>` : ''}</td></tr>
+        <tr><td>No email address</td><td class="r">${n(L.no_email)}</td></tr>
+        <tr><td>DND on for every channel</td><td class="r">${n(L.dnd_all)}</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-top:8px">Counts only, read ${esc(L.read_label)}. GHL doesn’t mark unsubscribes separately from email DND, so they’re counted together. ${n(L.valid_checked)} emails have passed GHL’s validity check; the rest haven’t been checked.</p></div>` : ''}
   </section>`));
 
-  /* ---------- 3. money */
-  const T = M.totals, B = M.brands;
-  app.append($(`<section id="money">
-    <div class="shead"><div class="l"><h2>3 · Is it making money?</h2>${rag(M.status)}</div><span class="src">Source: GHL Payments (paid, live, after refunds)</span></div>
-    <div class="tiles">
-      <div class="tile"><div class="k">Yesterday</div><div class="v">${usd(T.y[1])}</div><div class="n">${T.y[0]} sale${T.y[0] === 1 ? '' : 's'}</div></div>
-      <div class="tile"><div class="k">Last 7 days</div><div class="v">${usd(T.d7[1])}</div><div class="n">${T.d7[0]} sale${T.d7[0] === 1 ? '' : 's'}</div></div>
-      <div class="tile"><div class="k">Last 30 days</div><div class="v">${usd(T.d30[1])}</div><div class="n">${T.d30[0]} sale${T.d30[0] === 1 ? '' : 's'}</div></div>
-    </div>
+  /* ---------- 3. Gmail */
+  app.append($(`<section id="gmail">
+    <div class="shead"><div class="l"><h2>3 · Gmail checks (Google Postmaster)</h2>${rag(S.gmail)}</div>
+      <span class="src">${esc(G.domain)} · through GHL’s Postmaster connection${G.refreshed_label ? ' · Google data updated ' + esc(G.refreshed_label) : ''}</span></div>
     <div class="grid2">
-      <div class="panel"><table>
-        <thead><tr><th>Brand</th><th>Yesterday</th><th>7 days</th><th>30 days</th></tr></thead>
-        <tbody>${['NBR','BMS','ISLA','Other'].filter(k => k !== 'Other' || B.Other.d30[0]).map(k => `<tr><td>${k}</td>
-          ${['y','d7','d30'].map(w => `<td>${usd(B[k][w][1])}<span class="s">${B[k][w][0]} sale${B[k][w][0] === 1 ? '' : 's'}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      <div class="panel"><table>
-        <thead><tr><th>Product</th><th>7 days</th><th>30 days</th></tr></thead>
-        <tbody>${M.products.length ? M.products.map(r => `<tr><td class="wrapname">${esc(r.name)}<span class="tag">${esc(r.brand)}</span></td>
-          <td>${usd(r.d7[1])}<span class="s">${r.d7[0]}</span></td><td>${usd(r.d30[1])}<span class="s">${r.d30[0]}</span></td></tr>`).join('') : '<tr><td colspan="3">No paid sales in 30 days.</td></tr>'}</tbody></table></div>
+      <div class="panel pad" style="display:grid;gap:8px">
+        <div><span class="note">Compliance status</span><br><b class="lvl ${G.compliance === 'COMPLIANT' ? 'green' : 'red'}" style="font-size:20px">${G.compliance === 'COMPLIANT' ? '✓ Compliant' : esc(G.compliance || 'Not read')}</b></div>
+        <div><span class="note">Gmail’s overall verdict on the domain</span><br><b class="lvl ${G.verdict === 'NEEDS_WORK' ? 'amber' : G.verdict ? 'green' : 'grey'}">${esc(G.verdict === 'NEEDS_WORK' ? 'Needs work' : G.verdict || '–')}</b>${G.verdict_reason ? ` <span class="note">(${esc(G.verdict_reason === 'USER_FEEDBACK_NEGATIVE' ? 'negative feedback from Gmail users' : G.verdict_reason)})</span>` : ''}</div>
+        <div><span class="note">Gmail spam rate</span><br><b>${G.spam_pct ? p(G.spam_pct.pct, 3) + ' on ' + day(G.spam_pct.date) : '–'}</b></div>
+        <div><span class="note">Gmail delivery error rate</span><br><b>${G.error_rate_pct != null ? p(G.error_rate_pct, 2) + ' on ' + day(G.error_rate_date) : '–'}</b></div>
+        <div class="callout grey" style="margin-top:4px">Google Postmaster in PJ’s own Google login: <b>Not connected yet</b> (access asked from Greg). These numbers come from GHL’s Postmaster connection instead.</div>
+      </div>
+      <div class="panel pad"><h3>Gmail sender requirements (${esc(G.domain)})</h3>
+        <ul class="req" style="margin-top:10px">${G.requirements.map(r => `<li><span>${esc(r.req)}</span><b class="lvl ${r.status === 'COMPLIANT' ? 'green' : 'red'}">${r.status === 'COMPLIANT' ? '✓ Pass' : '✗ ' + esc(r.status)}</b></li>`).join('') || '<li>Not read yet</li>'}
+        ${G.one_click_unsub ? `<li><span>One-click unsubscribe</span><b class="lvl ${G.one_click_unsub === 'COMPLIANT' ? 'green' : 'red'}">${G.one_click_unsub === 'COMPLIANT' ? '✓ Pass' : esc(G.one_click_unsub)}</b></li>` : ''}</ul></div>
     </div>
-    <p class="note">${M.zero_orders ? `${M.zero_orders} $0 order${M.zero_orders === 1 ? '' : 's'} left out. ` : ''}${M.failed_payments_30d ? `${M.failed_payments_30d} failed payment${M.failed_payments_30d === 1 ? '' : 's'} in 30 days (not counted). ` : ''}Today's sales show up tomorrow.</p>
-    <div class="panel"><div class="pad" style="padding-bottom:6px"><h3>Email clicks per send (last 7 days)</h3></div>
-      ${M.clicks_state === 'ok' && M.clicks.length ? `<table class="stack"><thead><tr><th>Send (subject)</th><th>Sent</th><th>Clicks</th></tr></thead><tbody>
-        ${M.clicks.map(c => `<tr><td class="first wrapname">${esc(c.name)}<span class="s">from ${day(c.first)}</span></td><td data-l="Sent">${n(c.sent)}</td><td data-l="Clicks">${n(c.clicked)} <span class="s" style="display:inline">${p(c.click_pct)}</span></td></tr>`).join('')}</tbody></table>`
-        : `<p class="note pad" style="padding-top:0">Fills in on the first run with the GHL API token. Account total, last 7 days (GHL Email Analytics): ${n(W.clicked)} clicks on ${n(W.delivered)} delivered (${p(W.delivered ? 100 * W.clicked / W.delivered : null, 2)}).</p>`}</div>
-    <div class="ph"><span>ISLA store sales (islahair.com)</span><b>Shopify not connected yet</b></div>
   </section>`));
 
-  /* ---------- 4. next */
+  /* ---------- 4. Next */
+  const Wm = X.warmup;
   app.append($(`<section id="next">
-    <div class="shead"><div class="l"><h2>4 · What's going out next</h2>${rag(X.status)}</div><span class="src">Scheduled email campaigns, next ${X.window_days} days · GHL Email Marketing</span></div>
+    <div class="shead"><div class="l"><h2>4 · What’s going out next</h2>${rag(S.next)}</div><span class="src">Scheduled campaigns, next ${X.window_days} days · GHL Email Marketing</span></div>
     ${X.flags.length ? `<ul class="flags">${X.flags.map(f => `<li class="${f.level}">${esc(f.text)}</li>`).join('')}</ul>` : ''}
-    <div class="panel"><table class="stack lt">
-      <thead><tr><th>When (ET)</th><th>Name</th><th>Brand</th><th class="r">Audience</th></tr></thead>
-      <tbody>${X.rows.length ? X.rows.map(r => `<tr><td class="first">${esc(r.date)}, ${esc(r.time)}${r.overdue ? ' <span class="tag">overdue</span>' : ''}</td>
-        <td data-l="Name" class="wrapname">${esc(r.name)}<span class="s">${esc(r.channel)}</span></td>
-        <td data-l="Brand">${esc(r.brand)}</td>
-        <td data-l="Audience" class="r">${r.audience ? '~' + n(r.audience) : '–'}<span class="s">${esc(r.audience_note)}</span></td></tr>`).join('')
-        : '<tr><td colspan="4">Nothing scheduled.</td></tr>'}</tbody></table></div>
-    <p class="note">${esc(X.sms_note)}</p>
+    <div class="panel"><table class="stack lt"><thead><tr><th>When (ET)</th><th>Campaign</th><th class="r">Meant for</th></tr></thead>
+      <tbody>${X.rows.length ? X.rows.map(r => `<tr><td class="first">${esc(r.label)}, ${esc(r.time)}</td><td data-l="Campaign" class="wrapname">${esc(r.name)}</td>
+        <td data-l="Meant for" class="r">${r.meant ? (r.meant_note ? '~' : '') + n(r.meant) : '–'}<span class="s">${esc(r.meant_note || '')}</span></td></tr>`).join('') : `<tr><td colspan="3">No campaigns scheduled in the next ${X.window_days} days.</td></tr>`}</tbody></table></div>
+    <p class="note">Warm-up: ${esc(Wm.name)} is <b>${esc(Wm.status || 'not read')}</b>${Wm.changed_label ? ` (last changed ${esc(Wm.changed_label)})` : ''}. It sends every day to the contacts in it${Wm.yesterday && Wm.yesterday.total ? `; yesterday GHL tried ${n(Wm.yesterday.total)}, ${n(Wm.yesterday.delivered)} reached people, ${n(Wm.yesterday.failed)} failed` : ''}. Scheduled SMS can’t be read through GHL’s API.</p>
   </section>`));
 
-  app.append($(`<footer><p>Totals only, read-only from GHL location “Natural Beaded Rows (NBR)”. Updates at about 6 AM, noon, 6 PM and midnight ET; the GHL email screens update when they are re-read on the Mac (time shown at the top).</p></footer>`));
+  const C = D.compare;
+  app.append($(`<footer><p>Read-only, totals only, from GHL location “Natural Beaded Rows (NBR)”. No names, emails or contact IDs are stored on this page. Days are Eastern Time (GHL’s own Email Analytics screen uses the browser’s time zone, so its day totals can differ).</p>
+    <p>API check: ${C.state === 'ok' ? `GHL API statuses for ${esc(C.day)}: ${esc(Object.entries(C.api_statuses).map(([k, v]) => k + ' ' + n(v)).join(', '))}.` : esc(C.note)}</p></footer>`));
 }
 
-function drawChart(rows) {
-  const box = document.getElementById('chart'), tip = document.getElementById('tip');
-  if (!rows.length) { box.innerHTML = '<p class="note">No daily numbers yet.</p>'; return; }
-  const W = 640, H = 240, L = 36, Rr = 12, T = 12, Bm = 28, iw = W - L - Rr, ih = H - T - Bm;
-  const x = i => L + (rows.length === 1 ? iw / 2 : i * iw / (rows.length - 1));
-  const y = v => T + ih - (v / 100) * ih;
-  const maxSent = Math.max(...rows.map(r => r.sent || 0), 1);
-  const line = k => rows.map((r, i) => r[k] == null ? '' : `${i && rows[i-1][k] != null ? 'L' : 'M'}${x(i).toFixed(1)},${y(r[k]).toFixed(1)}`).join('');
-  const bw = Math.max(4, iw / rows.length * .5);
+/* single-series 14-day line with a hover/tap tooltip */
+function spark(box, rows, key, dec, missing) {
+  const W = 300, H = 74, L = 4, Rr = 4, T = 8, B = 16, iw = W - L - Rr, ih = H - T - B;
+  const vals = rows.map(r => r[key]);
+  const have = vals.filter(v => v != null);
+  if (!have.length) { box.innerHTML = `<p class="note">${missing} for these 14 days.</p>`; return; }
+  const max = Math.max(...have) || 1, x = i => L + i * iw / (rows.length - 1), y = v => T + ih - (v / max) * ih;
+  let d = '', g = `<line x1="${L}" x2="${W - Rr}" y1="${T + ih}" y2="${T + ih}" stroke="var(--line)"/>`;
+  vals.forEach((v, i) => { if (v == null) return; d += `${i && vals[i - 1] != null ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; });
+  g += `<path d="${d}" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  vals.forEach((v, i) => { if (v != null && (i === 0 || vals[i - 1] == null) && (i === vals.length - 1 || vals[i + 1] == null)) g += `<circle cx="${x(i)}" cy="${y(v)}" r="2.5" fill="var(--c1)"/>`; });
+  const li = vals.length - 1 - [...vals].reverse().findIndex(v => v != null);
+  g += `<circle cx="${x(li)}" cy="${y(vals[li])}" r="4" fill="var(--c1)" stroke="var(--panel)" stroke-width="2"/>`;
+  g += `<text x="${L}" y="${H - 3}" font-size="10" fill="var(--muted)">${day(rows[0].date)}</text><text x="${W - Rr}" y="${H - 3}" font-size="10" fill="var(--muted)" text-anchor="end">${day(rows[rows.length - 1].date)}</text>`;
+  g += `<line class="cur" x1="0" x2="0" y1="${T}" y2="${T + ih}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/><circle class="dot" r="4" fill="var(--c1)" stroke="var(--panel)" stroke-width="2" visibility="hidden"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="14-day trend">${g}<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
+  hover(box, rows.length, W, i => x(i), i => vals[i] == null ? null : y(vals[i]), i => `<b>${day(rows[i].date)}</b><br>${vals[i] == null ? 'not read' : p(vals[i], dec)}${rows[i].sent != null && key !== 'gmail_spam_pct' ? ` · ${n(rows[i].sent)} sent` : ''}`, H);
+}
+
+/* failed sends per day: bars, 4px rounded tops, 2px gaps */
+function bars(box, rows) {
+  const W = 460, H = 150, L = 34, Rr = 4, T = 10, B = 20, iw = W - L - Rr, ih = H - T - B;
+  const max = Math.max(...rows.map(r => r.failed || 0), 1), step = iw / rows.length, bw = step - 2;
+  const y = v => T + ih - v / max * ih;
   let g = '';
-  [0, 25, 50, 75, 100].forEach(v => g += `<line x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}%</text>`);
-  rows.forEach((r, i) => { const h = (r.sent || 0) / maxSent * ih * .35;
-    g += `<rect x="${x(i) - bw / 2}" y="${T + ih - h}" width="${bw}" height="${h}" fill="var(--soft)"/>`;
-    if (i % 2 === rows.length % 2 || rows.length < 8) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${new Date(r.d + 'T12:00:00').getDate()}</text>`; });
-  g += `<path d="${line('delivered_pct')}" fill="none" stroke="var(--c1)" stroke-width="2.5" stroke-linejoin="round"/>`;
-  g += `<path d="${line('bounce_pct')}" fill="none" stroke="var(--c2)" stroke-width="2.5" stroke-linejoin="round"/>`;
-  rows.forEach((r, i) => { if (r.delivered_pct != null) g += `<circle cx="${x(i)}" cy="${y(r.delivered_pct)}" r="3" fill="var(--c1)"/>`;
-    if (r.bounce_pct != null) g += `<circle cx="${x(i)}" cy="${y(r.bounce_pct)}" r="3" fill="var(--c2)"/>`; });
-  g += `<line id="cur" x1="0" x2="0" y1="${T}" y2="${T + ih}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Delivered and bounce percent by day">${g}<rect x="${L}" y="0" width="${iw}" height="${H}" fill="transparent" id="hit"/></svg>`;
-  const svg = box.querySelector('svg'), cur = svg.querySelector('#cur');
+  [0, max / 2, max].forEach(v => g += `<line x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 5}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="var(--muted)">${Math.round(v).toLocaleString()}</text>`);
+  rows.forEach((r, i) => { const x0 = L + i * step + 1, v = r.failed || 0, h = ih * v / max;
+    if (v) g += `<path d="M${x0},${T + ih} V${T + ih - h + 4} q0,-4 4,-4 h${bw - 8} q4,0 4,4 V${T + ih} Z" fill="var(--c1)"/>`;
+    if (i % 2 === 1) g += `<text x="${x0 + bw / 2}" y="${H - 5}" font-size="10" text-anchor="middle" fill="var(--muted)">${new Date(r.date + 'T12:00:00').getDate()}</text>`; });
+  g += `<line class="cur" x1="0" x2="0" y1="${T}" y2="${T + ih}" stroke="none"/><circle class="dot" r="0" visibility="hidden"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Failed sends per day, 14 days">${g}<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
+  hover(box, rows.length, W, i => L + i * step + step / 2, i => y(rows[i].failed || 0), i => `<b>${day(rows[i].date)}</b><br>${rows[i].failed == null ? 'not read' : n(rows[i].failed) + ' failed'}${rows[i].top ? '<br>' + esc(rows[i].top) : ''}`, H, (sx) => Math.floor((sx - L) / step));
+}
+
+function hover(box, count, W, xf, yf, html, H, pickIdx) {
+  const svg = box.querySelector('svg'), tip = box.querySelector('.tip'), cur = svg.querySelector('.cur'), dot = svg.querySelector('.dot');
   const show = (ev) => {
     const r0 = svg.getBoundingClientRect(), sx = (ev.clientX - r0.left) * W / r0.width;
-    const i = Math.max(0, Math.min(rows.length - 1, Math.round((sx - L) / (iw / Math.max(1, rows.length - 1)))));
-    const r = rows[i], px = x(i) * r0.width / W, wrap = box.parentElement.getBoundingClientRect();
-    cur.setAttribute('x1', x(i)); cur.setAttribute('x2', x(i)); cur.setAttribute('visibility', 'visible');
-    tip.innerHTML = `<b>${new Date(r.d + 'T12:00:00').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'})}</b><br>Delivered ${r.delivered_pct ?? '–'}% · Bounce ${r.bounce_pct ?? '–'}%<br>${(r.sent || 0).toLocaleString()} sent${r.failed ? ` · ${r.failed.toLocaleString()} failed` : ''}`;
-    tip.style.display = 'block';
-    const tw = tip.offsetWidth, left = Math.max(tw / 2 + 4, Math.min(wrap.width - tw / 2 - 4, r0.left - wrap.left + px));
-    tip.style.left = left + 'px'; tip.style.top = (r0.top - wrap.top + y(Math.max(r.delivered_pct ?? 0, r.bounce_pct ?? 0)) * r0.height / H - 8) + 'px';
+    let i = pickIdx ? pickIdx(sx) : Math.round((sx - xf(0)) / ((xf(count - 1) - xf(0)) / (count - 1)));
+    i = Math.max(0, Math.min(count - 1, i));
+    const cx = xf(i), cy = yf(i);
+    cur.setAttribute('x1', cx); cur.setAttribute('x2', cx); cur.setAttribute('visibility', 'visible');
+    if (cy != null && dot.getAttribute('r') !== '0') { dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('visibility', 'visible'); } else dot.setAttribute('visibility', 'hidden');
+    tip.innerHTML = html(i); tip.style.display = 'block';
+    const bw = box.getBoundingClientRect(), tw = tip.offsetWidth, px = r0.left - bw.left + cx * r0.width / W;
+    tip.style.left = Math.max(tw / 2, Math.min(bw.width - tw / 2, px)) + 'px';
+    tip.style.top = (r0.top - bw.top + (cy ?? 0) * r0.height / H - 8) + 'px';
   };
-  const hide = () => { tip.style.display = 'none'; cur.setAttribute('visibility', 'hidden'); };
+  const hide = () => { tip.style.display = 'none'; cur.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
   svg.addEventListener('pointermove', show); svg.addEventListener('pointerdown', show); svg.addEventListener('pointerleave', hide);
 }
 </script>

@@ -1,0 +1,52 @@
+"""Receive one GHL read from scripts/ghl_read.js and save it to data/raw/ (Mac only, private).
+
+Listens on 127.0.0.1 only (never the network), on one secret path made fresh for each run, accepts ONE post,
+saves it, and exits. Nothing is sent anywhere. Usage:
+    python3 scripts/receive.py <port> <secret> <out_file> [timeout_seconds]
+"""
+import http.server, os, sys, threading
+
+PORT, SECRET, OUT = int(sys.argv[1]), sys.argv[2], sys.argv[3]
+TIMEOUT = int(sys.argv[4]) if len(sys.argv) > 4 else 900
+ALLOWED_ORIGIN = "https://app.gohighlevel.com"
+done = threading.Event()
+
+
+class H(http.server.BaseHTTPRequestHandler):
+    def _cors(self):
+        self.send_header("Access-Control-Allow-Origin", ALLOWED_ORIGIN)
+        self.send_header("Access-Control-Allow-Methods", "GET, POST")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+
+    def do_OPTIONS(self):
+        self.send_response(204); self._cors(); self.end_headers()
+
+    def do_GET(self):   # serves scripts/ghl_read.js to the GHL tab, so the code that runs is exactly the file
+        if self.path != "/nbr-kpi/" + SECRET + "/read.js":
+            self.send_response(404); self.end_headers(); return
+        js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ghl_read.js"), "rb").read()
+        self.send_response(200); self._cors(); self.send_header("Content-Type", "text/javascript"); self.end_headers(); self.wfile.write(js)
+
+    def do_POST(self):
+        ok = self.path == "/nbr-kpi/" + SECRET and self.headers.get("Origin") == ALLOWED_ORIGIN
+        n = int(self.headers.get("Content-Length") or 0)
+        body = self.rfile.read(min(n, 2_000_000)) if ok else b""
+        if not ok or not body:
+            self.send_response(403); self._cors(); self.end_headers(); return
+        os.makedirs(os.path.dirname(OUT), exist_ok=True)
+        with open(OUT, "wb") as f:
+            f.write(body)
+        self.send_response(200); self._cors(); self.end_headers(); self.wfile.write(b"saved")
+        done.set()
+
+    def log_message(self, *a):
+        pass
+
+
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), H)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+got = done.wait(TIMEOUT)
+srv.shutdown()
+print("received" if got else "timeout")
+sys.exit(0 if got else 2)

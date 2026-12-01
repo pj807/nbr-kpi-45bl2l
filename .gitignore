@@ -7,3 +7,5 @@ data/raw/
 .DS_Store
 __pycache__/
 *.tmp
+# Local only (has this Mac's home path)
+scripts/com.nbr.kpi.daily.plist
