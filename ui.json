@@ -19,36 +19,36 @@
    "read_at": "2026-12-01T22:34:14.149Z"
   },
   "2026-11-18": {
-   "total": 4048,
-   "accepted": 4048,
-   "delivered": 3962,
-   "opened": 1494,
+   "total": 4050,
+   "accepted": 4050,
+   "delivered": 3964,
+   "opened": 1496,
    "clicked": 13,
    "complained": 0,
-   "unsubscribed": 2,
+   "unsubscribed": 3,
    "hard": 70,
    "soft": 0,
    "blocks": 45,
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-19": {
-   "total": 3924,
-   "accepted": 3924,
-   "delivered": 3625,
-   "opened": 1158,
+   "total": 3925,
+   "accepted": 3925,
+   "delivered": 3626,
+   "opened": 1159,
    "clicked": 9,
    "complained": 1,
-   "unsubscribed": 1,
+   "unsubscribed": 2,
    "hard": 79,
    "soft": 0,
    "blocks": 47,
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-20": {
    "total": 4074,
@@ -64,7 +64,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-21": {
    "total": 3392,
@@ -80,13 +80,13 @@
    "failed": 2886,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-22": {
-   "total": 3615,
-   "accepted": 502,
-   "delivered": 354,
-   "opened": 32,
+   "total": 3616,
+   "accepted": 503,
+   "delivered": 355,
+   "opened": 33,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 1,
@@ -96,7 +96,7 @@
    "failed": 3113,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-23": {
    "total": 3893,
@@ -112,7 +112,7 @@
    "failed": 3329,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-24": {
    "total": 295,
@@ -128,23 +128,23 @@
    "failed": 291,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-25": {
    "total": 4349,
    "accepted": 4349,
    "delivered": 4014,
-   "opened": 1588,
+   "opened": 1591,
    "clicked": 16,
    "complained": 0,
-   "unsubscribed": 2,
+   "unsubscribed": 3,
    "hard": 335,
    "soft": 0,
    "blocks": 300,
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-26": {
    "total": 6,
@@ -160,55 +160,55 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-27": {
    "total": 4106,
    "accepted": 4106,
    "delivered": 3863,
-   "opened": 1633,
+   "opened": 1640,
    "clicked": 14,
    "complained": 0,
-   "unsubscribed": 1,
+   "unsubscribed": 2,
    "hard": 242,
    "soft": 0,
    "blocks": 208,
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-28": {
    "total": 4312,
    "accepted": 4312,
    "delivered": 4108,
-   "opened": 1542,
+   "opened": 1554,
    "clicked": 17,
    "complained": 0,
-   "unsubscribed": 1,
+   "unsubscribed": 2,
    "hard": 204,
    "soft": 0,
    "blocks": 170,
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-29": {
    "total": 4343,
    "accepted": 4343,
    "delivered": 4123,
-   "opened": 1466,
+   "opened": 1487,
    "clicked": 13,
    "complained": 0,
-   "unsubscribed": 0,
+   "unsubscribed": 1,
    "hard": 220,
    "soft": 0,
    "blocks": 187,
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-11-30": {
    "total": 7696,
@@ -224,13 +224,13 @@
    "failed": 5798,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   },
   "2026-12-01": {
    "total": 2999,
    "accepted": 584,
    "delivered": 533,
-   "opened": 7,
+   "opened": 11,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
@@ -239,8 +239,24 @@
    "blocks": 35,
    "failed": 2445,
    "rejected": 0,
+   "complete": true,
+   "read_at": "2026-12-02T10:31:30.439Z"
+  },
+  "2026-12-02": {
+   "total": 2,
+   "accepted": 0,
+   "delivered": 0,
+   "opened": 0,
+   "clicked": 0,
+   "complained": 0,
+   "unsubscribed": 0,
+   "hard": 0,
+   "soft": 0,
+   "blocks": 0,
+   "failed": 2,
+   "rejected": 0,
    "complete": false,
-   "read_at": "2026-12-01T22:34:14.149Z"
+   "read_at": "2026-12-02T10:31:30.439Z"
   }
  },
  "warmup_days": {
@@ -353,7 +369,7 @@
    "total": 2997,
    "accepted": 584,
    "delivered": 533,
-   "opened": 7,
+   "opened": 11,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
@@ -361,6 +377,21 @@
    "soft": 0,
    "blocks": 35,
    "failed": 2443,
+   "rejected": 0,
+   "complete": true
+  },
+  "2026-12-02": {
+   "total": 0,
+   "accepted": 0,
+   "delivered": 0,
+   "opened": 0,
+   "clicked": 0,
+   "complained": 0,
+   "unsubscribed": 0,
+   "hard": 0,
+   "soft": 0,
+   "blocks": 0,
+   "failed": 0,
    "rejected": 0,
    "complete": false
   }
@@ -453,11 +484,24 @@
      "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.": 498
     }
    },
+   "complete": true
+  },
+  "2026-12-02": {
+   "total": 2,
+   "sampled": 2,
+   "reasons": {
+    "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.": 2
+   },
+   "by_source": {
+    "0.1 - ISLA Hair Application Submitted": {
+     "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.": 2
+    }
+   },
    "complete": false
   }
  },
- "read_at": "2026-12-01T22:34:14.149Z",
- "read_today": "2026-12-01",
+ "read_at": "2026-12-02T10:31:30.439Z",
+ "read_today": "2026-12-02",
  "warmup": {
   "name": "WU 5 – Warm-up Sequence",
   "status": "published",
@@ -485,7 +529,10 @@
    "hard": 0,
    "failed": 4239,
    "block_rate": 0,
-   "paused_count": false
+   "paused_count": false,
+   "updated_at": "2026-11-30T17:52:18.685Z",
+   "selected_domain": "mail.nbrtribe.com",
+   "from_domain": "mail.nbrtribe.com"
   },
   {
    "name": "[ISLA] BFCM Email 6 - Make The Switch - 11.29.26",
@@ -498,9 +545,9 @@
    "queued": 0,
    "accepted": 4340,
    "delivered": 4120,
-   "opened": 1466,
+   "opened": 1487,
    "clicked": 13,
-   "unsubscribed": 0,
+   "unsubscribed": 1,
    "complained": 0,
    "skipped": 89,
    "rejected": 0,
@@ -508,7 +555,10 @@
    "hard": 220,
    "failed": 0,
    "block_rate": 4.31,
-   "paused_count": false
+   "paused_count": false,
+   "updated_at": "2026-11-29T23:44:10.785Z",
+   "selected_domain": "mail.nbrtribe.com",
+   "from_domain": "mail.nbrtribe.com"
   },
   {
    "name": "[ISLA] BFCM Email 5 - 87 Grams On My Row - 11.28.26",
@@ -521,9 +571,9 @@
    "queued": 0,
    "accepted": 4310,
    "delivered": 4107,
-   "opened": 1542,
+   "opened": 1554,
    "clicked": 17,
-   "unsubscribed": 1,
+   "unsubscribed": 2,
    "complained": 0,
    "skipped": 88,
    "rejected": 0,
@@ -531,7 +581,10 @@
    "hard": 203,
    "failed": 0,
    "block_rate": 3.94,
-   "paused_count": false
+   "paused_count": false,
+   "updated_at": "2026-11-28T19:20:20.938Z",
+   "selected_domain": "mail.nbrtribe.com",
+   "from_domain": "mail.nbrtribe.com"
   },
   {
    "name": "[ISLA] BFCM Email 4 - Genius vs Volume Genius - 11.27.26",
@@ -544,9 +597,9 @@
    "queued": 0,
    "accepted": 4096,
    "delivered": 3855,
-   "opened": 1632,
+   "opened": 1639,
    "clicked": 13,
-   "unsubscribed": 1,
+   "unsubscribed": 2,
    "complained": 0,
    "skipped": 86,
    "rejected": 0,
@@ -554,7 +607,10 @@
    "hard": 240,
    "failed": 0,
    "block_rate": 5.08,
-   "paused_count": false
+   "paused_count": false,
+   "updated_at": "2026-11-27T16:24:24.055Z",
+   "selected_domain": "mail.nbrtribe.com",
+   "from_domain": "mail.nbrtribe.com"
   },
   {
    "name": "[ISLA] BFCM Email 3 - Volume Genius Weft - 11.25.26",
@@ -567,9 +623,9 @@
    "queued": 0,
    "accepted": 4344,
    "delivered": 4012,
-   "opened": 1588,
+   "opened": 1591,
    "clicked": 16,
-   "unsubscribed": 2,
+   "unsubscribed": 3,
    "complained": 0,
    "skipped": 85,
    "rejected": 0,
@@ -577,7 +633,10 @@
    "hard": 332,
    "failed": 0,
    "block_rate": 6.91,
-   "paused_count": false
+   "paused_count": false,
+   "updated_at": "2026-11-25T23:00:23.404Z",
+   "selected_domain": "mail.nbrtribe.com",
+   "from_domain": "mail.nbrtribe.com"
   },
   {
    "name": "[ISLA] BFCM Email 2 - Color Inventory - 11.24.26",
@@ -600,30 +659,10 @@
    "hard": 0,
    "failed": 290,
    "block_rate": 0,
-   "paused_count": true
-  },
-  {
-   "name": "[ISLA] BFCM Email 1 - Sale Launch - 11.23.26",
-   "status": "paused",
-   "at": "2026-11-23T12:00:00.000Z",
-   "done": null,
-   "scheduled": false,
-   "meant": 4427,
-   "processed": 3900,
-   "queued": 527,
-   "accepted": 564,
-   "delivered": 464,
-   "opened": 184,
-   "clicked": 0,
-   "unsubscribed": 0,
-   "complained": 0,
-   "skipped": 78,
-   "rejected": 0,
-   "soft": 0,
-   "hard": 100,
-   "failed": 3324,
-   "block_rate": 2.55,
-   "paused_count": true
+   "paused_count": true,
+   "updated_at": "2026-11-24T12:34:52.886Z",
+   "selected_domain": "mail.nbrtribe.com",
+   "from_domain": "mail.nbrtribe.com"
   }
  ],
  "bounces": {
@@ -634,15 +673,7 @@
     "code": "550",
     "enhanced": "5.7.1",
     "kind": "espblock",
-    "count": 95
-   },
-   {
-    "provider": "Outlook US",
-    "category": "Uncategorized",
-    "code": "550",
-    "enhanced": "5.7.1",
-    "kind": "espblock",
-    "count": 25
+    "count": 35
    },
    {
     "provider": "Unknown Email Provider",
@@ -650,15 +681,7 @@
     "code": "554",
     "enhanced": "5.2.2",
     "kind": "overquota",
-    "count": 21
-   },
-   {
-    "provider": "Yahoo US",
-    "category": "Uncategorized",
-    "code": "552",
-    "enhanced": "5.2.2",
-    "kind": "overquota",
-    "count": 14
+    "count": 5
    },
    {
     "provider": "Apple",
@@ -666,7 +689,7 @@
     "code": "552",
     "enhanced": "5.2.2",
     "kind": "overquota",
-    "count": 7
+    "count": 4
    },
    {
     "provider": "Gmail",
@@ -674,23 +697,15 @@
     "code": "452",
     "enhanced": "4.2.2",
     "kind": "overquota",
-    "count": 6
+    "count": 2
    },
    {
-    "provider": "Gmail",
-    "category": "Mailbox Full/Unavailable",
+    "provider": "Yahoo US",
+    "category": "Uncategorized",
     "code": "552",
     "enhanced": "5.2.2",
     "kind": "overquota",
     "count": 2
-   },
-   {
-    "provider": "Canadian",
-    "category": "Unknown Recipient",
-    "code": "550",
-    "enhanced": "5.1.1",
-    "kind": "generic",
-    "count": 1
    },
    {
     "provider": "Apple",
@@ -701,11 +716,11 @@
     "count": 1
    },
    {
-    "provider": "Unknown Email Provider",
-    "category": "Unknown Recipient",
-    "code": "550",
-    "enhanced": "NA",
-    "kind": "generic",
+    "provider": "Gmail",
+    "category": "Mailbox Full/Unavailable",
+    "code": "552",
+    "enhanced": "5.2.2",
+    "kind": "overquota",
     "count": 1
    }
   ],
@@ -724,7 +739,7 @@
     "code": "550",
     "enhanced": "5.7.1",
     "kind": "espblock",
-    "count": 178
+    "count": 213
    },
    {
     "provider": "Yahoo US",
@@ -732,7 +747,7 @@
     "code": "552",
     "enhanced": "5.2.2",
     "kind": "overquota",
-    "count": 57
+    "count": 59
    },
    {
     "provider": "Unknown Email Provider",
@@ -740,7 +755,7 @@
     "code": "554",
     "enhanced": "5.2.2",
     "kind": "overquota",
-    "count": 40
+    "count": 45
    },
    {
     "provider": "Gmail",
@@ -748,7 +763,7 @@
     "code": "452",
     "enhanced": "4.2.2",
     "kind": "overquota",
-    "count": 39
+    "count": 41
    },
    {
     "provider": "Apple",
@@ -756,7 +771,7 @@
     "code": "552",
     "enhanced": "5.2.2",
     "kind": "overquota",
-    "count": 26
+    "count": 30
    },
    {
     "provider": "Outlook EU",
@@ -772,7 +787,7 @@
     "code": "552",
     "enhanced": "5.2.2",
     "kind": "overquota",
-    "count": 12
+    "count": 13
    },
    {
     "provider": "Gmail",
@@ -780,7 +795,7 @@
     "code": "602",
     "enhanced": "NA",
     "kind": "old",
-    "count": 11
+    "count": 9
    },
    {
     "provider": "Outlook 365",
@@ -796,16 +811,8 @@
   "connected": true,
   "domain": "mail.nbrtribe.com",
   "compliance": "COMPLIANT",
-  "refreshed_at": "2026-12-01T22:21:04.391Z",
+  "refreshed_at": "2026-12-01T22:34:31.109Z",
   "days": [
-   {
-    "date": "2026-11-16",
-    "spam": 0,
-    "spf": 1,
-    "dkim": 1,
-    "dmarc": 1,
-    "error_rate": 0
-   },
    {
     "date": "2026-11-17",
     "spam": 0,
@@ -917,6 +924,14 @@
     "dkim": 1,
     "dmarc": 1,
     "error_rate": 0.11934673
+   },
+   {
+    "date": "2026-12-01",
+    "spam": 0,
+    "spf": 1,
+    "dkim": 1,
+    "dmarc": 1,
+    "error_rate": 0.114754096
    }
   ],
   "requirements_domain": [
@@ -978,14 +993,14 @@
   "one_click_unsub": "COMPLIANT"
  },
  "list": {
-  "total": 26984,
+  "total": 26985,
   "can_email": 17945,
-  "email_dnd": 8509,
+  "email_dnd": 8510,
   "invalid_email": 476,
   "invalid_and_dnd": 19,
   "no_email": 72,
   "dnd_all": 1,
-  "valid_checked": 18321
+  "valid_checked": 18322
  },
  "sending": {
   "state": "blocked",
@@ -1015,5 +1030,1107 @@
   "failed": 3324,
   "block_rate": 2.55,
   "paused_count": true
+ },
+ "automations": [
+  {
+   "name": "0.1 - ISLA Hair Application Submitted",
+   "status": "published",
+   "updated_at": "2026-11-06T23:26:55.222Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Email",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 8,
+    "delivered": 8,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "0.1 - ISLA Wig Application Submitted",
+   "status": "published",
+   "updated_at": "2026-11-06T23:28:14.216Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Email - Application Confirmation",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "0.1 - NBR Mastermind Application Submitted",
+   "status": "published",
+   "updated_at": "2026-01-24T16:02:10.484Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "0.1 - New Leads > Sales Pipeline",
+   "status": "published",
+   "updated_at": "2026-09-26T19:02:49.611Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "0.1 NBR Cert: Application Submitted",
+   "status": "published",
+   "updated_at": "2026-11-17T20:24:08.143Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Email - Confirmation",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 1,
+    "delivered": 0,
+    "failed": 1
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "last_delivered": "2026-11-17",
+   "first_zero": "2026-11-18"
+  },
+  {
+   "name": "0.2 - Lead Contacted | New Leads > Prospecting",
+   "status": "published",
+   "updated_at": "2026-01-19T20:16:11.285Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "0.3 NBR Cert: Application Call Scheduled",
+   "status": "published",
+   "updated_at": "2026-01-25T06:32:23.299Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "03. Purchased Automation (NBR v1)",
+   "status": "published",
+   "updated_at": "2025-09-17T04:16:31.647Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "1.0 - NBR Cert Purchase",
+   "status": "published",
+   "updated_at": "2026-11-06T23:36:24.391Z",
+   "email_steps": 2,
+   "senders": [
+    {
+     "step": "Email",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Travel Guide Link",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "1.1 Certification: Post-Purchase Check-Ins",
+   "status": "published",
+   "updated_at": "2026-11-06T23:38:44.399Z",
+   "email_steps": 4,
+   "senders": [
+    {
+     "step": "Week 1 Check-In",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Week 2 Check-In",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Week 3 Check-In",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Week 4 Check-In",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "1.1 HSC w/ Feedback: Access, Tags Welcome",
+   "status": "published",
+   "updated_at": "2026-11-19T03:07:28.983Z",
+   "email_steps": 3,
+   "senders": [
+    {
+     "step": "[HSC] Immediate Confirmation",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "[HSC] Login Credentials",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "[Intensive] Onboarding #1",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "1.1 Support Request Received",
+   "status": "published",
+   "updated_at": "2026-11-06T23:16:58.705Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Support Request Confirmation",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "1.1: BMS Access, Tags Welcome",
+   "status": "published",
+   "updated_at": "2026-11-06T23:44:33.846Z",
+   "email_steps": 2,
+   "senders": [
+    {
+     "step": "[BMS] Immediate Confirmation",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "[BMS] Login Credentials",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "1.2 HSC: Abandoned Cart",
+   "status": "published",
+   "updated_at": "2026-11-06T23:46:30.781Z",
+   "email_steps": 5,
+   "senders": [
+    {
+     "step": "Email 1",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 2",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 3",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 4",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 5",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "1.2 HSC: Access, Tags Welcome",
+   "status": "published",
+   "updated_at": "2026-11-19T03:06:24.674Z",
+   "email_steps": 6,
+   "senders": [
+    {
+     "step": "[HSC] Immediate Confirmation",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "[HSC] Login Credentials",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "[HSC] Confirmation + Login Credentials",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBR Kit Email #1",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBR Kit Email #2",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBR Kit Email #3",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "1.2 Pipeline Tag Updates",
+   "status": "published",
+   "updated_at": "2026-06-27T03:46:53.007Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "2.0 In-Person Certification WAITLIST",
+   "status": "published",
+   "updated_at": "2026-11-21T17:35:24.481Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "2.1 HSC: Address Confirmation INCOMPLETE",
+   "status": "published",
+   "updated_at": "2026-11-06T23:53:13.520Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "[NBR OC] Email #1 - Confirm Address",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "2.2 HSC: Address Confirmation COMPLETE",
+   "status": "published",
+   "updated_at": "2026-05-12T21:56:24.648Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
+   "status": "published",
+   "updated_at": "2026-01-28T18:05:55.574Z",
+   "email_steps": 4,
+   "senders": [
+    {
+     "step": "Email - ISLA Application Approved",
+     "from_domain": ""
+    },
+    {
+     "step": "Email - The time is NOW to UPGRADE!",
+     "from_domain": ""
+    },
+    {
+     "step": "Email - ISLA Access: Time to Shop!",
+     "from_domain": ""
+    },
+    {
+     "step": "Email - Checking In!",
+     "from_domain": ""
+    }
+   ],
+   "d7": {
+    "total": 10,
+    "delivered": 0,
+    "failed": 1
+   },
+   "yday": {
+    "total": 1,
+    "delivered": 0,
+    "failed": 1
+   },
+   "last_delivered": "2026-11-20",
+   "first_zero": "2026-11-21"
+  },
+  {
+   "name": "4.1 50% Offer - Campaign Removal Backup",
+   "status": "published",
+   "updated_at": "2026-04-16T15:33:05.835Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "All Payment Notification to Danielle",
+   "status": "published",
+   "updated_at": "2026-07-24T17:59:52.613Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "BMS Academy: Abandoned Cart",
+   "status": "published",
+   "updated_at": "2026-11-06T23:59:57.841Z",
+   "email_steps": 5,
+   "senders": [
+    {
+     "step": "Email 1",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 2",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 3",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 4",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 5",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "BMS Audiobook: Abandoned Cart",
+   "status": "published",
+   "updated_at": "2026-11-19T02:54:26.004Z",
+   "email_steps": 5,
+   "senders": [
+    {
+     "step": "Email 1",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 2",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 3",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 4",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 5",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "BMS Audiobook: Access, Tags Welcome",
+   "status": "published",
+   "updated_at": "2026-11-19T02:54:25.004Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Login Credentials",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 2,
+    "delivered": 2,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "CRM Migration Automation: Set DND-SMS",
+   "status": "published",
+   "updated_at": "2025-10-16T05:15:21.350Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Complain / Unsub ➔ Enable DND [REDUNDANCY]",
+   "status": "published",
+   "updated_at": "2026-06-27T03:32:29.789Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Contact Tiers",
+   "status": "published",
+   "updated_at": "2026-05-06T22:09:36.595Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Danielle (PME, Discovery) | Roundrobin Discovery Call Reminder",
+   "status": "published",
+   "updated_at": "2026-11-07T00:07:30.846Z",
+   "email_steps": 2,
+   "senders": [
+    {
+     "step": "Immediate Confirmation Email",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Reminder 24 Hrs Before",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "Danielle K. White Coaching Application",
+   "status": "published",
+   "updated_at": "2026-11-19T03:03:16.035Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Email",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "Educator Feedback Form Submission",
+   "status": "published",
+   "updated_at": "2026-10-13T14:06:04.391Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Email Deliverability Testing",
+   "status": "published",
+   "updated_at": "2026-11-07T00:12:54.881Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Email",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "God is my Ghostwriter - Free Copy Email",
+   "status": "published",
+   "updated_at": "2026-11-07T00:20:49.037Z",
+   "email_steps": 4,
+   "senders": [
+    {
+     "step": "Email – 1",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email – 2",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email – 3",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email – 4",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "Grant Access to BMS Course",
+   "status": "published",
+   "updated_at": "2025-12-01T20:46:53.522Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Grant Access to Mastermind Replays Course",
+   "status": "published",
+   "updated_at": "2025-11-07T17:09:33.279Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Grant Access to NBRMastermind Community",
+   "status": "published",
+   "updated_at": "2025-11-08T19:34:49.243Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Grant Courses",
+   "status": "published",
+   "updated_at": "2026-08-04T17:36:12.331Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Home Study 50% off - Waitlist",
+   "status": "published",
+   "updated_at": "2026-11-07T03:49:22.923Z",
+   "email_steps": 28,
+   "senders": [
+    {
+     "step": "Email 1",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 2",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 3",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 4",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 5",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 6",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 7",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 8",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 9",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 10",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 11",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 12",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 13",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 14",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 1",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 2",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 3",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 4",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 5",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 6",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 7",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 8",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 9",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 10",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 11",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 12",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 13",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email 14",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 5,
+    "delivered": 3,
+    "failed": 2
+   },
+   "yday": {
+    "total": 1,
+    "delivered": 0,
+    "failed": 1
+   }
+  },
+  {
+   "name": "ISLA +SHAQKIB Form submitted",
+   "status": "published",
+   "updated_at": "2026-11-19T03:04:33.164Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Jenn Johnson Pre-Training Emails",
+   "status": "published",
+   "updated_at": "2026-11-07T01:09:48.824Z",
+   "email_steps": 4,
+   "senders": [
+    {
+     "step": "Pre-Training #2",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Pre-Training #3",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Pre-Training #4",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Pre-Training #5",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "Mane Monday Email Blast 04.13.26",
+   "status": "published",
+   "updated_at": "2026-11-07T01:11:39.962Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Mane Monday 04.13.26",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "Mastermind Order Submitted",
+   "status": "published",
+   "updated_at": "2026-11-07T01:13:09.556Z",
+   "email_steps": 2,
+   "senders": [
+    {
+     "step": "Email Registration Received",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "Email Next Step - Intake Form",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "Move Notes",
+   "status": "published",
+   "updated_at": "2026-02-02T03:02:45.664Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "NBR CRM Migration Automation: Set DND-EMAIL",
+   "status": "published",
+   "updated_at": "2025-10-16T05:15:27.410Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "NBR Certification Host Application",
+   "status": "published",
+   "updated_at": "2026-11-07T01:14:57.243Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Email",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "NBR Directory Submissions",
+   "status": "published",
+   "updated_at": "2026-11-23T15:49:28.713Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "NBR Webinar Registration Form Submitted",
+   "status": "published",
+   "updated_at": "2026-11-07T01:17:51.070Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Webinar Confirmation Email - with zoom link",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "New Purchase – Internal Notification",
+   "status": "published",
+   "updated_at": "2026-11-07T01:20:42.964Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Optin (Isla Hair)",
+   "status": "published",
+   "updated_at": "2025-08-19T13:08:46.518Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Send Mastermind Intake Form to Mastermind Buyers",
+   "status": "published",
+   "updated_at": "2026-11-19T03:51:10.588Z",
+   "email_steps": 1,
+   "senders": [
+    {
+     "step": "Email",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "Switch Isla Buyer Field",
+   "status": "published",
+   "updated_at": "2026-02-02T04:43:47.107Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "Switch Stylist Status Fields",
+   "status": "published",
+   "updated_at": "2026-02-02T04:50:58.265Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "WU 1 – Tag 30-Day Groups",
+   "status": "published",
+   "updated_at": "2026-11-09T06:56:54.458Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "WU 2 – Tag 60-Day Groups",
+   "status": "published",
+   "updated_at": "2026-11-09T06:57:57.578Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "WU 3 – Tag 180-Day Groups",
+   "status": "published",
+   "updated_at": "2026-11-09T07:01:24.076Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "WU 4 – Waterfall Scheduler",
+   "status": "published",
+   "updated_at": "2026-11-09T07:30:21.535Z",
+   "email_steps": 0,
+   "senders": []
+  },
+  {
+   "name": "WU 5 – Warm-up Sequence",
+   "status": "published",
+   "updated_at": "2026-11-30T05:59:02.419Z",
+   "email_steps": 9,
+   "senders": [
+    {
+     "step": "NBRTribe 01 - Cut Costs",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBRTribe 02 - Grams Per Row",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBRTribe 03 - 10 Wefts to 5",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBRTribe 04 - How Long Hair Lasts",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBRTribe 05 - Move-Up Checklist",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBRTribe 06 - Refresh or Replace",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBRTribe 07 - Fine Hair Grams",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBRTribe 08 - Fewer Wefts Same Full",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "NBRTribe 09 - 11 Wefts to 5",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 6452,
+    "delivered": 2260,
+    "failed": 4000
+   },
+   "yday": {
+    "total": 2997,
+    "delivered": 533,
+    "failed": 2443
+   }
+  },
+  {
+   "name": "When Purchase Wig, then add tag",
+   "status": "published",
+   "updated_at": "2026-11-17T21:40:28.337Z",
+   "email_steps": 0,
+   "senders": []
+  }
+ ],
+ "last_blocked": {
+  "title": "Email sending is blocked due to a high number of spam blocks from email providers. The services will resume at 02/12/2026 01:05 PM UTC.",
+  "until": "2026-12-02T13:05:00+00:00",
+  "seen_at": "2026-12-02T10:31:30.439Z"
  }
 }

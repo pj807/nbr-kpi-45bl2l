@@ -382,13 +382,12 @@ def attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming,
                 "A big send now can push bounces and blocks higher.", ["next"], "api_run", api_lbl, key="big_send:" + r["name"])
 
     # 8. HEALTH OVER THE LINE (thresholds in config.json → health)
-    m_day = metrics[0].get("day_label", "the latest full day") if metrics else ""
     over = [m for m in metrics if m["key"] in ("bounce_pct", "block_pct", "complaint_pct", "failed_pct") and m["level"] in ("amber", "red")]
     if over:
         lv = "red" if any(m["level"] == "red" for m in over) else "amber"
         add("health", lv, "Health over the line",
-            "; ".join(f"{m['label']} {m['value']}% " + (f"(red over {H[m['key']]['red_over']}%)" if m["level"] == "red" else f"(amber from {H[m['key']].get('amber_from')}%)")
-                      for m in over) + f" on {m_day}. Details in section 1.",
+            "; ".join(f"{m['label']} {m['value']}% on {m['day_label']} " + (f"(red over {H[m['key']]['red_over']}%)" if m["level"] == "red" else f"(amber from {H[m['key']].get('amber_from')}%)")
+                      for m in over) + ". Details in section 1.",
             ["email"], "mac_read", ghl_lbl)
 
     # 9. NOTHING GOING OUT
@@ -475,7 +474,7 @@ def build(ui, api_src, now):
         pm_spam = {"date": lastpm[-1]["date"], "pct": round(100 * lastpm[-1]["spam"], 3)}
     metrics = []
 
-    def metric(key, value, level=None, note=None, src="GHL email reporting (daily Mac read)"):
+    def metric(key, value, level=None, note=None, src="GHL email reporting (daily Mac read)", day=None):
         cfg = H.get(key, {})
         if "amber_from" in cfg:
             th = f"green under {cfg['amber_from']}% · amber {cfg['amber_from']}–{cfg['red_over']}% · red over {cfg['red_over']}%"
@@ -484,7 +483,7 @@ def build(ui, api_src, now):
         else:
             th = "trend only"
         lv = level or (rate_level(key, value) if (enough or key == "gmail_spam_pct") else "grey")
-        metrics.append({"key": key, "label": cfg.get("label", key), "how": cfg.get("how"), "value": value, "level": lv, "day_label": short_day(rate_day) if rate_day else None,
+        metrics.append({"key": key, "label": cfg.get("label", key), "how": cfg.get("how"), "value": value, "level": lv, "day_label": short_day(day or rate_day) if (day or rate_day) else None,
                         "thresholds": th, "note": note, "source": src})
 
     if rd:
@@ -499,7 +498,7 @@ def build(ui, api_src, now):
         if fy:
             fv = pct(fy["failed"], fy["tried"], 1)
             metric("failed_pct", fv, level=rate_level("failed_pct", fv) if fy["tried"] >= H["min_sent"] else "grey",
-                   note=f"{n(fy['failed'])} of {n(fy['tried'])} emails GHL tried were not sent (yesterday)", src="GHL API (GitHub, every 6 h)")
+                   note=f"{n(fy['failed'])} of {n(fy['tried'])} emails GHL tried were not sent (yesterday)", src="GHL API (GitHub, every 6 h)", day=yday)
         else:
             metric("failed_pct", rd["failed_pct"], note=f"{n(rd['failed'])} of {n(rd['tried'])} emails GHL tried were not sent")
         metric("click_pct", rd["click_pct"], level="grey", note=f"{n(days[rate_day].get('clicked', 0))} clicks · trend only")
