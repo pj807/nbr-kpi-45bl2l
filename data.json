@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-02T07:15:41.968336-05:00",
- "updated_label": "Wed Dec 2, 7:15 AM ET",
+ "updated_at": "2026-12-02T09:22:53.239547-05:00",
+ "updated_label": "Wed Dec 2, 9:22 AM ET",
  "today": "2026-12-02",
  "yesterday": "2026-12-01",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-02T10:31:30.439Z",
-   "read_label": "Wed Dec 2, 5:31 AM ET",
+   "read_at": "2026-12-02T14:21:57.772Z",
+   "read_label": "Wed Dec 2, 9:21 AM ET",
    "stale": false,
    "how": "Read on the Mac at 6:30 AM, 12:30 PM and 6:30 PM ET",
    "amber_h": 26,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-01T22:34:31.109Z",
-   "read_label": "Tue Dec 1, 5:34 PM ET",
+   "read_at": "2026-12-02T10:31:47.651Z",
+   "read_label": "Wed Dec 2, 5:31 AM ET",
    "stale": false,
    "how": "Google updates once a day, 1–2 days late",
    "amber_h": 72,
@@ -47,13 +47,13 @@
    "key": "blocked",
    "level": "red",
    "label": "Sending blocked",
-   "text": "GHL is blocking all NBR email until Wed Dec 2, 8:05 AM ET. GHL's reason: “Email sending is blocked due to a high number of spam blocks from email providers.” Nothing sent before then reaches anyone.",
+   "text": "GHL is blocking all NBR email until Thu Dec 3, 8:07 AM ET. GHL's reason: “Email sending is blocked due to a high number of spam blocks from email providers.” Nothing sent before then reaches anyone.",
    "sections": [
     "email",
     "next"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 5:31 AM ET"
+   "read_label": "Wed Dec 2, 9:21 AM ET"
   },
   {
    "id": "into_block",
@@ -66,7 +66,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 5:31 AM ET"
+   "read_label": "Wed Dec 2, 9:21 AM ET"
   },
   {
    "id": "into_block",
@@ -79,7 +79,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 5:31 AM ET"
+   "read_label": "Wed Dec 2, 9:21 AM ET"
   },
   {
    "id": "into_block",
@@ -92,7 +92,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 5:31 AM ET"
+   "read_label": "Wed Dec 2, 9:21 AM ET"
   },
   {
    "id": "not_delivering",
@@ -104,7 +104,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 5:31 AM ET"
+   "read_label": "Wed Dec 2, 9:21 AM ET"
   },
   {
    "id": "not_delivering",
@@ -116,7 +116,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 5:31 AM ET"
+   "read_label": "Wed Dec 2, 9:21 AM ET"
   },
   {
    "id": "sender",
@@ -128,7 +128,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 5:31 AM ET"
+   "read_label": "Wed Dec 2, 9:21 AM ET"
   },
   {
    "id": "health",
@@ -140,7 +140,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 5:31 AM ET"
+   "read_label": "Wed Dec 2, 9:21 AM ET"
   },
   {
    "id": "nothing",
@@ -178,7 +178,7 @@
   "next": "red"
  },
  "report": {
-  "headline": "Email is blocked in GHL until Wed Dec 2, 8:05 AM ET.",
+  "headline": "Email is blocked in GHL until Thu Dec 3, 8:07 AM ET.",
   "win": "[ISLA] BFCM Email 6 - Make The Switch - 11.29.26 (Sun Nov 29) reached 93% (4,120 of 4,429).",
   "watch": "2,445 emails failed yesterday (GHL suspended sending (policy))."
  },
@@ -188,10 +188,10 @@
   "yesterday_read": true,
   "sending": {
    "state": "blocked",
-   "title": "Email sending is blocked due to a high number of spam blocks from email providers. The services will resume at 02/12/2026 01:05 PM UTC.",
-   "until": "2026-12-02T13:05:00+00:00",
-   "until_label": "Wed Dec 2, 8:05 AM ET",
-   "read_label": "Wed Dec 2, 5:31 AM ET",
+   "title": "Email sending is blocked due to a high number of spam blocks from email providers. The services will resume at 03/12/2026 01:07 PM UTC.",
+   "until": "2026-12-03T13:07:00+00:00",
+   "until_label": "Thu Dec 3, 8:07 AM ET",
+   "read_label": "Wed Dec 2, 9:21 AM ET",
    "expired": false,
    "stale": false
   },
@@ -323,10 +323,10 @@
     "label": "Wed Nov 18",
     "read": true,
     "gmail_spam_pct": 0,
-    "sent": 4050,
-    "delivered": 3964,
+    "sent": 4051,
+    "delivered": 3965,
     "failed": 0,
-    "tried": 4050,
+    "tried": 4051,
     "complaint_pct": 0.0,
     "bounce_pct": 1.73,
     "hard_pct": 1.73,
@@ -841,10 +841,32 @@
   "error_rate_pct": 11.48,
   "error_rate_date": "2026-12-01",
   "level": "amber",
-  "refreshed_label": "Tue Dec 1, 5:34 PM ET"
+  "refreshed_label": "Wed Dec 2, 5:31 AM ET"
  },
  "reach": {
   "rows": [
+   {
+    "kind": "warmup",
+    "name": "WU 5 – Warm-up Sequence",
+    "date": "2026-12-02",
+    "label": "Wed Dec 2",
+    "time": "today so far",
+    "scheduled": false,
+    "status": "partial",
+    "meant": 2610,
+    "reached": 1530,
+    "not_reached": 1080,
+    "why": {
+     "ghl": 1000,
+     "ghl_failed": 1000,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 34,
+     "provider": 100,
+     "skipped": null
+    },
+    "clicked": 0
+   },
    {
     "kind": "warmup",
     "name": "WU 5 – Warm-up Sequence",
@@ -1031,7 +1053,7 @@
    "dnd_all": 1,
    "valid_checked": 18322,
    "cant": 9040,
-   "read_label": "Wed Dec 2, 7:15 AM ET"
+   "read_label": "Wed Dec 2, 9:21 AM ET"
   },
   "level": "red"
  },
