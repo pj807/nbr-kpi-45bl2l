@@ -162,5 +162,323 @@
    "kind": "Claude Code prompt (NBR folder)",
    "text": "NBR KPI dashboard: the plan is out of date. Read-only in GHL, NBR location JResmiMkYCKiyhmQ3Aa3 only. In assets/code/nbr-kpi run scripts/mac_daily.sh --now, look at the automations and campaigns the page flags as new or changed, then run python3 -I scripts/plan_update.py to record them in config.json, publish with ./refresh.sh, and tell me what changed and whether any of them sends email."
   }
+ },
+ "plan": {
+  "_how": "Live (published) automations and running/scheduled campaigns as last checked. The page flags anything that appears, is published/resumed or is changed after this. Update with scripts/plan_update.py.",
+  "read_at": "2026-12-02T10:32:56.228217+00:00",
+  "workflows": {
+   "0.1 - ISLA Hair Application Submitted": {
+    "status": "published",
+    "updated_at": "2026-11-06T23:26:55.222Z",
+    "email_steps": 1
+   },
+   "0.1 - ISLA Wig Application Submitted": {
+    "status": "published",
+    "updated_at": "2026-11-06T23:28:14.216Z",
+    "email_steps": 1
+   },
+   "0.1 - NBR Mastermind Application Submitted": {
+    "status": "published",
+    "updated_at": "2026-01-24T16:02:10.484Z",
+    "email_steps": 0
+   },
+   "0.1 - New Leads > Sales Pipeline": {
+    "status": "published",
+    "updated_at": "2026-09-26T19:02:49.611Z",
+    "email_steps": 0
+   },
+   "0.1 NBR Cert: Application Submitted": {
+    "status": "published",
+    "updated_at": "2026-11-17T20:24:08.143Z",
+    "email_steps": 1
+   },
+   "0.2 - Lead Contacted | New Leads > Prospecting": {
+    "status": "published",
+    "updated_at": "2026-01-19T20:16:11.285Z",
+    "email_steps": 0
+   },
+   "0.3 NBR Cert: Application Call Scheduled": {
+    "status": "published",
+    "updated_at": "2026-01-25T06:32:23.299Z",
+    "email_steps": 0
+   },
+   "03. Purchased Automation (NBR v1)": {
+    "status": "published",
+    "updated_at": "2025-09-17T04:16:31.647Z",
+    "email_steps": 0
+   },
+   "1.0 - NBR Cert Purchase": {
+    "status": "published",
+    "updated_at": "2026-11-06T23:36:24.391Z",
+    "email_steps": 2
+   },
+   "1.1 Certification: Post-Purchase Check-Ins": {
+    "status": "published",
+    "updated_at": "2026-11-06T23:38:44.399Z",
+    "email_steps": 4
+   },
+   "1.1 HSC w/ Feedback: Access, Tags & Welcome": {
+    "status": "published",
+    "updated_at": "2026-11-19T03:07:28.983Z",
+    "email_steps": null
+   },
+   "1.1 Support Request Received": {
+    "status": "published",
+    "updated_at": "2026-11-06T23:16:58.705Z",
+    "email_steps": 1
+   },
+   "1.1: BMS Access, Tags & Welcome": {
+    "status": "published",
+    "updated_at": "2026-11-06T23:44:33.846Z",
+    "email_steps": null
+   },
+   "1.2 HSC: Abandoned Cart": {
+    "status": "published",
+    "updated_at": "2026-11-06T23:46:30.781Z",
+    "email_steps": 5
+   },
+   "1.2 HSC: Access, Tags & Welcome": {
+    "status": "published",
+    "updated_at": "2026-11-19T03:06:24.674Z",
+    "email_steps": null
+   },
+   "1.2 Pipeline & Tag Updates": {
+    "status": "published",
+    "updated_at": "2026-06-27T03:46:53.007Z",
+    "email_steps": null
+   },
+   "2.0 In-Person Certification WAITLIST": {
+    "status": "published",
+    "updated_at": "2026-11-21T17:35:24.481Z",
+    "email_steps": 0
+   },
+   "2.1 HSC: Address Confirmation INCOMPLETE": {
+    "status": "published",
+    "updated_at": "2026-11-06T23:53:13.520Z",
+    "email_steps": 1
+   },
+   "2.2 HSC: Address Confirmation COMPLETE": {
+    "status": "published",
+    "updated_at": "2026-05-12T21:56:24.648Z",
+    "email_steps": 0
+   },
+   "3.0 - ISLA Application Approved > Shopify Access/Emails Sent": {
+    "status": "published",
+    "updated_at": "2026-01-28T18:05:55.574Z",
+    "email_steps": 4
+   },
+   "4.1 50% Offer - Campaign Removal Backup": {
+    "status": "published",
+    "updated_at": "2026-04-16T15:33:05.835Z",
+    "email_steps": 0
+   },
+   "All Payment Notification to Danielle": {
+    "status": "published",
+    "updated_at": "2026-07-24T17:59:52.613Z",
+    "email_steps": 0
+   },
+   "BMS Academy: Abandoned Cart": {
+    "status": "published",
+    "updated_at": "2026-11-06T23:59:57.841Z",
+    "email_steps": 5
+   },
+   "BMS Audiobook: Abandoned Cart": {
+    "status": "published",
+    "updated_at": "2026-11-19T02:54:26.004Z",
+    "email_steps": 5
+   },
+   "BMS Audiobook: Access, Tags & Welcome": {
+    "status": "published",
+    "updated_at": "2026-11-19T02:54:25.004Z",
+    "email_steps": null
+   },
+   "CRM Migration Automation: Set DND-SMS": {
+    "status": "published",
+    "updated_at": "2025-10-16T05:15:21.350Z",
+    "email_steps": 0
+   },
+   "Complain / Unsub ➔ Enable DND [REDUNDANCY]": {
+    "status": "published",
+    "updated_at": "2026-06-27T03:32:29.789Z",
+    "email_steps": 0
+   },
+   "Contact Tiers": {
+    "status": "published",
+    "updated_at": "2026-05-06T22:09:36.595Z",
+    "email_steps": 0
+   },
+   "Danielle (PME, Discovery) | Roundrobin Discovery Call Reminder": {
+    "status": "published",
+    "updated_at": "2026-11-07T00:07:30.846Z",
+    "email_steps": 2
+   },
+   "Danielle K. White Coaching Application": {
+    "status": "published",
+    "updated_at": "2026-11-19T03:03:16.035Z",
+    "email_steps": 1
+   },
+   "Educator Feedback Form Submission": {
+    "status": "published",
+    "updated_at": "2026-10-13T14:06:04.391Z",
+    "email_steps": 0
+   },
+   "Email Deliverability Testing": {
+    "status": "published",
+    "updated_at": "2026-11-07T00:12:54.881Z",
+    "email_steps": 1
+   },
+   "God is my Ghostwriter - Free Copy Email": {
+    "status": "published",
+    "updated_at": "2026-11-07T00:20:49.037Z",
+    "email_steps": 4
+   },
+   "Grant Access to BMS Course": {
+    "status": "published",
+    "updated_at": "2025-12-01T20:46:53.522Z",
+    "email_steps": 0
+   },
+   "Grant Access to Mastermind Replays Course": {
+    "status": "published",
+    "updated_at": "2025-11-07T17:09:33.279Z",
+    "email_steps": 0
+   },
+   "Grant Access to NBRMastermind Community": {
+    "status": "published",
+    "updated_at": "2025-11-08T19:34:49.243Z",
+    "email_steps": 0
+   },
+   "Grant Courses": {
+    "status": "published",
+    "updated_at": "2026-08-04T17:36:12.331Z",
+    "email_steps": 0
+   },
+   "Home Study 50% off - Waitlist": {
+    "status": "published",
+    "updated_at": "2026-11-07T03:49:22.923Z",
+    "email_steps": 28
+   },
+   "ISLA +SHAQKIB Form submitted": {
+    "status": "published",
+    "updated_at": "2026-11-19T03:04:33.164Z",
+    "email_steps": 0
+   },
+   "Jenn Johnson Pre-Training Emails": {
+    "status": "published",
+    "updated_at": "2026-11-07T01:09:48.824Z",
+    "email_steps": 4
+   },
+   "Mane Monday Email Blast 04.13.26": {
+    "status": "published",
+    "updated_at": "2026-11-07T01:11:39.962Z",
+    "email_steps": 1
+   },
+   "Mastermind Order Submitted": {
+    "status": "published",
+    "updated_at": "2026-11-07T01:13:09.556Z",
+    "email_steps": 2
+   },
+   "Move Notes": {
+    "status": "published",
+    "updated_at": "2026-02-02T03:02:45.664Z",
+    "email_steps": 0
+   },
+   "NBR CRM Migration Automation: Set DND-EMAIL": {
+    "status": "published",
+    "updated_at": "2025-10-16T05:15:27.410Z",
+    "email_steps": 0
+   },
+   "NBR Certification Host Application": {
+    "status": "published",
+    "updated_at": "2026-11-07T01:14:57.243Z",
+    "email_steps": 1
+   },
+   "NBR Directory Submissions": {
+    "status": "published",
+    "updated_at": "2026-11-23T15:49:28.713Z",
+    "email_steps": 0
+   },
+   "NBR Webinar Registration Form Submitted": {
+    "status": "published",
+    "updated_at": "2026-11-07T01:17:51.070Z",
+    "email_steps": 1
+   },
+   "New Purchase – Internal Notification": {
+    "status": "published",
+    "updated_at": "2026-11-07T01:20:42.964Z",
+    "email_steps": 0
+   },
+   "Optin (Isla Hair)": {
+    "status": "published",
+    "updated_at": "2025-08-19T13:08:46.518Z",
+    "email_steps": 0
+   },
+   "Send Mastermind Intake Form to Mastermind Buyers": {
+    "status": "published",
+    "updated_at": "2026-11-19T03:51:10.588Z",
+    "email_steps": 1
+   },
+   "Switch Isla Buyer Field": {
+    "status": "published",
+    "updated_at": "2026-02-02T04:43:47.107Z",
+    "email_steps": 0
+   },
+   "Switch Stylist Status Fields": {
+    "status": "published",
+    "updated_at": "2026-02-02T04:50:58.265Z",
+    "email_steps": 0
+   },
+   "WU 1 – Tag 30-Day Groups": {
+    "status": "published",
+    "updated_at": "2026-11-09T06:56:54.458Z",
+    "email_steps": 0
+   },
+   "WU 2 – Tag 60-Day Groups": {
+    "status": "published",
+    "updated_at": "2026-11-09T06:57:57.578Z",
+    "email_steps": 0
+   },
+   "WU 3 – Tag 180-Day Groups": {
+    "status": "published",
+    "updated_at": "2026-11-09T07:01:24.076Z",
+    "email_steps": 0
+   },
+   "WU 4 – Waterfall Scheduler": {
+    "status": "published",
+    "updated_at": "2026-11-09T07:30:21.535Z",
+    "email_steps": 0
+   },
+   "WU 5 – Warm-up Sequence": {
+    "status": "published",
+    "updated_at": "2026-11-30T05:59:02.419Z",
+    "email_steps": 9
+   },
+   "When Purchase Wig, then add tag": {
+    "status": "published",
+    "updated_at": "2026-11-17T21:40:28.337Z",
+    "email_steps": 0
+   }
+  },
+  "campaigns": {
+   "ISLA Email 8.5.26 (clone) (clone) (clone)": {
+    "status": "paused",
+    "updated_at": "2026-08-08T04:37:47.208Z"
+   },
+   "NBR 9.23.26 NOV CLASS MARKETING/ isla mane Monday": {
+    "status": "paused",
+    "updated_at": "2026-09-25T21:39:36.345Z"
+   },
+   "[ISLA] BFCM Email 1 - Sale Launch - 11.23.26": {
+    "status": "paused",
+    "updated_at": "2026-11-23T17:47:38.292Z"
+   },
+   "[ISLA] BFCM Email 2 - Color Inventory - 11.24.26": {
+    "status": "paused",
+    "updated_at": "2026-11-24T12:34:52.886Z"
+   },
+   "[NBR] Retiring - 09.26.26": {
+    "status": "paused",
+    "updated_at": "2026-09-27T15:00:11.961Z"
+   }
+  }
  }
 }

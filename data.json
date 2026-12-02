@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-02T05:32:19.875839-05:00",
+ "updated_at": "2026-12-02T05:32:57.716676-05:00",
  "updated_label": "Wed Dec 2, 5:32 AM ET",
  "today": "2026-12-02",
  "yesterday": "2026-12-01",
@@ -99,7 +99,7 @@
    "key": "not_delivering:0.1 NBR Cert: Application Submitted",
    "level": "red",
    "label": "Automation not delivering",
-   "text": "0.1 NBR Cert: Application Submitted: 0 delivered since Wed Nov 18 (1 emails tried in the last 7 days, 1 failed). People who trigger it get nothing.",
+   "text": "0.1 NBR Cert: Application Submitted: 0 delivered since Wed Nov 18 (1 email tried in the last 7 days, 1 failed). People who trigger it get nothing.",
    "sections": [
     "reach"
    ],
@@ -141,6 +141,58 @@
    ],
    "cmd": "mac_read",
    "read_label": "Wed Dec 2, 5:31 AM ET"
+  },
+  {
+   "id": "changed",
+   "key": "changed:1.1 HSC w/ Feedback: Access, Tags Welcome",
+   "level": "amber",
+   "label": "New or changed, not in the plan",
+   "text": "New automation 1.1 HSC w/ Feedback: Access, Tags Welcome is published (last changed Wed Nov 18, 10:07 PM ET). Counts may be off until config.json is updated.",
+   "sections": [
+    "next",
+    "reach"
+   ],
+   "cmd": "plan_update",
+   "read_label": "Wed Dec 2, 5:29 AM ET"
+  },
+  {
+   "id": "changed",
+   "key": "changed:1.1: BMS Access, Tags Welcome",
+   "level": "amber",
+   "label": "New or changed, not in the plan",
+   "text": "New automation 1.1: BMS Access, Tags Welcome is published (last changed Fri Nov 6, 6:44 PM ET). Counts may be off until config.json is updated.",
+   "sections": [
+    "next",
+    "reach"
+   ],
+   "cmd": "plan_update",
+   "read_label": "Wed Dec 2, 5:29 AM ET"
+  },
+  {
+   "id": "changed",
+   "key": "changed:1.2 HSC: Access, Tags Welcome",
+   "level": "amber",
+   "label": "New or changed, not in the plan",
+   "text": "New automation 1.2 HSC: Access, Tags Welcome is published (last changed Wed Nov 18, 10:06 PM ET). Counts may be off until config.json is updated.",
+   "sections": [
+    "next",
+    "reach"
+   ],
+   "cmd": "plan_update",
+   "read_label": "Wed Dec 2, 5:29 AM ET"
+  },
+  {
+   "id": "changed",
+   "key": "changed:BMS Audiobook: Access, Tags Welcome",
+   "level": "amber",
+   "label": "New or changed, not in the plan",
+   "text": "New automation BMS Audiobook: Access, Tags Welcome is published (last changed Wed Nov 18, 9:54 PM ET). Counts may be off until config.json is updated.",
+   "sections": [
+    "next",
+    "reach"
+   ],
+   "cmd": "plan_update",
+   "read_label": "Wed Dec 2, 5:29 AM ET"
   },
   {
    "id": "nothing",

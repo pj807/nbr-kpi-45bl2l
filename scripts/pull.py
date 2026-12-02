@@ -306,7 +306,7 @@ def attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming,
         if a.get("status") == "published" and a.get("email_steps") and d7.get("total") and not d7.get("delivered"):
             since = f"0 delivered since {short_day(a['first_zero'])}" if a.get("first_zero") else "0 delivered in the last 21 days or more"
             add("not_delivering", "red", "Automation not delivering",
-                f"{a['name']}: {since} ({n(d7['total'])} emails tried in the last 7 days, {n(d7.get('failed'))} failed). People who trigger it get nothing.",
+                f"{a['name']}: {since} ({n(d7['total'])} email{'s' if d7['total'] != 1 else ''} tried in the last 7 days, {n(d7.get('failed'))} failed). People who trigger it get nothing.",
                 ["reach"], "mac_read", ghl_lbl, key="not_delivering:" + a["name"])
 
     # 5. WRONG OR BLANK SENDER: live automation steps and scheduled campaigns
