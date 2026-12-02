@@ -1,9 +1,9 @@
 {
  "version": 2,
- "updated_at": "2026-12-01T18:49:36.931338-05:00",
- "updated_label": "Tue Dec 1, 6:49 PM ET",
- "today": "2026-12-01",
- "yesterday": "2026-11-30",
+ "updated_at": "2026-12-02T01:13:40.005454-05:00",
+ "updated_label": "Wed Dec 2, 1:13 AM ET",
+ "today": "2026-12-02",
+ "yesterday": "2026-12-01",
  "parts": [
   {
    "key": "ghl",
@@ -40,12 +40,12 @@
  "report": {
   "headline": "Email is blocked in GHL until Wed Dec 2, 8:05 AM ET.",
   "win": "[ISLA] BFCM Email 6 - Make The Switch - 11.29.26 (Sun Nov 29) reached 93% (4,120 of 4,429).",
-  "watch": "5,798 emails failed yesterday (GHL suspended sending (policy))."
+  "watch": "WU 5 – Warm-up Sequence keeps sending while GHL is blocking email."
  },
  "mail": {
   "rate_day": "2026-11-30",
-  "rate_label": "Yesterday",
-  "yesterday_read": true,
+  "rate_label": "Mon Nov 30 (latest full day read)",
+  "yesterday_read": false,
   "sending": {
    "state": "blocked",
    "title": "Email sending is blocked due to a high number of spam blocks from email providers. The services will resume at 02/12/2026 01:05 PM UTC.",
@@ -55,31 +55,12 @@
    "expired": false,
    "stale": false
   },
-  "tiles_day": {
-   "sent": 1899,
-   "delivered": 1727,
-   "failed": 5798,
-   "tried": 7697,
-   "complaint_pct": 0.0,
-   "bounce_pct": 9.16,
-   "hard_pct": 9.16,
-   "soft_pct": 0.0,
-   "block_pct": 6.32,
-   "unsub_pct": 0.0,
-   "click_pct": 0.0,
-   "failed_pct": 75.3,
-   "complained": 0,
-   "unsubscribed": 0,
-   "blocks": 120,
-   "hard": 174,
-   "soft": 0,
-   "clicked": 0
-  },
+  "tiles_day": null,
   "tiles_7d": {
-   "sent": 19019,
-   "delivered": 17840,
-   "failed": 6089,
-   "tried": 25108,
+   "sent": 19015,
+   "delivered": 17838,
+   "failed": 5798,
+   "tried": 24813,
    "complaint_pct": 0.0,
    "bounce_pct": 6.2,
    "hard_pct": 6.2,
@@ -87,16 +68,16 @@
    "block_pct": 5.18,
    "unsub_pct": 0.022,
    "click_pct": 0.34,
-   "failed_pct": 24.3,
+   "failed_pct": 23.4,
    "complained": 0,
    "unsubscribed": 4,
    "blocks": 985,
-   "hard": 1180,
+   "hard": 1178,
    "soft": 0,
    "clicked": 60,
-   "days": 7,
-   "from": "2026-11-24",
-   "to": "2026-11-30"
+   "days": 6,
+   "from": "2026-11-25",
+   "to": "2026-12-01"
   },
   "metrics": [
    {
@@ -171,24 +152,6 @@
    }
   ],
   "trend": [
-   {
-    "date": "2026-11-17",
-    "label": "Tue Nov 17",
-    "read": true,
-    "gmail_spam_pct": 0,
-    "sent": 3967,
-    "delivered": 3778,
-    "failed": 0,
-    "tried": 3967,
-    "complaint_pct": 0.0,
-    "bounce_pct": 2.9,
-    "hard_pct": 2.9,
-    "soft_pct": 0.0,
-    "block_pct": 2.32,
-    "unsub_pct": 0.0,
-    "click_pct": 0.45,
-    "failed_pct": 0.0
-   },
    {
     "date": "2026-11-18",
     "label": "Wed Nov 18",
@@ -422,27 +385,27 @@
     "unsub_pct": 0.0,
     "click_pct": 0.0,
     "failed_pct": 75.3
+   },
+   {
+    "date": "2026-12-01",
+    "label": "Tue Dec 1",
+    "read": false,
+    "gmail_spam_pct": null
    }
   ],
   "reasons": [
    {
     "reason": "GHL suspended sending (policy)",
     "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
-    "est": 6089,
+    "est": 8243,
     "share": 100.0
    }
   ],
   "reason_sample": {
-   "sampled": 791,
-   "total": 6089
+   "sampled": 1000,
+   "total": 8243
   },
   "fails_by_day": [
-   {
-    "date": "2026-11-17",
-    "label": "Tue Nov 17",
-    "failed": 0,
-    "top": null
-   },
    {
     "date": "2026-11-18",
     "label": "Wed Nov 18",
@@ -520,59 +483,16 @@
     "label": "Mon Nov 30",
     "failed": 5798,
     "top": "GHL suspended sending (policy)"
+   },
+   {
+    "date": "2026-12-01",
+    "label": "Tue Dec 1",
+    "failed": null,
+    "top": "GHL suspended sending (policy)"
    }
   ],
   "bounces": {
-   "yesterday": [
-    {
-     "provider": "Gmail",
-     "category": "Low Domain Reputation",
-     "code": "550 5.7.1",
-     "kind": "provider block",
-     "count": 95,
-     "share": 54.9
-    },
-    {
-     "provider": "Outlook US",
-     "category": "Uncategorized",
-     "code": "550 5.7.1",
-     "kind": "provider block",
-     "count": 25,
-     "share": 14.5
-    },
-    {
-     "provider": "Unknown Email Provider",
-     "category": "Uncategorized",
-     "code": "554 5.2.2",
-     "kind": "bounce",
-     "count": 21,
-     "share": 12.1
-    },
-    {
-     "provider": "Yahoo US",
-     "category": "Uncategorized",
-     "code": "552 5.2.2",
-     "kind": "bounce",
-     "count": 14,
-     "share": 8.1
-    },
-    {
-     "provider": "Apple",
-     "category": "Mailbox Full/Unavailable",
-     "code": "552 5.2.2",
-     "kind": "bounce",
-     "count": 7,
-     "share": 4.0
-    },
-    {
-     "provider": "Gmail",
-     "category": "Mailbox Full/Unavailable",
-     "code": "452 4.2.2",
-     "kind": "bounce",
-     "count": 6,
-     "share": 3.5
-    }
-   ],
+   "yesterday": [],
    "last7": [
     {
      "provider": "Outlook US",
@@ -859,30 +779,6 @@
     "clicked": 16,
     "processed": 4429,
     "accepted": 4344
-   },
-   {
-    "kind": "campaign",
-    "name": "[ISLA] BFCM Email 2 - Color Inventory - 11.24.26",
-    "date": "2026-11-24",
-    "label": "Tue Nov 24",
-    "time": "6:00 AM",
-    "scheduled": false,
-    "status": "paused",
-    "meant": 4429,
-    "reached": 0,
-    "not_reached": 4429,
-    "why": {
-     "ghl": 4419,
-     "ghl_failed": 290,
-     "not_sent": 4129,
-     "sender": 0,
-     "bounced": 0,
-     "provider": 0,
-     "skipped": 10
-    },
-    "clicked": 0,
-    "processed": 300,
-    "accepted": 0
    }
   ],
   "email1": {
@@ -919,7 +815,7 @@
    },
    {
     "level": "red",
-    "text": "WU 5 – Warm-up Sequence is published and still sending while GHL blocks email (1,557 of its emails failed yesterday)."
+    "text": "WU 5 – Warm-up Sequence is published and still sending while GHL blocks email (2,443 of its emails failed yesterday)."
    }
   ],
   "warmup": {
@@ -927,9 +823,9 @@
    "status": "published",
    "changed_label": "Mon Nov 30, 12:59 AM ET",
    "yesterday": {
-    "total": 3455,
-    "delivered": 1727,
-    "failed": 1557
+    "total": 2997,
+    "delivered": 533,
+    "failed": 2443
    }
   },
   "window_days": 7
