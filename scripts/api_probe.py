@@ -67,7 +67,7 @@ def keys(objs):
     for o in objs:
         if isinstance(o, dict):
             c.update(o.keys())
-    return dict(c)
+    return sorted(f"{k} x{v}" for k, v in c.items())      # names as plain text, never "key": value
 
 
 def et_range(d):
