@@ -32,7 +32,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-19": {
    "total": 3925,
@@ -48,7 +48,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-20": {
    "total": 4074,
@@ -64,7 +64,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-21": {
    "total": 3392,
@@ -80,7 +80,7 @@
    "failed": 2886,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-22": {
    "total": 3616,
@@ -96,7 +96,7 @@
    "failed": 3113,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-23": {
    "total": 3893,
@@ -112,7 +112,7 @@
    "failed": 3329,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-24": {
    "total": 295,
@@ -128,13 +128,13 @@
    "failed": 291,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-25": {
    "total": 4349,
    "accepted": 4349,
    "delivered": 4014,
-   "opened": 1592,
+   "opened": 1593,
    "clicked": 16,
    "complained": 0,
    "unsubscribed": 3,
@@ -144,7 +144,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-26": {
    "total": 6,
@@ -160,7 +160,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-27": {
    "total": 4106,
@@ -176,13 +176,13 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-28": {
    "total": 4312,
    "accepted": 4312,
    "delivered": 4108,
-   "opened": 1557,
+   "opened": 1560,
    "clicked": 17,
    "complained": 0,
    "unsubscribed": 2,
@@ -192,13 +192,13 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-29": {
    "total": 4343,
    "accepted": 4343,
    "delivered": 4123,
-   "opened": 1490,
+   "opened": 1499,
    "clicked": 13,
    "complained": 0,
    "unsubscribed": 1,
@@ -208,7 +208,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-11-30": {
    "total": 7696,
@@ -224,7 +224,7 @@
    "failed": 5798,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-12-01": {
    "total": 2999,
@@ -240,23 +240,23 @@
    "failed": 2445,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   },
   "2026-12-02": {
-   "total": 2612,
+   "total": 2615,
    "accepted": 1670,
-   "delivered": 1530,
-   "opened": 9,
+   "delivered": 1531,
+   "opened": 13,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
    "hard": 132,
-   "soft": 2,
+   "soft": 1,
    "blocks": 100,
-   "failed": 1002,
+   "failed": 1005,
    "rejected": 0,
    "complete": false,
-   "read_at": "2026-12-02T14:21:57.772Z"
+   "read_at": "2026-12-02T19:52:27.496Z"
   }
  },
  "warmup_days": {
@@ -383,13 +383,13 @@
   "2026-12-02": {
    "total": 2610,
    "accepted": 1670,
-   "delivered": 1530,
-   "opened": 9,
+   "delivered": 1531,
+   "opened": 13,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
    "hard": 132,
-   "soft": 2,
+   "soft": 1,
    "blocks": 100,
    "failed": 1000,
    "rejected": 0,
@@ -487,20 +487,23 @@
    "complete": true
   },
   "2026-12-02": {
-   "total": 1002,
+   "total": 1005,
    "sampled": 500,
    "reasons": {
     "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.": 500
    },
    "by_source": {
+    "3.0 - ISLA Application Approved > Shopify Access/Emails Sent": {
+     "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.": 3
+    },
     "WU 5 – Warm-up Sequence": {
-     "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.": 500
+     "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.": 497
     }
    },
    "complete": false
   }
  },
- "read_at": "2026-12-02T14:21:57.772Z",
+ "read_at": "2026-12-02T19:52:27.496Z",
  "read_today": "2026-12-02",
  "warmup": {
   "name": "WU 5 – Warm-up Sequence",
@@ -545,7 +548,7 @@
    "queued": 0,
    "accepted": 4340,
    "delivered": 4120,
-   "opened": 1490,
+   "opened": 1499,
    "clicked": 13,
    "unsubscribed": 1,
    "complained": 0,
@@ -571,7 +574,7 @@
    "queued": 0,
    "accepted": 4310,
    "delivered": 4107,
-   "opened": 1557,
+   "opened": 1560,
    "clicked": 17,
    "unsubscribed": 2,
    "complained": 0,
@@ -623,7 +626,7 @@
    "queued": 0,
    "accepted": 4344,
    "delivered": 4012,
-   "opened": 1592,
+   "opened": 1593,
    "clicked": 16,
    "unsubscribed": 3,
    "complained": 0,
@@ -811,7 +814,7 @@
   "connected": true,
   "domain": "mail.nbrtribe.com",
   "compliance": "COMPLIANT",
-  "refreshed_at": "2026-12-02T10:31:47.651Z",
+  "refreshed_at": "2026-12-02T14:22:16.740Z",
   "days": [
    {
     "date": "2026-11-17",
@@ -2131,6 +2134,6 @@
  "last_blocked": {
   "title": "Email sending is blocked due to a high number of spam blocks from email providers. The services will resume at 03/12/2026 01:07 PM UTC.",
   "until": "2026-12-03T13:07:00+00:00",
-  "seen_at": "2026-12-02T14:21:57.772Z"
+  "seen_at": "2026-12-02T19:52:27.496Z"
  }
 }
