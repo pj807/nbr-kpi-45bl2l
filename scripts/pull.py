@@ -339,12 +339,14 @@ def attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming,
     # 6. NEW OR CHANGED, NOT IN THE PLAN (config.json → plan)
     plan = CFG.get("plan") or {}
     if plan.get("workflows") is not None:
-        steps_by = {a["name"]: a.get("email_steps") for a in autos}
+        nk = lambda s: re.sub(r"[^a-z0-9]+", "", (s or "").lower())     # the Mac read drops & and quotes from names
+        steps_by = {nk(a["name"]): a.get("email_steps") for a in autos}
+        pw = {nk(k): v for k, v in plan["workflows"].items()}
         wl = A.get("workflows") if A.get("workflows") and (not ghl_at or (api_at and api_at > ghl_at)) else \
             [{"name": a["name"], "status": a["status"], "updated_at": a.get("updated_at")} for a in autos]
         for x in wl or []:
-            p = plan["workflows"].get(x["name"])
-            es = steps_by.get(x["name"], p.get("email_steps") if p else None)
+            p = pw.get(nk(x["name"]))
+            es = steps_by.get(nk(x["name"]), p.get("email_steps") if p else None)
             if x.get("status") != "published" or es == 0:
                 continue
             when = label_time(parse(x["updated_at"])) if x.get("updated_at") else "an unknown time"
@@ -361,7 +363,7 @@ def attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming,
         for c in A.get("campaigns") or []:
             if c.get("status") not in ("scheduled", "active", "processing", "running", "resumed"):
                 continue
-            p = (plan.get("campaigns") or {}).get(c["name"])
+            p = {nk(k): v for k, v in (plan.get("campaigns") or {}).items()}.get(nk(c["name"]))
             when = label_time(parse(c["updated_at"])) if c.get("updated_at") else "an unknown time"
             if not p:
                 what = f"New campaign {c['name']} is {c['status']} (last changed {when})"

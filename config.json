@@ -165,7 +165,7 @@
  },
  "plan": {
   "_how": "Live (published) automations and running/scheduled campaigns as last checked. The page flags anything that appears, is published/resumed or is changed after this. Update with scripts/plan_update.py.",
-  "read_at": "2026-12-02T10:32:56.228217+00:00",
+  "read_at": "2026-12-02T10:33:20.146356+00:00",
   "workflows": {
    "0.1 - ISLA Hair Application Submitted": {
     "status": "published",
@@ -220,7 +220,7 @@
    "1.1 HSC w/ Feedback: Access, Tags & Welcome": {
     "status": "published",
     "updated_at": "2026-11-19T03:07:28.983Z",
-    "email_steps": null
+    "email_steps": 3
    },
    "1.1 Support Request Received": {
     "status": "published",
@@ -230,7 +230,7 @@
    "1.1: BMS Access, Tags & Welcome": {
     "status": "published",
     "updated_at": "2026-11-06T23:44:33.846Z",
-    "email_steps": null
+    "email_steps": 2
    },
    "1.2 HSC: Abandoned Cart": {
     "status": "published",
@@ -240,12 +240,12 @@
    "1.2 HSC: Access, Tags & Welcome": {
     "status": "published",
     "updated_at": "2026-11-19T03:06:24.674Z",
-    "email_steps": null
+    "email_steps": 6
    },
    "1.2 Pipeline & Tag Updates": {
     "status": "published",
     "updated_at": "2026-06-27T03:46:53.007Z",
-    "email_steps": null
+    "email_steps": 0
    },
    "2.0 In-Person Certification WAITLIST": {
     "status": "published",
@@ -290,7 +290,7 @@
    "BMS Audiobook: Access, Tags & Welcome": {
     "status": "published",
     "updated_at": "2026-11-19T02:54:25.004Z",
-    "email_steps": null
+    "email_steps": 1
    },
    "CRM Migration Automation: Set DND-SMS": {
     "status": "published",
