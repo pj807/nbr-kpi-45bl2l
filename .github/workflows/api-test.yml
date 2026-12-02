@@ -1,0 +1,27 @@
+# One-off, run by hand: READ-ONLY test of what the GHL API (GHL_TOKEN) can give, for the dashboard's sources.
+# Prints totals, field names and automation/campaign names only (no contact data, no IDs, never the token).
+name: API test
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "ET days to test, space separated (YYYY-MM-DD)"
+        default: "2026-11-30 2026-12-01"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read-only API test
+        env:
+          GHL_TOKEN: ${{ secrets.GHL_TOKEN }}
+        run: python3 -I scripts/api_probe.py ${{ inputs.days }} > probe.json && python3 -I scripts/privacy_scan.py probe.json && cat probe.json
