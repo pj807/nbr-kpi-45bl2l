@@ -16,6 +16,8 @@ fi
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 echo "1/4 Getting the latest published version…"
 git clone -q --depth 1 "$REPO" "$TMP/site"
+# start from the published data.json: it carries the Action's last API read (the Mac has no token)
+cp "$TMP/site/data.json" data.json 2>/dev/null || true
 
 echo "2/4 Building the page data (read-only, NBR location)…"
 python3 -I scripts/pull.py

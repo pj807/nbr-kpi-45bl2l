@@ -83,10 +83,13 @@ if it fails again nothing is published (the last good numbers stay) and GitHub e
 - Daylight saving: the crons are UTC for EST. After Mar 8, 2027 (EDT), move each one hour earlier.
 - Run by hand: repo → Actions → Daily refresh → Run workflow.
 
-**The API token (optional, for the Action).** Create a GHL Private Integration in the NBR sub-account with only: View Email Schedule,
-View Conversation Messages (and View Conversations, View Workflows, View Contacts if wanted). Add it as the repo secret `GHL_TOKEN`
-(Settings → Secrets and variables → Actions). The Action uses only `/emails/schedule` and `/conversations/messages/export`.
+**The API token: set.** PJ added the repo secret `GHL_TOKEN` on Dec 2, 2026 (read-only GHL Private Integration, NBR sub-account,
+with View Conversations, View Conversation Messages, View Email Schedule, View Workflows, View Contacts). First run with it:
+Daily refresh #34, Dec 2, 3:07 AM ET ("GHL API read OK"). The Action uses only `/emails/schedule` (scheduled campaigns) and
+`/conversations/messages/export` (yesterday's email statuses, shown as the API check in the footer). The Mac has no copy of the token:
+its publish keeps the Action's last API read (stored in data.json as `_api`, with its own read time) instead of wiping it.
 GHL's email reporting, Bounce Classification, sending notice and Postmaster aren't in GHL's public API, so they stay on the Mac read.
+On days the Mac is off, the Action still publishes the API part; the GHL email numbers turn amber after 26 hours.
 
 ## Files
 `index.html` page · `data.json` totals · `report.txt` daily report · `config.json` rules · `ui.json` totals from the Mac read ·

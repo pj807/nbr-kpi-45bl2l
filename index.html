@@ -37,11 +37,15 @@ p{margin:0}
 a{color:var(--blue)}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .top{display:grid;gap:14px}
-.parts{display:flex;flex-wrap:wrap;gap:8px}
-.part{display:inline-flex;flex-direction:column;gap:1px;font-size:12.5px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 11px;min-width:0}
-.part b{font-weight:600;font-size:13px}
-.part.stale{border-color:var(--amber);background:var(--amber-bg);color:var(--amber)}
-.part .h{color:var(--muted)}.part.stale .h{color:inherit;opacity:.85}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:620px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.part{display:grid;gap:3px;align-content:start;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;min-width:0}
+.part .pt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink);padding-bottom:5px;margin-bottom:2px;border-bottom:1px solid var(--line);min-width:0}
+.part .pt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.part .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.part .dot.amber{background:var(--amber)}
+.part .tm{font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.part .nt{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
 .note{color:var(--muted);font-size:13px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .pad{padding:16px 18px}
@@ -146,12 +150,20 @@ fetch('data.json?t=' + Date.now()).then(r => r.json()).then(render).catch(() => 
 
 function render(D) {
   const app = document.getElementById('app'), M = D.mail, G = D.gmail, R = D.reach, X = D.next, S = D.status;
-  // "Last updated" for each part; amber when older than the limit (checked again in the browser, so an old page also turns amber)
+  // "Last updated" for each part: green dot when fresh, amber when older than the limit (re-checked in the browser,
+  // so a page left open also turns amber). Postmaster gets 24 h more because Google reports 1–2 days late.
+  const short = (iso) => new Date(iso).toLocaleString('en-US', {timeZone:'America/New_York', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) + ' ET';
+  const agoS = (iso) => { const h = (Date.now() - new Date(iso)) / 36e5; return h < 1 ? '<1 h ago' : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`; };
+  const NAME = {ghl:'GHL email numbers', gmail:'Google Postmaster', api:'GHL API'};
+  const NOTE = {ghl:'Mac, daily 6:30 AM ET', gmail:'Google runs 1–2 days late', api:'GitHub, every 6 h'};
+  const box = (title, time, note, old) => `<div class="part"><div class="pt"><i class="dot ${old ? 'amber' : ''}" role="img" aria-label="${old ? 'Out of date' : 'Fresh'}"></i><span>${esc(title)}</span></div><div class="tm">${time}</div><div class="nt">${esc(note)}</div></div>`;
+  const limit = (k) => D.stale_hours + (k === 'gmail' ? 24 : 0);
   const partsHtml = D.parts.map(pt => {
-    const old = pt.stale || (pt.read_at && (Date.now() - new Date(pt.read_at)) / 36e5 > D.stale_hours + (pt.key === 'gmail' ? 24 : 0));
-    return `<span class="part ${old ? 'stale' : ''}"><b>${esc(pt.label)}</b><span>${pt.read_at ? 'Last updated ' + esc(pt.read_label) + ' · ' + ago(pt.read_at) : esc(pt.read_label || 'never')}${old && pt.read_at ? ' · out of date' : ''}</span><span class="h">${esc(pt.how)}</span></span>`;
+    const old = !pt.read_at || pt.stale || (Date.now() - new Date(pt.read_at)) / 36e5 > limit(pt.key);
+    return box(NAME[pt.key] || pt.label, esc(pt.read_at ? `${short(pt.read_at)} · ${agoS(pt.read_at)}` : (pt.read_label || 'not read yet')), NOTE[pt.key] || pt.how, old);
   }).join('');
-  document.getElementById('parts').innerHTML = partsHtml + `<span class="part"><b>Page built</b><span>${esc(D.updated_label)}</span><span class="h">amber = older than ${D.stale_hours} h</span></span>`;
+  const builtOld = (Date.now() - new Date(D.updated_at)) / 36e5 > D.stale_hours;
+  document.getElementById('parts').innerHTML = partsHtml + box('Page built', esc(short(D.updated_at)), `amber if over ${D.stale_hours} h`, builtOld);
 
   app.append($(`<nav class="strip" aria-label="Section status">
     <a href="#email"><span class="t">1 · Is email working?</span>${rag(S.mail)}</a>

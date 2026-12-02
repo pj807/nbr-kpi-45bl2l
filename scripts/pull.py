@@ -488,7 +488,7 @@ def build(ui, api_src, now):
         watch = (f"The GHL numbers are from {label_time(ghl_at)}, over {stale_h} hours old. " if ghl_at else "The GHL numbers haven't been read yet. ") + watch
 
     # ---- API vs GHL screen numbers (only with the token)
-    compare = {"state": "no token", "note": "The GHL_TOKEN secret isn't set in the repo yet, so the API can't be compared."}
+    compare = {"state": "no token", "note": "No GHL API read yet."}
     if api_src:
         ui_y = days.get(api_src["yesterday"]) or {}
         compare = {"state": "ok", "day": api_src["yesterday"], "api_statuses": api_src.get("yesterday_statuses") or {},
@@ -502,7 +502,7 @@ def build(ui, api_src, now):
              age_part("gmail", "Google Postmaster", pm.get("refreshed_at"), "Google updates once a day, 1–2 days late", stale_h + 24),
              age_part("api", "GHL API (scheduled sends)", api_src["read_at"] if api_src else None, "GitHub Action, about every 6 hours", stale_h)]
     if not api_src:
-        parts[2]["read_label"] = "not set up (no GHL_TOKEN secret)"
+        parts[2]["read_label"] = "no API read yet"
 
     data = {
         "version": 2, "updated_at": now.isoformat(), "updated_label": label_time(now), "today": today.isoformat(), "yesterday": yday,
@@ -538,8 +538,15 @@ def main():
         api_src = from_api(API(tok), now)
         log("GHL API read OK (scheduled campaigns + yesterday's email statuses).")
     else:
-        log("No GHL token: the page uses the Mac's GHL read only (each part shows its own read time).")
+        # No token here (e.g. the Mac): keep the last API read from the published data.json, with its own read time,
+        # so a Mac publish never wipes the Action's API numbers. It still turns amber after stale_hours.
+        prev_path = os.path.join(ROOT, "data.json")
+        prev = json.load(open(prev_path, encoding="utf-8")) if os.path.exists(prev_path) else {}
+        api_src = prev.get("_api")
+        log("No GHL token here: " + (f"keeping the last API read ({api_src['read_at']})." if api_src else "no API read yet."))
     data, report = build(ui, api_src, now)
+    if api_src:
+        data["_api"] = api_src            # totals and campaign names only
     json.dump(data, open(os.path.join(ROOT, "data.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     open(os.path.join(ROOT, "report.txt"), "w", encoding="utf-8").write(report)
     log("Headline:", data["report"]["headline"])

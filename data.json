@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-02T03:07:05.142287-05:00",
- "updated_label": "Wed Dec 2, 3:07 AM ET",
+ "updated_at": "2026-12-02T03:30:07.183703-05:00",
+ "updated_label": "Wed Dec 2, 3:30 AM ET",
  "today": "2026-12-02",
  "yesterday": "2026-12-01",
  "parts": [
@@ -24,9 +24,9 @@
   {
    "key": "api",
    "label": "GHL API (scheduled sends)",
-   "read_at": "2026-12-02T03:07:05.142287-05:00",
-   "read_label": "Wed Dec 2, 3:07 AM ET",
-   "stale": false,
+   "read_at": null,
+   "read_label": "no API read yet",
+   "stale": true,
    "how": "GitHub Action, about every 6 hours"
   }
  ],
@@ -831,18 +831,7 @@
   "window_days": 7
  },
  "compare": {
-  "state": "ok",
-  "day": "2026-12-01",
-  "api_statuses": {
-   "none": 2518,
-   "sent": 584
-  },
-  "screen": {
-   "accepted": 584,
-   "delivered": 533,
-   "failed": 2445,
-   "hard": 50,
-   "soft": 0
-  }
+  "state": "no token",
+  "note": "No GHL API read yet."
  }
 }
