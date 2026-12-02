@@ -47,9 +47,9 @@ counter part-way through.
 ### Status colours (rules in `config.json`)
 - **Email** = the worst of: spam complaints (green <0.1%, amber 0.1–0.3%, red >0.3%), Gmail spam rate (same), bounces
   (green <2%, amber 2–4%, red >4%), provider blocks (red >1%), unsubscribes (green <0.5%, amber 0.5–1%, red >1%),
-  failed sends (amber ≥1%, red >5%, [CONFIRM]), GHL sending blocked = red, Gmail not compliant = red / "needs work" = amber.
+  failed sends (amber ≥1%, red >5%, confirmed by PJ Dec 2), GHL sending blocked = red, Gmail not compliant = red / "needs work" = amber.
   Rated on yesterday; days with fewer than 50 emails sent aren't rated. Click rate is a trend only (opens are inflated by Apple Mail).
-- **Who is getting our emails**: red if a send in the last 7 days reached under 50% of the people it was meant for, amber under 90% ([CONFIRM]).
+- **Who is getting our emails**: red if a send in the last 7 days reached under 50% of the people it was meant for, amber under 90% (confirmed by PJ Dec 2).
 - **Next sends**: red if a send over 3,000 contacts is scheduled while email is amber/red, or the warm-up keeps sending while GHL blocks;
   amber for a gap of more than 5 days with no campaign.
 - **Last updated**: each part shows its own read time and turns amber when older than 26 hours (Google Postmaster: 50 hours,

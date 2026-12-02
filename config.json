@@ -18,7 +18,7 @@
   "block_pct": {"label": "Provider block rate", "how": "emails Gmail, Outlook etc. blocked ÷ emails GHL sent", "red_over": 1},
   "unsub_pct": {"label": "Unsubscribe rate", "how": "unsubscribes ÷ delivered", "amber_from": 0.5, "red_over": 1},
   "failed_pct": {"label": "Failed sends", "how": "emails GHL did not send ÷ emails GHL tried", "amber_from": 1, "red_over": 5,
-   "_confirm": "[CONFIRM] PJ gave no thresholds for failed sends; these are a starting point."},
+   "_confirmed": "Confirmed by PJ on 2026-12-02."},
   "click_pct": {"label": "Click rate", "how": "clicks ÷ delivered. Trend only: opens are inflated by Apple Mail Privacy, so clicks are the better signal."},
   "ghl_sending": {"label": "GHL sending status", "red_if": ["blocked"], "amber_if": ["limited"]},
   "gmail_compliance": {"label": "Gmail compliance (Postmaster)", "red_if_not": "COMPLIANT", "amber_if_verdict": ["NEEDS_WORK"]}
@@ -28,7 +28,7 @@
   "_how": "Who is getting our emails, per send. reached = delivered. Status: red if any send in the last 7 days reached under red_under % of the people it was meant for, amber under amber_under %.",
   "red_under": 50,
   "amber_under": 90,
-  "_confirm": "[CONFIRM] reach thresholds are a starting point.",
+  "_confirmed": "Confirmed by PJ on 2026-12-02.",
   "sender_reason_words": ["sender", "from address", "not allowed", "not verified", "unverified domain"],
   "warmup_workflow": "WU 5 – Warm-up Sequence"
  },
