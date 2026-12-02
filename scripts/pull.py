@@ -87,18 +87,23 @@ class API:
     def __init__(self, tok):
         self.tok = tok
 
-    def req(self, method, path, params=None):
+    # The one exception to GET: GHL's contact SEARCH (a read; it changes nothing). Asked for 1 row; only "total" is used.
+    POST_READ_ONLY = ("/contacts/search",)
+
+    def req(self, method, path, params=None, body=None):
         method = method.upper()
-        if method != "GET":                                   # READ-ONLY GUARD (hard rule)
+        if method != "GET" and not (method == "POST" and path in self.POST_READ_ONLY):   # READ-ONLY GUARD (hard rule)
             raise NotReadOnly(f"Refused {method} {where(path)}: this script only reads GHL.")
-        if is_forbidden(json.dumps([path, params])):
+        if is_forbidden(json.dumps([path, params, body])):
             raise NotReadOnly("Refused: the request names a non-NBR (WUW) location.")
-        if (params or {}).get("locationId", LOC) != LOC:
+        if (params or {}).get("locationId", LOC) != LOC or (body or {}).get("locationId", LOC) != LOC:
             raise NotReadOnly("Refused: the request is for a location other than NBR.")
         url = BASE + path + ("?" + urllib.parse.urlencode(params, doseq=True) if params else "")
+        data = json.dumps(body).encode() if body is not None else None
         for i in range(6):
-            r = urllib.request.Request(url, method="GET", headers={"Authorization": "Bearer " + self.tok, "Version": "2021-07-28",
-                                                                   "Accept": "application/json", "User-Agent": "nbr-kpi/2.0"})
+            r = urllib.request.Request(url, data=data, method=method, headers={"Authorization": "Bearer " + self.tok, "Version": "2021-07-28",
+                                                                   "Accept": "application/json", "Content-Type": "application/json",
+                                                                   "User-Agent": "nbr-kpi/2.0"})
             try:
                 with urllib.request.urlopen(r, timeout=120) as resp:
                     return json.loads(resp.read() or b"{}")
@@ -142,17 +147,56 @@ class API:
                 return counts
 
 
-def from_api(api, now):
-    y = now.date() - timedelta(days=1)
-    start = datetime.combine(y, datetime.min.time(), TZ)
-    camps = []
+    def workflows(self):                       # scope: View Workflows (workflows.readonly). Name, status, last change.
+        return self.req("GET", "/workflows/", {"locationId": LOC}).get("workflows", [])
+
+    def count(self, filters):                  # scope: View Contacts. Read-only search, 1 row asked, only "total" read.
+        body = {"locationId": LOC, "page": 1, "pageLimit": 1}
+        if filters:
+            body["filters"] = [{"group": "AND", "filters": filters}]
+        return self.req("POST", "/contacts/search", None, body).get("total")
+
+
+def ms_iso(v):
+    return datetime.fromtimestamp(v / 1000, timezone.utc).isoformat() if isinstance(v, (int, float)) else (v or None)
+
+
+def from_api(api, now, prev=None):
+    """Everything the token can read (tested Dec 2, see README 'Sources'). Totals and names only."""
+    today = now.date()
+    y = today - timedelta(days=1)
+    camps, all_camps = [], []
     for c in api.campaigns():
         nxt = c.get("nextProcessingOn")
-        if c.get("emailStatus") == "scheduled" and isinstance(nxt, (int, float)):
-            camps.append({"name": c.get("name"), "at": datetime.fromtimestamp(nxt / 1000, timezone.utc).isoformat(),
-                          "meant": c.get("totalCount"), "scheduled": True, "status": "scheduled"})
-    return {"read_at": now.isoformat(), "scheduled": camps, "yesterday": y.isoformat(),
-            "yesterday_statuses": api.statuses(start, start + timedelta(days=1) - timedelta(milliseconds=1))}
+        if c.get("deleted") or c.get("archived"):
+            continue
+        row = {"name": c.get("name"), "status": c.get("emailStatus") or c.get("status"), "updated_at": ms_iso(c.get("updatedAt") or c.get("dateUpdated")),
+               "at": ms_iso(c.get("dateScheduled") or nxt), "meant": c.get("totalCount"), "processed": c.get("processed"),
+               "sent_counter": c.get("success"), "not_sent": c.get("error"), "skipped": c.get("failed"), "queued": c.get("queuedCount"),
+               "selected_domain": c.get("selectedDomain") or ""}
+        all_camps.append(row)
+        if row["status"] == "scheduled" and isinstance(nxt, (int, float)):
+            camps.append({"name": row["name"], "at": ms_iso(nxt), "meant": row["meant"], "scheduled": True, "status": "scheduled",
+                          "selected_domain": row["selected_domain"]})
+    # per ET day: emails GHL tried (all outbound), handed to the provider ("sent"), and not sent (no status = failed)
+    days = dict((prev or {}).get("days") or {})
+    for k in (2, 1, 0):
+        d = today - timedelta(days=k)
+        start = datetime.combine(d, datetime.min.time(), TZ)
+        st = api.statuses(start, start + timedelta(days=1) - timedelta(milliseconds=1))
+        days[d.isoformat()] = {"total": sum(st.values()), "accepted": st.get("sent", 0) + st.get("delivered", 0), "failed": st.get("none", 0),
+                               "statuses": st, "complete": k > 0, "read_at": now.isoformat()}
+    days = dict(sorted(days.items())[-15:])
+    E, NE = {"field": "email", "operator": "exists"}, {"field": "email", "operator": "not_exists"}
+    DE = {"field": "dndSettings.Email.status", "operator": "eq", "value": "active"}
+    lst = {"total": api.count([]), "can_email": api.count([E, {"field": "dndSettings.Email.status", "operator": "not_eq", "value": "active"},
+                                                          {"field": "validEmail", "operator": "not_eq", "value": False},
+                                                          {"field": "dnd", "operator": "not_eq", "value": True}]),
+           "email_dnd": api.count([E, DE]), "invalid_email": api.count([E, {"field": "validEmail", "operator": "eq", "value": False}]),
+           "no_email": api.count([NE]), "dnd_all": api.count([{"field": "dnd", "operator": "eq", "value": True}])}
+    wfs = [{"name": w.get("name"), "status": w.get("status"), "updated_at": w.get("updatedAt")} for w in api.workflows()]
+    return {"read_at": now.isoformat(), "scheduled": camps, "campaigns": all_camps, "workflows": wfs, "list": lst, "days": days,
+            "yesterday": y.isoformat(), "yesterday_statuses": days.get(y.isoformat(), {}).get("statuses", {})}
 
 
 # ------------------------------------------------------------------ rating helpers
@@ -206,6 +250,164 @@ def plain_reason(text):
     return text or "No reason given"
 
 
+# ------------------------------------------------------------------ "Needs attention" flags (top of the page)
+# Flag 1 (DATA OUT OF DATE) is worked out in index.html from the browser's own clock, so it shows even if no update runs.
+# The others are built here from the latest reads. Each names the sections it affects; index.html tags those sections.
+ORDER = ["blocked", "into_block", "not_delivering", "sender", "stale", "health", "xcheck", "changed", "big_send", "nothing"]
+
+
+def attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming, big, mail_level, gap, ns, wname, wy, w, xcheck):
+    out, dom = [], CFG["sending_domain"]
+    ghl_lbl = label_time(ghl_at) if ghl_at else None
+    api_lbl = label_time(api_at) if api_at else None
+
+    def add(fid, level, label, text, sections, cmd, read_label, key=None):
+        out.append({"id": fid, "key": key or fid, "level": level, "label": label, "text": text, "sections": sections,
+                    "cmd": cmd, "read_label": read_label})
+
+    # 2. SENDING BLOCKED (and recently blocked)
+    blocked_now = bool(sending and sending["state"] == "blocked" and not sending["expired"])
+    if blocked_now:
+        add("blocked", "red", "Sending blocked",
+            f"GHL is blocking all NBR email until {sending['until_label'] or 'further notice'}. GHL's reason: “{re.sub(r' ?The services will resume.*$', '', sending['title'] or 'no reason given')}” "
+            "Nothing sent before then reaches anyone.", ["email", "next"], "mac_read", ghl_lbl)
+    else:
+        lb = ui.get("last_blocked") or {}
+        lb_until = parse(lb["until"]) if lb.get("until") else None
+        if sending and sending["state"] == "blocked" and sending["expired"]:
+            add("blocked", "amber", "Sending was blocked",
+                f"The last read showed GHL blocking email until {sending['until_label']}. That time has passed, but no read since then "
+                "has confirmed sending is back. Run the update to check.", ["email", "next"], "mac_read", ghl_lbl)
+        elif lb_until and timedelta(0) <= now - lb_until <= timedelta(hours=48):
+            add("blocked", "amber", "Sending was blocked",
+                f"GHL blocked NBR email until {label_time(lb_until)} (“{lb.get('title') or 'no reason given'}”). It is back now, "
+                "but GHL blocks again quickly if bounces and provider blocks stay high: watch section 1.", ["email", "next"], "mac_read", ghl_lbl)
+
+    # 3. SENDING INTO A BLOCK: a live automation or a campaign still sending while GHL blocks
+    autos = ui.get("automations") or []
+    if blocked_now:
+        hit = [a for a in autos if a.get("status") == "published" and (a.get("yday") or {}).get("failed")]
+        if not hit and w.get("status") == "published" and wy.get("failed"):
+            hit = [{"name": wname, "yday": {"failed": wy["failed"]}}]
+        for a in hit:
+            add("into_block", "red", "Sending into a block",
+                f"{a['name']} is published and still sending: {n(a['yday']['failed'])} of its emails failed yesterday because GHL is blocking email. "
+                "Every send now lands on a blocked account.", ["next", "email"], "mac_read", ghl_lbl, key="into_block:" + a["name"])
+        until = parse(sending["until"]) if sending.get("until") else None
+        for r in upcoming:
+            at = parse(r["at"]) if r.get("at") else datetime.fromisoformat(r["date"] + "T00:00:00").replace(tzinfo=TZ)
+            if until and at <= until:
+                add("into_block", "red", "Sending into a block", f"{r['name']} is scheduled for {r['label']}, {r['time']} ET, before the block lifts "
+                    f"({sending['until_label']}). It would fail.", ["next"], "api_run", api_lbl, key="into_block:" + r["name"])
+
+    # 4. AUTOMATION NOT DELIVERING: live, has email steps, tried to send in the last 7 days, delivered 0
+    for a in autos:
+        d7 = a.get("d7") or {}
+        if a.get("status") == "published" and a.get("email_steps") and d7.get("total") and not d7.get("delivered"):
+            since = f"0 delivered since {short_day(a['first_zero'])}" if a.get("first_zero") else "0 delivered in the last 21 days or more"
+            add("not_delivering", "red", "Automation not delivering",
+                f"{a['name']}: {since} ({n(d7['total'])} emails tried in the last 7 days, {n(d7.get('failed'))} failed). People who trigger it get nothing.",
+                ["reach"], "mac_read", ghl_lbl, key="not_delivering:" + a["name"])
+
+    # 5. WRONG OR BLANK SENDER: live automation steps and scheduled campaigns
+    for a in autos:
+        if a.get("status") != "published":
+            continue
+        bad = [s for s in a.get("senders") or [] if s.get("from_domain") != dom]
+        if bad:
+            steps = "; ".join(f"“{s['step']}” " + ("has a blank From" if not s["from_domain"] else f"sends from @{s['from_domain']}") for s in bad[:4])
+            more = f" (+{len(bad) - 4} more)" if len(bad) > 4 else ""
+            add("sender", "red", "Wrong or blank sender",
+                f"{a['name']}: {steps}{more}. Live emails must send from an @{dom} address, or they fail or land in spam.",
+                ["reach"], "mac_read", ghl_lbl, key="sender:" + a["name"])
+    seen = set()
+    sched = [c for c in ui.get("sends") or [] if c.get("scheduled") and parse(c["at"]) > now]
+    for c in sched + [dict(x, from_domain=None) for x in A.get("scheduled") or []]:
+        if c["name"] in seen:
+            continue
+        seen.add(c["name"])
+        probs = []
+        if c.get("from_domain") is not None and c.get("from_domain") != dom:
+            probs.append("a blank From" if not c["from_domain"] else f"a From address @{c['from_domain']}")
+        sd = (c.get("selected_domain") or "").lower()
+        if "selected_domain" in c and sd != dom:
+            probs.append("Sender Domain set to All Domains / rotate" if sd in ("", "all", "rotate", "all domains") else f"Sender Domain {sd}")
+        if probs:
+            add("sender", "red", "Wrong or blank sender", f"Scheduled campaign {c['name']} has " + " and ".join(probs) +
+                f". It should send from @{dom} with that Sender Domain.", ["next", "reach"], "api_run", api_lbl, key="sender:" + c["name"])
+
+    # 6. NEW OR CHANGED, NOT IN THE PLAN (config.json → plan)
+    plan = CFG.get("plan") or {}
+    if plan.get("workflows") is not None:
+        steps_by = {a["name"]: a.get("email_steps") for a in autos}
+        wl = A.get("workflows") if A.get("workflows") and (not ghl_at or (api_at and api_at > ghl_at)) else \
+            [{"name": a["name"], "status": a["status"], "updated_at": a.get("updated_at")} for a in autos]
+        for x in wl or []:
+            p = plan["workflows"].get(x["name"])
+            es = steps_by.get(x["name"], p.get("email_steps") if p else None)
+            if x.get("status") != "published" or es == 0:
+                continue
+            when = label_time(parse(x["updated_at"])) if x.get("updated_at") else "an unknown time"
+            if not p:
+                what = f"New automation {x['name']} is published (last changed {when})" + ("" if es else " and may send email")
+            elif p.get("status") != "published":
+                what = f"{x['name']} was published or resumed (last changed {when}); the plan has it as {p.get('status')}"
+            elif p.get("updated_at") != x.get("updated_at"):
+                what = f"{x['name']} was changed {when}, after the plan was read"
+            else:
+                continue
+            add("changed", "amber", "New or changed, not in the plan", what + ". Counts may be off until config.json is updated.",
+                ["next", "reach"], "plan_update", api_lbl or ghl_lbl, key="changed:" + x["name"])
+        for c in A.get("campaigns") or []:
+            if c.get("status") not in ("scheduled", "active", "processing", "running", "resumed"):
+                continue
+            p = (plan.get("campaigns") or {}).get(c["name"])
+            when = label_time(parse(c["updated_at"])) if c.get("updated_at") else "an unknown time"
+            if not p:
+                what = f"New campaign {c['name']} is {c['status']} (last changed {when})"
+            elif p.get("status") != c.get("status"):
+                what = f"Campaign {c['name']} went from {p.get('status')} to {c['status']} ({when})"
+            elif p.get("updated_at") != c.get("updated_at"):
+                what = f"Campaign {c['name']} was changed {when}, after the plan was read"
+            else:
+                continue
+            add("changed", "amber", "New or changed, not in the plan", what + ". Counts may be off until config.json is updated.",
+                ["next", "reach"], "plan_update", api_lbl, key="changed:" + c["name"])
+
+    # 7. BIG SEND WHILE HEALTH IS RED
+    if big and mail_level in ("amber", "red"):
+        for r in big[:4]:
+            add("big_send", "amber", "Big send while health is " + mail_level,
+                f"{r['name']} ({r['label']}, {r['time']} ET) goes to about {n(r['meant'])} contacts while email health is {mail_level}. "
+                "A big send now can push bounces and blocks higher.", ["next"], "api_run", api_lbl, key="big_send:" + r["name"])
+
+    # 8. HEALTH OVER THE LINE (thresholds in config.json → health)
+    m_day = metrics[0].get("day_label", "the latest full day") if metrics else ""
+    over = [m for m in metrics if m["key"] in ("bounce_pct", "block_pct", "complaint_pct", "failed_pct") and m["level"] in ("amber", "red")]
+    if over:
+        lv = "red" if any(m["level"] == "red" for m in over) else "amber"
+        add("health", lv, "Health over the line",
+            "; ".join(f"{m['label']} {m['value']}% " + (f"(red over {H[m['key']]['red_over']}%)" if m["level"] == "red" else f"(amber from {H[m['key']].get('amber_from')}%)")
+                      for m in over) + f" on {m_day}. Details in section 1.",
+            ["email"], "mac_read", ghl_lbl)
+
+    # 9. NOTHING GOING OUT
+    if gap >= ns["gap_days_amber"]:
+        add("nothing", "amber", "Nothing going out",
+            f"No campaign is scheduled for {gap} days of the next {ns['window_days']} (the warm-up workflow isn't counted). "
+            "Engaged contacts hear nothing from NBR until one is scheduled.", ["next"], "api_run", api_lbl)
+
+    # Mac read vs API: more than 5% apart on the same number
+    if xcheck:
+        add("xcheck", "amber", "Sources disagree",
+            "The Mac read and the GHL API differ by more than 5%: " + "; ".join(
+                f"{x['what']} ({x['date']}): Mac {n(x['mac'])}, API {n(x['api'])} ({x['diff_pct']}%)" for x in xcheck[:4]) +
+            ". The page shows the API number; check before using it.", ["email", "reach"], "mac_read", ghl_lbl)
+
+    out.sort(key=lambda f: (0 if f["level"] == "red" else 1, ORDER.index(f["id"])))
+    return out
+
+
 # ------------------------------------------------------------------ build
 def build(ui, api_src, now):
     today = now.date()
@@ -215,6 +417,28 @@ def build(ui, api_src, now):
     ghl_age = (now - ghl_at).total_seconds() / 3600 if ghl_at else None
     ghl_stale = ghl_age is None or ghl_age > stale_h
     days = ui.get("days", {})
+    A = api_src or {}
+    SRC = CFG.get("api_sources", {})
+    api_at = parse(A["read_at"]) if A.get("read_at") else None
+    # Per-day "GHL tried / not sent" from the API (every 6 h) when switched on; the Mac read stays as a cross-check.
+    adays = {d: x for d, x in (A.get("days") or {}).items() if x.get("complete")} if SRC.get("day_counts") else {}
+    xcheck = []
+    for d, a in sorted((A.get("days") or {}).items()):
+        m = days.get(d)
+        if not (a.get("complete") and m and m.get("complete")):
+            continue
+        for k, lab in (("total", "emails GHL tried"), ("accepted", "emails handed to providers"), ("failed", "failed sends")):
+            mv, av = m.get(k) or 0, a.get(k) or 0
+            if max(mv, av) >= 50 and abs(mv - av) > 0.05 * max(mv, av):
+                xcheck.append({"date": d, "what": lab, "mac": mv, "api": av, "diff_pct": round(100 * abs(mv - av) / max(mv, av), 1)})
+
+    def fday(d):        # failed / tried for a day: API when switched on and complete, else the Mac read
+        if d in adays:
+            return {"failed": adays[d]["failed"], "tried": adays[d]["total"], "src": "api"}
+        x = days.get(d)
+        if x and x.get("complete"):
+            return {"failed": x.get("failed", 0), "tried": x.get("accepted", 0) + x.get("failed", 0), "src": "mac"}
+        return None
     # Only complete days count. "Yesterday" exists only if a read made after midnight covered all of it.
     ydata = days.get(yday) if days.get(yday, {}).get("complete") else None
     last_full = max([d for d, x in days.items() if x.get("complete")], default=None)
@@ -237,6 +461,9 @@ def build(ui, api_src, now):
         if r:
             row.update({k: r[k] for k in ("sent", "delivered", "failed", "tried", "complaint_pct", "bounce_pct", "hard_pct", "soft_pct",
                                           "block_pct", "unsub_pct", "click_pct", "failed_pct")})
+        f = fday(d)
+        if f and f["src"] == "api":
+            row.update({"failed": f["failed"], "tried": f["tried"], "failed_pct": pct(f["failed"], f["tried"], 1), "failed_src": "api"})
         trend.append(row)
 
     # ---- health metrics for the rated day
@@ -257,7 +484,7 @@ def build(ui, api_src, now):
         else:
             th = "trend only"
         lv = level or (rate_level(key, value) if (enough or key == "gmail_spam_pct") else "grey")
-        metrics.append({"key": key, "label": cfg.get("label", key), "how": cfg.get("how"), "value": value, "level": lv,
+        metrics.append({"key": key, "label": cfg.get("label", key), "how": cfg.get("how"), "value": value, "level": lv, "day_label": short_day(rate_day) if rate_day else None,
                         "thresholds": th, "note": note, "source": src})
 
     if rd:
@@ -268,7 +495,13 @@ def build(ui, api_src, now):
         metric("bounce_pct", rd["bounce_pct"], note=f"hard {rd['hard_pct']}% · soft {rd['soft_pct']}%")
         metric("block_pct", rd["block_pct"], note=f"{n(days[rate_day].get('blocks', 0))} blocked by Gmail, Outlook and others")
         metric("unsub_pct", rd["unsub_pct"], note=f"{n(days[rate_day].get('unsubscribed', 0))} unsubscribes")
-        metric("failed_pct", rd["failed_pct"], note=f"{n(rd['failed'])} of {n(rd['tried'])} emails GHL tried were not sent")
+        fy = fday(yday) if yday in adays else None    # the API has yesterday even when the Mac hasn't read it yet
+        if fy:
+            fv = pct(fy["failed"], fy["tried"], 1)
+            metric("failed_pct", fv, level=rate_level("failed_pct", fv) if fy["tried"] >= H["min_sent"] else "grey",
+                   note=f"{n(fy['failed'])} of {n(fy['tried'])} emails GHL tried were not sent (yesterday)", src="GHL API (GitHub, every 6 h)")
+        else:
+            metric("failed_pct", rd["failed_pct"], note=f"{n(rd['failed'])} of {n(rd['tried'])} emails GHL tried were not sent")
         metric("click_pct", rd["click_pct"], level="grey", note=f"{n(days[rate_day].get('clicked', 0))} clicks · trend only")
 
     # ---- GHL sending status
@@ -323,7 +556,8 @@ def build(ui, api_src, now):
     for d in d14:
         x = days.get(d) or {}
         top = fr.get(d, {}).get("reasons")
-        fails_by_day.append({"date": d, "label": short_day(d), "failed": x.get("failed") if x.get("complete") else None,
+        f = fday(d)
+        fails_by_day.append({"date": d, "label": short_day(d), "failed": f["failed"] if f else None,
                              "top": plain_reason(max(top.items(), key=lambda kv: kv[1])[0]) if top else None})
 
     # ---- bounces
@@ -407,11 +641,22 @@ def build(ui, api_src, now):
         e1["not_processed"] = (e1c.get("meant") or 0) - (e1c.get("processed") or 0)
 
     # ---- the whole list today
-    L = ui.get("list") or {}
+    L = dict(ui.get("list") or {})
+    list_at = ghl_at
+    AL = A.get("list") or {}
+    if SRC.get("list") and AL.get("total") and api_at and (not ghl_at or api_at > ghl_at):
+        L.update({k: AL[k] for k in ("total", "can_email", "email_dnd", "invalid_email", "no_email", "dnd_all") if AL.get(k) is not None})
+        list_at = api_at                     # the two Mac-only extras (invalid + DND overlap, validity checked) keep the Mac's value
     lst = None
     if L.get("total"):
         lst = {**{k: L.get(k) for k in ("total", "can_email", "email_dnd", "invalid_email", "invalid_and_dnd", "no_email", "dnd_all", "valid_checked")},
-               "cant": L["total"] - (L.get("can_email") or 0), "read_label": label_time(ghl_at) if ghl_at else None}
+               "cant": L["total"] - (L.get("can_email") or 0), "read_label": label_time(list_at) if list_at else None}
+        if SRC.get("list") and AL.get("total") and ui.get("list"):     # cross-check with the Mac's own count
+            for k in ("total", "can_email", "email_dnd"):
+                mv, av = ui["list"].get(k) or 0, AL.get(k) or 0
+                if max(mv, av) >= 50 and abs(mv - av) > 0.05 * max(mv, av):
+                    xcheck.append({"date": "today", "what": f"whole list: {k.replace('_', ' ')}", "mac": mv, "api": av,
+                                   "diff_pct": round(100 * abs(mv - av) / max(mv, av), 1)})
 
     # ---- email status
     rated = [m for m in metrics if m["key"] != "click_pct"]
@@ -429,20 +674,23 @@ def build(ui, api_src, now):
             at = parse(c["at"]).astimezone(TZ)
             if now <= at < now + timedelta(days=ns["window_days"]):
                 h = hint(c["name"])
-                upcoming.append({"name": c["name"], "date": at.date().isoformat(), "label": short_day(at.date()), "time": at.strftime("%I:%M %p").lstrip("0"),
+                upcoming.append({"name": c["name"], "at": at.isoformat(), "date": at.date().isoformat(), "label": short_day(at.date()), "time": at.strftime("%I:%M %p").lstrip("0"),
                                  "scheduled": True, "meant": c.get("meant") or (h["contacts"] if h else None),
                                  "meant_note": None if c.get("meant") else (f"about, from {h['source']}" if h else None)})
     upcoming.sort(key=lambda r: (r["date"], r["time"]))
     flags = []
     edge = [today.isoformat()] + sorted({r["date"] for r in upcoming}) + [(today + timedelta(days=ns["window_days"])).isoformat()]
     gap = max((Date.fromisoformat(b) - Date.fromisoformat(a)).days for a, b in zip(edge, edge[1:]))
-    if gap > ns["gap_days_amber"]:
+    if gap >= ns["gap_days_amber"]:
         flags.append({"level": "amber", "text": f"No campaign scheduled for {gap} days of the next {ns['window_days']}."})
     big = [r for r in upcoming if (r.get("meant") or 0) > ns["big_send_contacts"]]
     if big and mail_level in ("amber", "red"):
         flags.append({"level": "red", "text": f"{len(big)} send(s) over {ns['big_send_contacts']:,} contacts while email is {mail_level}: "
                       + "; ".join(f"{r['name']} ({r['label']})" for r in big[:4])})
-    w = ui.get("warmup") or {}
+    w = dict(ui.get("warmup") or {})
+    aw = next((x for x in A.get("workflows") or [] if x.get("name") == wname), None)
+    if SRC.get("workflows") and aw and api_at and (not ghl_at or api_at > ghl_at):
+        w.update({"status": aw.get("status"), "changed_at": aw.get("updated_at")})     # status every 6 h from the API
     wy = (ui.get("warmup_days") or {}).get(yday) or {}
     warm_flag = bool(w.get("status") == "published" and sending and sending["state"] == "blocked" and not sending["expired"] and not ghl_stale)
     if warm_flag:
@@ -480,7 +728,7 @@ def build(ui, api_src, now):
         watch = f"{wname} keeps sending while GHL is blocking email."
     elif big and mail_level in ("amber", "red"):
         watch = f"{big[0]['name']} ({big[0]['label']}) goes to about {n(big[0]['meant'])} contacts while email is {mail_level}."
-    elif gap > ns["gap_days_amber"]:
+    elif gap >= ns["gap_days_amber"]:
         watch = f"No campaign scheduled for {gap} days."
     else:
         watch = "Nothing to watch."
@@ -498,15 +746,21 @@ def build(ui, api_src, now):
         dt = parse(at) if at else None
         return {"key": key, "label": label, "read_at": at, "read_label": label_time(dt) if dt else None,
                 "stale": (dt is None) or (now - dt).total_seconds() / 3600 > limit, "how": how}
-    parts = [age_part("ghl", "GHL email numbers", ui.get("read_at"), "Read daily on the Mac at 6:30 AM ET", stale_h),
-             age_part("gmail", "Google Postmaster", pm.get("refreshed_at"), "Google updates once a day, 1–2 days late", stale_h + 24),
-             age_part("api", "GHL API (scheduled sends)", api_src["read_at"] if api_src else None, "GitHub Action, about every 6 hours", stale_h)]
+    LT = CFG["late"]
+    parts = [age_part("ghl", "GHL email numbers", ui.get("read_at"), "Read on the Mac at 6:30 AM, 12:30 PM and 6:30 PM ET", LT["ghl"]["amber_h"]),
+             age_part("gmail", "Google Postmaster", pm.get("refreshed_at"), "Google updates once a day, 1–2 days late", LT["gmail"]["amber_h"]),
+             age_part("api", "GHL API", api_src["read_at"] if api_src else None, "GitHub Action, about every 6 hours", LT["api"]["amber_h"])]
+    for pt in parts:
+        pt.update({"amber_h": LT[pt["key"]]["amber_h"], "red_h": LT[pt["key"]]["red_h"]})
     if not api_src:
         parts[2]["read_label"] = "no API read yet"
 
+    attn = attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming, big, mail_level, gap, ns, wname, wy, w, xcheck)
+
     data = {
         "version": 2, "updated_at": now.isoformat(), "updated_label": label_time(now), "today": today.isoformat(), "yesterday": yday,
-        "parts": parts, "stale_hours": stale_h,
+        "parts": parts, "stale_hours": stale_h, "page_late": LT["page"], "attention": attn,
+        "commands": CFG["commands"], "xcheck": xcheck,
         "status": {"mail": mail_level, "reach": reach_level, "gmail": comp_level or "grey", "next": next_level},
         "report": {"headline": headline, "win": win, "watch": watch},
         "mail": {"rate_day": rate_day, "rate_label": rate_label, "yesterday_read": bool(ydata), "sending": sending,
@@ -533,15 +787,15 @@ def main():
     if ui.get("v") != 2:
         ui = {}
     api_src = None
+    prev_path = os.path.join(ROOT, "data.json")
+    prev = json.load(open(prev_path, encoding="utf-8")) if os.path.exists(prev_path) else {}
     tok = token()
     if tok:
-        api_src = from_api(API(tok), now)
-        log("GHL API read OK (scheduled campaigns + yesterday's email statuses).")
+        api_src = from_api(API(tok), now, prev.get("_api"))
+        log("GHL API read OK (campaigns, workflows, list counts, email statuses per day).")
     else:
         # No token here (e.g. the Mac): keep the last API read from the published data.json, with its own read time,
-        # so a Mac publish never wipes the Action's API numbers. It still turns amber after stale_hours.
-        prev_path = os.path.join(ROOT, "data.json")
-        prev = json.load(open(prev_path, encoding="utf-8")) if os.path.exists(prev_path) else {}
+        # so a Mac publish never wipes the Action's API numbers. It still turns amber when it is late.
         api_src = prev.get("_api")
         log("No GHL token here: " + (f"keeping the last API read ({api_src['read_at']})." if api_src else "no API read yet."))
     data, report = build(ui, api_src, now)

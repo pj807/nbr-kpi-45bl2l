@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-02T03:30:20.627301-05:00",
- "updated_label": "Wed Dec 2, 3:30 AM ET",
+ "updated_at": "2026-12-02T05:29:02.286584-05:00",
+ "updated_label": "Wed Dec 2, 5:29 AM ET",
  "today": "2026-12-02",
  "yesterday": "2026-12-01",
  "parts": [
@@ -11,7 +11,9 @@
    "read_at": "2026-12-01T22:34:14.149Z",
    "read_label": "Tue Dec 1, 5:34 PM ET",
    "stale": false,
-   "how": "Read daily on the Mac at 6:30 AM ET"
+   "how": "Read on the Mac at 6:30 AM, 12:30 PM and 6:30 PM ET",
+   "amber_h": 26,
+   "red_h": 48
   },
   {
    "key": "gmail",
@@ -19,18 +21,94 @@
    "read_at": "2026-12-01T22:21:04.391Z",
    "read_label": "Tue Dec 1, 5:21 PM ET",
    "stale": false,
-   "how": "Google updates once a day, 1–2 days late"
+   "how": "Google updates once a day, 1–2 days late",
+   "amber_h": 72,
+   "red_h": 120
   },
   {
    "key": "api",
-   "label": "GHL API (scheduled sends)",
+   "label": "GHL API",
    "read_at": "2026-12-02T03:30:20.627301-05:00",
    "read_label": "Wed Dec 2, 3:30 AM ET",
    "stale": false,
-   "how": "GitHub Action, about every 6 hours"
+   "how": "GitHub Action, about every 6 hours",
+   "amber_h": 8,
+   "red_h": 48
   }
  ],
  "stale_hours": 26,
+ "page_late": {
+  "amber_h": 26,
+  "red_h": 48
+ },
+ "attention": [
+  {
+   "id": "blocked",
+   "key": "blocked",
+   "level": "red",
+   "label": "Sending blocked",
+   "text": "GHL is blocking all NBR email until Wed Dec 2, 8:05 AM ET. GHL's reason: “Email sending is blocked due to a high number of spam blocks from email providers.” Nothing sent before then reaches anyone.",
+   "sections": [
+    "email",
+    "next"
+   ],
+   "cmd": "mac_read",
+   "read_label": "Tue Dec 1, 5:34 PM ET"
+  },
+  {
+   "id": "into_block",
+   "key": "into_block:WU 5 – Warm-up Sequence",
+   "level": "red",
+   "label": "Sending into a block",
+   "text": "WU 5 – Warm-up Sequence is published and still sending: 2,443 of its emails failed yesterday because GHL is blocking email. Every send now lands on a blocked account.",
+   "sections": [
+    "next",
+    "email"
+   ],
+   "cmd": "mac_read",
+   "read_label": "Tue Dec 1, 5:34 PM ET"
+  },
+  {
+   "id": "health",
+   "key": "health",
+   "level": "red",
+   "label": "Health over the line",
+   "text": "Bounce rate (hard + soft) 9.16% (red over 4%); Provider block rate 6.32% (red over 1%); Failed sends 75.3% (red over 5%) on Mon Nov 30. Details in section 1.",
+   "sections": [
+    "email"
+   ],
+   "cmd": "mac_read",
+   "read_label": "Tue Dec 1, 5:34 PM ET"
+  },
+  {
+   "id": "nothing",
+   "key": "nothing",
+   "level": "amber",
+   "label": "Nothing going out",
+   "text": "No campaign is scheduled for 7 days of the next 7 (the warm-up workflow isn't counted). Engaged contacts hear nothing from NBR until one is scheduled.",
+   "sections": [
+    "next"
+   ],
+   "cmd": "api_run",
+   "read_label": "Wed Dec 2, 3:30 AM ET"
+  }
+ ],
+ "commands": {
+  "_how": "What 'Copy update command' copies. Commands only: never a token or password, and read-only in GHL.",
+  "mac_read": {
+   "kind": "Terminal on PJ's Mac",
+   "text": "~/Library/Mobile\\ Documents/com~apple~CloudDocs/Claude/Claude\\ NBR/assets/code/nbr-kpi/scripts/mac_daily.sh --now"
+  },
+  "api_run": {
+   "kind": "Terminal (GitHub CLI)",
+   "text": "gh workflow run daily-refresh.yml -R pj807/nbr-kpi-45bl2l"
+  },
+  "plan_update": {
+   "kind": "Claude Code prompt (NBR folder)",
+   "text": "NBR KPI dashboard: the plan is out of date. Read-only in GHL, NBR location JResmiMkYCKiyhmQ3Aa3 only. In assets/code/nbr-kpi run scripts/mac_daily.sh --now, look at the automations and campaigns the page flags as new or changed, then run python3 -I scripts/plan_update.py to record them in config.json, publish with ./refresh.sh, and tell me what changed and whether any of them sends email."
+  }
+ },
+ "xcheck": [],
  "status": {
   "mail": "red",
   "reach": "red",
@@ -86,6 +164,7 @@
     "how": "GHL complaints ÷ delivered",
     "value": 0.0,
     "level": "green",
+    "day_label": "Mon Nov 30",
     "thresholds": "green under 0.1% · amber 0.1–0.3% · red over 0.3%",
     "note": "0 complaints",
     "source": "GHL email reporting (daily Mac read)"
@@ -96,6 +175,7 @@
     "how": "Google Postmaster: user-reported spam ÷ Gmail inbox mail",
     "value": 0,
     "level": "green",
+    "day_label": "Mon Nov 30",
     "thresholds": "green under 0.1% · amber 0.1–0.3% · red over 0.3%",
     "note": "Google's figure for Mon Nov 30 (Google reports 1–2 days late)",
     "source": "Google Postmaster, through GHL's Postmaster connection"
@@ -106,6 +186,7 @@
     "how": "GHL hard + soft bounces ÷ emails GHL sent",
     "value": 9.16,
     "level": "red",
+    "day_label": "Mon Nov 30",
     "thresholds": "green under 2% · amber 2–4% · red over 4%",
     "note": "hard 9.16% · soft 0.0%",
     "source": "GHL email reporting (daily Mac read)"
@@ -116,6 +197,7 @@
     "how": "emails Gmail, Outlook etc. blocked ÷ emails GHL sent",
     "value": 6.32,
     "level": "red",
+    "day_label": "Mon Nov 30",
     "thresholds": "red over 1%",
     "note": "120 blocked by Gmail, Outlook and others",
     "source": "GHL email reporting (daily Mac read)"
@@ -126,6 +208,7 @@
     "how": "unsubscribes ÷ delivered",
     "value": 0.0,
     "level": "green",
+    "day_label": "Mon Nov 30",
     "thresholds": "green under 0.5% · amber 0.5–1% · red over 1%",
     "note": "0 unsubscribes",
     "source": "GHL email reporting (daily Mac read)"
@@ -136,6 +219,7 @@
     "how": "emails GHL did not send ÷ emails GHL tried",
     "value": 75.3,
     "level": "red",
+    "day_label": "Mon Nov 30",
     "thresholds": "green under 1% · amber 1–5% · red over 5%",
     "note": "5,798 of 7,697 emails GHL tried were not sent",
     "source": "GHL email reporting (daily Mac read)"
@@ -146,6 +230,7 @@
     "how": "clicks ÷ delivered. Trend only: opens are inflated by Apple Mail Privacy, so clicks are the better signal.",
     "value": 0.0,
     "level": "grey",
+    "day_label": "Mon Nov 30",
     "thresholds": "trend only",
     "note": "0 clicks · trend only",
     "source": "GHL email reporting (daily Mac read)"

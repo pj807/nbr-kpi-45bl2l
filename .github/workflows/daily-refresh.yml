@@ -30,6 +30,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Keep the red flags of the last published page, to tell new red flags from known ones (see the last step).
+      - name: Remember the last red flags
+        run: python3 -c "import json;d=json.load(open('data.json'));json.dump([f['key'] for f in d.get('attention',[]) if f['level']=='red'],open('/tmp/prev_red.json','w'))" || echo "[]" > /tmp/prev_red.json
+
       # Read-only NBR GHL key, stored as the repo secret GHL_TOKEN. Never printed. Until it exists, the run rebuilds
       # the page from ui.json (the Mac's daily GHL read): dates roll forward and old parts turn amber.
       - name: Pull fresh numbers from GHL (read-only)
@@ -41,7 +45,7 @@ jobs:
 
       # If anything private slipped in, the run stops here and nothing is published.
       - name: Privacy scan
-        run: python3 -I scripts/privacy_scan.py index.html data.json report.txt config.json ui.json README.md scripts/pull.py scripts/ui_update.py scripts/ghl_read.js
+        run: python3 -I scripts/privacy_scan.py index.html data.json report.txt config.json ui.json README.md scripts/pull.py scripts/ui_update.py scripts/ghl_read.js scripts/plan_update.py
 
       - name: Publish
         run: |
@@ -54,17 +58,36 @@ jobs:
           git pull -q --rebase -X theirs
           git push
 
-      # The GHL email numbers come from the Mac's daily read. If it is more than 26 hours old, this step fails
-      # AFTER publishing, so the page still updates (and shows amber) and GitHub emails the repo owner.
-      - name: Check the Mac's daily GHL read is fresh
+      # Emails PJ (by failing AFTER publishing, so the page still updates) when:
+      #   - the Mac's GHL read is more than 26 hours old, or
+      #   - a red flag is on the page that wasn't there on the last run, or
+      #   - any red flag is on at the morning run (about 5:15 AM ET), so a known problem is emailed once a day, not 4 times.
+      # Each red flag is listed as an annotation on the run (shown at the top of the run and in GitHub's email).
+      - name: Check freshness and red flags
         run: |
           python3 - <<'PY'
           import json, sys
           from datetime import datetime, timezone
-          ui = json.load(open("ui.json"))
+          from zoneinfo import ZoneInfo
+          d, ui = json.load(open("data.json")), json.load(open("ui.json"))
+          prev = set(json.load(open("/tmp/prev_red.json")))
+          now = datetime.now(timezone.utc)
           at = ui.get("read_at")
-          age = (datetime.now(timezone.utc) - datetime.fromisoformat(at.replace("Z", "+00:00"))).total_seconds() / 3600 if at else 1e9
+          age = (now - datetime.fromisoformat(at.replace("Z", "+00:00"))).total_seconds() / 3600 if at else 1e9
           print(f"Mac GHL read: {at} ({age:.1f} h old)")
+          reds = [f for f in d.get("attention", []) if f["level"] == "red"]
+          new = [f for f in reds if f["key"] not in prev]
+          morning = 4 <= now.astimezone(ZoneInfo("America/New_York")).hour < 8
+          why = []
           if age > 26:
-              sys.exit("The Mac's daily GHL read is over 26 hours old: check the Mac (awake, Chrome open, GHL logged in). See README.")
+              why.append("The Mac's GHL read is over 26 hours old: check the Mac (awake, Chrome open, GHL logged in). See README.")
+          for f in reds:
+              print(f"::error title=NBR email: {f['label']}{' (new)' if f in new else ''}::{f['text']}")
+          if new:
+              why.append(f"{len(new)} new red flag(s) on the NBR email page.")
+          elif reds and morning:
+              why.append(f"{len(reds)} red flag(s) on the NBR email page (daily reminder).")
+          if why:
+              sys.exit(" ".join(why) + " Page: https://pj807.github.io/nbr-kpi-45bl2l/")
+          print(f"OK: {len(reds)} red flag(s), none new.")
           PY

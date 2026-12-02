@@ -64,7 +64,10 @@ def main(path):
                               "normal" if s else None),
                     "title": s.get("title"), "until": until_from(s.get("title"))},
         "read_errors": r.get("errors", []),
+        "automations": r.get("automations"),            # live automations: email steps, sender domains, 7-day delivery
     })
+    if ui["sending"]["state"] == "blocked":             # remembered for the "sending was blocked" flag (48 h)
+        ui["last_blocked"] = {"title": s.get("title"), "until": ui["sending"]["until"], "seen_at": r["read_at"]}
     e1 = next((x for x in r["sends"] if x["name"].startswith("[ISLA] BFCM Email 1")), None)
     if e1:                                               # kept for the "which number is delivered" check
         ui["email1_check"] = e1

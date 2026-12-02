@@ -76,6 +76,8 @@
   const campName = {}; for (const c of camps) { campName[c.id || c._id] = c.name; if (c.bulkRequestId) campName[c.bulkRequestId] = c.name; }
   const since8 = etMidnight(addDays(today, -8)).getTime(), until8 = etMidnight(addDays(today, 8)).getTime();
   const tms = (x) => typeof x === 'number' ? x : (x ? Date.parse(x) : NaN);
+  // sender as a domain only (never the full address): '' = blank
+  const fromDomain = (f) => { const t = String(f || '').trim(); if (!t) return ''; const m = t.match(/@([A-Za-z0-9.-]+)/); return m ? m[1].toLowerCase() : '(no address)'; };
   const sends = [];
   for (const c of camps) {
     if (c.deleted || c.archived || c.emailStatus === 'draft' || c.campaignType === undefined && !c.bulkRequestId && c.emailStatus !== 'scheduled') continue;
@@ -93,7 +95,9 @@
       meant: (b && (b.totalCount || b.total)) || c.totalCount || null, processed: st.processed ?? c.processed ?? null, queued: c.queuedCount ?? null,
       accepted: su.accepted ?? null, delivered: su.delivered ?? null, opened: su.opened ?? null, clicked: su.clicked ?? null,
       unsubscribed: su.unsubscribed ?? null, complained: su.complained ?? null, skipped: su.skipped ?? null, rejected: su.rejected ?? null,
-      soft: su.temporaryFail ?? null, hard: er.permanentFail ?? null, failed: er.failed ?? null, block_rate: rt.espIspBlock ?? null, paused_count: c.emailStatus === 'paused' });
+      soft: su.temporaryFail ?? null, hard: er.permanentFail ?? null, failed: er.failed ?? null, block_rate: rt.espIspBlock ?? null, paused_count: c.emailStatus === 'paused',
+      updated_at: c.updatedAt || c.lastUpdatedAt || null, selected_domain: c.selectedDomain ? clean(c.selectedDomain) : '',
+      from_domain: fromDomain(b && b.opSpecs && b.opSpecs.from) });
   }
   sends.sort((a, b) => a.at < b.at ? 1 : -1);
 
@@ -164,11 +168,43 @@
     invalid_email: await count([E, INV]), invalid_and_dnd: await count([DE, INV]), no_email: await count([NOE]), dnd_all: await count([DND]),
     valid_checked: await count([{ field: 'valid_email', operator: 'eq', value: true }]) };
 
+  // ---- 7b. live automations: email steps, their senders (domain only) and delivery in the last 7 days
+  const d7from = addDays(today, -7);
+  const span = (a, b) => ({ startDate: etMidnight(a).toISOString(), endDate: new Date(etMidnight(addDays(b, 1)) - 1).toISOString() });
+  const wagg = (id, a, b) => get(B + 'conversations-reporting/emails/aggregate', { locationId: LOC, provider: 'leadconnector', source: 'workflow', sourceId: id, ...span(a, b) }).then(pick);
+  const automations = [];
+  const live = wfs.filter(x => x.status === 'published');
+  for (let i = 0; i < live.length; i += 6) {
+    await Promise.all(live.slice(i, i + 6).map(async x => {
+      const det = await safe(() => get(B + 'workflow/' + LOC + '/' + x.id));
+      const tpl = (det && det.workflowData && det.workflowData.templates) || [];
+      const em = tpl.filter(t => t.type === 'email');
+      const a = { name: clean(x.name), status: x.status, updated_at: x.updatedAt || null, email_steps: det ? em.length : null,
+        senders: em.map(t => ({ step: clean(t.name), from_domain: fromDomain(t.attributes && t.attributes.from_email) })) };
+      if (em.length) {
+        const w7 = await safe(() => wagg(x.id, d7from, yday));
+        const wy = await safe(() => wagg(x.id, yday, yday));
+        a.d7 = w7 && { total: w7.total, delivered: w7.delivered, failed: w7.failed };
+        a.yday = wy && { total: wy.total, delivered: wy.delivered, failed: wy.failed };
+        if (w7 && w7.total > 0 && w7.delivered === 0) {     // when did it last deliver? look back day by day, up to 21 days
+          a.last_delivered = null;
+          for (let k = 8; k <= 21 && a.last_delivered === null; k++) {
+            const d = addDays(today, -k); const r = await safe(() => wagg(x.id, d, d));
+            if (r && r.delivered > 0) a.last_delivered = d;
+          }
+          a.first_zero = a.last_delivered ? addDays(a.last_delivered, 1) : null;
+        }
+      }
+      automations.push(a);
+    }));
+  }
+  automations.sort((a, b) => a.name < b.name ? -1 : 1);
+
   // ---- 8. the warm-up workflow's status
   const w = wfs.find(x => x.id === WARMUP.id);
   const warmup = { name: WARMUP.name, status: w ? w.status : null, changed_at: w ? w.updatedAt : null, days: warm };
 
-  const out = { v: 2, read_at: now.toISOString(), tz: TZ, today, location_ok: true, days, warmup, sends, failed_reasons: reasons, bounces, sending, postmaster, list, errors: errors.slice(0, 10) };
+  const out = { v: 2, read_at: now.toISOString(), tz: TZ, today, location_ok: true, days, warmup, sends, failed_reasons: reasons, bounces, sending, postmaster, list, automations, errors: errors.slice(0, 10) };
   const json = JSON.stringify(out);
   const block = json + '\n#check ' + (await sha(json)).slice(0, 12);
   window.__nbrkpi = block;

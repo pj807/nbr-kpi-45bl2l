@@ -1,48 +1,102 @@
 {
  "_note": "Settings for the NBR KPI dashboard (v2, email only). Safe to publish: no secrets, no contact data, no coupon codes.",
  "location_id": "JResmiMkYCKiyhmQ3Aa3",
- "forbidden_location_sha256": ["57dab83bde7432cfc371dc7bbe32eeb6ad582de6638e64b74af116f493a44792"],
+ "forbidden_location_sha256": [
+  "57dab83bde7432cfc371dc7bbe32eeb6ad582de6638e64b74af116f493a44792"
+ ],
  "_forbidden_note": "The WUW location, stored as a hash so its ID is not published here. pull.py and ghl_read.js refuse any request that names it.",
  "timezone": "America/New_York",
  "ghl_app": "https://app.gohighlevel.com/v2/location/JResmiMkYCKiyhmQ3Aa3",
  "sending_domain": "mail.nbrtribe.com",
  "stale_hours": 26,
  "_stale_how": "Each part of the page shows when it was read. A part older than stale_hours turns amber and its numbers are labelled with their date, never as today's.",
-
  "health": {
   "_how": "Each line is checked for yesterday (and shown as a 14-day trend). The email section takes the worst. Days with fewer than min_sent emails are not rated.",
   "min_sent": 50,
-  "complaint_pct": {"label": "Spam complaint rate", "how": "GHL complaints ÷ delivered", "amber_from": 0.1, "red_over": 0.3},
-  "gmail_spam_pct": {"label": "Gmail spam rate", "how": "Google Postmaster: user-reported spam ÷ Gmail inbox mail", "amber_from": 0.1, "red_over": 0.3},
-  "bounce_pct": {"label": "Bounce rate (hard + soft)", "how": "GHL hard + soft bounces ÷ emails GHL sent", "amber_from": 2, "red_over": 4},
-  "block_pct": {"label": "Provider block rate", "how": "emails Gmail, Outlook etc. blocked ÷ emails GHL sent", "red_over": 1},
-  "unsub_pct": {"label": "Unsubscribe rate", "how": "unsubscribes ÷ delivered", "amber_from": 0.5, "red_over": 1},
-  "failed_pct": {"label": "Failed sends", "how": "emails GHL did not send ÷ emails GHL tried", "amber_from": 1, "red_over": 5,
-   "_confirmed": "Confirmed by PJ on 2026-12-02."},
-  "click_pct": {"label": "Click rate", "how": "clicks ÷ delivered. Trend only: opens are inflated by Apple Mail Privacy, so clicks are the better signal."},
-  "ghl_sending": {"label": "GHL sending status", "red_if": ["blocked"], "amber_if": ["limited"]},
-  "gmail_compliance": {"label": "Gmail compliance (Postmaster)", "red_if_not": "COMPLIANT", "amber_if_verdict": ["NEEDS_WORK"]}
+  "complaint_pct": {
+   "label": "Spam complaint rate",
+   "how": "GHL complaints ÷ delivered",
+   "amber_from": 0.1,
+   "red_over": 0.3
+  },
+  "gmail_spam_pct": {
+   "label": "Gmail spam rate",
+   "how": "Google Postmaster: user-reported spam ÷ Gmail inbox mail",
+   "amber_from": 0.1,
+   "red_over": 0.3
+  },
+  "bounce_pct": {
+   "label": "Bounce rate (hard + soft)",
+   "how": "GHL hard + soft bounces ÷ emails GHL sent",
+   "amber_from": 2,
+   "red_over": 4
+  },
+  "block_pct": {
+   "label": "Provider block rate",
+   "how": "emails Gmail, Outlook etc. blocked ÷ emails GHL sent",
+   "red_over": 1
+  },
+  "unsub_pct": {
+   "label": "Unsubscribe rate",
+   "how": "unsubscribes ÷ delivered",
+   "amber_from": 0.5,
+   "red_over": 1
+  },
+  "failed_pct": {
+   "label": "Failed sends",
+   "how": "emails GHL did not send ÷ emails GHL tried",
+   "amber_from": 1,
+   "red_over": 5,
+   "_confirmed": "Confirmed by PJ on 2026-12-02."
+  },
+  "click_pct": {
+   "label": "Click rate",
+   "how": "clicks ÷ delivered. Trend only: opens are inflated by Apple Mail Privacy, so clicks are the better signal."
+  },
+  "ghl_sending": {
+   "label": "GHL sending status",
+   "red_if": [
+    "blocked"
+   ],
+   "amber_if": [
+    "limited"
+   ]
+  },
+  "gmail_compliance": {
+   "label": "Gmail compliance (Postmaster)",
+   "red_if_not": "COMPLIANT",
+   "amber_if_verdict": [
+    "NEEDS_WORK"
+   ]
+  }
  },
-
  "reach": {
   "_how": "Who is getting our emails, per send. reached = delivered. Status: red if any send in the last 7 days reached under red_under % of the people it was meant for, amber under amber_under %.",
   "red_under": 50,
   "amber_under": 90,
   "_confirmed": "Confirmed by PJ on 2026-12-02.",
-  "sender_reason_words": ["sender", "from address", "not allowed", "not verified", "unverified domain"],
+  "sender_reason_words": [
+   "sender",
+   "from address",
+   "not allowed",
+   "not verified",
+   "unverified domain"
+  ],
   "warmup_workflow": "WU 5 – Warm-up Sequence"
  },
-
  "next_sends": {
   "window_days": 7,
   "gap_days_amber": 5,
   "big_send_contacts": 3000,
   "_how": "Flags: (1) a gap of more than gap_days_amber days with no scheduled campaign in the window; (2) any send over big_send_contacts while the email section is amber or red; (3) the warm-up workflow still sending while GHL blocks sending. GHL fixes a campaign's list when it starts, so a scheduled send has no count yet; audience_hints gives the last real list size of the same series.",
   "audience_hints": [
-   {"name_starts": "[ISLA] BFCM Email", "contacts": 4429, "source": "the same series' list (Nov 25–30)"}
+   {
+    "name_starts": "[ISLA] BFCM Email",
+    "contacts": 4429,
+    "source": "the same series' list (Nov 25–30)"
+   }
   ]
  },
-
  "report_rules": {
   "_how": "The daily report is built from these fixed rules, top to bottom; the first one that applies is used for each line.",
   "headline": [
@@ -65,9 +119,48 @@
    "nothing -> 'Nothing to watch.'"
   ]
  },
-
  "postmaster": {
   "direct_access": false,
   "_how": "Google Postmaster numbers come through GHL's Postmaster connection (Email Services > Postmaster Tools). PJ's own Google login can't open mail.nbrtribe.com in postmaster.google.com yet (asked Greg). Set direct_access true once it can."
+ },
+ "late": {
+  "_how": "When each part of the page counts as out of date (index.html works this out from the browser clock). amber after amber_h hours, red after red_h; any part goes red when 2 or more parts are late.",
+  "api": {
+   "amber_h": 8,
+   "red_h": 48
+  },
+  "ghl": {
+   "amber_h": 26,
+   "red_h": 48
+  },
+  "gmail": {
+   "amber_h": 72,
+   "red_h": 120
+  },
+  "page": {
+   "amber_h": 26,
+   "red_h": 48
+  }
+ },
+ "api_sources": {
+  "_how": "Numbers the GitHub Action reads from the GHL API every 6 h instead of the Mac (tested Dec 2 against the Mac read: within 5% on Nov 30 and Dec 1). The Mac read stays as a cross-check; a gap over 5% shows a 'Sources disagree' flag.",
+  "day_counts": true,
+  "list": true,
+  "workflows": true
+ },
+ "commands": {
+  "_how": "What 'Copy update command' copies. Commands only: never a token or password, and read-only in GHL.",
+  "mac_read": {
+   "kind": "Terminal on PJ's Mac",
+   "text": "~/Library/Mobile\\ Documents/com~apple~CloudDocs/Claude/Claude\\ NBR/assets/code/nbr-kpi/scripts/mac_daily.sh --now"
+  },
+  "api_run": {
+   "kind": "Terminal (GitHub CLI)",
+   "text": "gh workflow run daily-refresh.yml -R pj807/nbr-kpi-45bl2l"
+  },
+  "plan_update": {
+   "kind": "Claude Code prompt (NBR folder)",
+   "text": "NBR KPI dashboard: the plan is out of date. Read-only in GHL, NBR location JResmiMkYCKiyhmQ3Aa3 only. In assets/code/nbr-kpi run scripts/mac_daily.sh --now, look at the automations and campaigns the page flags as new or changed, then run python3 -I scripts/plan_update.py to record them in config.json, publish with ./refresh.sh, and tell me what changed and whether any of them sends email."
+  }
  }
 }

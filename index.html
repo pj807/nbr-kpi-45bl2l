@@ -44,6 +44,22 @@ a{color:var(--blue)}
 .part .pt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .part .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}
 .part .dot.amber{background:var(--amber)}
+.part .dot.red{background:var(--red)}
+/* "Needs attention": one bordered box per problem, most serious first (same pattern as the WC6 "Plan out of date" flag) */
+.attn{display:grid;gap:8px}
+.attn[hidden]{display:none}
+.attn .ah{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.flag{border:1px solid var(--amber);border-left:4px solid var(--amber);background:var(--amber-bg);border-radius:10px;padding:11px 14px;
+  font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.flag.red{border-color:var(--red);background:var(--red-bg)}
+.flag .fk{display:inline-block;font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-right:8px}
+.flag.red .fk{color:var(--red)}
+.flag .fm{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+.flag .fcopy{background:none;border:0;padding:0;font:inherit;color:var(--amber);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.flag.red .fcopy{color:var(--red)}
+.ntag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.ntag.red{color:var(--red)}.ntag.amber{color:var(--amber)}
+.strip a{align-content:start}.strip .ntag{justify-self:start}
 .part .tm{font-size:12px;color:var(--ink);overflow-wrap:anywhere}
 .part .nt{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
 .note{color:var(--muted);font-size:13px}
@@ -132,6 +148,7 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
       <p class="eyebrow">NBR Education · internal · totals only</p>
       <h1>Email health</h1>
     </div>
+    <section class="attn" id="attn" aria-label="Needs attention" hidden></section>
     <div class="parts" id="parts">Loading…</div>
   </header>
   <noscript>This page needs JavaScript to show the numbers.</noscript>
@@ -155,21 +172,82 @@ function render(D) {
   const short = (iso) => new Date(iso).toLocaleString('en-US', {timeZone:'America/New_York', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) + ' ET';
   const agoS = (iso) => { const h = (Date.now() - new Date(iso)) / 36e5; return h < 1 ? '<1 h ago' : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`; };
   const NAME = {ghl:'GHL email numbers', gmail:'Google Postmaster', api:'GHL API'};
-  const NOTE = {ghl:'Mac, daily 6:30 AM ET', gmail:'Google runs 1–2 days late', api:'GitHub, every 6 h'};
-  const box = (title, time, note, old) => `<div class="part"><div class="pt"><i class="dot ${old ? 'amber' : ''}" role="img" aria-label="${old ? 'Out of date' : 'Fresh'}"></i><span>${esc(title)}</span></div><div class="tm">${time}</div><div class="nt">${esc(note)}</div></div>`;
-  const limit = (k) => D.stale_hours + (k === 'gmail' ? 24 : 0);
-  const partsHtml = D.parts.map(pt => {
-    const old = !pt.read_at || pt.stale || (Date.now() - new Date(pt.read_at)) / 36e5 > limit(pt.key);
-    return box(NAME[pt.key] || pt.label, esc(pt.read_at ? `${short(pt.read_at)} · ${agoS(pt.read_at)}` : (pt.read_label || 'not read yet')), NOTE[pt.key] || pt.how, old);
-  }).join('');
-  const builtOld = (Date.now() - new Date(D.updated_at)) / 36e5 > D.stale_hours;
-  document.getElementById('parts').innerHTML = partsHtml + box('Page built', esc(short(D.updated_at)), `amber if over ${D.stale_hours} h`, builtOld);
+  const NOTE = {ghl:'Mac, 6:30 AM · 12:30 · 6:30 PM ET', gmail:'Google runs 1–2 days late', api:'GitHub, every 6 h'};
+  const box = (title, time, note, lv) => `<div class="part"><div class="pt"><i class="dot ${lv || ''}" role="img" aria-label="${lv ? 'Out of date' : 'Fresh'}"></i><span>${esc(title)}</span></div><div class="tm">${time}</div><div class="nt">${esc(note)}</div></div>`;
+
+  /* ---------- Needs attention. Flag 1 (DATA OUT OF DATE) is worked out here from this browser's clock and the read times
+     in data.json, so it shows even when no update has run at all. The other flags come from data.json (scripts/pull.py). */
+  const CMD = D.commands || {};
+  const ageH = (iso) => iso ? (Date.now() - new Date(iso)) / 36e5 : Infinity;
+  const SECNAME = {email:'section 1', reach:'section 2', gmail:'section 3', next:'section 4'};
+  const lateParts = [...D.parts.map(pt => ({key: pt.key, at: pt.read_at, amber: pt.amber_h ?? limitOld(pt.key), red: pt.red_h ?? 48})),
+    {key: 'page', at: D.updated_at, amber: (D.page_late || {}).amber_h ?? D.stale_hours, red: (D.page_late || {}).red_h ?? 48}]
+    .map(x => ({...x, h: ageH(x.at)})).filter(x => x.h > x.amber);
+  function limitOld(k) { return D.stale_hours + (k === 'gmail' ? 24 : 0); }
+  const STALE = {
+    ghl: {sec: ['email', 'reach'], cmd: 'mac_read', txt: (t, a) => `GHL email numbers were last updated ${t} (${a}), so sections 1 and 2 may not show today's sends. Don't use them for decisions until they update.`},
+    api: {sec: ['next', 'reach'], cmd: 'api_run', txt: (t, a) => `The GHL API read (GitHub Action, every 6 h) was last updated ${t} (${a}), so section 4's scheduled sends, the whole-list counts and failed sends per day may be out of date. Don't use them for decisions until they update.`},
+    gmail: {sec: ['gmail'], cmd: 'mac_read', txt: (t, a) => `Google Postmaster numbers were last updated ${t} (${a}), so section 3 (Gmail checks) may be out of date. Google itself runs 1–2 days late, but this is later than that.`},
+    page: {sec: ['email', 'reach', 'gmail', 'next'], cmd: 'api_run', txt: (t, a) => `The page was last built ${t} (${a}): the GitHub Action hasn't run since, so every section may be out of date.`},
+  };
+  const longT = (iso) => { const o = (x) => new Date(iso).toLocaleString('en-US', {timeZone:'America/New_York', ...x});
+    return `${o({weekday:'short'})} ${o({month:'short', day:'numeric'})}, ${o({hour:'numeric', minute:'2-digit'})} ET`; };
+  const partLevel = {};
+  const staleFlags = lateParts.map(x => {
+    const lv = (x.h > x.red || lateParts.length >= 2) ? 'red' : 'amber';
+    partLevel[x.key] = lv;
+    const t = x.at ? longT(x.at) : 'never', a = x.at ? agoS(x.at) : 'no read yet';
+    return {id: 'stale', key: 'stale:' + x.key, level: lv, label: 'Data out of date', text: STALE[x.key].txt(t, a), sections: STALE[x.key].sec,
+            cmd: STALE[x.key].cmd, read_label: x.at ? longT(x.at) : 'never', stale: true};
+  });
+  // the GHL block notice: once its end time passes, the page can't confirm sending is back until the next read
+  const built = (D.attention || []).map(f => {
+    const until = M.sending && M.sending.until;
+    if (f.id === 'blocked' && f.level === 'red' && until && Date.now() > new Date(until))
+      return {...f, level: 'amber', label: 'Sending was blocked', text: `The last read showed GHL blocking email until ${M.sending.until_label}. That time has passed, but no read since then has confirmed sending is back. Run the update to check.`};
+    return f;
+  });
+  const ORDER = ['blocked', 'into_block', 'not_delivering', 'sender', 'stale', 'health', 'xcheck', 'changed', 'big_send', 'nothing'];
+  const flags = [...staleFlags, ...built].sort((a, b) => (a.level === 'red' ? 0 : 1) - (b.level === 'red' ? 0 : 1) || ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+  // section tags and status dots follow the flags
+  const RANKC = {grey: 0, green: 0, amber: 1, red: 2};
+  const SKEY = {email: 'mail', reach: 'reach', gmail: 'gmail', next: 'next'};
+  const secTag = {};
+  flags.forEach(f => f.sections.forEach(s => {
+    const k = SKEY[s]; if (RANKC[f.level] > RANKC[S[k]]) S[k] = f.level;
+    const cur = secTag[s] || {level: 'amber', stale: false, other: false};
+    if (f.level === 'red') cur.level = 'red';
+    if (f.stale) cur.stale = true; else cur.other = true;
+    secTag[s] = cur;
+  }));
+  window.__tag = (s) => { const t = secTag[s]; return t ? `<span class="ntag ${t.level}">${t.other ? 'needs attention' : 'out of date'}</span>` : ''; };
+  const attn = document.getElementById('attn');
+  if (flags.length) {
+    attn.hidden = false;
+    attn.innerHTML = `<p class="ah">Needs attention · ${flags.length}</p>` + flags.map((f, i) => {
+      const c = CMD[f.cmd];
+      return `<div class="flag ${f.level}" data-flag="${esc(f.key)}"><span class="fk">! ${esc(f.label)}</span>${esc(f.text)}
+        <span class="fm">Last read ${esc(f.read_label || '–')}${c ? ` · <button type="button" class="fcopy" data-i="${i}" title="${esc(c.kind)}">⧉ Copy update command</button>` : ''}${f.sections.length ? ` · affects ${esc(f.sections.map(s => SECNAME[s]).join(', '))}` : ''}</span></div>`;
+    }).join('');
+    attn.querySelectorAll('.fcopy').forEach(b => b.onclick = async () => {
+      const c = CMD[flags[+b.dataset.i].cmd]; let ok = false;
+      try { await navigator.clipboard.writeText(c.text); ok = true; }
+      catch (e) { const t = document.createElement('textarea'); t.value = c.text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); }
+      b.textContent = ok ? `Copied: paste into ${c.kind.startsWith('Claude') ? 'Claude Code' : 'Terminal'}` : 'Copy failed, try again';
+      clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = '⧉ Copy update command'; }, 2500);
+    });
+  }
+
+  const partsHtml = D.parts.map(pt => box(NAME[pt.key] || pt.label, esc(pt.read_at ? `${short(pt.read_at)} · ${agoS(pt.read_at)}` : (pt.read_label || 'not read yet')),
+    NOTE[pt.key] || pt.how, partLevel[pt.key])).join('');
+  document.getElementById('parts').innerHTML = partsHtml + box('Page built', esc(short(D.updated_at)), `amber if over ${(D.page_late || {}).amber_h ?? D.stale_hours} h`, partLevel.page);
 
   app.append($(`<nav class="strip" aria-label="Section status">
-    <a href="#email"><span class="t">1 · Is email working?</span>${rag(S.mail)}</a>
-    <a href="#reach"><span class="t">2 · Who is getting our emails</span>${rag(S.reach)}</a>
-    <a href="#gmail"><span class="t">3 · Gmail checks</span>${rag(S.gmail)}</a>
-    <a href="#next"><span class="t">4 · What's going out next</span>${rag(S.next)}</a></nav>`));
+    <a href="#email"><span class="t">1 · Is email working?</span>${rag(S.mail)}${__tag('email')}</a>
+    <a href="#reach"><span class="t">2 · Who is getting our emails</span>${rag(S.reach)}${__tag('reach')}</a>
+    <a href="#gmail"><span class="t">3 · Gmail checks</span>${rag(S.gmail)}${__tag('gmail')}</a>
+    <a href="#next"><span class="t">4 · What's going out next</span>${rag(S.next)}${__tag('next')}</a></nav>`));
 
   const Rp = D.report;
   const rep = $(`<section class="panel pad report" aria-label="Daily report"><dl>
@@ -194,7 +272,7 @@ function render(D) {
   const cell = (t, f) => t ? f(t) : '<span class="s">not read yet</span>';
   const trow = (label, f, sub) => `<tr><td>${label}${sub ? `<span class="s">${sub}</span>` : ''}</td><td>${cell(T1, f)}</td><td>${cell(T7, f)}</td></tr>`;
   app.append($(`<section id="email">
-    <div class="shead"><div class="l"><h2>1 · Is email working?</h2>${rag(S.mail)}</div>
+    <div class="shead"><div class="l"><h2>1 · Is email working?</h2>${rag(S.mail)}${__tag('email')}</div>
       <span class="src">Source: GHL email reporting (the numbers behind Email Analytics and Bounce Classification), read daily on the Mac</span></div>
     ${sendBox}
     <div class="panel"><table>
@@ -260,7 +338,7 @@ function render(D) {
       <td class="full" style="min-width:200px"><div class="bar" role="img" aria-label="${pc}% reached"><i class="ok" style="width:${pc}%"></i><i class="no" style="width:${100 - pc}%"></i></div><div class="why" style="margin-top:6px">${whyTxt(r.why)}</div></td></tr>`;
   }).join('');
   app.append($(`<section id="reach">
-    <div class="shead"><div class="l"><h2>2 · Who is getting our emails</h2>${rag(S.reach)}</div>
+    <div class="shead"><div class="l"><h2>2 · Who is getting our emails</h2>${rag(S.reach)}${__tag('reach')}</div>
       <span class="src">Per send: last 7 days and the next 7 · source: GHL campaign stats and email reporting (daily Mac read)</span></div>
     <div class="legend"><span><i style="background:var(--c1)"></i>Reached (delivered)</span><span><i style="background:var(--miss)"></i>Didn’t reach</span></div>
     <div class="panel"><table class="stack lt"><thead><tr><th>When (ET)</th><th>Send</th><th class="r">Meant for</th><th class="r">Reached</th><th>Reached vs didn’t, and why</th></tr></thead>
@@ -282,7 +360,7 @@ function render(D) {
 
   /* ---------- 3. Gmail */
   app.append($(`<section id="gmail">
-    <div class="shead"><div class="l"><h2>3 · Gmail checks (Google Postmaster)</h2>${rag(S.gmail)}</div>
+    <div class="shead"><div class="l"><h2>3 · Gmail checks (Google Postmaster)</h2>${rag(S.gmail)}${__tag('gmail')}</div>
       <span class="src">${esc(G.domain)} · through GHL’s Postmaster connection${G.refreshed_label ? ' · Google data updated ' + esc(G.refreshed_label) : ''}</span></div>
     <div class="grid2">
       <div class="panel pad" style="display:grid;gap:8px">
@@ -301,7 +379,7 @@ function render(D) {
   /* ---------- 4. Next */
   const Wm = X.warmup;
   app.append($(`<section id="next">
-    <div class="shead"><div class="l"><h2>4 · What’s going out next</h2>${rag(S.next)}</div><span class="src">Scheduled campaigns, next ${X.window_days} days · GHL Email Marketing</span></div>
+    <div class="shead"><div class="l"><h2>4 · What’s going out next</h2>${rag(S.next)}${__tag('next')}</div><span class="src">Scheduled campaigns, next ${X.window_days} days · GHL Email Marketing</span></div>
     ${X.flags.length ? `<ul class="flags">${X.flags.map(f => `<li class="${f.level}">${esc(f.text)}</li>`).join('')}</ul>` : ''}
     <div class="panel"><table class="stack lt"><thead><tr><th>When (ET)</th><th>Campaign</th><th class="r">Meant for</th></tr></thead>
       <tbody>${X.rows.length ? X.rows.map(r => `<tr><td class="first">${esc(r.label)}, ${esc(r.time)}</td><td data-l="Campaign" class="wrapname">${esc(r.name)}</td>
