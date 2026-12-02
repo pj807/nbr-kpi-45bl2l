@@ -140,6 +140,22 @@ def main(days):
             if len(vals) <= 25:
                 enum[k] = dict(vals)
         metaf = keys([m.get("meta") for m in out if isinstance(m.get("meta"), dict)])
+        # what meta.mailgun holds: sub-field names and the counts of short text values (status-like words only)
+        mg = [((m.get("meta") or {}).get("mailgun") or {}) for m in out]
+        mg = [x for x in mg if isinstance(x, dict)]
+        mgk, mgv = keys(mg), {}
+        for x in mg:
+            for k, v in x.items():
+                if isinstance(v, (str, bool, int)) and not isinstance(v, bool) or isinstance(v, bool):
+                    sv = scrub(v) if isinstance(v, str) else v
+                    if isinstance(sv, str) and (len(sv) > 40 or "(" in sv):
+                        continue
+                    mgv.setdefault(k, Counter())[str(sv)] += 1
+                elif isinstance(v, dict):
+                    for kk, vv in v.items():
+                        if isinstance(vv, (str, int, bool)) and len(str(vv)) <= 40 and "@" not in str(vv):
+                            mgv.setdefault(k + "." + kk, Counter())[str(vv)] += 1
+        metaf = {"meta": metaf, "mailgun_fields": mgk, "mailgun_values": {k: dict(c.most_common(8)) for k, c in mgv.items() if len(c) <= 30}}
         # attribution to a workflow / campaign if a field carries it
         attr = {}
         for k in ("workflowId", "campaignId", "bulkActionId", "bulkRequestId", "altId"):
@@ -159,6 +175,8 @@ def main(days):
                 for m in ms[:3]:
                     mid = m.get("id")
                     st1, r1 = call("GET", S, f"/conversations/messages/{mid}")
+                    if st1 != 200:
+                        det.setdefault("_detail_error", r1.get("_error"))
                     msg = r1.get("message", r1) if st1 == 200 else {}
                     em = (msg.get("meta") or {}).get("email") or {}
                     eids = em.get("messageIds") or []
