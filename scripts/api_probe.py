@@ -90,7 +90,7 @@ def main(days):
     if sample_wf:
         for path in (f"/workflows/{sample_wf}", f"/workflows/{sample_wf}/steps", f"/workflows/{sample_wf}/actions"):
             st, r = call("GET", S, path, {"locationId": LOC})
-            OUT.setdefault("workflow_detail_paths", {})[path.replace(sample_wf, "{WU5}")] = {"http": st, "fields": list(r.keys())[:30], "error": r.get("_error")}
+            OUT.setdefault("workflow_detail_paths", {})[path.replace(sample_wf, "{WU5}")] = {"http": st, "fields": sorted(r.keys())[:30], "error": r.get("_error")}
 
     # ---- campaigns (email schedule)
     st, sc = call("GET", S, "/emails/schedule", {"locationId": LOC, "limit": 100, "offset": 0})
@@ -115,7 +115,7 @@ def main(days):
                            (S, f"/emails/schedule/{cid}/stats")):
             st, r = call("GET", host, path, {"locationId": LOC})
             OUT.setdefault("campaign_detail_paths", {})[host.split("//")[1].split(".")[0] + path.replace(str(cid), "{id}").replace(str(bid), "{bulk}")] = {
-                "http": st, "fields": list(r.keys())[:30], "error": r.get("_error")}
+                "http": st, "fields": sorted(r.keys())[:30], "error": r.get("_error")}
 
     # ---- per-message statuses: /conversations/messages/export, per ET day
     OUT["messages_export"] = {}
@@ -166,8 +166,8 @@ def main(days):
                     e2 = r2.get("emailMessage", r2) if st2 == 200 else {}
                     frm = e2.get("from") or ""
                     det.setdefault(s_, []).append({
-                        "msg_http": st1, "msg_fields": sorted(msg.keys())[:40], "msg_status": msg.get("status"), "msg_source": msg.get("source"),
-                        "email_http": st2, "email_fields": sorted(e2.keys())[:40], "email_status": e2.get("status"), "email_provider": e2.get("provider"),
+                        "msg_http": st1, "msg_fields": " ".join(sorted(msg.keys())[:40]), "msg_status": msg.get("status"), "msg_source": msg.get("source"),
+                        "email_http": st2, "email_fields": " ".join(sorted(e2.keys())[:40]), "email_status": e2.get("status"), "email_provider": e2.get("provider"),
                         "from_domain": (frm.split("@")[-1].strip("> ") if "@" in frm else ("(blank)" if not frm else "(no @)")),
                         "has_error": bool(msg.get("error") or e2.get("error"))})
             OUT["message_details"] = det
