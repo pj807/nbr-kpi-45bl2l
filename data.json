@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-02T19:00:27.011116-05:00",
- "updated_label": "Wed Dec 2, 7:00 PM ET",
+ "updated_at": "2026-12-02T23:27:48.296421-05:00",
+ "updated_label": "Wed Dec 2, 11:27 PM ET",
  "today": "2026-12-02",
  "yesterday": "2026-12-01",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-02T19:52:27.496Z",
-   "read_label": "Wed Dec 2, 2:52 PM ET",
+   "read_at": "2026-12-03T04:26:53.435Z",
+   "read_label": "Wed Dec 2, 11:26 PM ET",
    "stale": false,
    "how": "Read on the Mac at 6:30 AM, 12:30 PM and 6:30 PM ET",
    "amber_h": 26,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-02T14:22:16.740Z",
-   "read_label": "Wed Dec 2, 9:22 AM ET",
+   "read_at": "2026-12-02T19:52:48.610Z",
+   "read_label": "Wed Dec 2, 2:52 PM ET",
    "stale": false,
    "how": "Google updates once a day, 1–2 days late",
    "amber_h": 72,
@@ -53,7 +53,7 @@
     "next"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 2:52 PM ET"
+   "read_label": "Wed Dec 2, 11:26 PM ET"
   },
   {
    "id": "into_block",
@@ -66,7 +66,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 2:52 PM ET"
+   "read_label": "Wed Dec 2, 11:26 PM ET"
   },
   {
    "id": "into_block",
@@ -79,7 +79,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 2:52 PM ET"
+   "read_label": "Wed Dec 2, 11:26 PM ET"
   },
   {
    "id": "into_block",
@@ -92,7 +92,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 2:52 PM ET"
+   "read_label": "Wed Dec 2, 11:26 PM ET"
   },
   {
    "id": "not_delivering",
@@ -104,7 +104,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 2:52 PM ET"
+   "read_label": "Wed Dec 2, 11:26 PM ET"
   },
   {
    "id": "not_delivering",
@@ -116,7 +116,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 2:52 PM ET"
+   "read_label": "Wed Dec 2, 11:26 PM ET"
   },
   {
    "id": "sender",
@@ -128,7 +128,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 2:52 PM ET"
+   "read_label": "Wed Dec 2, 11:26 PM ET"
   },
   {
    "id": "health",
@@ -140,7 +140,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 2, 2:52 PM ET"
+   "read_label": "Wed Dec 2, 11:26 PM ET"
   },
   {
    "id": "nothing",
@@ -191,7 +191,7 @@
    "title": "Email sending is blocked due to a high number of spam blocks from email providers. The services will resume at 03/12/2026 01:07 PM UTC.",
    "until": "2026-12-03T13:07:00+00:00",
    "until_label": "Thu Dec 3, 8:07 AM ET",
-   "read_label": "Wed Dec 2, 2:52 PM ET",
+   "read_label": "Wed Dec 2, 11:26 PM ET",
    "expired": false,
    "stale": false
   },
@@ -233,7 +233,7 @@
    "blocks": 1020,
    "hard": 1228,
    "soft": 0,
-   "clicked": 60,
+   "clicked": 61,
    "days": 7,
    "from": "2026-11-25",
    "to": "2026-12-01"
@@ -341,10 +341,10 @@
     "label": "Thu Nov 19",
     "read": true,
     "gmail_spam_pct": 0,
-    "sent": 3925,
-    "delivered": 3626,
+    "sent": 3926,
+    "delivered": 3627,
     "failed": 0,
-    "tried": 3925,
+    "tried": 3926,
     "complaint_pct": 0.028,
     "bounce_pct": 2.01,
     "hard_pct": 2.01,
@@ -513,7 +513,7 @@
     "soft_pct": 0.0,
     "block_pct": 3.94,
     "unsub_pct": 0.049,
-    "click_pct": 0.41,
+    "click_pct": 0.44,
     "failed_pct": 0.0
    },
    {
@@ -841,7 +841,7 @@
   "error_rate_pct": 11.48,
   "error_rate_date": "2026-12-01",
   "level": "amber",
-  "refreshed_label": "Wed Dec 2, 9:22 AM ET"
+  "refreshed_label": "Wed Dec 2, 2:52 PM ET"
  },
  "reach": {
   "rows": [
@@ -854,14 +854,14 @@
     "scheduled": false,
     "status": "partial",
     "meant": 2610,
-    "reached": 1531,
-    "not_reached": 1079,
+    "reached": 1525,
+    "not_reached": 1085,
     "why": {
      "ghl": 1000,
      "ghl_failed": 1000,
      "not_sent": 0,
      "sender": 0,
-     "bounced": 33,
+     "bounced": 39,
      "provider": 100,
      "skipped": null
     },
@@ -979,7 +979,7 @@
      "provider": 170,
      "skipped": 88
     },
-    "clicked": 17,
+    "clicked": 18,
     "processed": 4429,
     "accepted": 4310
    },
@@ -1053,7 +1053,7 @@
    "dnd_all": 1,
    "valid_checked": 18322,
    "cant": 9040,
-   "read_label": "Wed Dec 2, 7:00 PM ET"
+   "read_label": "Wed Dec 2, 11:26 PM ET"
   },
   "level": "red"
  },
