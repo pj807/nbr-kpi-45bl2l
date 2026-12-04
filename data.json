@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-04T06:05:04.330529-05:00",
- "updated_label": "Fri Dec 4, 6:05 AM ET",
+ "updated_at": "2026-12-04T15:00:05.956554-05:00",
+ "updated_label": "Fri Dec 4, 3:00 PM ET",
  "today": "2026-12-04",
  "yesterday": "2026-12-03",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-03T13:33:21.188Z",
-   "read_label": "Thu Dec 3, 8:33 AM ET",
+   "read_at": "2026-12-04T19:59:03.561Z",
+   "read_label": "Fri Dec 4, 2:59 PM ET",
    "stale": false,
    "how": "Read on the Mac at 6:30 AM, 12:30 PM and 6:30 PM ET",
    "amber_h": 26,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-03T04:36:10.953Z",
-   "read_label": "Wed Dec 2, 11:36 PM ET",
+   "read_at": "2026-12-04T19:29:20.720Z",
+   "read_label": "Fri Dec 4, 2:29 PM ET",
    "stale": false,
    "how": "Google updates once a day, 1–2 days late",
    "amber_h": 72,
@@ -30,7 +30,7 @@
    "label": "GHL API",
    "read_at": "2026-12-04T06:05:04.330529-05:00",
    "read_label": "Fri Dec 4, 6:05 AM ET",
-   "stale": false,
+   "stale": true,
    "how": "GitHub Action, about every 6 hours",
    "amber_h": 8,
    "red_h": 48
@@ -52,7 +52,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 3, 8:33 AM ET"
+   "read_label": "Fri Dec 4, 2:59 PM ET"
   },
   {
    "id": "not_delivering",
@@ -64,7 +64,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 3, 8:33 AM ET"
+   "read_label": "Fri Dec 4, 2:59 PM ET"
   },
   {
    "id": "sender",
@@ -76,19 +76,19 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 3, 8:33 AM ET"
+   "read_label": "Fri Dec 4, 2:59 PM ET"
   },
   {
    "id": "health",
    "key": "health",
    "level": "red",
    "label": "Health over the line",
-   "text": "Bounce rate (hard + soft) 8.32% on Wed Dec 2 (red over 4%); Provider block rate 5.99% on Wed Dec 2 (red over 1%); Failed sends 5.1% on Thu Dec 3 (red over 5%). Details in section 1.",
+   "text": "Bounce rate (hard + soft) 6.53% on Thu Dec 3 (red over 4%); Provider block rate 4.03% on Thu Dec 3 (red over 1%); Failed sends 5.1% on Thu Dec 3 (red over 5%). Details in section 1.",
    "sections": [
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 3, 8:33 AM ET"
+   "read_label": "Fri Dec 4, 2:59 PM ET"
   },
   {
    "id": "blocked",
@@ -101,7 +101,20 @@
     "next"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 3, 8:33 AM ET"
+   "read_label": "Fri Dec 4, 2:59 PM ET"
+  },
+  {
+   "id": "xcheck",
+   "key": "xcheck",
+   "level": "amber",
+   "label": "Sources disagree",
+   "text": "The Mac read and the GHL API differ by more than 5%: failed sends (2026-12-03): Mac 95, API 111 (14.4%). The page shows the API number; check before using it.",
+   "sections": [
+    "email",
+    "reach"
+   ],
+   "cmd": "mac_read",
+   "read_label": "Fri Dec 4, 2:59 PM ET"
   },
   {
    "id": "nothing",
@@ -131,7 +144,15 @@
    "text": "NBR KPI dashboard: the plan is out of date. Read-only in GHL, NBR location JResmiMkYCKiyhmQ3Aa3 only. In assets/code/nbr-kpi run scripts/mac_daily.sh --now, look at the automations and campaigns the page flags as new or changed, then run python3 -I scripts/plan_update.py to record them in config.json, publish with ./refresh.sh, and tell me what changed and whether any of them sends email."
   }
  },
- "xcheck": [],
+ "xcheck": [
+  {
+   "date": "2026-12-03",
+   "what": "failed sends",
+   "mac": 95,
+   "api": 111,
+   "diff_pct": 14.4
+  }
+ ],
  "status": {
   "mail": "red",
   "reach": "red",
@@ -139,44 +160,63 @@
   "next": "amber"
  },
  "report": {
-  "headline": "Email is not healthy: bounce rate (hard + soft) 8.32%.",
+  "headline": "Email is not healthy: bounce rate (hard + soft) 6.53%.",
   "win": "[ISLA] BFCM Email 6 - Make The Switch - 11.29.26 (Sun Nov 29) reached 93% (4,120 of 4,429).",
-  "watch": "No campaign scheduled for 7 days."
+  "watch": "95 emails failed yesterday (GHL suspended sending (policy))."
  },
  "mail": {
-  "rate_day": "2026-12-02",
-  "rate_label": "Wed Dec 2 (latest full day read)",
-  "yesterday_read": false,
+  "rate_day": "2026-12-03",
+  "rate_label": "Yesterday",
+  "yesterday_read": true,
   "sending": {
    "state": "normal",
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Thu Dec 3, 8:33 AM ET",
+   "read_label": "Fri Dec 4, 2:59 PM ET",
    "expired": false,
    "stale": false
   },
-  "tiles_day": null,
-  "tiles_7d": {
-   "sent": 16914,
-   "delivered": 15879,
-   "failed": 9249,
-   "tried": 26163,
+  "tiles_day": {
+   "sent": 2083,
+   "delivered": 1942,
+   "failed": 95,
+   "tried": 2178,
    "complaint_pct": 0.0,
-   "bounce_pct": 6.08,
-   "hard_pct": 6.08,
+   "bounce_pct": 6.53,
+   "hard_pct": 6.53,
    "soft_pct": 0.0,
-   "block_pct": 4.85,
-   "unsub_pct": 0.031,
-   "click_pct": 0.28,
-   "failed_pct": 35.4,
+   "block_pct": 4.03,
+   "unsub_pct": 0.0,
+   "click_pct": 0.0,
+   "failed_pct": 4.4,
+   "complained": 0,
+   "unsubscribed": 0,
+   "blocks": 84,
+   "hard": 136,
+   "soft": 0,
+   "clicked": 0
+  },
+  "tiles_7d": {
+   "sent": 18997,
+   "delivered": 17821,
+   "failed": 9344,
+   "tried": 28341,
+   "complaint_pct": 0.0,
+   "bounce_pct": 6.13,
+   "hard_pct": 6.13,
+   "soft_pct": 0.0,
+   "block_pct": 4.76,
+   "unsub_pct": 0.028,
+   "click_pct": 0.25,
+   "failed_pct": 33.0,
    "complained": 0,
    "unsubscribed": 5,
-   "blocks": 820,
-   "hard": 1029,
+   "blocks": 904,
+   "hard": 1165,
    "soft": 0,
    "clicked": 45,
-   "days": 6,
+   "days": 7,
    "from": "2026-11-27",
    "to": "2026-12-03"
   },
@@ -187,7 +227,7 @@
     "how": "GHL complaints ÷ delivered",
     "value": 0.0,
     "level": "green",
-    "day_label": "Wed Dec 2",
+    "day_label": "Thu Dec 3",
     "thresholds": "green under 0.1% · amber 0.1–0.3% · red over 0.3%",
     "note": "0 complaints",
     "source": "GHL email reporting (daily Mac read)"
@@ -198,31 +238,31 @@
     "how": "Google Postmaster: user-reported spam ÷ Gmail inbox mail",
     "value": 0,
     "level": "green",
-    "day_label": "Wed Dec 2",
+    "day_label": "Thu Dec 3",
     "thresholds": "green under 0.1% · amber 0.1–0.3% · red over 0.3%",
-    "note": "Google's figure for Wed Dec 2 (Google reports 1–2 days late)",
+    "note": "Google's figure for Thu Dec 3 (Google reports 1–2 days late)",
     "source": "Google Postmaster, through GHL's Postmaster connection"
    },
    {
     "key": "bounce_pct",
     "label": "Bounce rate (hard + soft)",
     "how": "GHL hard + soft bounces ÷ emails GHL sent",
-    "value": 8.32,
+    "value": 6.53,
     "level": "red",
-    "day_label": "Wed Dec 2",
+    "day_label": "Thu Dec 3",
     "thresholds": "green under 2% · amber 2–4% · red over 4%",
-    "note": "hard 8.32% · soft 0.0%",
+    "note": "hard 6.53% · soft 0.0%",
     "source": "GHL email reporting (daily Mac read)"
    },
    {
     "key": "block_pct",
     "label": "Provider block rate",
     "how": "emails Gmail, Outlook etc. blocked ÷ emails GHL sent",
-    "value": 5.99,
+    "value": 4.03,
     "level": "red",
-    "day_label": "Wed Dec 2",
+    "day_label": "Thu Dec 3",
     "thresholds": "red over 1%",
-    "note": "100 blocked by Gmail, Outlook and others",
+    "note": "84 blocked by Gmail, Outlook and others",
     "source": "GHL email reporting (daily Mac read)"
    },
    {
@@ -231,7 +271,7 @@
     "how": "unsubscribes ÷ delivered",
     "value": 0.0,
     "level": "green",
-    "day_label": "Wed Dec 2",
+    "day_label": "Thu Dec 3",
     "thresholds": "green under 0.5% · amber 0.5–1% · red over 1%",
     "note": "0 unsubscribes",
     "source": "GHL email reporting (daily Mac read)"
@@ -253,7 +293,7 @@
     "how": "clicks ÷ delivered. Trend only: opens are inflated by Apple Mail Privacy, so clicks are the better signal.",
     "value": 0.0,
     "level": "grey",
-    "day_label": "Wed Dec 2",
+    "day_label": "Thu Dec 3",
     "thresholds": "trend only",
     "note": "0 clicks · trend only",
     "source": "GHL email reporting (daily Mac read)"
@@ -265,15 +305,15 @@
     "label": "Fri Nov 20",
     "read": true,
     "gmail_spam_pct": 0,
-    "sent": 4075,
-    "delivered": 3928,
+    "sent": 4080,
+    "delivered": 3933,
     "failed": 0,
-    "tried": 4075,
+    "tried": 4080,
     "complaint_pct": 0.0,
     "bounce_pct": 1.79,
     "hard_pct": 1.79,
     "soft_pct": 0.0,
-    "block_pct": 0.52,
+    "block_pct": 0.51,
     "unsub_pct": 0.051,
     "click_pct": 0.23,
     "failed_pct": 0.0
@@ -319,18 +359,18 @@
     "label": "Mon Nov 23",
     "read": true,
     "gmail_spam_pct": 0,
-    "sent": 566,
-    "delivered": 466,
+    "sent": 568,
+    "delivered": 468,
     "failed": 3329,
-    "tried": 3895,
+    "tried": 3897,
     "complaint_pct": 0.0,
-    "bounce_pct": 17.67,
-    "hard_pct": 17.67,
+    "bounce_pct": 17.61,
+    "hard_pct": 17.61,
     "soft_pct": 0.0,
-    "block_pct": 17.49,
+    "block_pct": 17.43,
     "unsub_pct": 0.0,
     "click_pct": 0.0,
-    "failed_pct": 85.5
+    "failed_pct": 85.4
    },
    {
     "date": "2026-11-24",
@@ -500,10 +540,19 @@
    {
     "date": "2026-12-03",
     "label": "Thu Dec 3",
-    "read": false,
-    "gmail_spam_pct": null,
+    "read": true,
+    "gmail_spam_pct": 0,
+    "sent": 2083,
+    "delivered": 1942,
     "failed": 111,
     "tried": 2194,
+    "complaint_pct": 0.0,
+    "bounce_pct": 6.53,
+    "hard_pct": 6.53,
+    "soft_pct": 0.0,
+    "block_pct": 4.03,
+    "unsub_pct": 0.0,
+    "click_pct": 0.0,
     "failed_pct": 5.1,
     "failed_src": "api"
    }
@@ -607,55 +656,104 @@
    }
   ],
   "bounces": {
-   "yesterday": [],
-   "last7": [
-    {
-     "provider": "Outlook US",
-     "category": "Uncategorized",
-     "code": "550 5.7.1",
-     "kind": "provider block",
-     "count": 499,
-     "share": 48.9
-    },
+   "yesterday": [
     {
      "provider": "Gmail",
      "category": "Low Domain Reputation",
      "code": "550 5.7.1",
      "kind": "provider block",
-     "count": 302,
-     "share": 29.6
-    },
-    {
-     "provider": "Yahoo US",
-     "category": "Uncategorized",
-     "code": "552 5.2.2",
-     "kind": "bounce",
-     "count": 57,
-     "share": 5.6
+     "count": 70,
+     "share": 52.2
     },
     {
      "provider": "Unknown Email Provider",
      "category": "Uncategorized",
      "code": "554 5.2.2",
      "kind": "bounce",
-     "count": 55,
-     "share": 5.4
+     "count": 19,
+     "share": 14.2
     },
     {
-     "provider": "Gmail",
-     "category": "Mailbox Full/Unavailable",
-     "code": "452 4.2.2",
+     "provider": "Outlook US",
+     "category": "Uncategorized",
+     "code": "550 5.7.1",
+     "kind": "provider block",
+     "count": 14,
+     "share": 10.4
+    },
+    {
+     "provider": "Yahoo US",
+     "category": "Uncategorized",
+     "code": "552 5.2.2",
      "kind": "bounce",
-     "count": 39,
-     "share": 3.8
+     "count": 12,
+     "share": 9.0
     },
     {
      "provider": "Apple",
      "category": "Mailbox Full/Unavailable",
      "code": "552 5.2.2",
      "kind": "bounce",
-     "count": 31,
+     "count": 7,
+     "share": 5.2
+    },
+    {
+     "provider": "Gmail",
+     "category": "Mailbox Full/Unavailable",
+     "code": "452 4.2.2",
+     "kind": "bounce",
+     "count": 4,
      "share": 3.0
+    }
+   ],
+   "last7": [
+    {
+     "provider": "Outlook US",
+     "category": "Uncategorized",
+     "code": "550 5.7.1",
+     "kind": "provider block",
+     "count": 513,
+     "share": 44.7
+    },
+    {
+     "provider": "Gmail",
+     "category": "Low Domain Reputation",
+     "code": "550 5.7.1",
+     "kind": "provider block",
+     "count": 372,
+     "share": 32.4
+    },
+    {
+     "provider": "Unknown Email Provider",
+     "category": "Uncategorized",
+     "code": "554 5.2.2",
+     "kind": "bounce",
+     "count": 74,
+     "share": 6.4
+    },
+    {
+     "provider": "Yahoo US",
+     "category": "Uncategorized",
+     "code": "552 5.2.2",
+     "kind": "bounce",
+     "count": 69,
+     "share": 6.0
+    },
+    {
+     "provider": "Gmail",
+     "category": "Mailbox Full/Unavailable",
+     "code": "452 4.2.2",
+     "kind": "bounce",
+     "count": 43,
+     "share": 3.7
+    },
+    {
+     "provider": "Apple",
+     "category": "Mailbox Full/Unavailable",
+     "code": "552 5.2.2",
+     "kind": "bounce",
+     "count": 38,
+     "share": 3.3
     }
    ]
   }
@@ -721,33 +819,55 @@
   ],
   "one_click_unsub": "COMPLIANT",
   "spam_pct": {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "pct": 0
   },
-  "error_rate_pct": 10.66,
-  "error_rate_date": "2026-12-02",
+  "error_rate_pct": 9.54,
+  "error_rate_date": "2026-12-03",
   "level": "amber",
-  "refreshed_label": "Wed Dec 2, 11:36 PM ET"
+  "refreshed_label": "Fri Dec 4, 2:29 PM ET"
  },
  "reach": {
   "rows": [
    {
     "kind": "warmup",
     "name": "WU 5 – Warm-up Sequence",
-    "date": "2026-12-03",
-    "label": "Thu Dec 3",
+    "date": "2026-12-04",
+    "label": "Fri Dec 4",
     "time": "today so far",
     "scheduled": false,
     "status": "partial",
+    "meant": 1742,
+    "reached": 1662,
+    "not_reached": 80,
+    "why": {
+     "ghl": 0,
+     "ghl_failed": 0,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 43,
+     "provider": 33,
+     "skipped": null
+    },
+    "clicked": 1
+   },
+   {
+    "kind": "warmup",
+    "name": "WU 5 – Warm-up Sequence",
+    "date": "2026-12-03",
+    "label": "Thu Dec 3",
+    "time": "all day",
+    "scheduled": false,
+    "status": "done",
     "meant": 2174,
-    "reached": 1949,
-    "not_reached": 225,
+    "reached": 1941,
+    "not_reached": 233,
     "why": {
      "ghl": 95,
      "ghl_failed": 95,
      "not_sent": 0,
      "sender": 0,
-     "bounced": 41,
+     "bounced": 49,
      "provider": 84,
      "skipped": null
     },
@@ -937,7 +1057,7 @@
    "dnd_all": 1,
    "valid_checked": 18322,
    "cant": 9040,
-   "read_label": "Fri Dec 4, 6:05 AM ET"
+   "read_label": "Fri Dec 4, 2:59 PM ET"
   },
   "level": "red"
  },
@@ -955,7 +1075,7 @@
    "changed_label": "Mon Nov 30, 12:59 AM ET",
    "yesterday": {
     "total": 2174,
-    "delivered": 1949,
+    "delivered": 1941,
     "failed": 95
    }
   },
@@ -970,11 +1090,11 @@
    "none": 111
   },
   "screen": {
-   "accepted": 2079,
-   "delivered": 1949,
+   "accepted": 2083,
+   "delivered": 1942,
    "failed": 95,
-   "hard": 123,
-   "soft": 2
+   "hard": 136,
+   "soft": 0
   }
  },
  "_api": {
