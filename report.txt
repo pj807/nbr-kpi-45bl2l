@@ -1,6 +1,6 @@
-NBR daily email report — Thu Dec 3
+NBR daily email report — Fri Dec 4
 Headline: Email is not healthy: bounce rate (hard + soft) 8.32%.
 Win: [ISLA] BFCM Email 6 - Make The Switch - 11.29.26 (Sun Nov 29) reached 93% (4,120 of 4,429).
-Watch: 1,006 emails failed yesterday (GHL suspended sending (policy)).
+Watch: No campaign scheduled for 7 days.
 Status: email red · reach red · Gmail amber · next sends amber
 GHL numbers read Thu Dec 3, 8:33 AM ET. Page: https://pj807.github.io/nbr-kpi-45bl2l/
