@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-04T00:22:52.583816-05:00",
- "updated_label": "Fri Dec 4, 12:22 AM ET",
+ "updated_at": "2026-12-04T06:05:04.330529-05:00",
+ "updated_label": "Fri Dec 4, 6:05 AM ET",
  "today": "2026-12-04",
  "yesterday": "2026-12-03",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-04T00:22:52.583816-05:00",
-   "read_label": "Fri Dec 4, 12:22 AM ET",
+   "read_at": "2026-12-04T06:05:04.330529-05:00",
+   "read_label": "Fri Dec 4, 6:05 AM ET",
    "stale": false,
    "how": "GitHub Action, about every 6 hours",
    "amber_h": 8,
@@ -113,7 +113,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Fri Dec 4, 12:22 AM ET"
+   "read_label": "Fri Dec 4, 6:05 AM ET"
   }
  ],
  "commands": {
@@ -928,8 +928,8 @@
    "not_processed": 527
   },
   "list": {
-   "total": 26985,
-   "can_email": 17945,
+   "total": 26986,
+   "can_email": 17946,
    "email_dnd": 8510,
    "invalid_email": 476,
    "invalid_and_dnd": 19,
@@ -937,7 +937,7 @@
    "dnd_all": 1,
    "valid_checked": 18322,
    "cant": 9040,
-   "read_label": "Fri Dec 4, 12:22 AM ET"
+   "read_label": "Fri Dec 4, 6:05 AM ET"
   },
   "level": "red"
  },
@@ -978,7 +978,7 @@
   }
  },
  "_api": {
-  "read_at": "2026-12-04T00:22:52.583816-05:00",
+  "read_at": "2026-12-04T06:05:04.330529-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -4730,8 +4730,8 @@
    }
   ],
   "list": {
-   "total": 26985,
-   "can_email": 17945,
+   "total": 26986,
+   "can_email": 17946,
    "email_dnd": 8510,
    "invalid_email": 476,
    "no_email": 72,
@@ -4771,7 +4771,7 @@
      "delivered": 1
     },
     "complete": true,
-    "read_at": "2026-12-04T00:22:52.583816-05:00"
+    "read_at": "2026-12-04T06:05:04.330529-05:00"
    },
    "2026-12-03": {
     "total": 2194,
@@ -4783,7 +4783,7 @@
      "none": 111
     },
     "complete": true,
-    "read_at": "2026-12-04T00:22:52.583816-05:00"
+    "read_at": "2026-12-04T06:05:04.330529-05:00"
    },
    "2026-12-04": {
     "total": 0,
@@ -4791,7 +4791,7 @@
     "failed": 0,
     "statuses": {},
     "complete": false,
-    "read_at": "2026-12-04T00:22:52.583816-05:00"
+    "read_at": "2026-12-04T06:05:04.330529-05:00"
    }
   },
   "yesterday": "2026-12-03",
