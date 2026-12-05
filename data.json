@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-05T11:56:03.284593-05:00",
- "updated_label": "Sat Dec 5, 11:56 AM ET",
+ "updated_at": "2026-12-05T17:51:02.204985-05:00",
+ "updated_label": "Sat Dec 5, 5:51 PM ET",
  "today": "2026-12-05",
  "yesterday": "2026-12-04",
  "parts": [
@@ -10,7 +10,7 @@
    "label": "GHL email numbers",
    "read_at": "2026-12-04T19:59:03.561Z",
    "read_label": "Fri Dec 4, 2:59 PM ET",
-   "stale": false,
+   "stale": true,
    "how": "Read on the Mac at 6:30 AM, 12:30 PM and 6:30 PM ET",
    "amber_h": 26,
    "red_h": 48
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-05T11:56:03.284593-05:00",
-   "read_label": "Sat Dec 5, 11:56 AM ET",
+   "read_at": "2026-12-05T17:51:02.204985-05:00",
+   "read_label": "Sat Dec 5, 5:51 PM ET",
    "stale": false,
    "how": "GitHub Action, about every 6 hours",
    "amber_h": 8,
@@ -113,7 +113,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Sat Dec 5, 11:56 AM ET"
+   "read_label": "Sat Dec 5, 5:51 PM ET"
   }
  ],
  "commands": {
@@ -149,7 +149,7 @@
  "report": {
   "headline": "Email is not healthy: bounce rate (hard + soft) 6.53%.",
   "win": "[ISLA] BFCM Email 6 - Make The Switch - 11.29.26 (Sun Nov 29) reached 93% (4,120 of 4,429).",
-  "watch": "No campaign scheduled for 7 days."
+  "watch": "The GHL numbers are from Fri Dec 4, 2:59 PM ET, over 26 hours old. No campaign scheduled for 7 days."
  },
  "mail": {
   "rate_day": "2026-12-03",
@@ -162,7 +162,7 @@
    "until_label": null,
    "read_label": "Fri Dec 4, 2:59 PM ET",
    "expired": false,
-   "stale": false
+   "stale": true
   },
   "tiles_day": null,
   "tiles_7d": {
@@ -935,8 +935,8 @@
    "not_processed": 527
   },
   "list": {
-   "total": 26987,
-   "can_email": 17947,
+   "total": 26988,
+   "can_email": 17948,
    "email_dnd": 8510,
    "invalid_email": 476,
    "invalid_and_dnd": 19,
@@ -944,7 +944,7 @@
    "dnd_all": 1,
    "valid_checked": 18322,
    "cant": 9040,
-   "read_label": "Sat Dec 5, 11:56 AM ET"
+   "read_label": "Sat Dec 5, 5:51 PM ET"
   },
   "level": "red"
  },
@@ -984,7 +984,7 @@
   }
  },
  "_api": {
-  "read_at": "2026-12-05T11:56:03.284593-05:00",
+  "read_at": "2026-12-05T17:51:02.204985-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -4736,8 +4736,8 @@
    }
   ],
   "list": {
-   "total": 26987,
-   "can_email": 17947,
+   "total": 26988,
+   "can_email": 17948,
    "email_dnd": 8510,
    "invalid_email": 476,
    "no_email": 72,
@@ -4789,7 +4789,7 @@
      "none": 111
     },
     "complete": true,
-    "read_at": "2026-12-05T11:56:03.284593-05:00"
+    "read_at": "2026-12-05T17:51:02.204985-05:00"
    },
    "2026-12-04": {
     "total": 1746,
@@ -4800,18 +4800,18 @@
      "delivered": 1
     },
     "complete": true,
-    "read_at": "2026-12-05T11:56:03.284593-05:00"
+    "read_at": "2026-12-05T17:51:02.204985-05:00"
    },
    "2026-12-05": {
-    "total": 1329,
-    "accepted": 1329,
+    "total": 1330,
+    "accepted": 1330,
     "failed": 0,
     "statuses": {
-     "sent": 1328,
+     "sent": 1329,
      "delivered": 1
     },
     "complete": false,
-    "read_at": "2026-12-05T11:56:03.284593-05:00"
+    "read_at": "2026-12-05T17:51:02.204985-05:00"
    }
   },
   "yesterday": "2026-12-04",
