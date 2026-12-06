@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-06T05:57:35.551261-05:00",
- "updated_label": "Sun Dec 6, 5:57 AM ET",
+ "updated_at": "2026-12-06T11:54:42.633520-05:00",
+ "updated_label": "Sun Dec 6, 11:54 AM ET",
  "today": "2026-12-06",
  "yesterday": "2026-12-05",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-06T05:57:35.551261-05:00",
-   "read_label": "Sun Dec 6, 5:57 AM ET",
+   "read_at": "2026-12-06T11:54:42.633520-05:00",
+   "read_label": "Sun Dec 6, 11:54 AM ET",
    "stale": false,
    "how": "GitHub Action, about every 6 hours",
    "amber_h": 8,
@@ -113,7 +113,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Sun Dec 6, 5:57 AM ET"
+   "read_label": "Sun Dec 6, 11:54 AM ET"
   }
  ],
  "commands": {
@@ -903,8 +903,8 @@
    "not_processed": 527
   },
   "list": {
-   "total": 26988,
-   "can_email": 17948,
+   "total": 26989,
+   "can_email": 17949,
    "email_dnd": 8510,
    "invalid_email": 476,
    "invalid_and_dnd": 19,
@@ -912,7 +912,7 @@
    "dnd_all": 1,
    "valid_checked": 18322,
    "cant": 9040,
-   "read_label": "Sun Dec 6, 5:57 AM ET"
+   "read_label": "Sun Dec 6, 11:54 AM ET"
   },
   "level": "red"
  },
@@ -948,7 +948,7 @@
   }
  },
  "_api": {
-  "read_at": "2026-12-06T05:57:35.551261-05:00",
+  "read_at": "2026-12-06T11:54:42.633520-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -4700,8 +4700,8 @@
    }
   ],
   "list": {
-   "total": 26988,
-   "can_email": 17948,
+   "total": 26989,
+   "can_email": 17949,
    "email_dnd": 8510,
    "invalid_email": 476,
    "no_email": 72,
@@ -4764,7 +4764,7 @@
      "delivered": 1
     },
     "complete": true,
-    "read_at": "2026-12-06T05:57:35.551261-05:00"
+    "read_at": "2026-12-06T11:54:42.633520-05:00"
    },
    "2026-12-05": {
     "total": 1330,
@@ -4775,15 +4775,17 @@
      "delivered": 1
     },
     "complete": true,
-    "read_at": "2026-12-06T05:57:35.551261-05:00"
+    "read_at": "2026-12-06T11:54:42.633520-05:00"
    },
    "2026-12-06": {
-    "total": 0,
-    "accepted": 0,
+    "total": 838,
+    "accepted": 838,
     "failed": 0,
-    "statuses": {},
+    "statuses": {
+     "sent": 838
+    },
     "complete": false,
-    "read_at": "2026-12-06T05:57:35.551261-05:00"
+    "read_at": "2026-12-06T11:54:42.633520-05:00"
    }
   },
   "yesterday": "2026-12-05",
