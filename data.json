@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-07T12:10:06.728499-05:00",
- "updated_label": "Mon Dec 7, 12:10 PM ET",
+ "updated_at": "2026-12-07T18:11:37.283762-05:00",
+ "updated_label": "Mon Dec 7, 6:11 PM ET",
  "today": "2026-12-07",
  "yesterday": "2026-12-06",
  "parts": [
@@ -10,7 +10,7 @@
    "label": "GHL email numbers",
    "read_at": "2026-12-06T18:40:31.642Z",
    "read_label": "Sun Dec 6, 1:40 PM ET",
-   "stale": false,
+   "stale": true,
    "how": "Read on the Mac at 6:30 AM, 12:30 PM and 6:30 PM ET",
    "amber_h": 26,
    "red_h": 48
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-07T12:10:06.728499-05:00",
-   "read_label": "Mon Dec 7, 12:10 PM ET",
+   "read_at": "2026-12-07T18:11:37.283762-05:00",
+   "read_label": "Mon Dec 7, 6:11 PM ET",
    "stale": false,
    "how": "GitHub Action, about every 6 hours",
    "amber_h": 8,
@@ -113,7 +113,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Mon Dec 7, 12:10 PM ET"
+   "read_label": "Mon Dec 7, 6:11 PM ET"
   }
  ],
  "commands": {
@@ -149,7 +149,7 @@
  "report": {
   "headline": "Email is not healthy: bounce rate (hard + soft) 4.36%.",
   "win": "WU 5 – Warm-up Sequence (Sat Dec 5) reached 96% (1,272 of 1,328).",
-  "watch": "No campaign scheduled for 7 days."
+  "watch": "The GHL numbers are from Sun Dec 6, 1:40 PM ET, over 26 hours old. No campaign scheduled for 7 days."
  },
  "mail": {
   "rate_day": "2026-12-05",
@@ -162,7 +162,7 @@
    "until_label": null,
    "read_label": "Sun Dec 6, 1:40 PM ET",
    "expired": false,
-   "stale": false
+   "stale": true
   },
   "tiles_day": null,
   "tiles_7d": {
@@ -942,7 +942,7 @@
    "dnd_all": 1,
    "valid_checked": 18325,
    "cant": 9040,
-   "read_label": "Mon Dec 7, 12:10 PM ET"
+   "read_label": "Mon Dec 7, 6:11 PM ET"
   },
   "level": "red"
  },
@@ -981,7 +981,7 @@
   }
  },
  "_api": {
-  "read_at": "2026-12-07T12:10:06.728499-05:00",
+  "read_at": "2026-12-07T18:11:37.283762-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -4808,7 +4808,7 @@
      "delivered": 1
     },
     "complete": true,
-    "read_at": "2026-12-07T12:10:06.728499-05:00"
+    "read_at": "2026-12-07T18:11:37.283762-05:00"
    },
    "2026-12-06": {
     "total": 839,
@@ -4818,17 +4818,17 @@
      "sent": 839
     },
     "complete": true,
-    "read_at": "2026-12-07T12:10:06.728499-05:00"
+    "read_at": "2026-12-07T18:11:37.283762-05:00"
    },
    "2026-12-07": {
-    "total": 422,
-    "accepted": 422,
+    "total": 423,
+    "accepted": 423,
     "failed": 0,
     "statuses": {
-     "sent": 422
+     "sent": 423
     },
     "complete": false,
-    "read_at": "2026-12-07T12:10:06.728499-05:00"
+    "read_at": "2026-12-07T18:11:37.283762-05:00"
    }
   },
   "yesterday": "2026-12-06",

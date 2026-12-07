@@ -1,6 +1,6 @@
 NBR daily email report — Mon Dec 7
 Headline: Email is not healthy: bounce rate (hard + soft) 4.36%.
 Win: WU 5 – Warm-up Sequence (Sat Dec 5) reached 96% (1,272 of 1,328).
-Watch: No campaign scheduled for 7 days.
+Watch: The GHL numbers are from Sun Dec 6, 1:40 PM ET, over 26 hours old. No campaign scheduled for 7 days.
 Status: email red · reach red · Gmail amber · next sends amber
 GHL numbers read Sun Dec 6, 1:40 PM ET. Page: https://pj807.github.io/nbr-kpi-45bl2l/
