@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-08T00:16:28.187967-05:00",
- "updated_label": "Tue Dec 8, 12:16 AM ET",
+ "updated_at": "2026-12-08T06:04:52.025280-05:00",
+ "updated_label": "Tue Dec 8, 6:04 AM ET",
  "today": "2026-12-08",
  "yesterday": "2026-12-07",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-08T00:16:28.187967-05:00",
-   "read_label": "Tue Dec 8, 12:16 AM ET",
+   "read_at": "2026-12-08T06:04:52.025280-05:00",
+   "read_label": "Tue Dec 8, 6:04 AM ET",
    "stale": false,
    "how": "GitHub Action, about every 6 hours",
    "amber_h": 8,
@@ -113,7 +113,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Tue Dec 8, 12:16 AM ET"
+   "read_label": "Tue Dec 8, 6:04 AM ET"
   }
  ],
  "commands": {
@@ -910,8 +910,8 @@
    "not_processed": 527
   },
   "list": {
-   "total": 26991,
-   "can_email": 17951,
+   "total": 26992,
+   "can_email": 17952,
    "email_dnd": 8510,
    "invalid_email": 476,
    "invalid_and_dnd": 19,
@@ -919,7 +919,7 @@
    "dnd_all": 1,
    "valid_checked": 18325,
    "cant": 9040,
-   "read_label": "Tue Dec 8, 12:16 AM ET"
+   "read_label": "Tue Dec 8, 6:04 AM ET"
   },
   "level": "red"
  },
@@ -958,7 +958,7 @@
   }
  },
  "_api": {
-  "read_at": "2026-12-08T00:16:28.187967-05:00",
+  "read_at": "2026-12-08T06:04:52.025280-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -4710,8 +4710,8 @@
    }
   ],
   "list": {
-   "total": 26991,
-   "can_email": 17951,
+   "total": 26992,
+   "can_email": 17952,
    "email_dnd": 8510,
    "invalid_email": 476,
    "no_email": 72,
@@ -4795,7 +4795,7 @@
      "sent": 839
     },
     "complete": true,
-    "read_at": "2026-12-08T00:16:28.187967-05:00"
+    "read_at": "2026-12-08T06:04:52.025280-05:00"
    },
    "2026-12-07": {
     "total": 423,
@@ -4805,15 +4805,17 @@
      "sent": 423
     },
     "complete": true,
-    "read_at": "2026-12-08T00:16:28.187967-05:00"
+    "read_at": "2026-12-08T06:04:52.025280-05:00"
    },
    "2026-12-08": {
-    "total": 0,
-    "accepted": 0,
+    "total": 2,
+    "accepted": 2,
     "failed": 0,
-    "statuses": {},
+    "statuses": {
+     "sent": 2
+    },
     "complete": false,
-    "read_at": "2026-12-08T00:16:28.187967-05:00"
+    "read_at": "2026-12-08T06:04:52.025280-05:00"
    }
   },
   "yesterday": "2026-12-07",
