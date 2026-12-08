@@ -3,4 +3,4 @@ Headline: Email needs watching: bounce rate (hard + soft) 3.55%.
 Win: WU 5 – Warm-up Sequence (Mon Dec 7) reached 97% (407 of 421).
 Watch: No campaign scheduled for 7 days.
 Status: email amber · reach red · Gmail amber · next sends amber
-GHL numbers read Tue Dec 8, 8:58 AM ET. Page: https://pj807.github.io/nbr-kpi-45bl2l/
+GHL numbers read Tue Dec 8, 12:30 PM ET. Page: https://pj807.github.io/nbr-kpi-45bl2l/

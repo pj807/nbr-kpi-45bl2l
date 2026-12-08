@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-08T12:16:41.020197-05:00",
- "updated_label": "Tue Dec 8, 12:16 PM ET",
+ "updated_at": "2026-12-08T12:31:28.653066-05:00",
+ "updated_label": "Tue Dec 8, 12:31 PM ET",
  "today": "2026-12-08",
  "yesterday": "2026-12-07",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-08T13:58:27.264Z",
-   "read_label": "Tue Dec 8, 8:58 AM ET",
+   "read_at": "2026-12-08T17:30:35.515Z",
+   "read_label": "Tue Dec 8, 12:30 PM ET",
    "stale": false,
    "how": "Read on the Mac at 6:30 AM, 12:30 PM and 6:30 PM ET",
    "amber_h": 26,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-07T23:31:12.011Z",
-   "read_label": "Mon Dec 7, 6:31 PM ET",
+   "read_at": "2026-12-08T13:58:45.666Z",
+   "read_label": "Tue Dec 8, 8:58 AM ET",
    "stale": false,
    "how": "Google updates once a day, 1–2 days late",
    "amber_h": 72,
@@ -52,7 +52,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Tue Dec 8, 8:58 AM ET"
+   "read_label": "Tue Dec 8, 12:30 PM ET"
   },
   {
    "id": "sender",
@@ -64,7 +64,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Tue Dec 8, 8:58 AM ET"
+   "read_label": "Tue Dec 8, 12:30 PM ET"
   },
   {
    "id": "health",
@@ -76,7 +76,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Tue Dec 8, 8:58 AM ET"
+   "read_label": "Tue Dec 8, 12:30 PM ET"
   },
   {
    "id": "xcheck",
@@ -89,7 +89,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Tue Dec 8, 8:58 AM ET"
+   "read_label": "Tue Dec 8, 12:30 PM ET"
   },
   {
    "id": "nothing",
@@ -148,7 +148,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Tue Dec 8, 8:58 AM ET",
+   "read_label": "Tue Dec 8, 12:30 PM ET",
    "expired": false,
    "stale": false
   },
@@ -343,7 +343,7 @@
     "hard_pct": 5.89,
     "soft_pct": 0.0,
     "block_pct": 5.07,
-    "unsub_pct": 0.052,
+    "unsub_pct": 0.078,
     "click_pct": 0.36,
     "failed_pct": 0.0
    },
@@ -804,7 +804,7 @@
   "error_rate_pct": 5.71,
   "error_rate_date": "2026-12-07",
   "level": "amber",
-  "refreshed_label": "Mon Dec 7, 6:31 PM ET"
+  "refreshed_label": "Tue Dec 8, 8:58 AM ET"
  },
  "reach": {
   "rows": [
@@ -984,7 +984,7 @@
    "dnd_all": 1,
    "valid_checked": 18326,
    "cant": 9041,
-   "read_label": "Tue Dec 8, 12:16 PM ET"
+   "read_label": "Tue Dec 8, 12:30 PM ET"
   },
   "level": "red"
  },

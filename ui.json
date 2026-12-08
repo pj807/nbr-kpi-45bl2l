@@ -128,7 +128,7 @@
    "failed": 291,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-11-25": {
    "total": 4349,
@@ -144,7 +144,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-11-26": {
    "total": 6,
@@ -160,29 +160,29 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-11-27": {
    "total": 4106,
    "accepted": 4106,
    "delivered": 3863,
-   "opened": 1671,
+   "opened": 1672,
    "clicked": 14,
    "complained": 0,
-   "unsubscribed": 2,
+   "unsubscribed": 3,
    "hard": 242,
    "soft": 0,
    "blocks": 208,
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-11-28": {
    "total": 4312,
    "accepted": 4312,
    "delivered": 4108,
-   "opened": 1602,
+   "opened": 1603,
    "clicked": 18,
    "complained": 0,
    "unsubscribed": 2,
@@ -192,13 +192,13 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-11-29": {
    "total": 4343,
    "accepted": 4343,
    "delivered": 4123,
-   "opened": 1553,
+   "opened": 1554,
    "clicked": 13,
    "complained": 0,
    "unsubscribed": 1,
@@ -208,7 +208,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-11-30": {
    "total": 7696,
@@ -224,7 +224,7 @@
    "failed": 5798,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-12-01": {
    "total": 2999,
@@ -240,7 +240,7 @@
    "failed": 2445,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-12-02": {
    "total": 2616,
@@ -256,7 +256,7 @@
    "failed": 1006,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-12-03": {
    "total": 2178,
@@ -272,7 +272,7 @@
    "failed": 95,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-12-04": {
    "total": 1746,
@@ -288,13 +288,13 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-12-05": {
    "total": 1330,
    "accepted": 1330,
    "delivered": 1273,
-   "opened": 28,
+   "opened": 29,
    "clicked": 1,
    "complained": 0,
    "unsubscribed": 0,
@@ -304,7 +304,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-12-06": {
    "total": 839,
@@ -320,7 +320,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-12-07": {
    "total": 423,
@@ -336,23 +336,23 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   },
   "2026-12-08": {
-   "total": 2,
-   "accepted": 2,
+   "total": 3,
+   "accepted": 3,
    "delivered": 2,
    "opened": 1,
    "clicked": 1,
    "complained": 0,
    "unsubscribed": 0,
    "hard": 0,
-   "soft": 0,
+   "soft": 1,
    "blocks": 0,
    "failed": 0,
    "rejected": 0,
    "complete": false,
-   "read_at": "2026-12-08T13:58:27.264Z"
+   "read_at": "2026-12-08T17:30:35.515Z"
   }
  },
  "warmup_days": {
@@ -525,7 +525,7 @@
    "total": 1328,
    "accepted": 1328,
    "delivered": 1272,
-   "opened": 28,
+   "opened": 29,
    "clicked": 1,
    "complained": 0,
    "unsubscribed": 0,
@@ -740,7 +740,7 @@
    "complete": false
   }
  },
- "read_at": "2026-12-08T13:58:27.264Z",
+ "read_at": "2026-12-08T17:30:35.515Z",
  "read_today": "2026-12-08",
  "warmup": {
   "name": "WU 5 – Warm-up Sequence",
@@ -937,7 +937,7 @@
   "connected": true,
   "domain": "mail.nbrtribe.com",
   "compliance": "COMPLIANT",
-  "refreshed_at": "2026-12-07T23:31:12.011Z",
+  "refreshed_at": "2026-12-08T13:58:45.666Z",
   "days": [
    {
     "date": "2026-11-23",
@@ -1120,8 +1120,8 @@
  },
  "list": {
   "total": 26992,
-  "can_email": 17952,
-  "email_dnd": 8510,
+  "can_email": 17951,
+  "email_dnd": 8511,
   "invalid_email": 476,
   "invalid_and_dnd": 19,
   "no_email": 72,
