@@ -144,7 +144,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-11-26": {
    "total": 6,
@@ -160,7 +160,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-11-27": {
    "total": 4106,
@@ -176,7 +176,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-11-28": {
    "total": 4312,
@@ -192,13 +192,13 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-11-29": {
    "total": 4343,
    "accepted": 4343,
    "delivered": 4123,
-   "opened": 1555,
+   "opened": 1557,
    "clicked": 13,
    "complained": 0,
    "unsubscribed": 1,
@@ -208,13 +208,13 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-11-30": {
    "total": 7696,
    "accepted": 1899,
    "delivered": 1727,
-   "opened": 27,
+   "opened": 28,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
@@ -224,7 +224,7 @@
    "failed": 5798,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-12-01": {
    "total": 2999,
@@ -240,13 +240,13 @@
    "failed": 2445,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-12-02": {
    "total": 2616,
    "accepted": 1670,
    "delivered": 1525,
-   "opened": 23,
+   "opened": 24,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
@@ -256,13 +256,13 @@
    "failed": 1006,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-12-03": {
    "total": 2178,
    "accepted": 2083,
    "delivered": 1942,
-   "opened": 27,
+   "opened": 28,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
@@ -272,13 +272,13 @@
    "failed": 95,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-12-04": {
    "total": 1746,
    "accepted": 1746,
    "delivered": 1654,
-   "opened": 31,
+   "opened": 32,
    "clicked": 1,
    "complained": 0,
    "unsubscribed": 0,
@@ -288,7 +288,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-12-05": {
    "total": 1330,
@@ -304,14 +304,14 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-12-06": {
    "total": 839,
    "accepted": 839,
    "delivered": 801,
-   "opened": 11,
-   "clicked": 0,
+   "opened": 12,
+   "clicked": 1,
    "complained": 0,
    "unsubscribed": 0,
    "hard": 38,
@@ -320,13 +320,13 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-12-07": {
    "total": 423,
    "accepted": 423,
    "delivered": 408,
-   "opened": 10,
+   "opened": 11,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
@@ -336,7 +336,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   },
   "2026-12-08": {
    "total": 4,
@@ -351,8 +351,24 @@
    "blocks": 0,
    "failed": 0,
    "rejected": 0,
+   "complete": true,
+   "read_at": "2026-12-09T16:16:49.002Z"
+  },
+  "2026-12-09": {
+   "total": 1,
+   "accepted": 1,
+   "delivered": 0,
+   "opened": 0,
+   "clicked": 0,
+   "complained": 0,
+   "unsubscribed": 0,
+   "hard": 0,
+   "soft": 1,
+   "blocks": 0,
+   "failed": 0,
+   "rejected": 0,
    "complete": false,
-   "read_at": "2026-12-08T23:41:13.125Z"
+   "read_at": "2026-12-09T16:16:49.002Z"
   }
  },
  "warmup_days": {
@@ -480,7 +496,7 @@
    "total": 2610,
    "accepted": 1670,
    "delivered": 1525,
-   "opened": 23,
+   "opened": 24,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
@@ -495,7 +511,7 @@
    "total": 2174,
    "accepted": 2079,
    "delivered": 1941,
-   "opened": 27,
+   "opened": 28,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
@@ -510,7 +526,7 @@
    "total": 1742,
    "accepted": 1742,
    "delivered": 1652,
-   "opened": 31,
+   "opened": 32,
    "clicked": 1,
    "complained": 0,
    "unsubscribed": 0,
@@ -540,8 +556,8 @@
    "total": 836,
    "accepted": 836,
    "delivered": 798,
-   "opened": 11,
-   "clicked": 0,
+   "opened": 12,
+   "clicked": 1,
    "complained": 0,
    "unsubscribed": 0,
    "hard": 38,
@@ -555,7 +571,7 @@
    "total": 421,
    "accepted": 421,
    "delivered": 407,
-   "opened": 10,
+   "opened": 11,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
@@ -567,6 +583,21 @@
    "complete": true
   },
   "2026-12-08": {
+   "total": 0,
+   "accepted": 0,
+   "delivered": 0,
+   "opened": 0,
+   "clicked": 0,
+   "complained": 0,
+   "unsubscribed": 0,
+   "hard": 0,
+   "soft": 0,
+   "blocks": 0,
+   "failed": 0,
+   "rejected": 0,
+   "complete": true
+  },
+  "2026-12-09": {
    "total": 0,
    "accepted": 0,
    "delivered": 0,
@@ -737,116 +768,32 @@
    "sampled": 0,
    "reasons": {},
    "by_source": {},
+   "complete": true
+  },
+  "2026-12-09": {
+   "total": 0,
+   "sampled": 0,
+   "reasons": {},
+   "by_source": {},
    "complete": false
   }
  },
- "read_at": "2026-12-08T23:41:13.125Z",
- "read_today": "2026-12-08",
+ "read_at": "2026-12-09T16:16:49.002Z",
+ "read_today": "2026-12-09",
  "warmup": {
   "name": "WU 5 – Warm-up Sequence",
   "status": "published",
   "changed_at": "2026-11-30T05:59:02.419Z"
  },
- "sends": [
-  {
-   "name": "[ISLA] BFCM Email 7 - Last Day - 11.30.26",
-   "status": "complete",
-   "at": "2026-11-30T11:00:00.000Z",
-   "done": "2026-11-30T17:52:10.000Z",
-   "scheduled": false,
-   "meant": 4429,
-   "processed": 4429,
-   "queued": 0,
-   "accepted": 0,
-   "delivered": 0,
-   "opened": 0,
-   "clicked": 0,
-   "unsubscribed": 0,
-   "complained": 0,
-   "skipped": 89,
-   "rejected": 0,
-   "soft": 0,
-   "hard": 0,
-   "failed": 4239,
-   "block_rate": 0,
-   "paused_count": false,
-   "updated_at": "2026-11-30T17:52:18.685Z",
-   "selected_domain": "mail.nbrtribe.com",
-   "from_domain": "mail.nbrtribe.com"
-  }
- ],
+ "sends": [],
  "bounces": {
   "yesterday": [
-   {
-    "provider": "Unknown Email Provider",
-    "category": "Uncategorized",
-    "code": "554",
-    "enhanced": "5.2.2",
-    "kind": "overquota",
-    "count": 4
-   },
-   {
-    "provider": "Apple",
-    "category": "Mailbox Full/Unavailable",
-    "code": "552",
-    "enhanced": "5.2.2",
-    "kind": "overquota",
-    "count": 3
-   },
-   {
-    "provider": "Gmail",
-    "category": "Low Domain Reputation",
-    "code": "550",
-    "enhanced": "5.7.1",
-    "kind": "espblock",
-    "count": 2
-   },
-   {
-    "provider": "Outlook US",
-    "category": "Uncategorized",
-    "code": "550",
-    "enhanced": "5.7.1",
-    "kind": "espblock",
-    "count": 1
-   },
-   {
-    "provider": "Canadian",
-    "category": "Unknown Recipient",
-    "code": "550",
-    "enhanced": "5.1.1",
-    "kind": "generic",
-    "count": 1
-   },
-   {
-    "provider": "Apple",
-    "category": "Unknown Recipient",
-    "code": "550",
-    "enhanced": "5.1.6",
-    "kind": "generic",
-    "count": 1
-   },
    {
     "provider": "Gmail",
     "category": "Multiple Issues Detected",
     "code": "602",
     "enhanced": "NA",
     "kind": "old",
-    "count": 1
-   },
-   {
-    "provider": "Gmail",
-    "category": "Mailbox Full/Unavailable",
-    "code": "552",
-    "enhanced": "5.2.2",
-    "kind": "overquota",
-    "count": 1
-   },
-   {
-    "provider": "Yahoo US",
-    "category": "Uncategorized",
-    "code": "552",
-    "enhanced": "5.2.2",
-    "kind": "overquota",
     "count": 1
    }
   ],
@@ -857,7 +804,7 @@
     "code": "550",
     "enhanced": "5.7.1",
     "kind": "espblock",
-    "count": 243
+    "count": 208
    },
    {
     "provider": "Unknown Email Provider",
@@ -865,7 +812,7 @@
     "code": "554",
     "enhanced": "5.2.2",
     "kind": "overquota",
-    "count": 99
+    "count": 94
    },
    {
     "provider": "Yahoo US",
@@ -873,7 +820,7 @@
     "code": "552",
     "enhanced": "5.2.2",
     "kind": "overquota",
-    "count": 51
+    "count": 49
    },
    {
     "provider": "Outlook US",
@@ -889,7 +836,7 @@
     "code": "552",
     "enhanced": "5.2.2",
     "kind": "overquota",
-    "count": 39
+    "count": 35
    },
    {
     "provider": "Gmail",
@@ -897,15 +844,7 @@
     "code": "452",
     "enhanced": "4.2.2",
     "kind": "overquota",
-    "count": 15
-   },
-   {
-    "provider": "Gmail",
-    "category": "Mailbox Full/Unavailable",
-    "code": "552",
-    "enhanced": "5.2.2",
-    "kind": "overquota",
-    "count": 9
+    "count": 13
    },
    {
     "provider": "Unknown Email Provider",
@@ -916,20 +855,28 @@
     "count": 8
    },
    {
+    "provider": "Gmail",
+    "category": "Mailbox Full/Unavailable",
+    "code": "552",
+    "enhanced": "5.2.2",
+    "kind": "overquota",
+    "count": 8
+   },
+   {
     "provider": "Apple",
     "category": "Unknown Recipient",
     "code": "550",
     "enhanced": "5.1.6",
     "kind": "generic",
-    "count": 7
+    "count": 6
    },
    {
-    "provider": "Canadian",
-    "category": "Unknown Recipient",
-    "code": "550",
-    "enhanced": "5.1.1",
-    "kind": "generic",
-    "count": 5
+    "provider": "Gmail",
+    "category": "Multiple Issues Detected",
+    "code": "602",
+    "enhanced": "NA",
+    "kind": "old",
+    "count": 6
    }
   ]
  },
@@ -937,16 +884,8 @@
   "connected": true,
   "domain": "mail.nbrtribe.com",
   "compliance": "COMPLIANT",
-  "refreshed_at": "2026-12-08T17:30:55.317Z",
+  "refreshed_at": "2026-12-08T23:41:34.502Z",
   "days": [
-   {
-    "date": "2026-11-23",
-    "spam": 0,
-    "spf": 1,
-    "dkim": 1,
-    "dmarc": 1,
-    "error_rate": 0.4516129
-   },
    {
     "date": "2026-11-24",
     "spam": 0,
@@ -1058,6 +997,14 @@
     "dkim": 1,
     "dmarc": 1,
     "error_rate": 0.057142857
+   },
+   {
+    "date": "2026-12-08",
+    "spam": 0,
+    "spf": 1,
+    "dkim": 1,
+    "dmarc": 1,
+    "error_rate": 0.72727275
    }
   ],
   "requirements_domain": [
@@ -1546,7 +1493,7 @@
    "d7": {
     "total": 10,
     "delivered": 0,
-    "failed": 4
+    "failed": 3
    },
    "yday": {
     "total": 1,
@@ -1658,13 +1605,13 @@
     }
    ],
    "d7": {
-    "total": 0,
-    "delivered": 0,
+    "total": 1,
+    "delivered": 1,
     "failed": 0
    },
    "yday": {
-    "total": 0,
-    "delivered": 0,
+    "total": 1,
+    "delivered": 1,
     "failed": 0
    }
   },
@@ -1949,8 +1896,8 @@
    ],
    "d7": {
     "total": 7,
-    "delivered": 4,
-    "failed": 2
+    "delivered": 5,
+    "failed": 1
    },
    "yday": {
     "total": 1,
@@ -2234,13 +2181,13 @@
     }
    ],
    "d7": {
-    "total": 12108,
-    "delivered": 8128,
-    "failed": 3538
+    "total": 9111,
+    "delivered": 7595,
+    "failed": 1095
    },
    "yday": {
-    "total": 421,
-    "delivered": 407,
+    "total": 0,
+    "delivered": 0,
     "failed": 0
    }
   },
