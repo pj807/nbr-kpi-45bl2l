@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-09T11:17:53.423231-05:00",
- "updated_label": "Wed Dec 9, 11:17 AM ET",
+ "updated_at": "2026-12-09T12:31:23.857432-05:00",
+ "updated_label": "Wed Dec 9, 12:31 PM ET",
  "today": "2026-12-09",
  "yesterday": "2026-12-08",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-09T16:16:49.002Z",
-   "read_label": "Wed Dec 9, 11:16 AM ET",
+   "read_at": "2026-12-09T17:30:29.635Z",
+   "read_label": "Wed Dec 9, 12:30 PM ET",
    "stale": false,
    "how": "Read on the Mac at 6:30 AM, 12:30 PM and 6:30 PM ET",
    "amber_h": 26,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-08T23:41:34.502Z",
-   "read_label": "Tue Dec 8, 6:41 PM ET",
+   "read_at": "2026-12-09T16:17:07.702Z",
+   "read_label": "Wed Dec 9, 11:17 AM ET",
    "stale": false,
    "how": "Google updates once a day, 1–2 days late",
    "amber_h": 72,
@@ -52,7 +52,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 9, 11:16 AM ET"
+   "read_label": "Wed Dec 9, 12:30 PM ET"
   },
   {
    "id": "sender",
@@ -64,7 +64,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 9, 11:16 AM ET"
+   "read_label": "Wed Dec 9, 12:30 PM ET"
   },
   {
    "id": "xcheck",
@@ -77,7 +77,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Wed Dec 9, 11:16 AM ET"
+   "read_label": "Wed Dec 9, 12:30 PM ET"
   },
   {
    "id": "nothing",
@@ -136,7 +136,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Wed Dec 9, 11:16 AM ET",
+   "read_label": "Wed Dec 9, 12:30 PM ET",
    "expired": false,
    "stale": false
   },
@@ -753,7 +753,7 @@
   "error_rate_pct": 72.73,
   "error_rate_date": "2026-12-08",
   "level": "amber",
-  "refreshed_label": "Tue Dec 8, 6:41 PM ET"
+  "refreshed_label": "Wed Dec 9, 11:17 AM ET"
  },
  "reach": {
   "rows": [
@@ -911,7 +911,7 @@
    "dnd_all": 1,
    "valid_checked": 18326,
    "cant": 9041,
-   "read_label": "Wed Dec 9, 11:16 AM ET"
+   "read_label": "Wed Dec 9, 12:30 PM ET"
   },
   "level": "amber"
  },
