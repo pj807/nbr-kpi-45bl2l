@@ -18,12 +18,14 @@ echo "1/4 Getting the latest published version…"
 git clone -q --depth 1 "$REPO" "$TMP/site"
 # start from the published data.json: it carries the Action's last API read (the Mac has no token)
 cp "$TMP/site/data.json" data.json 2>/dev/null || true
+# and the published sending-pauses history (the Action may have added rows since)
+cp "$TMP/site/history.json" history.json 2>/dev/null || true
 
 echo "2/4 Building the page data (read-only, NBR location)…"
 python3 -I scripts/pull.py
 
 echo "3/4 Privacy check…"
-FILES="index.html data.json report.txt config.json ui.json README.md robots.txt .nojekyll .gitignore refresh.sh scripts/pull.py scripts/privacy_scan.py scripts/ui_update.py scripts/plan_update.py scripts/api_probe.py scripts/ghl_read.js scripts/receive.py scripts/mac_daily.sh scripts/mac_daily.command scripts/mac_daily_prompt.md .github/workflows/daily-refresh.yml .github/workflows/api-test.yml"
+FILES="index.html data.json history.json report.txt config.json ui.json README.md robots.txt .nojekyll .gitignore refresh.sh scripts/pull.py scripts/privacy_scan.py scripts/ui_update.py scripts/plan_update.py scripts/api_probe.py scripts/ghl_read.js scripts/receive.py scripts/mac_daily.sh scripts/mac_daily.command scripts/mac_daily_prompt.md .github/workflows/daily-refresh.yml .github/workflows/api-test.yml"
 python3 -I scripts/privacy_scan.py $FILES
 for f in $FILES; do mkdir -p "$TMP/site/$(dirname "$f")"; cp "$f" "$TMP/site/$f"; done
 

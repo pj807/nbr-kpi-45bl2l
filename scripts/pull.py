@@ -396,9 +396,12 @@ def attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming,
                 what = f"Campaign {c['name']} was changed {when}, after the plan was read"
             else:
                 continue
+            at = parse(c["at"]) if c.get("at") else None
+            soon = bool(at and c.get("status") == "scheduled" and now <= at <= now + timedelta(hours=(CFG.get("plain") or {}).get("changed_soon_hours", 48)))
             add("changed", "amber", "New or changed, not in the plan", what + ". Counts may be off until config.json is updated.",
                 ["next", "reach"], "plan_update", api_lbl, key="changed:" + c["name"],
-                v={"kind": "campaign", "name": c["name"], "short": short_name(c["name"]), "when": when})
+                v={"kind": "campaign_soon" if soon else "campaign", "name": c["name"], "short": short_name(c["name"]), "when": when,
+                   "at": label_time(at) if at else None})
 
     # 7. BIG SEND WHILE HEALTH IS RED
     if big and mail_level in ("amber", "red"):
@@ -438,6 +441,180 @@ def attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming,
 
 
 # ------------------------------------------------------------------ build
+# ------------------------------------------------------------------ Sending pauses history (history.json, kept for good)
+# Every GHL pause or limit, plus any day GHL held back emails, so it doesn't drop off after 14 days. Totals only.
+# Rows seeded by hand have "seeded": true and their own source. New rows are added when a read sees a new GHL notice,
+# or a day with GHL-failed sends that no row covers. Failed sends per day use the page's rule (API when complete, else Mac).
+def _day(x):
+    return str(x)[:10] if x and len(str(x)) >= 10 else None
+
+
+def md_(d):                          # "Dec 9" from an ISO date
+    return datetime.fromisoformat(str(d)[:10]).strftime("%b %-d")
+
+
+def update_history(now, sending, ui, fday, d14):
+    path = os.path.join(ROOT, "history.json")
+    Hs = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    Hs.setdefault("pauses", []); Hs.setdefault("warnings", []); fd = Hs.setdefault("failed_days", {})
+    HW = CFG["history"]
+    for d in d14:
+        f = fday(d)
+        if f is not None:
+            fd[d] = {"failed": f["failed"], "src": f["src"]}
+    Hs["failed_days"] = fd = dict(sorted(fd.items()))
+    P = Hs["pauses"]
+    # 1. a GHL notice (blocked / limited): extend the open row, or add one
+    if sending and sending.get("state") in ("blocked", "limited") and ui.get("read_at"):
+        seen = parse(ui["read_at"])
+        until = sending.get("until")
+        text = sending.get("title") or ""
+        reason = next((k for k in HW["reasons"] if k != "_how" and k in text.lower()), "other")
+        row = next((r for r in reversed(P) if r.get("kind") in ("blocked", "limited") and r.get("end") and len(r["end"]) > 10
+                    and parse(r["end"]) >= seen - timedelta(days=1)), None)
+        if row:
+            if until and parse(until) > parse(row["end"]):
+                row["notes"] = (row.get("notes", "") + f" GHL moved the end from {label_time(parse(row['end']))} to {label_time(parse(until))}.").strip()
+                row["end"] = until
+            row["ghl_text"] = text or row.get("ghl_text")
+        else:
+            start = seen.astimezone(TZ).date()
+            while fd.get((start - timedelta(days=1)).isoformat(), {}).get("failed"):
+                start -= timedelta(days=1)
+            P.append({"id": start.isoformat(), "kind": sending["state"], "start": start.isoformat(), "end": until or seen.isoformat(),
+                      "what": HW["what"][sending["state"]].format(reason=HW["reasons"][reason]), "ghl_text": text,
+                      "source": HW["sources"]["notice"].format(seen=label_time(seen)), "auto": True})
+    # 2. days with GHL-failed sends that no row covers
+    def covered(d):
+        for r in P:
+            a, b = _day(r.get("start")), _day(r.get("end"))
+            if a and b and (Date.fromisoformat(a) - timedelta(days=1)).isoformat() <= d <= (Date.fromisoformat(b) + timedelta(days=1)).isoformat():
+                return True
+        return False
+    for d, x in fd.items():
+        if not x.get("failed") or covered(d):
+            continue
+        prevd = (Date.fromisoformat(d) - timedelta(days=1)).isoformat()
+        row = next((r for r in P if r.get("kind") == "failed_only" and _day(r.get("end")) == prevd), None)
+        if row:
+            row["end"] = d
+        else:
+            P.append({"id": d, "kind": "failed_only", "start": d, "end": d, "what": HW["what"]["failed_only"], "ghl_text": None,
+                      "source": HW["sources"]["failed_days"], "auto": True})
+    # 3. emails that failed in each row (sum of failed_days in its days)
+    for r in P:
+        a, b = _day(r.get("start")), _day(r.get("end"))
+        if not (a and b):
+            r["failed"], r["failed_days"] = None, 0
+            continue
+        ks = [k for k in fd if a <= k <= b]
+        r["failed"] = sum(fd[k]["failed"] or 0 for k in ks) if ks else None
+        r["failed_days"] = len(ks)
+    P.sort(key=lambda r: r.get("start") or "")
+    json.dump(Hs, open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    open(path, "a").write("\n")
+    return Hs
+
+
+def recovery_checks(now, sending, ui, days, fday, d14, gmail, Hs):
+    """'Is it really working?' (config.json → recovery). Each line: pass / notyet / notread."""
+    RC, out = CFG["recovery"], []
+    T = RC["text"]
+    def add(key, status, detail, **v):
+        out.append({"key": key, "status": status, "label": T[key]["label"], "short": T[key]["short"], "detail": detail.format(**v) if v else detail})
+    read = bool(ui.get("read_at"))
+    paused = bool(sending and sending.get("state") in ("blocked", "limited") and not sending.get("expired"))
+    # the last pause (any kind) and the day it ended
+    ends = [_day(r.get("end")) for r in Hs.get("pauses", []) if _day(r.get("end"))]
+    last_end = max(ends) if ends else None
+    # 1. GHL is letting emails out
+    fl = [(d, fday(d)) for d in d14]
+    fl = [(d, f) for d, f in fl if f is not None]
+    quiet = 0
+    for d, f in reversed(fl):
+        if f["failed"]:
+            break
+        quiet += 1
+    lastf = next(((d, f) for d, f in reversed(fl) if f["failed"]), None)
+    if not read:
+        add("letting_out", "notread", T["letting_out"]["notread"])
+    elif paused:
+        add("letting_out", "notyet", T["letting_out"]["paused"], until=sending.get("until_label") or "further notice")
+    elif quiet >= RC["quiet_days"]:
+        add("letting_out", "pass", T["letting_out"]["pass"], days=quiet)
+    else:
+        add("letting_out", "notyet", T["letting_out"]["notyet"], count=n(lastf[1]["failed"]) if lastf else "some", day=short_day(lastf[0]) if lastf else "a recent day")
+    # 2. tested at real volume since the last pause ended (days after the end day; Mac "sent" = handed to Gmail, Outlook and others)
+    after = sorted((d, x) for d, x in days.items() if x.get("complete") and (not last_end or d > last_end))
+    best = max(after, key=lambda dx: dx[1].get("accepted", 0), default=None)
+    endl = short_day(last_end) if last_end else "the last pause"
+    if not read:
+        add("volume", "notread", T["volume"]["notread"])
+    elif best and best[1].get("accepted", 0) >= RC["volume_min_sent"]:
+        add("volume", "pass", T["volume"]["pass"], count=n(best[1]["accepted"]), day=short_day(best[0]), end=endl)
+    else:
+        add("volume", "notyet", T["volume"]["notyet"], count=n(best[1].get("accepted", 0)) if best else "0", end=endl, min=n(RC["volume_min_sent"]))
+    # 3. bounces (and GHL's block rate) on the last day with enough sends
+    big = [(d, x) for d, x in sorted(days.items()) if x.get("complete") and x.get("accepted", 0) >= RC["bounce_day_min_sent"]]
+    if not big:
+        add("bounces", "notread", T["bounces"]["notread"], min=n(RC["bounce_day_min_sent"]))
+    else:
+        d, x = big[-1]
+        r = day_rates(x)
+        ok = (r["bounce_pct"] or 0) < RC["bounce_under_pct"] and (r["block_pct"] or 0) < RC["block_under_pct"]
+        add("bounces", "pass" if ok else "notyet", T["bounces"]["pass" if ok else "notyet"], day=short_day(d), sent=n(x["accepted"]),
+            bounce=r["bounce_pct"], block=r["block_pct"], bmax=RC["bounce_under_pct"], kmax=RC["block_under_pct"])
+    # 4. Gmail verdict (Google Postmaster through GHL)
+    v = (gmail or {}).get("verdict")
+    if not (gmail or {}).get("connected") or not v:
+        add("gmail", "notread", T["gmail"]["notread"])
+    elif v.upper() in RC["gmail_not_ok"]:
+        add("gmail", "notyet", T["gmail"]["notyet"], why=RC["gmail_reasons"].get((gmail.get("verdict_reason") or "").upper(), "Google gives no reason"))
+    else:
+        add("gmail", "pass", T["gmail"]["pass"])
+    # 4b. Gmail is accepting our email: Postmaster delivery error rate on the latest day, with the 7-day trend
+    pdays = [x for x in ((ui.get("postmaster") or {}).get("days") or []) if x.get("error_rate") is not None]
+    if not pdays:
+        add("gmail_errors", "notread", T["gmail_errors"]["notread"])
+    else:
+        last = pdays[-1]
+        rate = round(100 * last["error_rate"], 1)
+        trend = " · ".join(f"{md_(x['date'])} {round(100 * x['error_rate'], 1):g}%" for x in pdays[-7:])
+        ok = rate < RC["gmail_error_under_pct"]
+        add("gmail_errors", "pass" if ok else "notyet", T["gmail_errors"]["pass" if ok else "notyet"], rate=f"{rate:g}", day=short_day(last["date"]),
+            max=RC["gmail_error_under_pct"], trend=trend)
+        out[-1].update({"rate": rate, "date": last["date"], "date_label": md_(last["date"]),
+                        "how_many": RC["gmail_error_words"]["most"] if rate >= 50 else RC["gmail_error_words"]["many"]})
+    # 5. email numbers fresh (the page re-checks this with the browser clock)
+    age = (now - parse(ui["read_at"])).total_seconds() / 3600 if read else None
+    if age is None:
+        add("fresh", "notread", T["fresh"]["notread"])
+    else:
+        add("fresh", "pass" if age < RC["fresh_hours"] else "notyet", T["fresh"]["pass" if age < RC["fresh_hours"] else "notyet"],
+            when=label_time(parse(ui["read_at"])), hours=RC["fresh_hours"])
+        out[-1]["read_at"], out[-1]["limit_h"] = ui["read_at"], RC["fresh_hours"]
+    # 6. automations delivering
+    autos = ui.get("automations")
+    if not autos:
+        add("automations", "notread", T["automations"]["notread"])
+    else:
+        zero = [a for a in autos if a.get("status") == "published" and a.get("email_steps") and (a.get("d7") or {}).get("total") and not (a.get("d7") or {}).get("delivered")]
+        if zero:
+            nm = lambda a: re.sub(r"^\s*[\d.]+\s*[-–:]\s*", "", a["name"].split(" > ")[0]).strip()
+            add("automations", "notyet", T["automations"]["notyet"], count=len(zero), names=", ".join(nm(a) for a in zero[:3]))
+        else:
+            add("automations", "pass", T["automations"]["pass"])
+    # trend only (not a pass/fail line): opens and clicks per day, last 7 complete days (opens are inflated by Apple Mail)
+    eng = [(d, x) for d, x in sorted(days.items()) if x.get("complete")][-7:]
+    engagement = None
+    if eng:
+        dl, op, cl = (sum(x.get(k, 0) for _, x in eng) for k in ("delivered", "opened", "clicked"))
+        engagement = {"from": md_(eng[0][0]), "to": md_(eng[-1][0]), "open_pct": pct(op, dl, 1) if dl else None, "clicks": cl, "delivered": dl,
+                      "days": [{"label": md_(d), "open_pct": pct(x.get("opened", 0), x.get("delivered", 0), 1) if x.get("delivered") else None,
+                                "clicks": x.get("clicked", 0), "delivered": x.get("delivered", 0)} for d, x in eng]}
+    return {"items": out, "last_end": last_end, "last_end_label": endl, "engagement": engagement}
+
+
 def build(ui, api_src, now):
     today = now.date()
     yday = (today - timedelta(days=1)).isoformat()
@@ -776,20 +953,26 @@ def build(ui, api_src, now):
         return {"key": key, "label": label, "read_at": at, "read_label": label_time(dt) if dt else None,
                 "stale": (dt is None) or (now - dt).total_seconds() / 3600 > limit, "how": how}
     LT = CFG["late"]
-    parts = [age_part("ghl", "GHL email numbers", ui.get("read_at"), "Read on the Mac at 6:30 AM, 12:30 PM and 6:30 PM ET", LT["ghl"]["amber_h"]),
-             age_part("gmail", "Google Postmaster", pm.get("refreshed_at"), "Google updates once a day, 1–2 days late", LT["gmail"]["amber_h"]),
-             age_part("api", "GHL API", api_src["read_at"] if api_src else None, "GitHub Action, about every 6 hours", LT["api"]["amber_h"])]
+    parts = [age_part("ghl", "GHL email numbers", ui.get("read_at"), "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)", LT["ghl"]["amber_h"]),
+             age_part("gmail", "Google Postmaster", pm.get("refreshed_at"), "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late", LT["gmail"]["amber_h"]),
+             age_part("api", "GHL API", api_src["read_at"] if api_src else None, "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)", LT["api"]["amber_h"])]
     for pt in parts:
         pt.update({"amber_h": LT[pt["key"]]["amber_h"], "red_h": LT[pt["key"]]["red_h"]})
     if not api_src:
         parts[2]["read_label"] = "no API read yet"
 
     attn = attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming, big, mail_level, gap, ns, wname, wy, w, xcheck)
+    hist = update_history(now, sending, ui, fday, d14)
+    recovery = recovery_checks(now, sending, ui, days, fday, d14, gmail, hist)
 
     data = {
         "version": 2, "updated_at": now.isoformat(), "updated_label": label_time(now), "today": today.isoformat(), "yesterday": yday,
         "parts": parts, "stale_hours": stale_h, "page_late": LT["page"], "attention": attn,
         "commands": CFG["commands"], "xcheck": xcheck, "plain": CFG.get("plain") or {},
+        "schedule": CFG["schedule"], "recovery": recovery,
+        "recovery_cfg": {k: CFG["recovery"][k] for k in ("title", "intro", "status_words", "engagement")},
+        "history_cfg": {k: CFG["history"][k] for k in ("title", "intro", "warnings_title", "warnings_note")},
+        "history": {"pauses": hist["pauses"], "warnings": hist["warnings"], "_how": CFG["history"]["_how"]},
         "status": {"mail": mail_level, "reach": reach_level, "gmail": comp_level or "grey", "next": next_level},
         "report": {"headline": headline, "win": win, "watch": watch},
         "mail": {"rate_day": rate_day, "rate_label": rate_label, "yesterday_read": bool(ydata), "sending": sending,
@@ -830,8 +1013,17 @@ def main():
     data, report = build(ui, api_src, now)
     if api_src:
         data["_api"] = api_src            # totals and campaign names only
+    # The 8:00 AM ET update makes the day's report ("yesterday"): the first run from report_from_hour ET on a new day.
+    # Other runs keep the report they found, so it doesn't change during the day.
+    made = prev.get("report_date")
+    if made and prev.get("report") and (made == now.date().isoformat() or now.hour < CFG["schedule"]["report_from_hour_et"]):
+        data["report"], data["report_date"] = prev["report"], made
+        log(f"Daily report kept (made {made}; the next one is made by the first run from {CFG['schedule']['report_from_hour_et']}:00 AM ET).")
+    else:
+        data["report_date"] = now.date().isoformat()
+        open(os.path.join(ROOT, "report.txt"), "w", encoding="utf-8").write(report)
+        log("Daily report made for", data["report_date"])
     json.dump(data, open(os.path.join(ROOT, "data.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    open(os.path.join(ROOT, "report.txt"), "w", encoding="utf-8").write(report)
     log("Headline:", data["report"]["headline"])
     if data["compare"]["state"] == "ok":
         log("Compare (yesterday): API statuses", data["compare"]["api_statuses"], "| GHL numbers", data["compare"]["screen"])

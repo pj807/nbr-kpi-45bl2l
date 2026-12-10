@@ -28,11 +28,11 @@ v2 (Dec 2, 2026): email only. Payments and the buyer-access check were removed (
 - **Text for every alert type** is in `config.json` → `plain.types` (`<type>` or `<type>:<kind>`), with `plain.overrides` for one named
   automation or campaign (today: the ISLA approval workflow). `{placeholders}` come from each flag's `vars` in data.json (`scripts/pull.py`).
 - Affected sections still get a "needs attention" / "out of date" tag and their status pill turns amber/red; a late part's dot in
-  "Last updated" turns amber/red.
+  "Last updated" turns amber/red (only alerts in the team box tag sections).
 
 | Flag | When | Source |
 |---|---|---|
-| DATA OUT OF DATE | GHL API > 8 h · GHL email numbers > 26 h · Google Postmaster > 72 h (red > 5 days) · page built > 26 h. Red over 48 h or when 2+ parts are late | worked out in the browser from its own clock (shows even if nothing runs) |
+| DATA OUT OF DATE | GHL API > 8 h · GHL email numbers > 8 h · Google Postmaster > 14 h (red > 5 days) · page built > 8 h. Red over 48 h or when 2+ parts are late | worked out in the browser from its own clock (shows even if nothing runs) |
 | SENDING BLOCKED (red) / SENDING WAS BLOCKED (amber) | GHL's block notice is on / its end time passed without a newer read / it was on in the last 48 h | Mac read |
 | SENDING INTO A BLOCK (red) | a live automation had failed sends yesterday, or a campaign is scheduled before the block lifts, while GHL blocks | Mac read + API schedule |
 | AUTOMATION NOT DELIVERING (red) | a live automation with email steps tried to send in the last 7 days and delivered 0 (says since when, up to 21 days back) | Mac read |
@@ -43,9 +43,28 @@ v2 (Dec 2, 2026): email only. Payments and the buyer-access check were removed (
 | NOTHING GOING OUT (amber) | no campaign scheduled for 5+ of the next 7 days | API schedule |
 | SOURCES DISAGREE (amber) | the Mac read and the API differ by more than 5% on a number both read | both |
 
-**Email alert:** the Action's last step fails (GitHub emails the repo owner) when the Mac read is over 26 h old, when a red flag
-appears that wasn't there on the last run, or at the ~5:15 AM ET run while any red flag is on (one reminder a day, not four).
-Each red flag is listed as an annotation on the run.
+**Email alert:** the Action's last step fails (GitHub emails the repo owner) when the Mac read is over 8 h old (`stale_hours`), when Google
+Postmaster is over 14 h, when a red flag appears that wasn't there on the last run, or at the ~7:15 AM ET run (the 8 AM update) while
+any red flag is on (one reminder a day, not four). Each red flag is listed as an annotation on the run.
+
+## Round 2 (Dec 10, 2026): honest status, recovery check, sending pauses
+- **Status line** (`config.json` → `plain.status_line`): GHL paused → "GHL has paused NBR email sending until …"; else Gmail check
+  failing → "GHL is sending, but Gmail is rejecting most of our emails right now (89% on Dec 9). Hold campaigns."; else real volume
+  not tested → "…hasn't been tested at normal volume yet."; else all checks pass → "Sending is working again."; else GHL still holding
+  emails back, or "…N of 7 recovery checks haven't passed yet (names)". Then "<part> is out of date (last read …)" for each late
+  part, then the open items.
+- **Is it really working?** (section 1, top; `config.json` → `recovery`): 7 lines, Pass / Not yet / Not read: GHL letting emails out
+  (no notice, 0 GHL-failed sends 3+ days), tested at real volume (300+ sent on one day after the last pause ended), bounces under 2%
+  and provider blocks under 1% on the last day with 100+ sent, Gmail verdict not "Needs work", Gmail accepting our email (Postmaster
+  delivery error rate under 10% on the latest day, with the 7-day trend), email numbers under 8 h old (browser clock), no live
+  automation with 0 delivered. Plus a trend-only line: opens and clicks per day, last 7 complete days.
+- **Sending pauses** (section 1, under "GHL sending"): `history.json` in the repo, kept for good, totals only. Seeded by hand (each row
+  names its source); `scripts/pull.py` adds a row when a read sees a new GHL notice (and moves the end if GHL extends it), or a day
+  with GHL-failed sends that no row covers. Failed sends per day follow the page's rule (GHL API when complete, else the Mac read).
+  GHL block-rate warning emails (email only) are listed under the table, added by hand to `history.json` → `warnings`.
+- "For PJ" alerts no longer tag sections or colour the section pills. "New or changed, not in the plan" is in "For PJ", except a
+  campaign going out within 48 h (`plain.changed_soon_hours`), which stays in the team box. "To do" names who: "PJ, after Weston
+  approves." for anything that changes GHL, "PJ." for page checks (`plain.who`, `who` per type).
 
 ## Sources: what moved to the GitHub Action (API test, Dec 2, 2026)
 
@@ -100,49 +119,55 @@ counter part-way through.
 - **Who is getting our emails**: red if a send in the last 7 days reached under 50% of the people it was meant for, amber under 90% (confirmed by PJ Dec 2).
 - **Next sends**: red if a send over 3,000 contacts is scheduled while email is amber/red, or the warm-up keeps sending while GHL blocks;
   amber for a gap of more than 5 days with no campaign.
-- **Last updated**: each part shows its own read time and turns amber when older than 26 hours (Google Postmaster: 50 hours,
-  because Google reports a day or two late). Old numbers keep their own date and are never labelled as today's.
+- **Last updated**: each part shows its own read time and turns amber when older than 8 hours (Google Postmaster: 14 hours, because GHL's
+  Postmaster snapshot is one read behind). Old numbers keep their own date and are never labelled as today's.
 - **Daily report** (Headline / Win / Watch): fixed rules in `config.json` → `report_rules`. "Copy daily report" copies `report.txt`.
 
-## How it updates
+## How it updates (every 6 hours, New York time)
 
-**1. GHL read on the Mac, 3 times a day: 6:30 AM, 12:30 PM, 6:30 PM ET.** A launchd job (`scripts/com.nbr.kpi.daily.plist`, installed
-in `~/Library/LaunchAgents/`) starts `scripts/mac_daily.sh` 9 times a day (Manila clock: 7:30, 8:30, 9:30 PM · 1:30, 2:30, 3:30 AM ·
-7:30, 8:30, 9:30 AM). It opens `scripts/mac_daily.command` in Terminal (a Terminal window appears for about a minute), because macOS
-doesn't let background jobs read the iCloud Drive folder and Terminal already can. The first start in each slot (from 6:25 AM,
-12:25 PM, 6:25 PM ET) does the read, with up to 3 tries 2 minutes apart; the other two starts in the slot are retries and exit at once
-if the read worked. It works without Claude Code open:
-1. `scripts/receive.py` listens on 127.0.0.1 only, on a one-time secret path.
-2. `claude -p --chrome` (headless Claude Code) follows `scripts/mac_daily_prompt.md`: it opens the NBR Email Services page in Chrome,
-   runs `scripts/ghl_read.js` and closes the tab. It may only use the Chrome tab, navigate and JavaScript tools (no clicks, no Bash, no file edits).
-3. The read goes to `data/raw/ghl_read_<date>.txt` (private). `scripts/ui_update.py` checks it (the `#check` line must match) and merges
-   totals into `ui.json`; `./refresh.sh` rebuilds, privacy-scans and publishes.
+Every part is published **by 2:00 AM, 8:00 AM, 2:00 PM and 8:00 PM ET** (`config.json` → `schedule`). The 8:00 AM update makes the
+daily report ("yesterday"): the first run from 7:00 AM ET on a new day; other runs keep it. A part turns amber over 8 h
+(Google Postmaster over 14 h: GHL's Postmaster snapshot is always one read behind, because GHL refreshes it when the read opens the page).
+"Updates every 6 hours · next update …" shows under the freshness boxes.
 
-To wake the Mac before each slot (PJ runs it by hand, with sudo; needs the Mac on power): see the task report of Dec 2 for the `pmset` command.
+| Update (ET) | Mac read window (ET) | Manila, EST (until Mar 14, 2027) | Manila, EDT (from Mar 14, 2027) | Action cron (UTC), EST set / EDT set |
+|---|---|---|---|---|
+| 2:00 AM | 1:15–1:45 AM | 2:15–2:45 PM (update 3 PM) | 1:15–1:45 PM (update 2 PM) | `15 6` / `15 5` |
+| 8:00 AM (daily report) | 7:15–7:45 AM | 8:15–8:45 PM (update 9 PM) | 7:15–7:45 PM (update 8 PM) | `15 12` / `15 11` |
+| 2:00 PM | 1:15–1:45 PM | 2:15–2:45 AM (update 3 AM) | 1:15–1:45 AM (update 2 AM) | `15 18` / `15 17` |
+| 8:00 PM | 7:15–7:45 PM | 8:15–8:45 AM (update 9 AM) | 7:15–7:45 AM (update 8 AM) | `15 0` / `15 23` |
 
-What has to be on: the Mac awake and logged in, Chrome open with the Claude extension connected, and GHL logged in
-(Chrome profile "WUW"). If the Mac is asleep at a start time, macOS runs the job once when it wakes. If it is shut down or Chrome
-is closed for all starts of a slot, that slot is skipped: the page keeps the last numbers, turns amber after 26 hours, and the GitHub
-Action's last step fails, which makes GitHub email the repo owner. Log: `data/raw/mac_daily.log`. Run by hand: `scripts/mac_daily.sh --now`.
-Turn off: `launchctl bootout gui/$(id -u)/com.nbr.kpi.daily`.
+**1. Mac read** (GHL email numbers, Postmaster, automations, sending notice). launchd `com.nbr.kpi.daily` (`scripts/com.nbr.kpi.daily.plist`,
+installed in `~/Library/LaunchAgents/`) starts at :15, :25, :35 and :45 in the Manila hours of both New York offsets (32 starts a day).
+A small check inside the plist (only `date` and `open`, because launchd can't read iCloud Drive) opens `scripts/mac_daily.command` in
+Terminal only when New York time is inside a read window, so the other set does nothing and the ET times hold after daylight saving.
+Each start is one try (the 4 starts per window are the retries); a read that works is published at once and later starts for that
+update exit. If the Mac was asleep, launchd runs a missed start once on wake: that start is off the :x5 minutes, so the check opens
+Terminal and `scripts/mac_daily.sh` catches up the missed update (up to 3 tries) or exits if it was read. One read at a time (lock).
+It needs the Mac awake and logged in, Chrome open with the Claude extension, GHL logged in (Chrome profile "WUW") and **claude logged in**.
+Log: `data/raw/mac_daily.log`. Run by hand: `scripts/mac_daily.sh --now`. Turn off: `launchctl bootout gui/$(id -u)/com.nbr.kpi.daily`.
+Turn on: `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.nbr.kpi.daily.plist`.
 
-**2. GitHub Action "Daily refresh"** at about 6 AM, noon, 6 PM and midnight ET (cron 10:15, 16:15, 22:15, 04:15 UTC; GitHub
-often starts 0–60 min late). It rebuilds the page (dates roll forward, old parts turn amber) and, once the `GHL_TOKEN` secret exists,
-reads the scheduled campaigns and yesterday's email statuses from the API. If a step fails it waits 3 minutes and retries once;
-if it fails again nothing is published (the last good numbers stay) and GitHub emails the repo owner.
-- Daylight saving: the crons are UTC for EST. After Mar 8, 2027 (EDT), move each one hour earlier.
-- Run by hand: repo → Actions → Daily refresh → Run workflow.
+**Claude login.** `claude -p` uses the login saved in the Keychain ("Claude Code-credentials"), which interactive claude sessions
+refresh. If it expires while no session runs, every read fails with "OAuth session expired" (Dec 10, 2:05–9:06 AM ET) until an
+interactive session logs in again; the run now logs "LOGIN EXPIRED" and shows a Mac notification. Fix: open Terminal, run `claude`
+(then `/login` if asked). To stop it expiring (optional, valid a year): run `claude setup-token` in Terminal, copy the token it prints,
+then run `security add-generic-password -a "$USER" -s nbr-kpi-claude-token -w` and paste the token when asked (it is stored in the
+Keychain only; `mac_daily.sh` uses it if present and never prints it). Remove: `security delete-generic-password -s nbr-kpi-claude-token`.
+
+**2. GitHub Action "Daily refresh"** 45 min before each update (crons above, UTC). GitHub cron is UTC only, so both sets are scheduled
+and a "gate" job runs only the set that matches New York's current offset (nothing runs twice; nothing to change at daylight saving).
+It reads the GHL API (scheduled campaigns, per-day statuses, list counts, workflows), rebuilds the page and publishes. If a step
+fails it waits 3 minutes and retries once; if it fails again nothing is published and GitHub emails the repo owner. If a part is late,
+the page still publishes, the status line names the late part, and the last step emails PJ. Run by hand: repo → Actions → Daily refresh → Run workflow.
 
 **The API token: set.** PJ added the repo secret `GHL_TOKEN` on Dec 2, 2026 (read-only GHL Private Integration, NBR sub-account,
-with View Conversations, View Conversation Messages, View Email Schedule, View Workflows, View Contacts). First run with it:
-Daily refresh #34, Dec 2, 3:07 AM ET ("GHL API read OK"). The Action uses `/emails/schedule`, `/workflows/`,
-`/conversations/messages/export` and the read-only `/contacts/search` (see "Sources" above). The Mac has no copy of the token:
-its publish keeps the Action's last API read (stored in data.json as `_api`, with its own read time) instead of wiping it.
-GHL's email reporting, Bounce Classification, sending notice and Postmaster aren't in GHL's public API, so they stay on the Mac read.
-On days the Mac is off, the Action still publishes the API part; the GHL email numbers turn amber after 26 hours.
+with View Conversations, View Conversation Messages, View Email Schedule, View Workflows, View Contacts). The Mac has no copy of the
+token: its publish keeps the Action's last API read (stored in data.json as `_api`, with its own read time) and the published
+`history.json`. GHL's email reporting, Bounce Classification, sending notice and Postmaster aren't in GHL's public API, so they stay on the Mac read.
 
 ## Files
-`index.html` page · `data.json` totals · `report.txt` daily report · `config.json` rules · `ui.json` totals from the Mac read ·
+`index.html` page · `data.json` totals · `history.json` sending pauses (kept for good) · `report.txt` daily report · `config.json` rules · `ui.json` totals from the Mac read ·
 `scripts/ghl_read.js` the read-only GHL read · `scripts/receive.py` local receiver · `scripts/mac_daily.sh` + `scripts/mac_daily.command` + `scripts/mac_daily_prompt.md`
 the daily Mac run · `scripts/ui_update.py` merge a read · `scripts/pull.py` build (+ API) · `scripts/plan_update.py` record the plan · `scripts/api_probe.py` API test · `scripts/privacy_scan.py` publish check ·
 `.github/workflows/daily-refresh.yml` schedule · `refresh.sh` publish from the Mac.

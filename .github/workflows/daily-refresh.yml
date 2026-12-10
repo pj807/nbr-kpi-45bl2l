@@ -1,15 +1,22 @@
-# NBR KPI dashboard: refreshes the numbers 4 times a day and on demand ("Run workflow" on the Actions tab).
-# GitHub schedules use UTC. EST (until Mar 8, 2027) = UTC-5. Each run starts ~45 minutes early because
-# GitHub often starts scheduled runs late. After Mar 8 (EDT) every run lands one hour later in ET:
-# move each cron one hour earlier then (see README).
+# NBR KPI dashboard: every part updates every 6 hours, published BY 2:00 AM, 8:00 AM, 2:00 PM and 8:00 PM New York time
+# (config.json → schedule). Also on demand ("Run workflow" on the Actions tab).
+# GitHub schedules are UTC only, so there are two sets of crons, each 45 minutes before an update (GitHub often starts late):
+#   EST set (UTC-5, Nov–Mar): 06:15, 12:15, 18:15, 00:15 UTC = 1:15 AM, 7:15 AM, 1:15 PM, 7:15 PM ET
+#   EDT set (UTC-4, Mar–Nov): 05:15, 11:15, 17:15, 23:15 UTC = 1:15 AM, 7:15 AM, 1:15 PM, 7:15 PM ET
+# The "gate" job runs only the set that matches New York's offset right now, so nothing runs twice and the ET times hold
+# when daylight saving starts (Mar 14, 2027) and ends. The 7:15 AM ET run belongs to the 8:00 AM update, which makes the daily report.
 name: Daily refresh
 
 on:
   schedule:
-    - cron: "15 10 * * *"   # 5:15am ET -> data by 6am ET. Morning run: "yesterday" moves to the day that just ended
-    - cron: "15 16 * * *"   # 11:15am ET -> data by noon
-    - cron: "15 22 * * *"   # 5:15pm ET -> data by 6pm
-    - cron: "15 4 * * *"    # 11:15pm ET -> data by midnight
+    - cron: "15 6 * * *"    # EST: 1:15 AM ET -> 2 AM update
+    - cron: "15 12 * * *"   # EST: 7:15 AM ET -> 8 AM update (main: daily report)
+    - cron: "15 18 * * *"   # EST: 1:15 PM ET -> 2 PM update
+    - cron: "15 0 * * *"    # EST: 7:15 PM ET -> 8 PM update
+    - cron: "15 5 * * *"    # EDT: 1:15 AM ET -> 2 AM update
+    - cron: "15 11 * * *"   # EDT: 7:15 AM ET -> 8 AM update (main: daily report)
+    - cron: "15 17 * * *"   # EDT: 1:15 PM ET -> 2 PM update
+    - cron: "15 23 * * *"   # EDT: 7:15 PM ET -> 8 PM update
   workflow_dispatch:
 
 permissions:
@@ -20,7 +27,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Runs only the cron set that matches New York's current UTC offset (EST -5 / EDT -4). Manual runs always go.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - id: g
+        env:
+          SCHED: ${{ github.event.schedule }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          s = os.environ.get("SCHED", "")
+          off = int(datetime.now(ZoneInfo("America/New_York")).utcoffset().total_seconds() // 3600)
+          est = {"15 6 * * *", "15 12 * * *", "15 18 * * *", "15 0 * * *"}
+          edt = {"15 5 * * *", "15 11 * * *", "15 17 * * *", "15 23 * * *"}
+          go = (not s) or (s in est and off == -5) or (s in edt and off == -4)
+          print(f"schedule={s or 'manual'} New York offset={off} -> {'run' if go else 'skip (the other set runs this update)'}")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"go={'true' if go else 'false'}\n")
+          PY
+
   refresh:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -45,13 +77,13 @@ jobs:
 
       # If anything private slipped in, the run stops here and nothing is published.
       - name: Privacy scan
-        run: python3 -I scripts/privacy_scan.py index.html data.json report.txt config.json ui.json README.md scripts/pull.py scripts/ui_update.py scripts/ghl_read.js scripts/plan_update.py
+        run: python3 -I scripts/privacy_scan.py index.html data.json history.json report.txt config.json ui.json README.md scripts/pull.py scripts/ui_update.py scripts/ghl_read.js scripts/plan_update.py
 
       - name: Publish
         run: |
           git config user.name "nbr-kpi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json report.txt
+          git add data.json report.txt history.json
           git diff --cached --quiet && { echo "No changes."; exit 0; }
           python3 -I scripts/privacy_scan.py
           git commit -q -m "Numbers $(date -u '+%Y-%m-%d %H:%M') UTC"
@@ -59,9 +91,9 @@ jobs:
           git push
 
       # Emails PJ (by failing AFTER publishing, so the page still updates) when:
-      #   - the Mac's GHL read is more than 26 hours old, or
+      #   - the Mac's GHL read is over config.json stale_hours (8 h), or Google Postmaster is over its limit (14 h), or
       #   - a red flag is on the page that wasn't there on the last run, or
-      #   - any red flag is on at the morning run (about 5:15 AM ET), so a known problem is emailed once a day, not 4 times.
+      #   - any red flag is on at the morning run (about 7:15 AM ET, the 8 AM update), so a known problem is emailed once a day, not 4 times.
       # Each red flag is listed as an annotation on the run (shown at the top of the run and in GitHub's email).
       - name: Check freshness and red flags
         run: |
@@ -69,7 +101,7 @@ jobs:
           import json, sys
           from datetime import datetime, timezone
           from zoneinfo import ZoneInfo
-          d, ui = json.load(open("data.json")), json.load(open("ui.json"))
+          d, ui, cfg = json.load(open("data.json")), json.load(open("ui.json")), json.load(open("config.json"))
           prev = set(json.load(open("/tmp/prev_red.json")))
           now = datetime.now(timezone.utc)
           at = ui.get("read_at")
@@ -77,10 +109,15 @@ jobs:
           print(f"Mac GHL read: {at} ({age:.1f} h old)")
           reds = [f for f in d.get("attention", []) if f["level"] == "red"]
           new = [f for f in reds if f["key"] not in prev]
-          morning = 4 <= now.astimezone(ZoneInfo("America/New_York")).hour < 8
+          morning = 7 <= now.astimezone(ZoneInfo("America/New_York")).hour < 10
           why = []
-          if age > 26:
-              why.append("The Mac's GHL read is over 26 hours old: check the Mac (awake, Chrome open, GHL logged in). See README.")
+          if age > cfg["stale_hours"]:
+              why.append(f"The Mac's GHL read is over {cfg['stale_hours']} hours old (missed update): check the Mac (awake, Chrome open, GHL logged in, claude logged in). See README.")
+          pm = next((p for p in d.get("parts", []) if p["key"] == "gmail"), None)
+          if pm and pm.get("read_at"):
+              pa = (now - datetime.fromisoformat(pm["read_at"].replace("Z", "+00:00"))).total_seconds() / 3600
+              if pa > pm.get("amber_h", 14):
+                  why.append(f"Google Postmaster is {pa:.0f} hours old (limit {pm.get('amber_h', 14)} h).")
           for f in reds:
               print(f"::error title=NBR email: {f['label']}{' (new)' if f in new else ''}::{f['text']}")
           if new:

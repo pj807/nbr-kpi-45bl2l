@@ -1,0 +1,158 @@
+{
+ "_how": "Sending pauses, kept for good (totals only). See config.json → history. failed_days: GHL-failed sends per ET day (src api = GHL API, mac = Mac read); rows: pauses.",
+ "pauses": [
+  {
+   "id": "2026-10-domains",
+   "kind": "domains",
+   "start": "2026-10",
+   "end": null,
+   "end_label": "Domains replaced",
+   "what": "GHL suspended NBR's old nbr.education sending domains after months of sends to the whole list. NBR moved to mail.nbrtribe.com.",
+   "ghl_text": null,
+   "source": "Greg's guide (assets/docs/ghl-guide-06-email-domains.md) [CONFIRM: that file isn't in the NBR folder; date not checked]",
+   "seeded": true,
+   "failed": null,
+   "failed_days": 0
+  },
+  {
+   "id": "2026-11-21",
+   "kind": "blocked",
+   "start": "2026-11-21",
+   "end": "2026-11-24T15:04:00+00:00",
+   "what": "GHL paused all NBR email because Gmail, Outlook and others were turning away too many emails as spam.",
+   "ghl_text": "Email sending is blocked due to a high number of spam blocks from email providers.",
+   "notes": "PJ's list said Nov 22; GHL's daily numbers show GHL-failed sends from Sat Nov 21 (2,886 that day), the same day as GHL's 4.51% warning email. GHL doesn't show the start time.",
+   "source": "Nov 24 Mac read / 2026-11-24 audit (notice, end time); GHL email reporting per day (start)",
+   "seeded": true,
+   "failed": 9619,
+   "failed_days": 4
+  },
+  {
+   "id": "2026-11-30",
+   "kind": "blocked",
+   "start": "2026-11-30",
+   "end": "2026-12-03T13:07:00+00:00",
+   "what": "GHL paused all NBR email again for too many spam blocks and suspended the account for sending (error 101). It first said Dec 2, 8:05 AM ET, then moved the end to Dec 3, 8:07 AM ET.",
+   "ghl_text": "Email sending is blocked due to a high number of spam blocks from email providers. The services will resume at 03/12/2026 01:07 PM UTC. Failed emails: error 101, \"You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.\"",
+   "notes": "PJ's list said it ended Dec 2, 8:05 AM ET; the Mac read at 9:21 AM ET on Dec 2 shows GHL moved it to Dec 3, 8:07 AM ET (01:07 PM UTC). Notice gone at the Dec 3, 8:33 AM ET read.",
+   "source": "Dec 1 task report + Mac reads Dec 1–3 + GHL warning email Nov 30 (5.01%)",
+   "seeded": true,
+   "failed": 9510,
+   "failed_days": 4
+  }
+ ],
+ "warnings": [
+  {
+   "date": "2026-11-21",
+   "rate_pct": 4.51,
+   "healthy_under_pct": 1,
+   "source": "GHL warning email (also in the 2026-11-24 audit)"
+  },
+  {
+   "date": "2026-11-30",
+   "rate_pct": 5.01,
+   "healthy_under_pct": 1,
+   "source": "GHL warning email"
+  },
+  {
+   "date": "2026-12-03",
+   "rate_pct": 3.01,
+   "healthy_under_pct": 1,
+   "source": "GHL warning email"
+  }
+ ],
+ "failed_days": {
+  "2026-11-17": {
+   "failed": 0,
+   "src": "mac"
+  },
+  "2026-11-18": {
+   "failed": 0,
+   "src": "mac"
+  },
+  "2026-11-19": {
+   "failed": 0,
+   "src": "mac"
+  },
+  "2026-11-20": {
+   "failed": 0,
+   "src": "mac"
+  },
+  "2026-11-21": {
+   "failed": 2886,
+   "src": "mac"
+  },
+  "2026-11-22": {
+   "failed": 3113,
+   "src": "mac"
+  },
+  "2026-11-23": {
+   "failed": 3329,
+   "src": "mac"
+  },
+  "2026-11-24": {
+   "failed": 291,
+   "src": "mac"
+  },
+  "2026-11-25": {
+   "failed": 0,
+   "src": "mac"
+  },
+  "2026-11-26": {
+   "failed": 0,
+   "src": "mac"
+  },
+  "2026-11-27": {
+   "failed": 0,
+   "src": "mac"
+  },
+  "2026-11-28": {
+   "failed": 0,
+   "src": "mac"
+  },
+  "2026-11-29": {
+   "failed": 0,
+   "src": "mac"
+  },
+  "2026-11-30": {
+   "failed": 5889,
+   "src": "api"
+  },
+  "2026-12-01": {
+   "failed": 2518,
+   "src": "api"
+  },
+  "2026-12-02": {
+   "failed": 992,
+   "src": "api"
+  },
+  "2026-12-03": {
+   "failed": 111,
+   "src": "api"
+  },
+  "2026-12-04": {
+   "failed": 0,
+   "src": "api"
+  },
+  "2026-12-05": {
+   "failed": 0,
+   "src": "api"
+  },
+  "2026-12-06": {
+   "failed": 0,
+   "src": "api"
+  },
+  "2026-12-07": {
+   "failed": 0,
+   "src": "api"
+  },
+  "2026-12-08": {
+   "failed": 0,
+   "src": "api"
+  },
+  "2026-12-09": {
+   "failed": 0,
+   "src": "api"
+  }
+ }
+}

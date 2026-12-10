@@ -156,6 +156,24 @@ td .s{display:block;font-size:12px;color:var(--muted)}
   .stack td.full{grid-column:1/-1}
 }
 footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
+.nextup{font-size:12.5px;color:var(--muted);margin:-4px 0 0}
+.rc{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.rc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.rc li:last-child{border-bottom:0}
+.rc .rl{font-weight:600;font-size:14px}
+.rc .rd{grid-column:1/2;font-size:13px;color:var(--muted)}
+.rc .rs{grid-row:1/3;grid-column:2;align-self:center}
+.rs{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.rs::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.rs.pass{background:var(--green-bg);color:var(--green)}.rs.notyet{background:var(--amber-bg);color:var(--amber)}.rs.notread{background:var(--grey-bg);color:var(--grey)}
+.ph td,.ph th{text-align:left}
+.ph td.r,.ph th.r{text-align:right}
+.ph details{font-size:12.5px;color:var(--muted);margin-top:4px}
+.ph summary{cursor:pointer;width:max-content;max-width:100%}
+.ph details p{margin:4px 0 0}
+.warn{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:13.5px}
+.warn b{font-variant-numeric:tabular-nums}
+.eng{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
 </style>
 </head>
 <body>
@@ -169,6 +187,7 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
     <section class="attn" id="attn" aria-label="Needs attention" hidden></section>
     <details class="pjx" id="pjx" hidden></details>
     <div class="parts" id="parts">Loading…</div>
+    <p class="nextup" id="nextup"></p>
   </header>
   <noscript>This page needs JavaScript to show the numbers.</noscript>
 </main>
@@ -191,7 +210,7 @@ function render(D) {
   const short = (iso) => new Date(iso).toLocaleString('en-US', {timeZone:'America/New_York', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) + ' ET';
   const agoS = (iso) => { const h = (Date.now() - new Date(iso)) / 36e5; return h < 1 ? '<1 h ago' : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`; };
   const NAME = {ghl:'GHL email numbers', gmail:'Google Postmaster', api:'GHL API'};
-  const NOTE = {ghl:'Mac, 6:30 AM · 12:30 · 6:30 PM ET', gmail:'Google runs 1–2 days late', api:'GitHub, every 6 h'};
+  const NOTE = {ghl:'Mac, every 6 h · amber over 8 h', gmail:'one read behind · amber over 14 h', api:'GitHub, every 6 h · amber over 8 h'};
   const box = (title, time, note, lv) => `<div class="part"><div class="pt"><i class="dot ${lv || ''}" role="img" aria-label="${lv ? 'Out of date' : 'Fresh'}"></i><span>${esc(title)}</span></div><div class="tm">${time}</div><div class="nt">${esc(note)}</div></div>`;
 
   /* ---------- Needs attention. Flag 1 (DATA OUT OF DATE) is worked out here from this browser's clock and the read times
@@ -229,18 +248,6 @@ function render(D) {
   });
   const ORDER = ['blocked', 'into_block', 'not_delivering', 'sender', 'stale', 'health', 'xcheck', 'changed', 'big_send', 'nothing'];
   const flags = [...staleFlags, ...built].sort((a, b) => (a.level === 'red' ? 0 : 1) - (b.level === 'red' ? 0 : 1) || ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
-  // section tags and status dots follow the flags
-  const RANKC = {grey: 0, green: 0, amber: 1, red: 2};
-  const SKEY = {email: 'mail', reach: 'reach', gmail: 'gmail', next: 'next'};
-  const secTag = {};
-  flags.forEach(f => f.sections.forEach(s => {
-    const k = SKEY[s]; if (RANKC[f.level] > RANKC[S[k]]) S[k] = f.level;
-    const cur = secTag[s] || {level: 'amber', stale: false, other: false};
-    if (f.level === 'red') cur.level = 'red';
-    if (f.stale) cur.stale = true; else cur.other = true;
-    secTag[s] = cur;
-  }));
-  window.__tag = (s) => { const t = secTag[s]; return t ? `<span class="ntag ${t.level}">${t.other ? 'needs attention' : 'out of date'}</span>` : ''; };
   /* Plain words (config.json → plain): every alert as title / what it means / to do / collapsed Details. Alerts that share
      a cause (config plain.merge) show once and count once; 'pj' alerts go to the collapsed "For PJ (technical)" section and
      aren't counted. Wording and layout only: the alerts themselves (data.json → attention) are unchanged. */
@@ -267,10 +274,22 @@ function render(D) {
     const ov = (PL.overrides || []).find(o => o.type === type && o.name === v.name) || {};
     const T = {...base, ...ov};
     items.push({level: members.some(m => m.level === 'red') ? 'red' : 'amber', members, audience: T.audience || 'team',
-      short: fill(T.short, v), title: fill(T.title, v), means: fill(T.means, v), todo: fill(T.todo, v)});
+      short: fill(T.short, v), title: fill(T.title, v), means: fill(T.means, v), todo: fill(T.todo, v), who: (PL.who || {})[T.who] || ''});
   });
   items.sort((a, b) => (a.level === 'red' ? 0 : 1) - (b.level === 'red' ? 0 : 1));
   const boxItems = items.filter(x => x.audience !== 'pj'), pjItems = items.filter(x => x.audience === 'pj');
+  // section tags and status dots follow the alerts in the team box only ("For PJ" alerts tag nothing)
+  const RANKC = {grey: 0, green: 0, amber: 1, red: 2};
+  const SKEY = {email: 'mail', reach: 'reach', gmail: 'gmail', next: 'next'};
+  const secTag = {};
+  boxItems.flatMap(x => x.members).forEach(f => f.sections.forEach(s => {
+    const k = SKEY[s]; if (RANKC[f.level] > RANKC[S[k]]) S[k] = f.level;
+    const cur = secTag[s] || {level: 'amber', stale: false, other: false};
+    if (f.level === 'red') cur.level = 'red';
+    if (f.stale) cur.stale = true; else cur.other = true;
+    secTag[s] = cur;
+  }));
+  window.__tag = (s) => { const t = secTag[s]; return t ? `<span class="ntag ${t.level}">${t.other ? 'needs attention' : 'out of date'}</span>` : ''; };
   const SRC = PL.sources || {};
   const card = (x, idx) => {
     const cmds = [...new Set(x.members.map(m => m.cmd).filter(c => CMD[c]))];
@@ -284,7 +303,7 @@ function render(D) {
       <span class="fk">${esc((PL.labels || {})[x.level] || x.level)}</span>
       <h3 class="ft">${esc(x.title)}</h3>
       <p class="fmn">${esc(x.means)}</p>
-      ${x.todo ? `<p class="ftd"><b>To do:</b> ${esc(x.todo)}</p>` : ''}
+      ${x.todo ? `<p class="ftd"><b>To do:</b> ${x.who ? `<b>${esc(x.who)}</b> ` : ''}${esc(x.todo)}</p>` : ''}
       <details><summary>${esc(PL.details_label || 'Details')}</summary><div class="fdl">${det}</div></details></article>`;
   };
   const attn = document.getElementById('attn');
@@ -307,20 +326,27 @@ function render(D) {
     clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = lbl; }, 2500);
   }; });
 
-  // One plain status line (rules in config.json → plain.status_line)
+  // One plain, honest status line (rules in config.json → plain.status_line)
+  const RCV = D.recovery || {items: []};
+  // the freshness check follows the browser clock, like the "Last updated" boxes
+  RCV.items.forEach(it => { if (it.key === 'fresh' && it.read_at) { const ok = ageH(it.read_at) < it.limit_h;
+    it.status = ok ? 'pass' : 'notyet'; it.detail = `Last read ${longT(it.read_at)} (${agoS(it.read_at)}${ok ? `, under ${it.limit_h} h old` : `, over ${it.limit_h} h`}).`; } });
   {
     const NUM = SL.numbers || [], word = (k) => NUM[k] || String(k);
     const s = M.sending || {}, parts = [];
     const over = s.until && Date.now() > new Date(s.until);
+    const chk = Object.fromEntries(RCV.items.map(it => [it.key, it]));
+    const notPassed = RCV.items.filter(it => it.status !== 'pass');
     if ((s.state === 'blocked' || s.state === 'limited') && !s.expired && !over) parts.push(fill(SL.paused, {until: s.until_label || 'further notice'}));
     else if ((s.state === 'blocked' || s.state === 'limited') && s.until_label) parts.push(fill(SL.pause_over, {until: s.until_label}));
-    else {
-      const fd = (M.fails_by_day || []).filter(r => r.failed != null);
-      let quiet = 0; for (let k = fd.length - 1; k >= 0 && fd[k].failed === 0; k--) quiet++;
-      const last = [...fd].reverse().find(r => r.failed > 0);
-      if (quiet >= (SL.working_days ?? 3)) parts.push(SL.working);
-      else if (last) parts.push(fill(SL.failing, {count: n(last.failed), day: last.label}));
-    }
+    else if (chk.gmail_errors && chk.gmail_errors.status === 'notyet') parts.push(fill(SL.gmail_rejecting, {how_many: chk.gmail_errors.how_many, rate: Math.round(chk.gmail_errors.rate), date: chk.gmail_errors.date_label}));
+    else if (chk.volume && chk.volume.status !== 'pass') parts.push(fill(SL.untested, {end: RCV.last_end_label || 'the last pause'}));
+    else if (RCV.items.length && !notPassed.length) parts.push(SL.working);
+    else if (chk.letting_out && chk.letting_out.status === 'notyet') {
+      const last = [...(M.fails_by_day || [])].reverse().find(r => r.failed > 0);
+      parts.push(last ? fill(SL.failing, {count: n(last.failed), day: last.label}) : chk.letting_out.detail);
+    } else if (notPassed.length) parts.push(fill(SL.checks_open, {k: word(notPassed.length).toLowerCase(), N: word(RCV.items.length).toLowerCase(), names: notPassed.map(x => x.short).join(', ')}).replace(/^(\w)/, c => c.toUpperCase()));
+    lateParts.forEach(x => parts.push(fill(SL.late, {part: (SL.part_names || {})[x.key] || x.key, is: (SL.part_is || {})[x.key] || 'is', when: x.at ? longT(x.at) : 'never'})));
     const reds = boxItems.filter(x => x.level === 'red'), ambers = boxItems.filter(x => x.level !== 'red');
     const heads = ambers.length === 1 ? SL.heads_1 : fill(SL.heads_n, {N: word(ambers.length)});
     if (reds.length) {
@@ -329,13 +355,22 @@ function render(D) {
     } else parts.push(!ambers.length ? SL.none : fill(ambers.length === 1 ? SL.none_heads_1 : SL.none_heads_n, {N: word(ambers.length)}));
     const sl = document.getElementById('sline');
     sl.textContent = parts.filter(Boolean).join(' ');
-    sl.className = 'sline ' + (reds.length || (s.state === 'blocked' && !over) ? 'red' : ambers.length ? 'amber' : 'green');
+    sl.className = 'sline ' + (reds.length || (s.state === 'blocked' && !over) ? 'red' : (ambers.length || notPassed.length || lateParts.length) ? 'amber' : 'green');
     sl.hidden = false;
   }
 
   const partsHtml = D.parts.map(pt => box(NAME[pt.key] || pt.label, esc(pt.read_at ? `${short(pt.read_at)} · ${agoS(pt.read_at)}` : (pt.read_label || 'not read yet')),
     NOTE[pt.key] || pt.how, partLevel[pt.key])).join('');
   document.getElementById('parts').innerHTML = partsHtml + box('Page built', esc(short(D.updated_at)), `amber if over ${(D.page_late || {}).amber_h ?? D.stale_hours} h`, partLevel.page);
+  { // "Updates every 6 hours · next update <time ET>" from config.json → schedule (New York time)
+    const SC = D.schedule || {}, times = SC.update_times_et || [];
+    const nyNow = new Date(new Date().toLocaleString('en-US', {timeZone: 'America/New_York'}));
+    const mins = nyNow.getHours() * 60 + nyNow.getMinutes();
+    const tm = times.map(t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; }).sort((a, b) => a - b);
+    const nx = tm.find(t => t > mins), tomorrow = nx === undefined, v = tomorrow ? tm[0] : nx;
+    if (tm.length) { const h = Math.floor(v / 60), m = v % 60, ap = h < 12 ? 'AM' : 'PM', h12 = ((h + 11) % 12) + 1;
+      document.getElementById('nextup').textContent = fill(SC.line || 'Next update {next}', {next: `${tomorrow ? 'tomorrow ' : ''}${h12}:${String(m).padStart(2, '0')} ${ap} ET`}); }
+  }
 
   app.append($(`<nav class="strip" aria-label="Section status">
     <a href="#email"><span class="t">1 · Is email working?</span>${rag(S.mail)}${__tag('email')}</a>
@@ -346,7 +381,7 @@ function render(D) {
   const Rp = D.report;
   const rep = $(`<section class="panel pad report" aria-label="Daily report"><dl>
     <dt>Headline</dt><dd>${esc(Rp.headline)}</dd><dt>Win</dt><dd>${esc(Rp.win)}</dd><dt>Watch</dt><dd>${esc(Rp.watch)}</dd></dl>
-    <div class="row"><span class="note">Daily report for ${day(D.today)} · rules fixed in config.json</span>
+    <div class="row"><span class="note">Daily report for ${day(D.report_date || D.today)} · made by the 8:00 AM ET update · rules fixed in config.json</span>
     <button class="btn" type="button" id="copy">Copy daily report</button></div></section>`);
   app.append(rep);
   rep.querySelector('#copy').onclick = async (ev) => {
@@ -362,13 +397,37 @@ function render(D) {
       <br>${esc(s.title || 'No notice in GHL.')}
       <br><span style="opacity:.85">GHL notice as read ${esc(s.read_label)}${s.expired ? '. That time has passed; the next read will confirm whether sending is back.' : ''}${s.stale ? '. This read is out of date.' : ''}</span></div>`
     : `<div class="callout grey"><b>GHL sending status: not read yet</b></div>`;
+  const RCC = D.recovery_cfg || {}, RW = {pass: 'Pass', notyet: 'Not yet', notread: 'Not read', ...(RCC.status_words || {})};
+  const recoveryHtml = RCV.items.length ? `<div class="panel pad" id="recovery"><h3>${esc(RCC.title || 'Is it really working?')}</h3>
+    ${RCC.intro ? `<p class="note" style="margin-top:2px">${esc(RCC.intro)}</p>` : ''}
+    <ul class="rc">${RCV.items.map(it => `<li><span class="rl">${esc(it.label)}</span><span class="rs ${it.status}">${esc(RW[it.status])}</span><span class="rd">${esc(it.detail)}</span></li>`).join('')}</ul>
+    ${RCV.engagement && RCC.engagement ? `<div class="eng"><h3 style="font-size:13px">${esc(RCC.engagement.title)}</h3>
+      <p style="margin:2px 0 6px">${esc(fill(RCC.engagement.line, {...RCV.engagement, open_pct: RCV.engagement.open_pct ?? '–', delivered: n(RCV.engagement.delivered)}))}</p>
+      <ul class="warn">${RCV.engagement.days.map(x => `<li>${esc(x.label)}: <b>${x.open_pct == null ? '–' : x.open_pct + '%'}</b> opened · <b>${n(x.clicks)}</b> click${x.clicks === 1 ? '' : 's'} <span class="s" style="display:inline">(${n(x.delivered)} delivered)</span></li>`).join('')}</ul>
+      <p class="note" style="margin-top:6px">${esc(RCC.engagement.note)}</p></div>` : ''}</div>` : '';
+  const HI = D.history || {pauses: [], warnings: []}, HC = D.history_cfg || {};
+  const pday = (x) => !x ? '–' : x.length === 7 ? new Date(x + '-15T12:00:00').toLocaleDateString('en-US', {month: 'short', year: 'numeric'})
+    : x.length === 10 ? day(x) : longT(x);
+  const pausesHtml = `<div class="panel" id="pauses"><div class="pad" style="padding-bottom:4px"><h3>${esc(HC.title || 'Sending pauses')}</h3>
+    <p class="note" style="margin-top:2px">${esc(HC.intro || '')}</p></div>
+    <table class="stack ph"><thead><tr><th>Start</th><th>End</th><th>What GHL did</th><th class="r">Emails that failed</th><th>Source</th></tr></thead><tbody>
+    ${[...HI.pauses].reverse().map(r => `<tr><td class="first">${esc(pday(r.start))}</td><td data-l="End">${esc(r.end_label || pday(r.end))}</td>
+      <td data-l="What GHL did" class="full">${esc(r.what)}${(r.ghl_text || r.notes) ? `<details><summary>Details</summary>${r.ghl_text ? `<p>GHL's words: “${esc(r.ghl_text)}”</p>` : ''}${r.notes ? `<p>${esc(r.notes)}</p>` : ''}${r.failed_days ? `<p>Failed sends counted over ${r.failed_days} day${r.failed_days > 1 ? 's' : ''} (GHL API per day when complete, else the Mac read).</p>` : ''}</details>` : ''}</td>
+      <td data-l="Emails that failed" class="r">${r.failed == null ? '<span class="s">not counted</span>' : n(r.failed)}</td>
+      <td data-l="Source" class="full"><span class="s">${esc(r.source || '')}</span></td></tr>`).join('') || '<tr><td colspan="5">No pauses recorded.</td></tr>'}
+    </tbody></table>
+    ${HI.warnings.length ? `<div class="pad" style="border-top:1px solid var(--line)"><h3 style="font-size:13px">${esc(HC.warnings_title || 'GHL warning emails')}</h3>
+      <p class="note" style="margin:2px 0 8px">${esc(fill(HC.warnings_note || '', {healthy: HI.warnings[0].healthy_under_pct}))}</p>
+      <ul class="warn">${HI.warnings.map(w => `<li>${esc(day(w.date))}: block rate <b>${w.rate_pct}%</b> <span class="s" style="display:inline">· ${esc(w.source)}</span></li>`).join('')}</ul></div>` : ''}</div>`;
   const T1 = M.tiles_day, T7 = M.tiles_7d;
   const cell = (t, f) => t ? f(t) : '<span class="s">not read yet</span>';
   const trow = (label, f, sub) => `<tr><td>${label}${sub ? `<span class="s">${sub}</span>` : ''}</td><td>${cell(T1, f)}</td><td>${cell(T7, f)}</td></tr>`;
   app.append($(`<section id="email">
     <div class="shead"><div class="l"><h2>1 · Is email working?</h2>${rag(S.mail)}${__tag('email')}</div>
       <span class="src">Source: GHL email reporting (the numbers behind Email Analytics and Bounce Classification), read daily on the Mac</span></div>
+    ${recoveryHtml}
     ${sendBox}
+    ${pausesHtml}
     <div class="panel"><table>
       <thead><tr><th>Emails</th><th>Yesterday<br><span style="text-transform:none;letter-spacing:0;font-weight:500">${M.yesterday_read ? day(D.yesterday) : 'not read yet'}</span></th>
         <th>Last 7 days<br><span style="text-transform:none;letter-spacing:0;font-weight:500">${T7 ? `${day(T7.from)} – ${day(T7.to)}${T7.days < 7 ? ` (${T7.days} days read)` : ''}` : ''}</span></th></tr></thead>
@@ -383,7 +442,7 @@ function render(D) {
         ${trow('Unsubscribes', t => `${n(t.unsubscribed)}<span class="s">${p(t.unsub_pct, 2)}</span>`)}
         ${trow('Clicks', t => `${n(t.clicked)}<span class="s">${p(t.click_pct, 2)} of reached</span>`)}
       </tbody></table></div>
-    ${M.yesterday_read ? '' : `<p class="note">Yesterday hasn't been read yet (the Mac read runs at 6:30 AM ET). The ratings below use ${esc(M.rate_label || 'no day')}.</p>`}
+    ${M.yesterday_read ? '' : `<p class="note">Yesterday hasn't been read yet (the next update reads it). The ratings below use ${esc(M.rate_label || 'no day')}.</p>`}
     <div><h3 style="margin-bottom:8px">Health numbers · rated on ${esc(M.rate_label || '–')} · 14-day trend (hover or tap a day)</h3>
     <div class="grid3" id="cards"></div></div>
     <div class="grid2">

@@ -1,8 +1,11 @@
 #!/bin/bash
-# NBR KPI dashboard: the read-only GHL read on PJ's Mac, 3 times a day, then publish.
-# Started by launchd (scripts/com.nbr.kpi.daily.plist, through scripts/mac_daily.command in Terminal). Three read slots a day,
-# 6:25 AM, 12:25 PM and 6:25 PM ET: the first start in a slot does the read (up to 3 tries, 2 minutes apart); later starts in the
-# same slot exit at once (they are retries if the Mac was asleep or Chrome was closed). Run by hand: scripts/mac_daily.sh --now
+# NBR KPI dashboard: the read-only GHL read on PJ's Mac, every 6 hours, then publish.
+# Updates are published BY 2:00 AM, 8:00 AM, 2:00 PM and 8:00 PM New York time (config.json → schedule). For each update the
+# read window opens 45 min before and closes 15 min before (e.g. 1:15–1:45 AM ET). launchd (scripts/com.nbr.kpi.daily.plist)
+# checks every 10 min inside the windows and opens scripts/mac_daily.command in Terminal; each start makes ONE try, so the
+# 4 starts per window are the retries. A start after the window (launchd runs a missed start once when the Mac wakes) is a
+# catch-up for that update, up to 3 tries. Once an update's read is published, later starts for it exit at once.
+# The 8:00 AM update makes the daily report (scripts/pull.py). Run by hand: scripts/mac_daily.sh --now (up to 3 tries).
 #
 # What it does (read-only, NBR only):
 #   1. starts scripts/receive.py on 127.0.0.1 (this Mac only) with a one-time secret path
@@ -10,7 +13,7 @@
 #      scripts/mac_daily_prompt.md: open the NBR GHL Email Services page, run scripts/ghl_read.js, close the tab.
 #      Claude may use only the Chrome tab/navigate/JavaScript tools; Bash, file edits and web fetches are not allowed.
 #   3. checks and merges the read (scripts/ui_update.py), then ./refresh.sh rebuilds, privacy-scans and publishes.
-# Needs: Mac awake and logged in, Chrome open with the Claude extension and GHL logged in (Chrome profile "WUW").
+# Needs: Mac awake and logged in, Chrome open with the Claude extension and GHL logged in (Chrome profile "WUW"), claude logged in.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
@@ -18,26 +21,50 @@ mkdir -p data/raw
 LOG=data/raw/mac_daily.log
 TODAY=$(TZ=America/New_York date +%F)
 HM=$(TZ=America/New_York date +%H%M)
-# which read slot are we in? (before 6:25 AM ET = yesterday evening's slot)
-H=$((10#$HM))
-if   [ $H -ge 1825 ]; then SLOT="${TODAY}_pm"
-elif [ $H -ge 1225 ]; then SLOT="${TODAY}_noon"
-elif [ $H -ge 625 ];  then SLOT="${TODAY}_am"
-else SLOT="$(TZ=America/New_York date -v-1d +%F)_pm"; fi
+NOW=$((10#${HM:0:2} * 60 + 10#${HM:2:2}))          # minutes after midnight, New York time
+# which update is this for? the latest update time U (2 AM, 8 AM, 2 PM, 8 PM ET) whose window has opened (U - 45 min)
+U=""; SLOT_DAY=$TODAY
+for T in 1200 840 480 120; do [ $NOW -ge $((T - 45)) ] && { U=$T; break; }; done
+[ -z "$U" ] && { U=1200; SLOT_DAY=$(TZ=America/New_York date -v-1d +%F); }
+SLOT="${SLOT_DAY}_$(printf %02d $((U / 60)))00"
+IN_WINDOW=0
+[ "$SLOT_DAY" = "$TODAY" ] && [ $NOW -ge $((U - 45)) ] && [ $NOW -le $((U - 15)) ] && IN_WINDOW=1
 DONE="data/raw/.done_$SLOT"
 log() { echo "$(TZ=America/New_York date '+%F %H:%M:%S ET') $*" >> "$LOG"; }
 notify() { osascript -e "display notification \"$1\" with title \"NBR KPI dashboard\"" >/dev/null 2>&1 || true; }
 
-if [ "${1:-}" != "--now" ]; then
-  [ -f "$DONE" ] && { log "skip: slot $SLOT already read"; exit 0; }
+TRIES=1
+if [ "${1:-}" = "--now" ]; then
+  TRIES=3
+else
+  [ -f "$DONE" ] && { log "skip: update $SLOT already read"; exit 0; }
+  if [ $IN_WINDOW = 0 ]; then
+    CU="data/raw/.catchup_$SLOT"; c=$(cat "$CU" 2>/dev/null || echo 0)
+    [ "$c" -ge 3 ] && { log "skip: update $SLOT missed, 3 catch-up tries used"; exit 0; }
+    echo $((c + 1)) > "$CU"
+    log "catch-up for update $SLOT (try $((c + 1)) of 3; the Mac was asleep or the window's tries failed)"
+  fi
 fi
-log "start (ET $HM)"
+# one read at a time (a start 10 min later must not overlap a read still running)
+LOCK=data/raw/.lock
+if ! mkdir "$LOCK" 2>/dev/null; then
+  if [ -n "$(find "$LOCK" -maxdepth 0 -mmin +14 2>/dev/null)" ]; then rm -rf "$LOCK"; mkdir "$LOCK"; else log "skip: another read is running"; exit 0; fi
+fi
+trap 'rm -rf "$LOCK"' EXIT
+log "start (ET $HM, update $SLOT)"
+
+# Claude login. Normally claude -p uses the login saved in the Keychain ("Claude Code-credentials"), which an interactive
+# claude session refreshes. If that login expires while no session runs, headless runs fail with "OAuth session expired".
+# Optional, never expires for a year: a long-lived token from `claude setup-token`, saved by PJ in the Keychain as
+# "nbr-kpi-claude-token" (see README). Used only if present; never printed or written to a file.
+if TOKEN=$(security find-generic-password -s nbr-kpi-claude-token -w 2>/dev/null) && [ -n "$TOKEN" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$TOKEN"; fi
+unset TOKEN
 
 PORT=8765
 OUT="data/raw/ghl_read_${TODAY}_${HM}.txt"
 ALLOWED="mcp__claude-in-chrome__tabs_context_mcp mcp__claude-in-chrome__tabs_create_mcp mcp__claude-in-chrome__navigate mcp__claude-in-chrome__javascript_tool mcp__claude-in-chrome__tabs_close_mcp"
 DENIED="Bash Edit Write NotebookEdit WebFetch WebSearch mcp__claude-in-chrome__computer mcp__claude-in-chrome__form_input mcp__claude-in-chrome__file_upload mcp__claude-in-chrome__browser_batch"
-for TRY in 1 2 3; do
+for TRY in $(seq 1 $TRIES); do
   SECRET=$(python3 -c 'import secrets;print(secrets.token_hex(8))')
   python3 -I scripts/receive.py "$PORT" "$SECRET" "$OUT" 900 >> "$LOG" 2>&1 &
   RPID=$!
@@ -50,17 +77,22 @@ for TRY in 1 2 3; do
   kill $RPID 2>/dev/null; wait $RPID 2>/dev/null
   [ -s "$OUT" ] && break
   log "try $TRY: no GHL read received"
-  [ $TRY -lt 3 ] && sleep 120
+  if tail -n 30 "$LOG" | grep -q "Failed to authenticate"; then
+    log "LOGIN EXPIRED: claude can't log in. Fix: open Terminal and run: claude   (then /login if it asks). See README."
+    notify "Claude login expired: open Terminal, run claude (then /login). The GHL read can't run until then."
+    break
+  fi
+  [ $TRY -lt $TRIES ] && sleep 120
 done
 
 if [ ! -s "$OUT" ]; then
-  log "FAILED: no GHL read received (Chrome closed, extension not connected, GHL logged out, or Mac asleep). Page keeps the last numbers."
-  notify "GHL read failed after 3 tries. The page keeps the last numbers and flags them when they are late."
+  log "FAILED: no GHL read received for update $SLOT (Chrome closed, extension not connected, GHL or claude logged out, or Mac asleep). The next start retries; the page keeps the last numbers."
+  notify "GHL read failed (update $SLOT). The next start retries; the page flags late numbers."
   exit 1
 fi
 if python3 -I scripts/ui_update.py "$OUT" >> "$LOG" 2>&1 && ./refresh.sh >> "$LOG" 2>&1; then
   touch "$DONE"
-  log "done: read saved, merged and published"
+  log "done: update $SLOT read, merged and published"
 else
   log "FAILED: the read could not be merged or published (see above). Page keeps the last numbers."
   notify "Daily GHL read could not be published. See data/raw/mac_daily.log"

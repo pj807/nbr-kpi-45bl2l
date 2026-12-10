@@ -8,8 +8,8 @@
  "timezone": "America/New_York",
  "ghl_app": "https://app.gohighlevel.com/v2/location/JResmiMkYCKiyhmQ3Aa3",
  "sending_domain": "mail.nbrtribe.com",
- "stale_hours": 26,
- "_stale_how": "Each part of the page shows when it was read. A part older than stale_hours turns amber and its numbers are labelled with their date, never as today's.",
+ "stale_hours": 8,
+ "_stale_how": "Each part of the page shows when it was read. A part older than stale_hours (8 h: the page updates every 6 hours) turns amber and its numbers are labelled with their date, never as today's.",
  "health": {
   "_how": "Each line is checked for yesterday (and shown as a 14-day trend). The email section takes the worst. Days with fewer than min_sent emails are not rated.",
   "min_sent": 50,
@@ -124,21 +124,21 @@
   "_how": "Google Postmaster numbers come through GHL's Postmaster connection (Email Services > Postmaster Tools). PJ's own Google login can't open mail.nbrtribe.com in postmaster.google.com yet (asked Greg). Set direct_access true once it can."
  },
  "late": {
-  "_how": "When each part of the page counts as out of date (index.html works this out from the browser clock). amber after amber_h hours, red after red_h; any part goes red when 2 or more parts are late.",
+  "_how": "When each part of the page counts as out of date (index.html works this out from the browser clock). amber after amber_h hours (8 h, since every part updates every 6 hours), red after red_h; any part goes red when 2 or more parts are late. Google Postmaster: 14 h, because GHL's Postmaster snapshot is always one read behind (GHL refreshes it when the Mac read opens the page, and the read gets the previous snapshot), so right before a read it is ~12 h old.",
   "api": {
    "amber_h": 8,
    "red_h": 48
   },
   "ghl": {
-   "amber_h": 26,
+   "amber_h": 8,
    "red_h": 48
   },
   "gmail": {
-   "amber_h": 72,
+   "amber_h": 14,
    "red_h": 120
   },
   "page": {
-   "amber_h": 26,
+   "amber_h": 8,
    "red_h": 48
   }
  },
@@ -485,7 +485,7 @@
   }
  },
  "plain": {
-  "_how": "Plain-words text for the 'Needs attention' box (read by index.html; changes wording and layout only, never the alert rules, levels or numbers). Each alert type has: audience ('team' = in the box, 'pj' = in the collapsed 'For PJ (technical)' section, not counted), short (used in the status line), title, means (what it means for customers, one sentence), todo (what to do and who does it). {name} placeholders are filled from the alert's 'vars' in data.json (scripts/pull.py); the original label/text, counts, source, last read and affected sections go in the collapsed Details line. Lookup order: overrides (exact workflow/campaign name), then '<type>:<kind>', then '<type>'. Use plain words: 'sender' not From header, 'emails that didn't arrive' not failed/bounced, 'paused by GHL' not suspended, 'Gmail, Outlook and others' not providers/ESPs. No codes in title/means/todo.",
+  "_how": "Plain-words text for the 'Needs attention' box (read by index.html; changes wording and layout only, never the alert rules, levels or numbers). Each alert type has: audience ('team' = in the box, 'pj' = in the collapsed 'For PJ (technical)' section, not counted), short (used in the status line), title, means (what it means for customers, one sentence), who ('ghl' or 'pj', see plain.who) + todo (what to do). {name} placeholders are filled from the alert's 'vars' in data.json (scripts/pull.py); the original label/text, counts, source, last read and affected sections go in the collapsed Details line. Lookup order: overrides (exact workflow/campaign name), then '<type>:<kind>', then '<type>'. Use plain words: 'sender' not From header, 'emails that didn't arrive' not failed/bounced, 'paused by GHL' not suspended, 'Gmail, Outlook and others' not providers/ESPs. No codes in title/means/todo.",
   "labels": {
    "red": "Needs a fix",
    "amber": "Heads-up"
@@ -495,10 +495,9 @@
   "pj_note": "Only matters to whoever runs this page. Not counted above.",
   "details_label": "Details",
   "status_line": {
-   "_how": "One sentence at the top, rebuilt from data.json on every refresh. First part: GHL's sending notice (blocked or limited = 'paused'; 'pause_over' once its end time has passed without a newer read), else 'working' when GHL email numbers show no failed sends for the last working_days days in a row, else 'failing' (count and day of the latest failed sends). Second part: the open items in the box (red = 'fix', amber = 'heads'), or 'none'. 'For PJ' items are not counted.",
+   "_how": "One sentence at the top, rebuilt from data.json on every load. First part: 'paused' if GHL's notice is on; else 'gmail_rejecting' if the recovery check 'Gmail is accepting our email' is Not yet; else 'untested' if the recovery check 'Tested at real volume' is Not yet; else 'working' if every recovery check passes; else 'failing' if GHL still held back emails recently; else 'checks_open' (names the checks that haven't passed). Then 'late' for each part over its limit (8 h; Postmaster 14 h). Then the open items in the box (red = 'fix', amber = 'heads'), or 'none'. 'For PJ' items are not counted.",
    "paused": "GHL has paused NBR email sending until {until}.",
    "pause_over": "GHL paused NBR email sending until {until}; the next check will confirm it's back.",
-   "working_days": 3,
    "working": "Sending is working again.",
    "failing": "Some emails still aren't going out ({count} didn't arrive on {day}).",
    "none": "Nothing needs fixing today.",
@@ -520,7 +519,23 @@
     "Eight",
     "Nine",
     "Ten"
-   ]
+   ],
+   "untested": "GHL is letting emails out again, but very little has been sent since {end}, so it hasn't been tested at normal volume yet.",
+   "checks_open": "GHL is letting emails out again, but {k} of {N} recovery checks haven't passed yet ({names}).",
+   "late": "{part} {is} out of date (last read {when}).",
+   "part_names": {
+    "ghl": "The GHL email numbers",
+    "gmail": "Google Postmaster",
+    "api": "The GHL API read",
+    "page": "This page"
+   },
+   "part_is": {
+    "ghl": "are",
+    "gmail": "is",
+    "api": "is",
+    "page": "is"
+   },
+   "gmail_rejecting": "GHL is sending, but Gmail is rejecting {how_many} of our emails right now ({rate}% on {date}). Hold campaigns."
   },
   "merge": [
    {
@@ -553,7 +568,8 @@
     "short": "ISLA approval emails",
     "title": "ISLA approval emails aren't reaching anyone",
     "means": "Since {since}, stylists approved for ISLA get the text message but not the approval email or the shop login.",
-    "todo": "PJ sets the sender on the {steps} emails to support@mail.nbrtribe.com, then re-sends to everyone approved since {since}."
+    "todo": "Set the sender on the {steps} emails to support@mail.nbrtribe.com, then re-send to everyone approved since {since}.",
+    "who": "ghl"
    }
   ],
   "types": {
@@ -562,141 +578,295 @@
     "short": "GHL paused sending",
     "title": "GHL has paused all NBR email",
     "means": "Until {until}, no NBR email reaches anyone. Emails sent before then are lost, not held.",
-    "todo": "Weston holds every campaign until then, and no one sends by hand. PJ checks that sending is back after {until}."
+    "todo": "Hold every campaign until {until}, and send nothing by hand. Check that sending is back after {until}.",
+    "who": "ghl"
    },
    "blocked:expired": {
     "audience": "team",
     "short": "GHL pause not yet confirmed over",
     "title": "GHL's pause should be over, but it isn't confirmed yet",
     "means": "GHL paused NBR email until {until}. That time has passed, but the page hasn't checked since.",
-    "todo": "PJ re-runs the check (command in Details). Weston waits for it before sending anything."
+    "todo": "Re-run the check (command in Details) before anything is sent.",
+    "who": "pj"
    },
    "blocked:recent": {
     "audience": "team",
     "short": "sending only just came back",
     "title": "Sending only just came back",
     "means": "GHL paused NBR email until {until}. It's back, but GHL can pause it again quickly if too many emails don't arrive.",
-    "todo": "Weston keeps sends small, to recent openers only, until the numbers settle. PJ watches section 1."
+    "todo": "Keep sends small, to recent openers only, until the numbers settle.",
+    "who": "ghl"
    },
    "into_block:automation": {
     "audience": "team",
     "short": "“{short}” sending into the pause",
     "title": "An automation keeps sending while GHL has paused email",
     "means": "People who trigger “{short}” get nothing right now: {count} of its emails didn't arrive yesterday.",
-    "todo": "PJ and Weston decide whether to pause “{short}” until GHL lifts the pause, then re-send to anyone who missed it."
+    "todo": "Pause “{short}” until GHL lifts the pause, then re-send to anyone who missed it.",
+    "who": "ghl"
    },
    "into_block:campaign": {
     "audience": "team",
     "short": "“{short}” set during the pause",
     "title": "A campaign is set to go out while email is paused",
     "means": "“{short}” is set for {when}, before GHL's pause ends ({until}). Nobody would get it.",
-    "todo": "Weston moves it to after {until}."
+    "todo": "Move it to after {until}.",
+    "who": "ghl"
    },
    "not_delivering": {
     "audience": "team",
     "short": "“{short}” emails",
     "title": "“{short}” emails aren't reaching anyone",
     "means": "{since_text}, people who trigger the “{short}” automation get none of its emails.",
-    "todo": "PJ checks the automation's emails in GHL and fixes them, then re-sends to everyone who missed them."
+    "todo": "Fix the automation's emails, then re-send to everyone who missed them.",
+    "who": "ghl"
    },
    "sender:automation": {
     "audience": "team",
     "short": "“{short}” sender",
     "title": "“{short}” emails have no sender or the wrong one",
     "means": "{steps} of its emails have no sender, or one Gmail, Outlook and others don't trust, so they may not arrive or may land in spam.",
-    "todo": "PJ sets the sender on those emails to an @{domain} address."
+    "todo": "Set the sender on those emails to an @{domain} address.",
+    "who": "ghl"
    },
    "sender:campaign": {
     "audience": "team",
     "short": "“{short}” sender",
     "title": "A planned campaign has the wrong sender",
     "means": "“{short}” isn't set to send from NBR's own address, so it may not arrive or may land in spam.",
-    "todo": "Weston sets it to send from @{domain} before it goes out."
+    "todo": "Set it to send from @{domain} before it goes out.",
+    "who": "ghl"
    },
    "automation_broken": {
     "audience": "team",
     "short": "“{short}” emails",
     "title": "“{short}” emails aren't reaching anyone",
     "means": "{since_text}, people who trigger the “{short}” automation get none of its emails, because {steps} of them have no sender or the wrong one.",
-    "todo": "PJ sets the sender on the {steps} emails to an @{domain} address, then re-sends to everyone who missed them."
+    "todo": "Set the sender on the {steps} emails to an @{domain} address, then re-send to everyone who missed them.",
+    "who": "ghl"
    },
    "stale:ghl": {
     "audience": "team",
     "short": "email numbers out of date",
     "title": "The email numbers are out of date",
     "means": "They were last updated {ago}, so they may miss the latest sends. Don't rely on sections 1 and 2 until they update.",
-    "todo": "PJ re-runs the Mac check (command in Details)."
+    "todo": "Re-run the Mac check (command in Details).",
+    "who": "pj"
    },
    "stale:api": {
     "audience": "team",
     "short": "planned sends out of date",
     "title": "The list of planned emails is out of date",
     "means": "It was last updated {ago}, so section 4 may miss new or changed campaigns.",
-    "todo": "PJ re-runs the GitHub update (command in Details)."
+    "todo": "Re-run the GitHub update (command in Details).",
+    "who": "pj"
    },
    "stale:gmail": {
     "audience": "team",
     "short": "Gmail checks out of date",
     "title": "The Gmail checks are out of date",
     "means": "Google's numbers were last updated {ago}. Google always runs 1–2 days late, but this is later than that.",
-    "todo": "PJ re-runs the Mac check (command in Details)."
+    "todo": "Re-run the Mac check (command in Details).",
+    "who": "pj"
    },
    "stale:page": {
     "audience": "team",
     "short": "page not updating",
     "title": "This page hasn't updated",
     "means": "It was last built {ago}, so every number on it may be old.",
-    "todo": "PJ checks the GitHub update (command in Details)."
+    "todo": "Check the GitHub update (command in Details).",
+    "who": "pj"
    },
    "health": {
     "audience": "team",
     "short": "email health",
     "title": "Too many emails aren't arriving",
     "means": "On {day}, {items}. If this keeps up, GHL may pause NBR email again.",
-    "todo": "Weston keeps sends small, to recent openers only, until the numbers are back under the line (section 1)."
+    "todo": "Keep sends small, to recent openers only, until the numbers are back under the line (section 1).",
+    "who": "ghl"
    },
    "changed:automation": {
-    "audience": "team",
+    "audience": "pj",
     "short": "“{short}” changed",
     "title": "An automation was turned on or changed",
     "means": "“{short}” was turned on or changed ({when}). If it sends email, more people may get emails than planned.",
-    "todo": "PJ checks it's meant to be on, then updates the page's plan (command in Details)."
+    "todo": "Check it's meant to be on, then update the page's plan (command in Details).",
+    "who": "pj"
    },
    "changed:campaign": {
-    "audience": "team",
+    "audience": "pj",
     "short": "“{short}” changed",
     "title": "A campaign was added or changed",
     "means": "“{short}” was added or changed ({when}) and isn't in the plan yet.",
-    "todo": "PJ checks with Weston that it's meant to go out, then updates the page's plan (command in Details)."
+    "todo": "Check it's meant to go out, then update the page's plan (command in Details).",
+    "who": "pj"
    },
    "big_send": {
     "audience": "team",
     "short": "big send planned",
     "title": "A big send is planned while email health is weak",
     "means": "“{short}” goes to about {contacts} people on {when}. A big send now can make more emails fail and get NBR paused again.",
-    "todo": "Weston cuts it to recent openers only, or moves it until health is back to green."
+    "todo": "Cut it to recent openers only, or move it until health is back to green.",
+    "who": "ghl"
    },
    "nothing:all": {
     "audience": "team",
     "short": "no emails planned",
     "title": "No emails planned this week",
     "means": "No campaign is scheduled for the next {window} days. That's on purpose while sending recovers, but long gaps hurt the domain.",
-    "todo": "PJ and Weston plan a small restart: recent openers only, one brand at a time."
+    "todo": "Plan a small restart: recent openers only, one brand at a time.",
+    "who": "ghl"
    },
    "nothing:some": {
     "audience": "team",
     "short": "few emails planned",
     "title": "Few emails planned this week",
     "means": "No campaign is scheduled on {gap} of the next {window} days. Long gaps hurt the domain.",
-    "todo": "PJ and Weston plan a small restart: recent openers only, one brand at a time."
+    "todo": "Plan a small restart: recent openers only, one brand at a time.",
+    "who": "ghl"
    },
    "xcheck": {
     "audience": "pj",
     "short": "sources disagree",
     "title": "Two sources counted {day} differently",
     "means": "The Mac read says {mac} {what}, GHL's API says {api}. The page uses {api}.",
-    "todo": "No action needed unless the gap grows."
+    "todo": "No action needed unless the gap grows.",
+    "who": "pj"
+   },
+   "changed:campaign_soon": {
+    "audience": "team",
+    "short": "“{short}” changed before it goes out",
+    "who": "ghl",
+    "title": "A campaign going out soon was added or changed",
+    "means": "“{short}” goes out {at} and was added or changed ({when}). It isn't in the plan yet.",
+    "todo": "Check it's meant to go out, or hold it, before {at}."
    }
+  },
+  "changed_soon_hours": 48,
+  "who": {
+   "_how": "Who does the 'To do': ghl = anything that changes GHL (PJ makes every GHL change, Weston approves first); pj = page checks and the dashboard itself.",
+   "ghl": "PJ, after Weston approves.",
+   "pj": "PJ."
   }
+ },
+ "schedule": {
+  "_how": "Every part updates every 6 hours, by 2:00 AM, 8:00 AM, 2:00 PM and 8:00 PM America/New_York (follows New York time, so it holds after daylight saving). The Mac read starts 45 min before each update and retries every 10 min until 15 min before (scripts/mac_daily.sh, launchd every 10 min); the GitHub Action is scheduled 45 min before (crons for both EST and EDT, a gate step runs only the set that matches New York's current offset). The 8:00 AM update makes the daily report: the first run from report_from_hour_et on a new day. index.html shows 'next update' from update_times_et.",
+  "timezone": "America/New_York",
+  "update_times_et": [
+   "02:00",
+   "08:00",
+   "14:00",
+   "20:00"
+  ],
+  "start_before_min": 45,
+  "retry_every_min": 10,
+  "last_try_before_min": 15,
+  "report_from_hour_et": 7,
+  "line": "Updates every 6 hours · next update {next}"
+ },
+ "recovery": {
+  "_how": "'Is it really working?' checklist in section 1 (scripts/pull.py → recovery_checks; 'fresh' is re-checked in the browser). Each line: pass / notyet ('Not yet') / notread ('Not read'). 'Sent' = emails GHL handed to Gmail, Outlook and others (the Mac read's 'accepted').",
+  "quiet_days": 3,
+  "volume_min_sent": 300,
+  "bounce_day_min_sent": 100,
+  "bounce_under_pct": 2,
+  "block_under_pct": 1,
+  "gmail_not_ok": [
+   "NEEDS_WORK"
+  ],
+  "gmail_reasons": {
+   "SMTP_ERRORS_HIGH": "too many emails were refused when Google received them"
+  },
+  "fresh_hours": 8,
+  "status_words": {
+   "pass": "Pass",
+   "notyet": "Not yet",
+   "notread": "Not read"
+  },
+  "title": "Is it really working?",
+  "intro": "Seven checks that tell us email works again, not just that GHL lifted the pause.",
+  "text": {
+   "letting_out": {
+    "label": "GHL is letting emails out",
+    "short": "GHL letting emails out",
+    "pass": "No pause notice, and GHL hasn't held back any email for {days} days in a row.",
+    "paused": "GHL has paused sending until {until}.",
+    "notyet": "GHL held back {count} emails on {day}. We need 3 clear days in a row.",
+    "notread": "The Mac hasn't read GHL yet."
+   },
+   "volume": {
+    "label": "Tested at real volume",
+    "short": "real volume",
+    "pass": "{count} emails went out on {day}, after the last pause ended ({end}).",
+    "notyet": "The most sent on one day since the last pause ended ({end}) is {count}. We need about {min}.",
+    "notread": "The Mac hasn't read GHL yet."
+   },
+   "bounces": {
+    "label": "Bounces are low",
+    "short": "bounces",
+    "pass": "On {day} ({sent} sent): {bounce}% bounced (under {bmax}%) and {block}% were turned away by Gmail, Outlook and others (GHL wants under {kmax}%).",
+    "notyet": "On {day} ({sent} sent): {bounce}% bounced (needs under {bmax}%) and {block}% were turned away by Gmail, Outlook and others (GHL wants under {kmax}%).",
+    "notread": "No day with {min}+ emails sent has been read yet."
+   },
+   "gmail": {
+    "label": "Gmail's verdict is OK",
+    "short": "Gmail verdict",
+    "pass": "Google Postmaster doesn't say \"Needs work\".",
+    "notyet": "Google Postmaster says \"Needs work\": {why}. Google reports 1–2 days late.",
+    "notread": "Google Postmaster isn't connected or hasn't been read."
+   },
+   "fresh": {
+    "label": "Email numbers are fresh",
+    "short": "fresh numbers",
+    "pass": "Last read {when} (under {hours} h old).",
+    "notyet": "Last read {when}, over {hours} h ago.",
+    "notread": "The Mac hasn't read GHL yet."
+   },
+   "automations": {
+    "label": "Automations are delivering",
+    "short": "automations",
+    "pass": "Every live automation that sent email this week delivered some.",
+    "notyet": "Delivered nothing this week: {names}.",
+    "notread": "Automations haven't been read yet."
+   },
+   "gmail_errors": {
+    "label": "Gmail is accepting our email",
+    "short": "Gmail accepting",
+    "pass": "Gmail turned away {rate}% of our emails on {day} (under {max}%). Last 7 days: {trend}.",
+    "notyet": "Gmail turned away {rate}% of our emails on {day} (needs under {max}%). Last 7 days: {trend}. Google reports 1–2 days late, and on very small days a few emails swing this a lot.",
+    "notread": "Google Postmaster's delivery errors haven't been read."
+   }
+  },
+  "gmail_error_under_pct": 10,
+  "gmail_error_words": {
+   "most": "most",
+   "many": "many"
+  },
+  "engagement": {
+   "title": "Opens and clicks (trend only)",
+   "line": "{from}–{to}: {open_pct}% opened, {clicks} clicks ({delivered} delivered).",
+   "note": "Opens are inflated by Apple Mail, so this is a trend, not a pass/fail check."
+  }
+ },
+ "history": {
+  "_how": "Sending pauses (history.json in the repo, kept for good, totals only). scripts/pull.py adds a row when a read sees a new GHL notice (blocked / limited) and extends it if GHL moves the end; days with GHL-failed sends that no row covers get a 'failed_only' row. Rows with seeded: true were added by hand with their own source. 'Emails that failed' = GHL-failed sends on the row's days (GHL API per day when complete, else the Mac read).",
+  "what": {
+   "blocked": "GHL paused all NBR email {reason}.",
+   "limited": "GHL limited how much NBR email can go out {reason}.",
+   "failed_only": "GHL held back some emails without a pause notice."
+  },
+  "reasons": {
+   "_how": "matched in GHL's notice text (lower case)",
+   "spam blocks": "because Gmail, Outlook and others were turning away too many emails as spam",
+   "other": "(see GHL's words in Details)"
+  },
+  "sources": {
+   "notice": "Mac read (GHL notice, first seen {seen})",
+   "failed_days": "GHL email reporting per day (GHL API / Mac read)"
+  },
+  "title": "Sending pauses",
+  "intro": "Every time GHL paused or limited NBR email, kept for good.",
+  "warnings_title": "GHL block-rate warning emails",
+  "warnings_note": "Sent by GHL by email only, so they're added by hand. Healthy is under {healthy}%."
  }
 }
