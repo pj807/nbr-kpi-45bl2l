@@ -77,7 +77,7 @@ def main(path):
     s = r.get("sending") or {}
     ui.update({
         "read_at": r["read_at"], "read_today": today,
-        "warmup": {k: r["warmup"].get(k) for k in ("name", "status", "changed_at")},
+        "warmup": {k: r["warmup"].get(k) for k in ("name", "status", "changed_at", "enrolled")},
         "sends": r["sends"], "bounces": r["bounces"], "postmaster": r["postmaster"], "list": r["list"],
         "sending": {"state": ("blocked" if s.get("show") and "block" in (s.get("title") or "").lower() else
                               "limited" if s.get("show") and "limit" in (s.get("title") or "").lower() else
@@ -86,6 +86,12 @@ def main(path):
         "read_errors": r.get("errors", []),
         "automations": r.get("automations"),            # live automations: email steps, sender domains, 7-day delivery
     })
+    en = r["warmup"].get("enrolled")                     # WU 5 contacts in it now: remember since when it's above 0
+    if en is not None:
+        if en.get("active", 0) > 0:
+            ui["warmup_active_since"] = ui.get("warmup_active_since") or r["read_at"]
+        else:
+            ui.pop("warmup_active_since", None)
     if ui["sending"]["state"] == "blocked":             # remembered for the "sending was blocked" flag (48 h)
         ui["last_blocked"] = {"title": s.get("title"), "until": ui["sending"]["until"], "seen_at": r["read_at"]}
     e1 = next((x for x in r["sends"] if x["name"].startswith("[ISLA] BFCM Email 1")), None)

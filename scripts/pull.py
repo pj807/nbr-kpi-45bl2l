@@ -170,9 +170,6 @@ def from_api(api, now, prev=None):
         nxt = c.get("nextProcessingOn")
         if c.get("deleted") or c.get("archived"):
             continue
-        when = ms_iso(c.get("dateScheduled") or nxt) or ms_iso(c.get("updatedAt") or c.get("dateUpdated"))
-        if when and parse(when).astimezone(TZ).year != today.year:
-            continue                          # campaigns from earlier years never count (PJ, Dec 11)
         row = {"name": c.get("name"), "status": c.get("emailStatus") or c.get("status"), "updated_at": ms_iso(c.get("updatedAt") or c.get("dateUpdated")),
                "at": ms_iso(c.get("dateScheduled") or nxt), "meant": c.get("totalCount"), "processed": c.get("processed"),
                "sent_counter": c.get("success"), "not_sent": c.get("error"), "skipped": c.get("failed"), "queued": c.get("queuedCount"),
@@ -254,13 +251,13 @@ def plain_reason(text):
 
 
 def send_rows(sends, warm_days, wname, split_failed, hint, now, win_from, win_to):
-    """One row per campaign send and per warm-up day, dates win_from <= d < win_to (ET). Only this year's sends count."""
+    """One row per campaign send and per warm-up day, dates win_from <= d < win_to (ET)."""
     today = now.date()
     rows = []
     for c in sends:
         at = parse(c["at"]).astimezone(TZ)
         d = at.date().isoformat()
-        if not (win_from <= d < win_to) or at.year != today.year:
+        if not (win_from <= d < win_to):
             continue
         base = {"kind": "campaign", "name": c["name"], "date": d, "label": short_day(d), "time": at.strftime("%I:%M %p").lstrip("0")}
         if c.get("scheduled") and at > now:
@@ -280,7 +277,7 @@ def send_rows(sends, warm_days, wname, split_failed, hint, now, win_from, win_to
                              "bounced": bounced, "provider": blocks + (c.get("rejected") or 0), "skipped": c.get("skipped") or 0},
                      "clicked": c.get("clicked"), "processed": c.get("processed"), "accepted": acc})
     for d, x in warm_days.items():
-        if not (win_from <= d < win_to) or d[:4] != str(today.year) or not x or not x.get("total"):
+        if not (win_from <= d < win_to) or not x or not x.get("total"):
             continue
         ghl_failed, sender = split_failed(x.get("failed", 0), wname)
         done = x.get("complete", d < today.isoformat())
@@ -294,10 +291,20 @@ def send_rows(sends, warm_days, wname, split_failed, hint, now, win_from, win_to
     return rows
 
 
+def warm_enrolled(w, WM, now):
+    """WU 5 contacts in it now: read every update from GHL's own workflow-list numbers; the hand-read value only if never read."""
+    e = (w or {}).get("enrolled")
+    if e:
+        at = parse(e["read_at"])
+        return {"active": e.get("active"), "total_enrolled": e.get("total"), "enrolled_read_at": e["read_at"], "enrolled_read_label": label_time(at),
+                "enrolled_how": "read from GHL's workflow list numbers", "enrolled_stale": (now - at).total_seconds() / 3600 > CFG["stale_hours"]}
+    return {"active": WM.get("active"), "total_enrolled": WM.get("total"), "enrolled_read": WM.get("read"), "enrolled_how": WM.get("how")}
+
+
 # ------------------------------------------------------------------ "Needs attention" flags (top of the page)
 # Flag 1 (DATA OUT OF DATE) is worked out in index.html from the browser's own clock, so it shows even if no update runs.
 # The others are built here from the latest reads. Each names the sections it affects; index.html tags those sections.
-ORDER = ["blocked", "into_block", "not_delivering", "sender", "stale", "health", "xcheck", "changed", "big_send", "nothing"]
+ORDER = ["blocked", "into_block", "warmup", "not_delivering", "sender", "stale", "health", "xcheck", "changed", "big_send", "nothing"]
 
 
 def attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming, big, mail_level, gap, ns, wname, wy, w, xcheck):
@@ -359,6 +366,30 @@ def attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming,
                 add("into_block", "red", "Sending into a block", f"{r['name']} is scheduled for {r['label']}, {r['time']} ET, before the block lifts "
                     f"({sending['until_label']}). It would fail.", ["next"], "api_run", api_lbl, key="into_block:" + r["name"],
                     v={"kind": "campaign", "name": r["name"], "short": short_name(r["name"]), "when": f"{r['label']}, {r['time']} ET", "until": sending['until_label']})
+
+    # 3b. THE WARM-UP IS SENDING AGAIN (PJ, Dec 10): WU 5 is finished. Red whenever it has contacts in it or sent anything
+    #     yesterday or today (on Nov 30 contacts were re-added and it sent into a block).
+    wdays = {d: x for d, x in (ui.get("warmup_days") or {}).items() if x}
+    en = (w or {}).get("enrolled") or {}
+    yd, td = (now.date() - timedelta(days=1)).isoformat(), now.date().isoformat()
+    recent = [d for d in (yd, td) if (wdays.get(d) or {}).get("total")]
+    if en.get("active", 0) > 0 or recent:
+        last = max(recent) if recent else None
+        start = last
+        while start and (wdays.get((Date.fromisoformat(start) - timedelta(days=1)).isoformat()) or {}).get("total"):
+            start = (Date.fromisoformat(start) - timedelta(days=1)).isoformat()
+        sent = sum((wdays.get(d) or {}).get("total", 0) for d in wdays if start and start <= d <= last) if start else 0
+        failed = sum((wdays.get(d) or {}).get("failed", 0) for d in wdays if start and start <= d <= last) if start else 0
+        asince = ui.get("warmup_active_since")
+        parts = []
+        if en.get("active", 0) > 0:
+            parts.append(f"{n(en['active'])} contacts are in it" + (f" (since {label_time(parse(asince))})" if asince else ""))
+        if sent:
+            parts.append(f"it has sent {n(sent)} emails since {md(start)}" + (f", {n(failed)} of them failed" if failed else ""))
+        what = " and ".join(parts) + "."
+        add("warmup", "red", "The warm-up is sending again", f"{wname}: {what[0].upper() + what[1:]}", ["next", "email"], "mac_read", ghl_lbl,
+            key="warmup:" + wname, v={"name": wname, "short": short_name(wname), "what": what[0].upper() + what[1:],
+                                      "active": n(en.get("active", 0)), "sent": n(sent), "since": md(start) if start else None})
 
     # 4. AUTOMATION NOT DELIVERING: live, has email steps, tried to send in the last 7 days, delivered 0
     for a in autos:
@@ -693,19 +724,9 @@ def recovery_checks(now, sending, ui, days, fday, d14, gmail, Hs):
     return {"items": out, "last_end": last_end, "last_end_label": endl, "engagement": engagement}
 
 
-def this_year(A, now):
-    """Drop campaigns from earlier years from a kept API read (the Mac publishes with the Action's last read)."""
-    if A and A.get("campaigns"):
-        def yr(c):
-            w = c.get("at") or c.get("updated_at")
-            return parse(w).astimezone(TZ).year if w else now.year
-        A = dict(A, campaigns=[c for c in A["campaigns"] if yr(c) == now.year])
-    return A
-
-
 def build(ui, api_src, now, store=None):
     today = now.date()
-    api_src = this_year(api_src, now)
+
     yday = (today - timedelta(days=1)).isoformat()
     stale_h = CFG["stale_hours"]
     ghl_at = parse(ui["read_at"]) if ui.get("read_at") else None
@@ -891,7 +912,7 @@ def build(ui, api_src, now, store=None):
     rows.sort(key=lambda r: (r["date"], r["kind"] == "campaign"), reverse=True)
     if store is not None:                      # every past send kept for good, same rules (the page's date filter)
         swarm = {d: dict(x["warm"], complete=x.get("complete")) for d, x in store["days"].items() if x.get("warm")}
-        srows = send_rows(list(store["sends"].values()), swarm, wname, split_failed, hint, now, f"{today.year}-01-01",
+        srows = send_rows(list(store["sends"].values()), swarm, wname, split_failed, hint, now, "0000-01-01",
                           (today + timedelta(days=1)).isoformat())
         store["send_rows"] = sorted([r for r in srows if not r.get("scheduled")], key=lambda r: (r["date"], r["kind"] == "campaign"), reverse=True)
         for d, a in adays.items():
@@ -981,7 +1002,7 @@ def build(ui, api_src, now, store=None):
             "last_sent": last_sent, "last_sent_label": short_day(last_sent) if last_sent else None,
             "last_sent_count": wdays[last_sent]["total"] if last_sent else None,
             "quiet_days": (today - Date.fromisoformat(last_sent)).days - 1 if last_sent else None,
-            "active": WM.get("active"), "total_enrolled": WM.get("total"), "enrolled_read": WM.get("read"), "enrolled_how": WM.get("how")}
+            **(warm_enrolled(w, WM, now))}
 
     # ---- daily report
     yr = day_rates(ydata) if ydata else None
@@ -1106,11 +1127,11 @@ def main():
         for k, sd in P["sends"].items():
             DS.merge_send(store, sd, sd.get("_read_at"))
     data, report = build(ui, api_src, now, store)
-    DS.save(store, spath, str(now.year))
+    DS.save(store, spath)
     data["daily"] = {"file": "daily.json", "first_day": store.get("first_day"), "days": len(store["days"])}
     log(f"daily.json: {len(store['days'])} days kept ({store.get('first_day')} on), {len(store.get('send_rows') or [])} send rows.")
     if api_src:
-        data["_api"] = this_year(api_src, now)    # totals and campaign names only, this year's campaigns
+        data["_api"] = api_src            # totals and campaign names only
     # The 8:00 AM ET update makes the day's report ("yesterday"): the first run from report_from_hour ET on a new day.
     # Other runs keep the report they found, so it doesn't change during the day.
     made = prev.get("report_date")

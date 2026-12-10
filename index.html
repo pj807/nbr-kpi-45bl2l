@@ -592,7 +592,7 @@ function render(D, DS) {
       <tbody>${X.rows.length ? X.rows.map(r => `<tr><td class="first">${esc(r.label)}, ${esc(r.time)}</td><td data-l="Campaign" class="wrapname">${esc(r.name)}</td>
         <td data-l="Meant for" class="r">${r.meant ? (r.meant_note ? '~' : '') + n(r.meant) : '–'}<span class="s">${esc(r.meant_note || '')}</span></td></tr>`).join('') : `<tr><td colspan="3">No campaigns scheduled in the next ${X.window_days} days.</td></tr>`}</tbody></table></div>
     <p class="note">Warm-up: ${esc(Wm.name)} is <b>${esc(Wm.status || 'not read')}</b>${Wm.changed_label ? ` (last changed ${esc(Wm.changed_label)})` : ''}.
-      ${Wm.active != null ? `<b>${n(Wm.active)} contacts are in it now</b> (${n(Wm.total_enrolled)} have been through it; ${esc(Wm.enrolled_how || 'read by hand')}, ${esc(day(Wm.enrolled_read))}).` : 'How many contacts are in it now isn’t read.'}
+      ${Wm.active != null ? `<b>${n(Wm.active)} contacts are in it now</b> (${n(Wm.total_enrolled)} have been through it; ${esc(Wm.enrolled_how || 'read by hand')}, ${Wm.enrolled_read_label ? `last read ${esc(Wm.enrolled_read_label)}` : esc(day(Wm.enrolled_read))}).` : 'How many contacts are in it now isn’t read.'}
       ${Wm.last_sent ? `It last sent on <b>${esc(Wm.last_sent_label)}</b> (${n(Wm.last_sent_count)} emails)${Wm.quiet_days > 0 ? `, and nothing in the ${n(Wm.quiet_days)} day${Wm.quiet_days === 1 ? '' : 's'} since` : ''}.` : 'It hasn’t sent this year.'}
       ${Wm.yesterday && Wm.yesterday.total ? `Yesterday GHL tried ${n(Wm.yesterday.total)}, ${n(Wm.yesterday.delivered)} reached people, ${n(Wm.yesterday.failed)} failed.` : ''}
       Scheduled SMS can’t be read through GHL’s API.</p>
@@ -641,7 +641,7 @@ function dateFilter(D, DS, ctx) {
     <div class="dfpanel" id="dfpanel" hidden>
       <div class="dfpre" role="group" aria-label="Pick days">${PRE.map(p => `<button type="button" data-k="${p[0]}" aria-pressed="false">${esc(p[1])}</button>`).join('')}<button type="button" data-k="custom" aria-pressed="false">Custom</button></div>
       <form class="dfcus" id="dfcus"><label>From<input type="date" id="dffrom" min="${first}" max="${T}" required></label><label>To<input type="date" id="dfto" min="${first}" max="${T}" required></label><button type="submit">Show these days</button><span class="dferr" id="dferr" role="alert"></span></form>
-      <p class="note">Kept day by day from ${esc(day(first))}${DS ? '' : ' (daily totals file not found: only the last 14 days)'}. The link in the address bar opens the same days.</p></div>`;
+      <p class="note">Kept day by day from ${esc(day(first))}, ${esc(first.slice(0, 4))}${DS ? '' : ' (daily totals file not found: only the last 14 days)'}. The link in the address bar opens the same days.</p></div>`;
   const btn = box.querySelector('#dfbtn'), panel = box.querySelector('#dfpanel'), fIn = box.querySelector('#dffrom'), tIn = box.querySelector('#dfto');
   btn.onclick = () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
   box.querySelectorAll('.dfpre button').forEach(b => b.onclick = () => {
@@ -656,7 +656,8 @@ function dateFilter(D, DS, ctx) {
   function apply(a, b, initial) {
     from = a; to = b;
     const p = PRE.find(x => x[2] === a && x[3] === b), name = p ? p[1] : 'Custom';
-    const span = a === b ? day(a) : `${md(a)} – ${md(b)}${a.slice(0, 4) !== b.slice(0, 4) ? ', ' + b.slice(0, 4) : ''}`;
+    const span = a === b ? day(a) + (a.slice(0, 4) !== T.slice(0, 4) ? ', ' + a.slice(0, 4) : '')
+      : a.slice(0, 4) !== b.slice(0, 4) ? `${md(a)}, ${a.slice(0, 4)} – ${md(b)}, ${b.slice(0, 4)}` : `${md(a)} – ${md(b)}${a.slice(0, 4) !== T.slice(0, 4) ? ', ' + a.slice(0, 4) : ''}`;
     box.querySelector('#dflab').innerHTML = `<b>${esc(name)}</b> · ${esc(span)}`;
     box.querySelectorAll('.dfpre button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === (p ? p[0] : 'custom'))));
     fIn.value = a; tIn.value = b;

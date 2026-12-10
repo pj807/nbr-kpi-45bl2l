@@ -57,11 +57,10 @@
   const range = (d) => ({ startDate: etMidnight(d).toISOString(), endDate: new Date(etMidnight(addDays(d, 1)) - 1).toISOString() });
   const days14 = Array.from({ length: 15 }, (_, i) => addDays(today, i - 14));      // 14 full days + today so far
   // BACKFILL mode (one-off, by hand): window.__NBRKPI_BACKFILL = {from:'2026-01-01', to:'2026-03-31'} reads those full days only
-  // (same read-only requests, totals only) and skips the "now" parts (notice, list, automations). Days before Jan 1 of this year are never read.
+  // (same read-only requests, totals only) and skips the "now" parts (notice, list, automations).
   const BF = window.__NBRKPI_BACKFILL && /^\d{4}-\d{2}-\d{2}$/.test(window.__NBRKPI_BACKFILL.from || '') ? window.__NBRKPI_BACKFILL : null;
-  const yearStart = today.slice(0, 4) + '-01-01';
   const bfDays = [];
-  if (BF) { for (let d = BF.from < yearStart ? yearStart : BF.from; d <= (BF.to || today) && d < today; d = addDays(d, 1)) bfDays.push(d); }
+  if (BF) { for (let d = BF.from; d <= (BF.to || today) && d < today; d = addDays(d, 1)) bfDays.push(d); }
   const dayList = BF ? bfDays : days14;
   const days8 = BF ? bfDays : days14.slice(-8);
   const pool = async (items, k, f) => { const q = [...items]; await Promise.all(Array.from({ length: k }, async () => { while (q.length) await f(q.shift()); })); };
@@ -83,7 +82,6 @@
   }
   const campName = {}; for (const c of camps) { campName[c.id || c._id] = c.name; if (c.bulkRequestId) campName[c.bulkRequestId] = c.name; }
   const since8 = etMidnight(BF ? bfDays[0] || today : addDays(today, -8)).getTime(), until8 = etMidnight(BF ? addDays(bfDays[bfDays.length - 1] || today, 1) : addDays(today, 8)).getTime();
-  const sinceYear = etMidnight(yearStart).getTime();       // campaigns from earlier years are never read
   const tms = (x) => typeof x === 'number' ? x : (x ? Date.parse(x) : NaN);
   // sender as a domain only (never the full address): '' = blank
   const fromDomain = (f) => { const t = String(f || '').trim(); if (!t) return ''; const m = t.match(/@([A-Za-z0-9.-]+)/); return m ? m[1].toLowerCase() : '(no address)'; };
@@ -97,7 +95,7 @@
     if (c.bulkRequestId) b = await safe(() => get(B + 'bulk-actions/request/' + c.bulkRequestId + '/').then(r => r.bulkRequest));
     const start = b && b.sprintSchedule && tms(b.sprintSchedule.startAt);
     const at = start || when;
-    if (!(at >= since8 && at < until8) || at < sinceYear) continue;
+    if (!(at >= since8 && at < until8)) continue;
     const st = (b && b.stats) || {}, su = st.success || {}, er = st.error || {}, rt = st.rates || {};
     sends.push({ name: clean(c.name), status: c.emailStatus || c.status, at: new Date(at).toISOString(),
       done: b && b.processingCompletedOn || null, scheduled: (c.emailStatus === 'scheduled') || (!b && at > now.getTime()),
@@ -219,7 +217,11 @@
 
   // ---- 8. the warm-up workflow's status
   const w = wfs.find(x => x.id === WARMUP.id);
-  warmup = { name: WARMUP.name, status: w ? w.status : null, changed_at: w ? w.updatedAt : null, days: warm };
+  // contacts in it now: the same read GHL's workflow list makes for its "Total enrolled" / "Active enrolled" columns (active = total - finished)
+  const es = await safe(() => get(B + 'workflows/status/search/enroll-stats-cache', { workflowIds: [WARMUP.id], locationId: LOC }));
+  const e1 = Array.isArray(es) ? es.find(x => x.workflowId === WARMUP.id) : null;
+  const enrolled = e1 ? { total: e1.total || 0, finished: e1.finished || 0, active: Math.max(0, (e1.total || 0) - (e1.finished || 0)), read_at: now.toISOString() } : null;
+  warmup = { name: WARMUP.name, status: w ? w.status : null, changed_at: w ? w.updatedAt : null, days: warm, enrolled };
 
   } else warmup = { name: WARMUP.name, days: warm };
 

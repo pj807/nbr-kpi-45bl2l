@@ -66,6 +66,18 @@ any red flag is on (one reminder a day, not four). Each red flag is listed as an
   campaign going out within 48 h (`plain.changed_soon_hours`), which stays in the team box. "To do" names who: "PJ, after Weston
   approves." for anything that changes GHL, "PJ." for page checks (`plain.who`, `who` per type).
 
+## Round 5 (Dec 10, 2026 ET): warm-up alert, automatic WU 5 count, no calendar-year rule, 2025 backfill
+- **WU 5 contacts in it now** is read automatically by every Mac read (`scripts/ghl_read.js` → `workflows/status/search/enroll-stats-cache`,
+  the same read GHL's workflow list makes for its "Total enrolled" / "Active enrolled" columns; active = total − finished). Section 4 shows
+  it with its "last read" time. The hand-read value in `config.json → next_sends.warmup_enrolled` is only a fallback.
+- **Red alert "The warm-up is sending again"** (`attention` id `warmup`, text in `config.json → plain.types.warmup`, To do: PJ, after
+  Weston approves): whenever WU 5 has contacts in it or sent anything yesterday or today. Says how many contacts (and since which read)
+  and how many emails since which day.
+- **No calendar-year rule** (replaces round 4's fix c): campaigns and days are kept across years; sends show when they fall in the picked days,
+  so last year's drop out of the default view on their own, and Last 7 days works across Jan 1.
+- **Backfill to Jul 1, 2025** (GHL's first day with email data): daily.json now starts Jul 1, 2025. Bounce reasons (~3 months) and Gmail figures
+  (from Nov 7, 2026) stay "not read" for older days.
+
 ## Round 4 (Dec 10, 2026 ET): date filter, daily totals kept for good, fixes b–d
 - **Date filter** at the top of section 1: Yesterday · Last 7 days (default) · Last 14 days · Last 30 days · This month · Custom (from/to,
   the phone's own date picker). Days are New York time. It changes section 1's totals (now with opens), the health-card trends, failed sends
@@ -76,11 +88,11 @@ any red flag is on (one reminder a day, not four). Each red flag is listed as an
   `reasons` (GHL error text on a sample of failed emails, account IDs masked), `bounces` (GHL keeps them ~3 months), `gmail` (Postmaster, ~5 weeks),
   `api` (failed/tried from the GHL API). `null` = not read; a day with no row = never read ("not read" on the page, never 0). Plus every past
   send (`sends`) and the per-send rows the page shows (`send_rows`). Every Mac read adds its days (`scripts/ui_update.py`); `refresh.sh` merges
-  the published copy first; the Action keeps it. **Backfilled from Jan 1, 2026** (GHL has day data from Jul 2025, but only this year counts).
+  the published copy first; the Action keeps it. Backfilled from Jan 1, 2026 in round 4, and from Jul 1, 2025 in round 5.
   Backfill = `scripts/ghl_read.js` with `window.__NBRKPI_BACKFILL = {from, to}` (read-only, same guards), run by hand per quarter.
 - **Fix b:** section 4 now says what's true about WU 5: published, contacts in it now (GHL's API doesn't give this, so it's read by hand
   from the workflow list: `config.json → next_sends.warmup_enrolled`; Dec 10: 0 active, 6,668 total), and the last day it sent (from the data).
-- **Fix c:** only this calendar year's campaigns count anywhere (API campaign list, sends, daily.json).
+- **Fix c:** (replaced in round 5: no calendar-year rule.)
 - **Fix d:** when yesterday had under `health.min_sent` (50) emails, "(only n emails, too few to rate)" shows next to the Yesterday column,
   the health heading and each unrated card.
 

@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-10T11:25:43.862064-05:00",
- "updated_label": "Thu Dec 10, 11:25 AM ET",
+ "updated_at": "2026-12-10T11:49:10.697949-05:00",
+ "updated_label": "Thu Dec 10, 11:49 AM ET",
  "today": "2026-12-10",
  "yesterday": "2026-12-09",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-10T16:24:58.001Z",
-   "read_label": "Thu Dec 10, 11:24 AM ET",
+   "read_at": "2026-12-10T16:47:21.655Z",
+   "read_label": "Thu Dec 10, 11:47 AM ET",
    "stale": false,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-10T16:17:21.580Z",
-   "read_label": "Thu Dec 10, 11:17 AM ET",
+   "read_at": "2026-12-10T16:25:16.062Z",
+   "read_label": "Thu Dec 10, 11:25 AM ET",
    "stale": false,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
@@ -52,7 +52,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 10, 11:24 AM ET",
+   "read_label": "Thu Dec 10, 11:47 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -74,7 +74,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 10, 11:24 AM ET",
+   "read_label": "Thu Dec 10, 11:47 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -95,7 +95,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 10, 11:24 AM ET",
+   "read_label": "Thu Dec 10, 11:47 AM ET",
    "vars": {
     "what": "failed sends",
     "day": "Dec 3",
@@ -287,6 +287,15 @@
     "todo": "Move it to after {until}.",
     "who": "ghl",
     "impact": "“{short}” would reach nobody if it goes out before {until}."
+   },
+   "warmup": {
+    "audience": "team",
+    "short": "the warm-up",
+    "title": "The warm-up is sending again",
+    "means": "{what} WU 5 is finished, so it shouldn't send at all. On Nov 30 contacts were re-added and it sent into a GHL block.",
+    "todo": "Stop it: take the contacts out of WU 5 (or pause it), then find out who re-added them.",
+    "who": "ghl",
+    "impact": "The finished warm-up is emailing old contacts again ({sent} emails since {since}), which can bring the blocks back."
    },
    "not_delivering": {
     "audience": "team",
@@ -540,8 +549,8 @@
     "status": "pass",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Thu Dec 10, 11:24 AM ET (under 8 h old).",
-    "read_at": "2026-12-10T16:24:58.001Z",
+    "detail": "Last read Thu Dec 10, 11:47 AM ET (under 8 h old).",
+    "read_at": "2026-12-10T16:47:21.655Z",
     "limit_h": 8
    },
    {
@@ -712,7 +721,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Thu Dec 10, 11:24 AM ET",
+   "read_label": "Thu Dec 10, 11:47 AM ET",
    "expired": false,
    "stale": false
   },
@@ -1349,7 +1358,7 @@
   "error_rate_pct": 88.89,
   "error_rate_date": "2026-12-09",
   "level": "amber",
-  "refreshed_label": "Thu Dec 10, 11:17 AM ET"
+  "refreshed_label": "Thu Dec 10, 11:25 AM ET"
  },
  "reach": {
   "rows": [
@@ -1485,7 +1494,7 @@
    "dnd_all": 7,
    "valid_checked": 18326,
    "cant": 9053,
-   "read_label": "Thu Dec 10, 11:24 AM ET"
+   "read_label": "Thu Dec 10, 11:47 AM ET"
   },
   "level": "amber"
  },
@@ -1512,8 +1521,10 @@
    "quiet_days": 2,
    "active": 0,
    "total_enrolled": 6668,
-   "enrolled_read": "2026-12-10",
-   "enrolled_how": "read by hand from GHL's workflow list"
+   "enrolled_read_at": "2026-12-10T16:47:21.655Z",
+   "enrolled_read_label": "Thu Dec 10, 11:47 AM ET",
+   "enrolled_how": "read from GHL's workflow list numbers",
+   "enrolled_stale": false
   },
   "window_days": 7
  },
@@ -1533,8 +1544,8 @@
  },
  "daily": {
   "file": "daily.json",
-  "first_day": "2026-01-01",
-  "days": 344
+  "first_day": "2025-07-01",
+  "days": 528
  },
  "_api": {
   "read_at": "2026-12-10T11:23:37.351955-05:00",

@@ -97,7 +97,7 @@
       }
     ],
     "warmup_enrolled": {
-      "_how": "Contacts in the WU 5 warm-up right now. GHL's API doesn't give this number, so it is read by hand from GHL's workflow list (Automation → Workflows, columns 'Active enrolled' / 'Total enrolled'). Update active, total and read (date) when you re-check.",
+      "_how": "Fallback only: contacts in WU 5, read by hand from GHL's workflow list. Since Dec 10 every Mac read gets it automatically (scripts/ghl_read.js, the same numbers GHL's workflow list shows); this is used only if no read has it.",
       "active": 0,
       "total": 6668,
       "read": "2026-12-10",
@@ -629,6 +629,15 @@
         "todo": "Move it to after {until}.",
         "who": "ghl",
         "impact": "“{short}” would reach nobody if it goes out before {until}."
+      },
+      "warmup": {
+        "audience": "team",
+        "short": "the warm-up",
+        "title": "The warm-up is sending again",
+        "means": "{what} WU 5 is finished, so it shouldn't send at all. On Nov 30 contacts were re-added and it sent into a GHL block.",
+        "todo": "Stop it: take the contacts out of WU 5 (or pause it), then find out who re-added them.",
+        "who": "ghl",
+        "impact": "The finished warm-up is emailing old contacts again ({sent} emails since {since}), which can bring the blocks back."
       },
       "not_delivering": {
         "audience": "team",
