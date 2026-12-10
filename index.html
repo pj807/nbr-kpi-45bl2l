@@ -52,11 +52,28 @@ a{color:var(--blue)}
 .flag{border:1px solid var(--amber);border-left:4px solid var(--amber);background:var(--amber-bg);border-radius:10px;padding:11px 14px;
   font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere;min-width:0}
 .flag.red{border-color:var(--red);background:var(--red-bg)}
-.flag .fk{display:inline-block;font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-right:8px}
+.flag{display:grid;gap:5px}
+.flag .fk{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--amber);border:1px solid currentColor;border-radius:999px;padding:2px 9px}
+.flag .fk::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .flag.red .fk{color:var(--red)}
-.flag .fm{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
-.flag .fcopy{background:none;border:0;padding:0;font:inherit;color:var(--amber);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
-.flag.red .fcopy{color:var(--red)}
+.flag .ft{font-size:16px;font-weight:600;line-height:1.35;margin:2px 0 0}
+.flag .fmn,.flag .ftd{margin:0}
+.flag .ftd b{font-weight:600}
+.flag details{margin-top:2px;font-size:12.5px;color:var(--muted)}
+.flag summary,.pjx>summary{cursor:pointer;width:max-content;max-width:100%;font-weight:600;color:var(--muted)}
+.flag details[open] summary{margin-bottom:4px}
+.flag .fdl{display:grid;gap:4px}
+.flag .fdl p{margin:0}
+.fcopy{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.sline{font-size:17px;line-height:1.45;font-weight:500;border-left:4px solid var(--green);padding:2px 0 2px 12px;text-wrap:pretty}
+.sline.amber{border-color:var(--amber)}.sline.red{border-color:var(--red)}
+.pjx{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;font-size:14px;line-height:1.55}
+.pjx>summary{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.pjx[open]>summary{margin-bottom:8px}
+.pjx .pjn{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.pjx .flag{border-color:var(--line);border-left-color:var(--muted);background:var(--soft)}
+.pjx .flag .fk{color:var(--muted)}
 .ntag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .ntag.red{color:var(--red)}.ntag.amber{color:var(--amber)}
 .strip a{align-content:start}.strip .ntag{justify-self:start}
@@ -148,7 +165,9 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
       <p class="eyebrow">NBR Education · internal · totals only</p>
       <h1>Email health</h1>
     </div>
+    <p class="sline" id="sline" role="status" hidden></p>
     <section class="attn" id="attn" aria-label="Needs attention" hidden></section>
+    <details class="pjx" id="pjx" hidden></details>
     <div class="parts" id="parts">Loading…</div>
   </header>
   <noscript>This page needs JavaScript to show the numbers.</noscript>
@@ -198,13 +217,14 @@ function render(D) {
     partLevel[x.key] = lv;
     const t = x.at ? longT(x.at) : 'never', a = x.at ? agoS(x.at) : 'no read yet';
     return {id: 'stale', key: 'stale:' + x.key, level: lv, label: 'Data out of date', text: STALE[x.key].txt(t, a), sections: STALE[x.key].sec,
-            cmd: STALE[x.key].cmd, read_label: x.at ? longT(x.at) : 'never', stale: true};
+            cmd: STALE[x.key].cmd, read_label: x.at ? longT(x.at) : 'never', stale: true, src: 'browser', vars: {kind: x.key, ago: x.at ? a : 'never'}};
   });
   // the GHL block notice: once its end time passes, the page can't confirm sending is back until the next read
   const built = (D.attention || []).map(f => {
     const until = M.sending && M.sending.until;
     if (f.id === 'blocked' && f.level === 'red' && until && Date.now() > new Date(until))
-      return {...f, level: 'amber', label: 'Sending was blocked', text: `The last read showed GHL blocking email until ${M.sending.until_label}. That time has passed, but no read since then has confirmed sending is back. Run the update to check.`};
+      return {...f, level: 'amber', label: 'Sending was blocked', text: `The last read showed GHL blocking email until ${M.sending.until_label}. That time has passed, but no read since then has confirmed sending is back. Run the update to check.`,
+              vars: {...(f.vars || {}), kind: 'expired'}};
     return f;
   });
   const ORDER = ['blocked', 'into_block', 'not_delivering', 'sender', 'stale', 'health', 'xcheck', 'changed', 'big_send', 'nothing'];
@@ -221,22 +241,96 @@ function render(D) {
     secTag[s] = cur;
   }));
   window.__tag = (s) => { const t = secTag[s]; return t ? `<span class="ntag ${t.level}">${t.other ? 'needs attention' : 'out of date'}</span>` : ''; };
+  /* Plain words (config.json → plain): every alert as title / what it means / to do / collapsed Details. Alerts that share
+     a cause (config plain.merge) show once and count once; 'pj' alerts go to the collapsed "For PJ (technical)" section and
+     aren't counted. Wording and layout only: the alerts themselves (data.json → attention) are unchanged. */
+  const PL = D.plain || {}, PT = PL.types || {}, SL = PL.status_line || {};
+  const fill = (t, v) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m);
+  const items = [];
+  const used = new Set();
+  flags.forEach((f, i) => {
+    if (used.has(i)) return;
+    const rule = (PL.merge || []).find(r => r.ids.includes(f.id) && (!r.kind || (f.vars || {}).kind === r.kind));
+    let members = [f];
+    if (rule) {
+      const by = (f.vars || {})[rule.by];
+      const mates = flags.map((g, k) => [g, k]).filter(([g, k]) => k !== i && !used.has(k) && rule.ids.includes(g.id) && g.id !== f.id &&
+        (!rule.kind || (g.vars || {}).kind === rule.kind) && by != null && (g.vars || {})[rule.by] === by);
+      if (mates.length) { mates.forEach(([, k]) => used.add(k)); members = [f, ...mates.map(([g]) => g)]; }
+    }
+    used.add(i);
+    const merged = members.length > 1;
+    const v = Object.assign({}, ...members.map(m => m.vars || {}));
+    const type = merged ? rule.as : f.id;
+    if (type === 'health') v.items = (v.keys || []).map(k => (PL.health_words || {})[k] || k).join(', and ');
+    const base = PT[type + ':' + v.kind] || PT[type] || {audience: 'team', short: f.label, title: f.label, means: f.text, todo: ''};
+    const ov = (PL.overrides || []).find(o => o.type === type && o.name === v.name) || {};
+    const T = {...base, ...ov};
+    items.push({level: members.some(m => m.level === 'red') ? 'red' : 'amber', members, audience: T.audience || 'team',
+      short: fill(T.short, v), title: fill(T.title, v), means: fill(T.means, v), todo: fill(T.todo, v)});
+  });
+  items.sort((a, b) => (a.level === 'red' ? 0 : 1) - (b.level === 'red' ? 0 : 1));
+  const boxItems = items.filter(x => x.audience !== 'pj'), pjItems = items.filter(x => x.audience === 'pj');
+  const SRC = PL.sources || {};
+  const card = (x, idx) => {
+    const cmds = [...new Set(x.members.map(m => m.cmd).filter(c => CMD[c]))];
+    const det = x.members.map(m => `<p><b>${esc(m.label)}:</b> ${esc(m.text)}</p>`).join('') +
+      `<p>${[...new Set(x.members.map(m => SRC[m.src || m.cmd]).filter(Boolean))].map(s => 'Source: ' + esc(s)).join(' · ')}` +
+      `${x.members[0].read_label ? ` · Last read ${esc(x.members[0].read_label)}` : ''}` +
+      `${(() => { const sc = [...new Set(x.members.flatMap(m => m.sections))]; return sc.length ? ` · Affects ${esc(sc.map(s => SECNAME[s]).join(', '))}` : ''; })()}` +
+      ` · Alert key: ${esc(x.members.map(m => m.key).join(' + '))}</p>` +
+      cmds.map(c => `<p><button type="button" class="fcopy" data-cmd="${esc(c)}" title="${esc(CMD[c].kind)}">⧉ ${esc(CMD[c].button || 'Copy command')}</button> <span>(${esc(CMD[c].kind)})</span></p>`).join('');
+    return `<article class="flag ${x.level}" data-flag="${esc(x.members.map(m => m.key).join(' + '))}">
+      <span class="fk">${esc((PL.labels || {})[x.level] || x.level)}</span>
+      <h3 class="ft">${esc(x.title)}</h3>
+      <p class="fmn">${esc(x.means)}</p>
+      ${x.todo ? `<p class="ftd"><b>To do:</b> ${esc(x.todo)}</p>` : ''}
+      <details><summary>${esc(PL.details_label || 'Details')}</summary><div class="fdl">${det}</div></details></article>`;
+  };
   const attn = document.getElementById('attn');
-  if (flags.length) {
+  if (boxItems.length) {
     attn.hidden = false;
-    attn.innerHTML = `<p class="ah">Needs attention · ${flags.length}</p>` + flags.map((f, i) => {
-      const c = CMD[f.cmd];
-      return `<div class="flag ${f.level}" data-flag="${esc(f.key)}"><span class="fk">! ${esc(f.label)}</span>${esc(f.text)}
-        <span class="fm">Last read ${esc(f.read_label || '–')}${c ? ` · <button type="button" class="fcopy" data-i="${i}" title="${esc(c.kind)}">⧉ Copy update command</button>` : ''}${f.sections.length ? ` · affects ${esc(f.sections.map(s => SECNAME[s]).join(', '))}` : ''}</span></div>`;
-    }).join('');
-    attn.querySelectorAll('.fcopy').forEach(b => b.onclick = async () => {
-      const c = CMD[flags[+b.dataset.i].cmd]; let ok = false;
-      try { await navigator.clipboard.writeText(c.text); ok = true; }
-      catch (e) { const t = document.createElement('textarea'); t.value = c.text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); }
-      b.textContent = ok ? `Copied: paste into ${c.kind.startsWith('Claude') ? 'Claude Code' : 'Terminal'}` : 'Copy failed, try again';
-      clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = '⧉ Copy update command'; }, 2500);
-    });
+    attn.innerHTML = `<p class="ah">${esc(PL.box_title || 'Needs attention')} · ${boxItems.length}</p>` + boxItems.map(card).join('');
+  }
+  const pjx = document.getElementById('pjx');
+  if (pjItems.length) {
+    pjx.hidden = false;
+    pjx.innerHTML = `<summary>${esc(PL.pj_title || 'For PJ (technical)')} · ${pjItems.length}</summary>` +
+      (PL.pj_note ? `<p class="pjn">${esc(PL.pj_note)}</p>` : '') + `<div class="attn">${pjItems.map(card).join('')}</div>`;
+  }
+  document.querySelectorAll('.fcopy').forEach(b => { const lbl = b.textContent; b.onclick = async () => {
+    const c = CMD[b.dataset.cmd]; let ok = false;
+    try { await navigator.clipboard.writeText(c.text); ok = true; }
+    catch (e) { const t = document.createElement('textarea'); t.value = c.text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); }
+    b.textContent = ok ? `Copied: paste into ${c.kind.startsWith('Claude') ? 'Claude Code' : 'Terminal'}` : 'Copy failed, try again';
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = lbl; }, 2500);
+  }; });
+
+  // One plain status line (rules in config.json → plain.status_line)
+  {
+    const NUM = SL.numbers || [], word = (k) => NUM[k] || String(k);
+    const s = M.sending || {}, parts = [];
+    const over = s.until && Date.now() > new Date(s.until);
+    if ((s.state === 'blocked' || s.state === 'limited') && !s.expired && !over) parts.push(fill(SL.paused, {until: s.until_label || 'further notice'}));
+    else if ((s.state === 'blocked' || s.state === 'limited') && s.until_label) parts.push(fill(SL.pause_over, {until: s.until_label}));
+    else {
+      const fd = (M.fails_by_day || []).filter(r => r.failed != null);
+      let quiet = 0; for (let k = fd.length - 1; k >= 0 && fd[k].failed === 0; k--) quiet++;
+      const last = [...fd].reverse().find(r => r.failed > 0);
+      if (quiet >= (SL.working_days ?? 3)) parts.push(SL.working);
+      else if (last) parts.push(fill(SL.failing, {count: n(last.failed), day: last.label}));
+    }
+    const reds = boxItems.filter(x => x.level === 'red'), ambers = boxItems.filter(x => x.level !== 'red');
+    const heads = ambers.length === 1 ? SL.heads_1 : fill(SL.heads_n, {N: word(ambers.length)});
+    if (reds.length) {
+      parts.push(fill(reds.length === 1 ? SL.fix_1 : SL.fix_n, {N: word(reds.length), names: reds.map(x => x.short).join(', ')}));
+      if (ambers.length) parts.push(heads);
+    } else parts.push(!ambers.length ? SL.none : fill(ambers.length === 1 ? SL.none_heads_1 : SL.none_heads_n, {N: word(ambers.length)}));
+    const sl = document.getElementById('sline');
+    sl.textContent = parts.filter(Boolean).join(' ');
+    sl.className = 'sline ' + (reds.length || (s.state === 'blocked' && !over) ? 'red' : ambers.length ? 'amber' : 'green');
+    sl.hidden = false;
   }
 
   const partsHtml = D.parts.map(pt => box(NAME[pt.key] || pt.label, esc(pt.read_at ? `${short(pt.read_at)} · ${agoS(pt.read_at)}` : (pt.read_label || 'not read yet')),

@@ -149,18 +149,21 @@
   "workflows": true
  },
  "commands": {
-  "_how": "What 'Copy update command' copies. Commands only: never a token or password, and read-only in GHL.",
+  "_how": "What the 'Copy … command' button in an alert's Details copies; 'button' is its label. Commands only: never a token or password, and read-only in GHL.",
   "mac_read": {
    "kind": "Terminal on PJ's Mac",
-   "text": "~/Library/Mobile\\ Documents/com~apple~CloudDocs/Claude/Claude\\ NBR/assets/code/nbr-kpi/scripts/mac_daily.sh --now"
+   "text": "~/Library/Mobile\\ Documents/com~apple~CloudDocs/Claude/Claude\\ NBR/assets/code/nbr-kpi/scripts/mac_daily.sh --now",
+   "button": "Copy re-check command (Mac)"
   },
   "api_run": {
    "kind": "Terminal (GitHub CLI)",
-   "text": "gh workflow run daily-refresh.yml -R pj807/nbr-kpi-45bl2l"
+   "text": "gh workflow run daily-refresh.yml -R pj807/nbr-kpi-45bl2l",
+   "button": "Copy re-check command (GitHub)"
   },
   "plan_update": {
    "kind": "Claude Code prompt (NBR folder)",
-   "text": "NBR KPI dashboard: the plan is out of date. Read-only in GHL, NBR location JResmiMkYCKiyhmQ3Aa3 only. In assets/code/nbr-kpi run scripts/mac_daily.sh --now, look at the automations and campaigns the page flags as new or changed, then run python3 -I scripts/plan_update.py to record them in config.json, publish with ./refresh.sh, and tell me what changed and whether any of them sends email."
+   "text": "NBR KPI dashboard: the plan is out of date. Read-only in GHL, NBR location JResmiMkYCKiyhmQ3Aa3 only. In assets/code/nbr-kpi run scripts/mac_daily.sh --now, look at the automations and campaigns the page flags as new or changed, then run python3 -I scripts/plan_update.py to record them in config.json, publish with ./refresh.sh, and tell me what changed and whether any of them sends email.",
+   "button": "Copy plan-update prompt (Claude Code)"
   }
  },
  "plan": {
@@ -478,6 +481,221 @@
    "[NBR] Retiring - 09.26.26": {
     "status": "paused",
     "updated_at": "2026-09-27T15:00:11.961Z"
+   }
+  }
+ },
+ "plain": {
+  "_how": "Plain-words text for the 'Needs attention' box (read by index.html; changes wording and layout only, never the alert rules, levels or numbers). Each alert type has: audience ('team' = in the box, 'pj' = in the collapsed 'For PJ (technical)' section, not counted), short (used in the status line), title, means (what it means for customers, one sentence), todo (what to do and who does it). {name} placeholders are filled from the alert's 'vars' in data.json (scripts/pull.py); the original label/text, counts, source, last read and affected sections go in the collapsed Details line. Lookup order: overrides (exact workflow/campaign name), then '<type>:<kind>', then '<type>'. Use plain words: 'sender' not From header, 'emails that didn't arrive' not failed/bounced, 'paused by GHL' not suspended, 'Gmail, Outlook and others' not providers/ESPs. No codes in title/means/todo.",
+  "labels": {
+   "red": "Needs a fix",
+   "amber": "Heads-up"
+  },
+  "box_title": "Needs attention",
+  "pj_title": "For PJ (technical)",
+  "pj_note": "Only matters to whoever runs this page. Not counted above.",
+  "details_label": "Details",
+  "status_line": {
+   "_how": "One sentence at the top, rebuilt from data.json on every refresh. First part: GHL's sending notice (blocked or limited = 'paused'; 'pause_over' once its end time has passed without a newer read), else 'working' when GHL email numbers show no failed sends for the last working_days days in a row, else 'failing' (count and day of the latest failed sends). Second part: the open items in the box (red = 'fix', amber = 'heads'), or 'none'. 'For PJ' items are not counted.",
+   "paused": "GHL has paused NBR email sending until {until}.",
+   "pause_over": "GHL paused NBR email sending until {until}; the next check will confirm it's back.",
+   "working_days": 3,
+   "working": "Sending is working again.",
+   "failing": "Some emails still aren't going out ({count} didn't arrive on {day}).",
+   "none": "Nothing needs fixing today.",
+   "fix_1": "One thing still needs a fix ({names}).",
+   "fix_n": "{N} things still need a fix ({names}).",
+   "heads_1": "One heads-up below.",
+   "heads_n": "{N} heads-ups below.",
+   "none_heads_1": "Nothing needs fixing today; one heads-up below.",
+   "none_heads_n": "Nothing needs fixing today; {N} heads-ups below.",
+   "numbers": [
+    "No",
+    "One",
+    "Two",
+    "Three",
+    "Four",
+    "Five",
+    "Six",
+    "Seven",
+    "Eight",
+    "Nine",
+    "Ten"
+   ]
+  },
+  "merge": [
+   {
+    "_how": "A live automation that isn't delivering AND has a wrong or blank sender is one problem: shown once, counted once.",
+    "ids": [
+     "not_delivering",
+     "sender"
+    ],
+    "kind": "automation",
+    "by": "name",
+    "as": "automation_broken"
+   }
+  ],
+  "sources": {
+   "mac_read": "Mac read of GHL (3x a day)",
+   "api_run": "GHL API (GitHub Action, every 6 h)",
+   "plan_update": "GHL API + Mac read vs config.json → plan",
+   "browser": "this page's own clock vs the read times"
+  },
+  "health_words": {
+   "bounce_pct": "too many emails bounced back",
+   "block_pct": "Gmail, Outlook and others turned away too many emails",
+   "complaint_pct": "too many people marked our emails as spam",
+   "failed_pct": "too many emails didn't go out at all"
+  },
+  "overrides": [
+   {
+    "type": "automation_broken",
+    "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
+    "short": "ISLA approval emails",
+    "title": "ISLA approval emails aren't reaching anyone",
+    "means": "Since {since}, stylists approved for ISLA get the text message but not the approval email or the shop login.",
+    "todo": "PJ sets the sender on the {steps} emails to support@mail.nbrtribe.com, then re-sends to everyone approved since {since}."
+   }
+  ],
+  "types": {
+   "blocked:now": {
+    "audience": "team",
+    "short": "GHL paused sending",
+    "title": "GHL has paused all NBR email",
+    "means": "Until {until}, no NBR email reaches anyone. Emails sent before then are lost, not held.",
+    "todo": "Weston holds every campaign until then, and no one sends by hand. PJ checks that sending is back after {until}."
+   },
+   "blocked:expired": {
+    "audience": "team",
+    "short": "GHL pause not yet confirmed over",
+    "title": "GHL's pause should be over, but it isn't confirmed yet",
+    "means": "GHL paused NBR email until {until}. That time has passed, but the page hasn't checked since.",
+    "todo": "PJ re-runs the check (command in Details). Weston waits for it before sending anything."
+   },
+   "blocked:recent": {
+    "audience": "team",
+    "short": "sending only just came back",
+    "title": "Sending only just came back",
+    "means": "GHL paused NBR email until {until}. It's back, but GHL can pause it again quickly if too many emails don't arrive.",
+    "todo": "Weston keeps sends small, to recent openers only, until the numbers settle. PJ watches section 1."
+   },
+   "into_block:automation": {
+    "audience": "team",
+    "short": "“{short}” sending into the pause",
+    "title": "An automation keeps sending while GHL has paused email",
+    "means": "People who trigger “{short}” get nothing right now: {count} of its emails didn't arrive yesterday.",
+    "todo": "PJ and Weston decide whether to pause “{short}” until GHL lifts the pause, then re-send to anyone who missed it."
+   },
+   "into_block:campaign": {
+    "audience": "team",
+    "short": "“{short}” set during the pause",
+    "title": "A campaign is set to go out while email is paused",
+    "means": "“{short}” is set for {when}, before GHL's pause ends ({until}). Nobody would get it.",
+    "todo": "Weston moves it to after {until}."
+   },
+   "not_delivering": {
+    "audience": "team",
+    "short": "“{short}” emails",
+    "title": "“{short}” emails aren't reaching anyone",
+    "means": "{since_text}, people who trigger the “{short}” automation get none of its emails.",
+    "todo": "PJ checks the automation's emails in GHL and fixes them, then re-sends to everyone who missed them."
+   },
+   "sender:automation": {
+    "audience": "team",
+    "short": "“{short}” sender",
+    "title": "“{short}” emails have no sender or the wrong one",
+    "means": "{steps} of its emails have no sender, or one Gmail, Outlook and others don't trust, so they may not arrive or may land in spam.",
+    "todo": "PJ sets the sender on those emails to an @{domain} address."
+   },
+   "sender:campaign": {
+    "audience": "team",
+    "short": "“{short}” sender",
+    "title": "A planned campaign has the wrong sender",
+    "means": "“{short}” isn't set to send from NBR's own address, so it may not arrive or may land in spam.",
+    "todo": "Weston sets it to send from @{domain} before it goes out."
+   },
+   "automation_broken": {
+    "audience": "team",
+    "short": "“{short}” emails",
+    "title": "“{short}” emails aren't reaching anyone",
+    "means": "{since_text}, people who trigger the “{short}” automation get none of its emails, because {steps} of them have no sender or the wrong one.",
+    "todo": "PJ sets the sender on the {steps} emails to an @{domain} address, then re-sends to everyone who missed them."
+   },
+   "stale:ghl": {
+    "audience": "team",
+    "short": "email numbers out of date",
+    "title": "The email numbers are out of date",
+    "means": "They were last updated {ago}, so they may miss the latest sends. Don't rely on sections 1 and 2 until they update.",
+    "todo": "PJ re-runs the Mac check (command in Details)."
+   },
+   "stale:api": {
+    "audience": "team",
+    "short": "planned sends out of date",
+    "title": "The list of planned emails is out of date",
+    "means": "It was last updated {ago}, so section 4 may miss new or changed campaigns.",
+    "todo": "PJ re-runs the GitHub update (command in Details)."
+   },
+   "stale:gmail": {
+    "audience": "team",
+    "short": "Gmail checks out of date",
+    "title": "The Gmail checks are out of date",
+    "means": "Google's numbers were last updated {ago}. Google always runs 1–2 days late, but this is later than that.",
+    "todo": "PJ re-runs the Mac check (command in Details)."
+   },
+   "stale:page": {
+    "audience": "team",
+    "short": "page not updating",
+    "title": "This page hasn't updated",
+    "means": "It was last built {ago}, so every number on it may be old.",
+    "todo": "PJ checks the GitHub update (command in Details)."
+   },
+   "health": {
+    "audience": "team",
+    "short": "email health",
+    "title": "Too many emails aren't arriving",
+    "means": "On {day}, {items}. If this keeps up, GHL may pause NBR email again.",
+    "todo": "Weston keeps sends small, to recent openers only, until the numbers are back under the line (section 1)."
+   },
+   "changed:automation": {
+    "audience": "team",
+    "short": "“{short}” changed",
+    "title": "An automation was turned on or changed",
+    "means": "“{short}” was turned on or changed ({when}). If it sends email, more people may get emails than planned.",
+    "todo": "PJ checks it's meant to be on, then updates the page's plan (command in Details)."
+   },
+   "changed:campaign": {
+    "audience": "team",
+    "short": "“{short}” changed",
+    "title": "A campaign was added or changed",
+    "means": "“{short}” was added or changed ({when}) and isn't in the plan yet.",
+    "todo": "PJ checks with Weston that it's meant to go out, then updates the page's plan (command in Details)."
+   },
+   "big_send": {
+    "audience": "team",
+    "short": "big send planned",
+    "title": "A big send is planned while email health is weak",
+    "means": "“{short}” goes to about {contacts} people on {when}. A big send now can make more emails fail and get NBR paused again.",
+    "todo": "Weston cuts it to recent openers only, or moves it until health is back to green."
+   },
+   "nothing:all": {
+    "audience": "team",
+    "short": "no emails planned",
+    "title": "No emails planned this week",
+    "means": "No campaign is scheduled for the next {window} days. That's on purpose while sending recovers, but long gaps hurt the domain.",
+    "todo": "PJ and Weston plan a small restart: recent openers only, one brand at a time."
+   },
+   "nothing:some": {
+    "audience": "team",
+    "short": "few emails planned",
+    "title": "Few emails planned this week",
+    "means": "No campaign is scheduled on {gap} of the next {window} days. Long gaps hurt the domain.",
+    "todo": "PJ and Weston plan a small restart: recent openers only, one brand at a time."
+   },
+   "xcheck": {
+    "audience": "pj",
+    "short": "sources disagree",
+    "title": "Two sources counted {day} differently",
+    "means": "The Mac read says {mac} {what}, GHL's API says {api}. The page uses {api}.",
+    "todo": "No action needed unless the gap grows."
    }
   }
  }

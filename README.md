@@ -15,10 +15,20 @@ v2 (Dec 2, 2026): email only. Payments and the buyer-access check were removed (
 
 ## Needs attention (top of the page)
 
-One box per problem, most serious first (red, then amber); no area at all when nothing is wrong. Each box: bold label,
-what's wrong and what it affects, the last-read time, and "Copy update command" (copies a command only: never a token or
-password, read-only in GHL; commands in `config.json` → `commands`). Affected sections get a "needs attention" / "out of date"
-tag and their status pill turns amber/red; a late part's dot in "Last updated" turns amber/red.
+**Written for the team (Anna, Danielle), Dec 10, 2026.** Wording and layout only: the flags, rules, levels and numbers below are unchanged.
+- **Status line** above the box: one sentence rebuilt from data.json on every load, rules in `config.json` → `plain.status_line`
+  (GHL paused sending until … / Sending is working again (no failed sends 3+ days in a row) / some emails still aren't going out,
+  then the open items in plain words, or "Nothing needs fixing today").
+- **Each alert in 4 parts:** a "Needs a fix" (red) or "Heads-up" (amber) badge, a plain title, what it means for customers, "To do"
+  (what and who), and a collapsed **Details** line with the original technical text, source, last read, affected sections, alert
+  key and the **Copy re-check command** button (commands in `config.json` → `commands`, button labels in `button`; read-only, no secrets).
+- **Merged:** "Automation not delivering" + "Wrong or blank sender" on the same automation show as one alert and count once
+  (`plain.merge`). The flags themselves stay separate in data.json, so the GitHub alert email still lists each one.
+- **For PJ (technical):** alerts with `audience: "pj"` (today: Sources disagree) go to a collapsed section below the box and aren't counted.
+- **Text for every alert type** is in `config.json` → `plain.types` (`<type>` or `<type>:<kind>`), with `plain.overrides` for one named
+  automation or campaign (today: the ISLA approval workflow). `{placeholders}` come from each flag's `vars` in data.json (`scripts/pull.py`).
+- Affected sections still get a "needs attention" / "out of date" tag and their status pill turns amber/red; a late part's dot in
+  "Last updated" turns amber/red.
 
 | Flag | When | Source |
 |---|---|---|
