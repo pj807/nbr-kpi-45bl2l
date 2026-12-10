@@ -1,9 +1,9 @@
 {
  "version": 2,
- "updated_at": "2026-12-09T18:16:05.716645-05:00",
- "updated_label": "Wed Dec 9, 6:16 PM ET",
- "today": "2026-12-09",
- "yesterday": "2026-12-08",
+ "updated_at": "2026-12-10T00:53:59.775034-05:00",
+ "updated_label": "Thu Dec 10, 12:53 AM ET",
+ "today": "2026-12-10",
+ "yesterday": "2026-12-09",
  "parts": [
   {
    "key": "ghl",
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-09T18:16:05.716645-05:00",
-   "read_label": "Wed Dec 9, 6:16 PM ET",
+   "read_at": "2026-12-10T00:53:59.775034-05:00",
+   "read_label": "Thu Dec 10, 12:53 AM ET",
    "stale": false,
    "how": "GitHub Action, about every 6 hours",
    "amber_h": 8,
@@ -89,7 +89,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Wed Dec 9, 6:16 PM ET"
+   "read_label": "Thu Dec 10, 12:53 AM ET"
   }
  ],
  "commands": {
@@ -123,14 +123,14 @@
   "next": "amber"
  },
  "report": {
-  "headline": "3 of 4 emails reached people yesterday.",
+  "headline": "No complete day read yet.",
   "win": "WU 5 – Warm-up Sequence (Mon Dec 7) reached 97% (407 of 421).",
   "watch": "No campaign scheduled for 7 days."
  },
  "mail": {
   "rate_day": "2026-12-08",
-  "rate_label": "Yesterday",
-  "yesterday_read": true,
+  "rate_label": "Tue Dec 8 (latest full day read)",
+  "yesterday_read": false,
   "sending": {
    "state": "normal",
    "title": "",
@@ -140,48 +140,29 @@
    "expired": false,
    "stale": false
   },
-  "tiles_day": {
-   "sent": 4,
-   "delivered": 3,
-   "failed": 0,
-   "tried": 4,
-   "complaint_pct": 0.0,
-   "bounce_pct": 25.0,
-   "hard_pct": 25.0,
-   "soft_pct": 0.0,
-   "block_pct": 0.0,
-   "unsub_pct": 0.0,
-   "click_pct": 33.33,
-   "failed_pct": 0.0,
-   "complained": 0,
-   "unsubscribed": 0,
-   "blocks": 0,
-   "hard": 1,
-   "soft": 0,
-   "clicked": 1
-  },
+  "tiles_day": null,
   "tiles_7d": {
-   "sent": 8095,
-   "delivered": 7606,
-   "failed": 1101,
-   "tried": 9196,
+   "sent": 6425,
+   "delivered": 6081,
+   "failed": 95,
+   "tried": 6520,
    "complaint_pct": 0.0,
-   "bounce_pct": 5.87,
-   "hard_pct": 5.87,
+   "bounce_pct": 5.23,
+   "hard_pct": 5.23,
    "soft_pct": 0.0,
-   "block_pct": 3.06,
+   "block_pct": 2.3,
    "unsub_pct": 0.0,
-   "click_pct": 0.05,
-   "failed_pct": 12.0,
+   "click_pct": 0.07,
+   "failed_pct": 1.5,
    "complained": 0,
    "unsubscribed": 0,
-   "blocks": 248,
-   "hard": 475,
+   "blocks": 148,
+   "hard": 336,
    "soft": 0,
    "clicked": 4,
-   "days": 7,
-   "from": "2026-12-02",
-   "to": "2026-12-08"
+   "days": 6,
+   "from": "2026-12-03",
+   "to": "2026-12-09"
   },
   "metrics": [
    {
@@ -245,9 +226,9 @@
     "how": "emails GHL did not send ÷ emails GHL tried",
     "value": 0.0,
     "level": "grey",
-    "day_label": "Tue Dec 8",
+    "day_label": "Wed Dec 9",
     "thresholds": "green under 1% · amber 1–5% · red over 5%",
-    "note": "0 of 4 emails GHL tried were not sent (yesterday)",
+    "note": "0 of 2 emails GHL tried were not sent (yesterday)",
     "source": "GHL API (GitHub, every 6 h)"
    },
    {
@@ -263,24 +244,6 @@
    }
   ],
   "trend": [
-   {
-    "date": "2026-11-25",
-    "label": "Wed Nov 25",
-    "read": true,
-    "gmail_spam_pct": 0,
-    "sent": 4349,
-    "delivered": 4014,
-    "failed": 0,
-    "tried": 4349,
-    "complaint_pct": 0.0,
-    "bounce_pct": 7.7,
-    "hard_pct": 7.7,
-    "soft_pct": 0.0,
-    "block_pct": 6.9,
-    "unsub_pct": 0.075,
-    "click_pct": 0.4,
-    "failed_pct": 0.0
-   },
    {
     "date": "2026-11-26",
     "label": "Thu Nov 26",
@@ -523,27 +486,31 @@
     "click_pct": 33.33,
     "failed_pct": 0.0,
     "failed_src": "api"
+   },
+   {
+    "date": "2026-12-09",
+    "label": "Wed Dec 9",
+    "read": false,
+    "gmail_spam_pct": null,
+    "failed": 0,
+    "tried": 2,
+    "failed_pct": 0.0,
+    "failed_src": "api"
    }
   ],
   "reasons": [
    {
     "reason": "GHL suspended sending (policy)",
     "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
-    "est": 1101,
+    "est": 95,
     "share": 100.0
    }
   ],
   "reason_sample": {
-   "sampled": 595,
-   "total": 1101
+   "sampled": 95,
+   "total": 95
   },
   "fails_by_day": [
-   {
-    "date": "2026-11-25",
-    "label": "Wed Nov 25",
-    "failed": 0,
-    "top": null
-   },
    {
     "date": "2026-11-26",
     "label": "Thu Nov 26",
@@ -621,19 +588,16 @@
     "label": "Tue Dec 8",
     "failed": 0,
     "top": null
+   },
+   {
+    "date": "2026-12-09",
+    "label": "Wed Dec 9",
+    "failed": 0,
+    "top": null
    }
   ],
   "bounces": {
-   "yesterday": [
-    {
-     "provider": "Gmail",
-     "category": "Multiple Issues Detected",
-     "code": "602 NA",
-     "kind": "bounce",
-     "count": 1,
-     "share": 100.0
-    }
-   ],
+   "yesterday": [],
    "last7": [
     {
      "provider": "Gmail",
@@ -866,28 +830,6 @@
      "skipped": null
     },
     "clicked": 0
-   },
-   {
-    "kind": "warmup",
-    "name": "WU 5 – Warm-up Sequence",
-    "date": "2026-12-02",
-    "label": "Wed Dec 2",
-    "time": "all day",
-    "scheduled": false,
-    "status": "done",
-    "meant": 2610,
-    "reached": 1525,
-    "not_reached": 1085,
-    "why": {
-     "ghl": 1000,
-     "ghl_failed": 1000,
-     "not_sent": 0,
-     "sender": 0,
-     "bounced": 39,
-     "provider": 100,
-     "skipped": null
-    },
-    "clicked": 0
    }
   ],
   "email1": {
@@ -911,7 +853,7 @@
    "dnd_all": 6,
    "valid_checked": 18326,
    "cant": 9053,
-   "read_label": "Wed Dec 9, 6:16 PM ET"
+   "read_label": "Thu Dec 10, 12:53 AM ET"
   },
   "level": "amber"
  },
@@ -937,20 +879,20 @@
  },
  "compare": {
   "state": "ok",
-  "day": "2026-12-08",
+  "day": "2026-12-09",
   "api_statuses": {
-   "sent": 4
+   "sent": 2
   },
   "screen": {
-   "accepted": 4,
-   "delivered": 3,
+   "accepted": 1,
+   "delivered": 0,
    "failed": 0,
-   "hard": 1,
-   "soft": 0
+   "hard": 0,
+   "soft": 1
   }
  },
  "_api": {
-  "read_at": "2026-12-09T18:16:05.716645-05:00",
+  "read_at": "2026-12-10T00:53:59.775034-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -4807,7 +4749,7 @@
      "sent": 4
     },
     "complete": true,
-    "read_at": "2026-12-09T18:16:05.716645-05:00"
+    "read_at": "2026-12-10T00:53:59.775034-05:00"
    },
    "2026-12-09": {
     "total": 2,
@@ -4816,13 +4758,21 @@
     "statuses": {
      "sent": 2
     },
+    "complete": true,
+    "read_at": "2026-12-10T00:53:59.775034-05:00"
+   },
+   "2026-12-10": {
+    "total": 0,
+    "accepted": 0,
+    "failed": 0,
+    "statuses": {},
     "complete": false,
-    "read_at": "2026-12-09T18:16:05.716645-05:00"
+    "read_at": "2026-12-10T00:53:59.775034-05:00"
    }
   },
-  "yesterday": "2026-12-08",
+  "yesterday": "2026-12-09",
   "yesterday_statuses": {
-   "sent": 4
+   "sent": 2
   }
  }
 }
