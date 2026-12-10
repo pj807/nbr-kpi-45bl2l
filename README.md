@@ -66,6 +66,24 @@ any red flag is on (one reminder a day, not four). Each red flag is listed as an
   campaign going out within 48 h (`plain.changed_soon_hours`), which stays in the team box. "To do" names who: "PJ, after Weston
   approves." for anything that changes GHL, "PJ." for page checks (`plain.who`, `who` per type).
 
+## Round 4 (Dec 10, 2026 ET): date filter, daily totals kept for good, fixes b–d
+- **Date filter** at the top of section 1: Yesterday · Last 7 days (default) · Last 14 days · Last 30 days · This month · Custom (from/to,
+  the phone's own date picker). Days are New York time. It changes section 1's totals (now with opens), the health-card trends, failed sends
+  per day, top failed reasons, top bounce/block reasons, and section 2's per-send table. The summary, status line, "Is it really working?",
+  sending pauses, the Yesterday column and the health ratings always show now. The range is kept in the link: `?from=2026-11-21&to=2026-11-24`.
+  For exactly the build's last 7 days the bounce table uses GHL's own 7-day report (identical to before); other ranges add up per-day reports.
+- **daily.json** (repo, kept for good; `scripts/daily_store.py`): one row per ET day, totals only: `t` (GHL email reporting), `warm` (WU 5),
+  `reasons` (GHL error text on a sample of failed emails, account IDs masked), `bounces` (GHL keeps them ~3 months), `gmail` (Postmaster, ~5 weeks),
+  `api` (failed/tried from the GHL API). `null` = not read; a day with no row = never read ("not read" on the page, never 0). Plus every past
+  send (`sends`) and the per-send rows the page shows (`send_rows`). Every Mac read adds its days (`scripts/ui_update.py`); `refresh.sh` merges
+  the published copy first; the Action keeps it. **Backfilled from Jan 1, 2026** (GHL has day data from Jul 2025, but only this year counts).
+  Backfill = `scripts/ghl_read.js` with `window.__NBRKPI_BACKFILL = {from, to}` (read-only, same guards), run by hand per quarter.
+- **Fix b:** section 4 now says what's true about WU 5: published, contacts in it now (GHL's API doesn't give this, so it's read by hand
+  from the workflow list: `config.json → next_sends.warmup_enrolled`; Dec 10: 0 active, 6,668 total), and the last day it sent (from the data).
+- **Fix c:** only this calendar year's campaigns count anywhere (API campaign list, sends, daily.json).
+- **Fix d:** when yesterday had under `health.min_sent` (50) emails, "(only n emails, too few to rate)" shows next to the Yesterday column,
+  the health heading and each unrated card.
+
 ## Round 3 (Dec 10, 2026): executive summary
 - **Executive summary** card at the very top (`config.json` → `plain.summary`), "as of" the page build time. 1 Where we stand: same state
   as the status line (`summary.where`); 2 What happened: pauses in `history.json` since `happened_from` (count, dates, failed emails

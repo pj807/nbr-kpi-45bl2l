@@ -44,7 +44,7 @@
   const errors = [];
   // text cleaner: no emails, no long numbers, no URL-ish characters
   const clean = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '(email)')
-    .replace(/https?:\S+/g, '').replace(/\[[\d. ]+\]/g, '').replace(/\d{5,}/g, '#').replace(/[=&;{}"\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+    .replace(/https?:\S+/g, '').replace(/\[[\d. ]+\]/g, '').replace(/[A-Za-z0-9]{20,}/g, '#').replace(/\d{5,}/g, '#').replace(/[=&;{}"\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
 
   // ---- ET calendar days
   const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' });
@@ -56,7 +56,15 @@
   const today = etDate(now);
   const range = (d) => ({ startDate: etMidnight(d).toISOString(), endDate: new Date(etMidnight(addDays(d, 1)) - 1).toISOString() });
   const days14 = Array.from({ length: 15 }, (_, i) => addDays(today, i - 14));      // 14 full days + today so far
-  const days8 = days14.slice(-8);
+  // BACKFILL mode (one-off, by hand): window.__NBRKPI_BACKFILL = {from:'2026-01-01', to:'2026-03-31'} reads those full days only
+  // (same read-only requests, totals only) and skips the "now" parts (notice, list, automations). Days before Jan 1 of this year are never read.
+  const BF = window.__NBRKPI_BACKFILL && /^\d{4}-\d{2}-\d{2}$/.test(window.__NBRKPI_BACKFILL.from || '') ? window.__NBRKPI_BACKFILL : null;
+  const yearStart = today.slice(0, 4) + '-01-01';
+  const bfDays = [];
+  if (BF) { for (let d = BF.from < yearStart ? yearStart : BF.from; d <= (BF.to || today) && d < today; d = addDays(d, 1)) bfDays.push(d); }
+  const dayList = BF ? bfDays : days14;
+  const days8 = BF ? bfDays : days14.slice(-8);
+  const pool = async (items, k, f) => { const q = [...items]; await Promise.all(Array.from({ length: k }, async () => { while (q.length) await f(q.shift()); })); };
 
   // ---- 1. email per ET day (all mail) and the warm-up workflow per day
   const agg = (d, extra) => get(B + 'conversations-reporting/emails/aggregate', { locationId: LOC, provider: 'leadconnector', ...range(d), ...(extra || {}) });
@@ -64,8 +72,8 @@
     return { total: (r && r.total) || 0, accepted: v('accepted'), delivered: v('delivered'), opened: v('opened'), clicked: v('clicked'), complained: v('complained'),
       unsubscribed: v('unsubscribed'), hard: v('permanentFail'), soft: v('temporaryFail'), blocks: v('espIspBlock'), failed: v('failed'), rejected: v('rejected') }; };
   const days = {}, warm = {};
-  await Promise.all(days14.map(async d => { const r = await safe(() => agg(d)); if (r) days[d] = pick(r); }));
-  await Promise.all(days8.map(async d => { const r = await safe(() => agg(d, { source: 'workflow', sourceId: WARMUP.id })); if (r) warm[d] = pick(r); }));
+  await pool(dayList, 6, async d => { const r = await safe(() => agg(d)); if (r) days[d] = pick(r); });
+  await pool(days8, 6, async d => { const r = await safe(() => agg(d, { source: 'workflow', sourceId: WARMUP.id })); if (r) warm[d] = pick(r); });
 
   // ---- 2. campaigns: names, schedule, and per-send results
   let camps = [];
@@ -74,7 +82,8 @@
     const rows = (r && (r.schedules || r.data)) || []; camps.push(...rows); if (rows.length < 100) break;
   }
   const campName = {}; for (const c of camps) { campName[c.id || c._id] = c.name; if (c.bulkRequestId) campName[c.bulkRequestId] = c.name; }
-  const since8 = etMidnight(addDays(today, -8)).getTime(), until8 = etMidnight(addDays(today, 8)).getTime();
+  const since8 = etMidnight(BF ? bfDays[0] || today : addDays(today, -8)).getTime(), until8 = etMidnight(BF ? addDays(bfDays[bfDays.length - 1] || today, 1) : addDays(today, 8)).getTime();
+  const sinceYear = etMidnight(yearStart).getTime();       // campaigns from earlier years are never read
   const tms = (x) => typeof x === 'number' ? x : (x ? Date.parse(x) : NaN);
   // sender as a domain only (never the full address): '' = blank
   const fromDomain = (f) => { const t = String(f || '').trim(); if (!t) return ''; const m = t.match(/@([A-Za-z0-9.-]+)/); return m ? m[1].toLowerCase() : '(no address)'; };
@@ -88,7 +97,7 @@
     if (c.bulkRequestId) b = await safe(() => get(B + 'bulk-actions/request/' + c.bulkRequestId + '/').then(r => r.bulkRequest));
     const start = b && b.sprintSchedule && tms(b.sprintSchedule.startAt);
     const at = start || when;
-    if (!(at >= since8 && at < until8)) continue;
+    if (!(at >= since8 && at < until8) || at < sinceYear) continue;
     const st = (b && b.stats) || {}, su = st.success || {}, er = st.error || {}, rt = st.rates || {};
     sends.push({ name: clean(c.name), status: c.emailStatus || c.status, at: new Date(at).toISOString(),
       done: b && b.processingCompletedOn || null, scheduled: (c.emailStatus === 'scheduled') || (!b && at > now.getTime()),
@@ -105,9 +114,9 @@
   const wfs = await safe(() => get(B + 'workflows/', { locationId: LOC }).then(r => r.workflows || []), []);
   const wfName = Object.fromEntries(wfs.map(w => [w.id, w.name]));
   const reasons = {};
-  await Promise.all(days8.map(async d => {
+  await pool(days8, 4, async d => {
     const t = { total: 0, sampled: 0, reasons: {}, by_source: {} };
-    for (let skip = 0; skip < 500; skip += 100) {
+    for (let skip = 0; skip < (BF ? 200 : 500); skip += 100) {
       const r = await safe(() => get(B + 'conversations-reporting/emails', { locationId: LOC, status: 'failed', limit: 100, skip, provider: 'leadconnector', ...range(d) }), null);
       const rows = (r && r.results) || []; t.total = (r && r.total) || t.total;
       for (const x of rows) {
@@ -120,31 +129,38 @@
       if (rows.length < 100) break;
     }
     reasons[d] = t;
-  }));
+  });
 
   // ---- 4. bounce report (provider blocks and bounce reasons), yesterday and last 7 days
   const yday = addDays(today, -1);
   const bounce = async (from, to) => {
     const r = await safe(() => post(B + 'email-isv/feature/bounce-classification/get-data-v2?pageSize=10&pageNumber=1&firstClick=false',
       { locationId: LOC, startDate: etMidnight(from).toISOString(), endDate: new Date(etMidnight(addDays(to, 1)) - 1).toISOString() }));
-    return ((r && r.results) || []).map(x => ({ provider: clean(x.recipientProvider), category: clean(x.category), code: clean(x.code), enhanced: clean(x.enhancedCode), kind: clean(x.reason), count: x.count || 0 }));
+    if (!r) return null;                                            // not read (GHL keeps 3 months) — never shown as 0
+    return (r.results || []).map(x => ({ provider: clean(x.recipientProvider), category: clean(x.category), code: clean(x.code), enhanced: clean(x.enhancedCode), kind: clean(x.reason), count: x.count || 0 }));
   };
-  const bounces = { yesterday: await bounce(yday, yday), last7: await bounce(addDays(today, -7), yday) };
+  const bounces = BF ? null : { yesterday: (await bounce(yday, yday)) || [], last7: (await bounce(addDays(today, -7), yday)) || [] };
+  // per day too (kept for good, so the page's date filter can add up any range)
+  const bounces_by_day = {};
+  await pool(days8.filter(d => d < today), 4, async d => { const r = await bounce(d, d); bounces_by_day[d] = r; });
 
-  // ---- 5. GHL sending notice (the same request GHL's own banner makes; it needs the page's user and company)
+  let sending = null, list = null, automations = null, warmup = null;
   const loc = await safe(() => get(B + 'locations/' + LOC).then(r => r.location || r), {});
   const C = loc && loc.companyId;
+  if (!BF) {
+  // ---- 5. GHL sending notice (the same request GHL's own banner makes; it needs the page's user and company)
   const seen = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('email-isv/email-blocked-status') && n.includes(LOC));
   const notice = await safe(() => seen ? get(seen) : get(B + 'reporting/notification/revex/email-isv/email-blocked-status', { locationId: LOC, companyId: C }));
-  const sending = notice ? { show: !!notice.show, title: clean(notice.title || '') } : null;
+  sending = notice ? { show: !!notice.show, title: clean(notice.title || '') } : null;
 
+  }
   // ---- 6. Gmail (Google Postmaster, through GHL's connection)
   let postmaster = null;
   if (C) {
     const q = { locationId: LOC, companyId: C, entityType: 'LOCATION' };
     const list = await safe(() => get(B + 'email-isv/feature/google/postmaster/domain/list', q));
     const dom = ((list && list.domains) || []).find(d => d.domain === DOMAIN);
-    const span = { domain: DOMAIN, startDate: addDays(today, -15), endDate: yday, ...q };
+    const span = { domain: DOMAIN, startDate: BF ? bfDays[0] : addDays(today, -15), endDate: BF ? bfDays[bfDays.length - 1] : yday, ...q };
     const tr = await safe(() => get(B + 'email-isv/feature/google/postmaster/domain/traffic', span));
     const co = await safe(() => get(B + 'email-isv/feature/google/postmaster/domain/compliance', span));
     const cd = co && co.compliance && co.compliance.complianceData, sd = co && co.compliance && co.compliance.subdomainComplianceData;
@@ -158,13 +174,14 @@
       one_click_unsub: cd && cd.oneClickUnsubscribeVerdict ? clean(cd.oneClickUnsubscribeVerdict.status && cd.oneClickUnsubscribeVerdict.status.status) : null };
   }
 
+  if (!BF) {
   // ---- 7. the whole list, today: who we can and can't email (counts only)
   const count = (f) => safe(() => post(S + 'contacts/search/count', { locationId: LOC, filters: f.length ? [{ group: 'AND', filters: f }] : [] }).then(r => r.count));
   const E = { field: 'email', operator: 'exists' }, NOE = { field: 'email', operator: 'not_exists' };
   const DE = { field: 'dnd_settings.Email.status', operator: 'eq', value: 'active' }, NDE = { field: 'dnd_settings.Email.status', operator: 'not_eq', value: 'active' };
   const INV = { field: 'valid_email', operator: 'eq', value: false }, NINV = { field: 'valid_email', operator: 'not_eq', value: false };
   const DND = { field: 'dnd', operator: 'eq', value: true }, NDND = { field: 'dnd', operator: 'not_eq', value: true };
-  const list = { total: await count([]), can_email: await count([E, NDE, NINV, NDND]), email_dnd: await count([E, DE]),
+  list = { total: await count([]), can_email: await count([E, NDE, NINV, NDND]), email_dnd: await count([E, DE]),
     invalid_email: await count([E, INV]), invalid_and_dnd: await count([DE, INV]), no_email: await count([NOE]), dnd_all: await count([DND]),
     valid_checked: await count([{ field: 'valid_email', operator: 'eq', value: true }]) };
 
@@ -172,7 +189,7 @@
   const d7from = addDays(today, -7);
   const span = (a, b) => ({ startDate: etMidnight(a).toISOString(), endDate: new Date(etMidnight(addDays(b, 1)) - 1).toISOString() });
   const wagg = (id, a, b) => get(B + 'conversations-reporting/emails/aggregate', { locationId: LOC, provider: 'leadconnector', source: 'workflow', sourceId: id, ...span(a, b) }).then(pick);
-  const automations = [];
+  automations = [];
   const live = wfs.filter(x => x.status === 'published');
   for (let i = 0; i < live.length; i += 6) {
     await Promise.all(live.slice(i, i + 6).map(async x => {
@@ -202,9 +219,11 @@
 
   // ---- 8. the warm-up workflow's status
   const w = wfs.find(x => x.id === WARMUP.id);
-  const warmup = { name: WARMUP.name, status: w ? w.status : null, changed_at: w ? w.updatedAt : null, days: warm };
+  warmup = { name: WARMUP.name, status: w ? w.status : null, changed_at: w ? w.updatedAt : null, days: warm };
 
-  const out = { v: 2, read_at: now.toISOString(), tz: TZ, today, location_ok: true, days, warmup, sends, failed_reasons: reasons, bounces, sending, postmaster, list, automations, errors: errors.slice(0, 10) };
+  } else warmup = { name: WARMUP.name, days: warm };
+
+  const out = { v: 2, mode: BF ? 'backfill' : 'daily', read_at: now.toISOString(), tz: TZ, today, location_ok: true, days, warmup, sends, failed_reasons: reasons, bounces, bounces_by_day, sending, postmaster, list, automations, errors: errors.slice(0, 10) };
   const json = JSON.stringify(out);
   const block = json + '\n#check ' + (await sha(json)).slice(0, 12);
   window.__nbrkpi = block;

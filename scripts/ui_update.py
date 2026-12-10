@@ -40,8 +40,28 @@ def until_from(title):
     return datetime(int(y), int(mo), int(d), h, int(mi), tzinfo=timezone.utc).isoformat()
 
 
+def store_mod():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("daily_store", os.path.join(ROOT, "scripts", "daily_store.py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def to_store(r):
+    """Every read (daily or backfill) also goes into daily.json, kept for good (the page's date filter)."""
+    DS = store_mod()
+    path = os.path.join(ROOT, "daily.json")
+    st = DS.load(path)
+    DS.from_read(st, r)
+    DS.save(st, path, r["today"][:4])
+    print(f"daily.json: {len(st['days'])} days kept ({st.get('first_day')} on), {len(st['sends'])} sends.")
+
+
 def main(path):
     r = load_read(path)
+    if r.get("mode") == "backfill":                     # one-off backfill: daily.json only, ui.json ("now") untouched
+        to_store(r)
+        return
     ui = json.load(open(UI, encoding="utf-8")) if os.path.exists(UI) else {}
     if ui.get("v") != 2:
         ui = {"v": 2, "_note": "UI/session totals read from GHL on the Mac (scripts/ghl_read.js). Totals only.", "days": {}, "warmup_days": {}, "failed_reasons": {}}
@@ -72,6 +92,7 @@ def main(path):
     if e1:                                               # kept for the "which number is delivered" check
         ui["email1_check"] = e1
     json.dump(ui, open(UI, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    to_store(r)
     print(f"ui.json updated from the GHL read at {r['read_at']} ({len(r['days'])} days, {len(r['sends'])} sends).")
 
 
