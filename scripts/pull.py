@@ -326,6 +326,7 @@ def attention(ui, A, now, sending, ghl_stale, ghl_at, api_at, metrics, upcoming,
                 ["reach"], "mac_read", ghl_lbl, key="not_delivering:" + a["name"],
                 v={"kind": "automation", "name": a["name"], "short": short_name(a["name"]), "since": md(a["first_zero"]) if a.get("first_zero") else "3+ weeks ago",
                    "since_text": f"Since {md(a['first_zero'])}" if a.get("first_zero") else "For 3 weeks or more",
+                   "since_text_l": f"since {md(a['first_zero'])}" if a.get("first_zero") else "for 3 weeks or more",
                    "tried": n(d7["total"]), "failed": n(d7.get("failed"))})
 
     # 5. WRONG OR BLANK SENDER: live automation steps and scheduled campaigns
@@ -458,6 +459,19 @@ def update_history(now, sending, ui, fday, d14):
     Hs = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     Hs.setdefault("pauses", []); Hs.setdefault("warnings", []); fd = Hs.setdefault("failed_days", {})
     HW = CFG["history"]
+    # Hand-written rows and warning emails live in config.json (history.seeded / history.warnings), so a publish that starts
+    # from the repo's history.json never loses an edit. They replace the row with the same id; computed fields are kept.
+    byid = {r.get("id"): r for r in Hs["pauses"]}
+    for seed in HW.get("seeded", []):
+        r = byid.get(seed["id"])
+        if r is None:
+            Hs["pauses"].append(dict(seed, seeded=True))
+        else:
+            for k in [k for k in r if k not in seed and k not in ("failed", "failed_days")]:
+                r.pop(k)
+            r.update(seed, seeded=True)
+    if "warnings" in HW:
+        Hs["warnings"] = HW["warnings"]
     for d in d14:
         f = fday(d)
         if f is not None:
@@ -545,15 +559,21 @@ def recovery_checks(now, sending, ui, days, fday, d14, gmail, Hs):
     else:
         add("letting_out", "notyet", T["letting_out"]["notyet"], count=n(lastf[1]["failed"]) if lastf else "some", day=short_day(lastf[0]) if lastf else "a recent day")
     # 2. tested at real volume since the last pause ended (days after the end day; Mac "sent" = handed to Gmail, Outlook and others)
+    # Pass only if a day in the last volume_recent_days had volume_min_sent+; the first such day after the pause stays as evidence.
     after = sorted((d, x) for d, x in days.items() if x.get("complete") and (not last_end or d > last_end))
-    best = max(after, key=lambda dx: dx[1].get("accepted", 0), default=None)
+    big_days = [(d, x) for d, x in after if x.get("accepted", 0) >= RC["volume_min_sent"]]
+    first, lastt = (big_days[0], big_days[-1]) if big_days else (None, None)
+    recent_from = (now.date() - timedelta(days=RC["volume_recent_days"])).isoformat()
     endl = short_day(last_end) if last_end else "the last pause"
     if not read:
         add("volume", "notread", T["volume"]["notread"])
-    elif best and best[1].get("accepted", 0) >= RC["volume_min_sent"]:
-        add("volume", "pass", T["volume"]["pass"], count=n(best[1]["accepted"]), day=short_day(best[0]), end=endl)
+    elif lastt and lastt[0] >= recent_from:
+        add("volume", "pass", T["volume"]["pass"], count=n(first[1]["accepted"]), day=short_day(first[0]), end=endl,
+            last=short_day(lastt[0]), last_count=n(lastt[1]["accepted"]))
     else:
-        add("volume", "notyet", T["volume"]["notyet"], count=n(best[1].get("accepted", 0)) if best else "0", end=endl, min=n(RC["volume_min_sent"]))
+        add("volume", "notyet", T["volume"]["notyet_old" if lastt else "notyet"], end=endl, min=n(RC["volume_min_sent"]),
+            days=RC["volume_recent_days"], last=short_day(lastt[0]) if lastt else None, last_count=n(lastt[1]["accepted"]) if lastt else None)
+    out[-1]["last_tested"] = md_(lastt[0]) if lastt else None
     # 3. bounces (and GHL's block rate) on the last day with enough sends
     big = [(d, x) for d, x in sorted(days.items()) if x.get("complete") and x.get("accepted", 0) >= RC["bounce_day_min_sent"]]
     if not big:
@@ -577,14 +597,28 @@ def recovery_checks(now, sending, ui, days, fday, d14, gmail, Hs):
     if not pdays:
         add("gmail_errors", "notread", T["gmail_errors"]["notread"])
     else:
+        sent = lambda x: (days.get(x["date"]) or {}).get("accepted")     # emails GHL sent that day (all providers)
         last = pdays[-1]
         rate = round(100 * last["error_rate"], 1)
         trend = " · ".join(f"{md_(x['date'])} {round(100 * x['error_rate'], 1):g}%" for x in pdays[-7:])
-        ok = rate < RC["gmail_error_under_pct"]
-        add("gmail_errors", "pass" if ok else "notyet", T["gmail_errors"]["pass" if ok else "notyet"], rate=f"{rate:g}", day=short_day(last["date"]),
-            max=RC["gmail_error_under_pct"], trend=trend)
-        out[-1].update({"rate": rate, "date": last["date"], "date_label": md_(last["date"]),
-                        "how_many": RC["gmail_error_words"]["most"] if rate >= 50 else RC["gmail_error_words"]["many"]})
+        mx, mn = RC["gmail_error_under_pct"], RC["gmail_min_sent"]
+        words = lambda r: RC["gmail_error_words"]["most"] if r >= 50 else RC["gmail_error_words"]["many"]
+        if sent(last) is not None and sent(last) < mn:
+            # too few emails that day to tell: judge on the last day with enough emails, if any
+            enough = next((x for x in reversed(pdays) if (sent(x) or 0) >= mn), None)
+            er = round(100 * enough["error_rate"], 1) if enough else None
+            fails = enough is not None and er >= mx
+            add("gmail_errors", "notyet" if fails else "toofew", T["gmail_errors"]["toofew_fail" if fails else "toofew"],
+                sent=n(sent(last)), rate=f"{rate:g}", day=short_day(last["date"]), max=mx, trend=trend, min=mn,
+                eday=short_day(enough["date"]) if enough else "none yet", erate=f"{er:g}" if enough else "–")
+            out[-1].update({"rate": er if fails else rate, "date": enough["date"] if fails else last["date"],
+                            "date_label": md_(enough["date"]) if fails else md_(last["date"]), "how_many": words(er if fails else rate),
+                            "toofew_since": md_(enough["date"]) if enough else None})
+        else:
+            ok = rate < mx
+            add("gmail_errors", "pass" if ok else "notyet", T["gmail_errors"]["pass" if ok else "notyet"], rate=f"{rate:g}", day=short_day(last["date"]),
+                max=mx, trend=trend)
+            out[-1].update({"rate": rate, "date": last["date"], "date_label": md_(last["date"]), "how_many": words(rate)})
     # 5. email numbers fresh (the page re-checks this with the browser clock)
     age = (now - parse(ui["read_at"])).total_seconds() / 3600 if read else None
     if age is None:

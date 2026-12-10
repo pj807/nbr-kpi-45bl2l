@@ -66,6 +66,20 @@ any red flag is on (one reminder a day, not four). Each red flag is listed as an
   campaign going out within 48 h (`plain.changed_soon_hours`), which stays in the team box. "To do" names who: "PJ, after Weston
   approves." for anything that changes GHL, "PJ." for page checks (`plain.who`, `who` per type).
 
+## Round 3 (Dec 10, 2026): executive summary
+- **Executive summary** card at the very top (`config.json` → `plain.summary`), "as of" the page build time. 1 Where we stand: same state
+  as the status line (`summary.where`); 2 What happened: pauses in `history.json` since `happened_from` (count, dates, failed emails
+  rounded to the nearest 1,000) + the hand-written `causes`; 3 Customer impact: the `impact` sentence of the open red alerts + BFCM Email 1
+  reached (data); 4 What's being done and 5 What we need from the team: hand-written `doing` / `asks` with an `edited` date — over 7 days
+  old the page shows an amber "Check this is still current". "Copy daily report" copies the summary first.
+- **Gmail check, tiny days:** under 50 emails sent that day (`recovery.gmail_min_sent`) → "Too few to tell" (grey, neither pass nor fail),
+  judged on the last day with 50+ sent; if that day failed → Not yet. Status line + summary line 1: "…too few emails have gone out since
+  <date> to tell whether Gmail accepts us…".
+- **Tested at real volume:** keeps the first 300+ day after the pause as evidence and shows "Last tested <date>"; Not yet if no day in the
+  last 7 (`recovery.volume_recent_days`) had 300+ sent.
+- Hand-written pause rows and warning emails now live in `config.json` → `history.seeded` / `history.warnings` (copied into `history.json`
+  by id on every run, so a publish never loses an edit).
+
 ## Sources: what moved to the GitHub Action (API test, Dec 2, 2026)
 
 Tested with `scripts/api_probe.py` (Action "API test", read-only, totals only) against the Mac read for Nov 30 and Dec 1.

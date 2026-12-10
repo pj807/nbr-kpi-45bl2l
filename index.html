@@ -165,7 +165,16 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
 .rc .rs{grid-row:1/3;grid-column:2;align-self:center}
 .rs{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .rs::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.rs.pass{background:var(--green-bg);color:var(--green)}.rs.notyet{background:var(--amber-bg);color:var(--amber)}.rs.notread{background:var(--grey-bg);color:var(--grey)}
+.rs.pass{background:var(--green-bg);color:var(--green)}.rs.notyet{background:var(--amber-bg);color:var(--amber)}.rs.notread,.rs.toofew{background:var(--grey-bg);color:var(--grey)}
+.exec{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:16px 18px;display:grid;gap:10px}
+.exec .exh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.exec h2{font-size:22px}
+.exec dl{margin:0;display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 16px}
+.exec dt{font-weight:600;font-size:13px;color:var(--muted);padding-top:2px}
+.exec dd{margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.exec .ed{font-size:12px;color:var(--muted);white-space:nowrap}
+.exec .ed.stale{color:var(--amber);font-weight:600;border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:normal}
+@media (max-width:560px){.exec dl{grid-template-columns:1fr;gap:2px}.exec dd{margin-bottom:8px}}
 .ph td,.ph th{text-align:left}
 .ph td.r,.ph th.r{text-align:right}
 .ph details{font-size:12.5px;color:var(--muted);margin-top:4px}
@@ -183,6 +192,7 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
       <p class="eyebrow">NBR Education · internal · totals only</p>
       <h1>Email health</h1>
     </div>
+    <section class="exec" id="exec" aria-label="Executive summary" hidden></section>
     <p class="sline" id="sline" role="status" hidden></p>
     <section class="attn" id="attn" aria-label="Needs attention" hidden></section>
     <details class="pjx" id="pjx" hidden></details>
@@ -274,7 +284,7 @@ function render(D) {
     const ov = (PL.overrides || []).find(o => o.type === type && o.name === v.name) || {};
     const T = {...base, ...ov};
     items.push({level: members.some(m => m.level === 'red') ? 'red' : 'amber', members, audience: T.audience || 'team',
-      short: fill(T.short, v), title: fill(T.title, v), means: fill(T.means, v), todo: fill(T.todo, v), who: (PL.who || {})[T.who] || ''});
+      short: fill(T.short, v), title: fill(T.title, v), means: fill(T.means, v), todo: fill(T.todo, v), who: (PL.who || {})[T.who] || '', impact: T.impact ? fill(T.impact, v) : ''});
   });
   items.sort((a, b) => (a.level === 'red' ? 0 : 1) - (b.level === 'red' ? 0 : 1));
   const boxItems = items.filter(x => x.audience !== 'pj'), pjItems = items.filter(x => x.audience === 'pj');
@@ -331,23 +341,33 @@ function render(D) {
   // the freshness check follows the browser clock, like the "Last updated" boxes
   RCV.items.forEach(it => { if (it.key === 'fresh' && it.read_at) { const ok = ageH(it.read_at) < it.limit_h;
     it.status = ok ? 'pass' : 'notyet'; it.detail = `Last read ${longT(it.read_at)} (${agoS(it.read_at)}${ok ? `, under ${it.limit_h} h old` : `, over ${it.limit_h} h`}).`; } });
-  {
-    const NUM = SL.numbers || [], word = (k) => NUM[k] || String(k);
-    const s = M.sending || {}, parts = [];
-    const over = s.until && Date.now() > new Date(s.until);
+  // Where email stands: one state for the status line AND the executive summary (rules: config.json → plain.status_line)
+  const NUM = SL.numbers || [], word = (k) => NUM[k] || String(k);
+  const standing = (() => {
+    const s = M.sending || {}, over = s.until && Date.now() > new Date(s.until);
     const chk = Object.fromEntries(RCV.items.map(it => [it.key, it]));
-    const notPassed = RCV.items.filter(it => it.status !== 'pass');
-    if ((s.state === 'blocked' || s.state === 'limited') && !s.expired && !over) parts.push(fill(SL.paused, {until: s.until_label || 'further notice'}));
-    else if ((s.state === 'blocked' || s.state === 'limited') && s.until_label) parts.push(fill(SL.pause_over, {until: s.until_label}));
-    else if (chk.gmail_errors && chk.gmail_errors.status === 'notyet') parts.push(fill(SL.gmail_rejecting, {how_many: chk.gmail_errors.how_many, rate: Math.round(chk.gmail_errors.rate), date: chk.gmail_errors.date_label}));
-    else if (chk.volume && chk.volume.status !== 'pass') parts.push(fill(SL.untested, {end: RCV.last_end_label || 'the last pause'}));
-    else if (RCV.items.length && !notPassed.length) parts.push(SL.working);
-    else if (chk.letting_out && chk.letting_out.status === 'notyet') {
+    const notPassed = RCV.items.filter(it => it.status !== 'pass' && it.status !== 'toofew');
+    const end = RCV.last_end_label ? RCV.last_end_label.replace(/^\w+ /, '') : 'the last pause';
+    const ge = chk.gmail_errors, TW = SL.turned_words || {};
+    const turned = ge ? (ge.rate >= 50 ? TW.most : ge.rate >= 10 ? TW.some : TW.none) : '';
+    if ((s.state === 'blocked' || s.state === 'limited') && !s.expired && !over) return {key: 'paused', v: {until: s.until_label || 'further notice'}, lv: 'red'};
+    if ((s.state === 'blocked' || s.state === 'limited') && s.until_label) return {key: 'pause_over', v: {until: s.until_label}, lv: 'amber'};
+    if (ge && ge.status === 'notyet') return {key: 'gmail_rejecting', v: {how_many: ge.how_many, rate: Math.round(ge.rate), date: ge.date_label, end}, lv: 'red'};
+    if (ge && ge.status === 'toofew') return {key: 'gmail_toofew', v: {since: ge.toofew_since || end, how_many_turned: turned, end}, lv: 'amber'};
+    if (chk.volume && chk.volume.status !== 'pass') return {key: 'untested', v: {end: chk.volume.last_tested || end, since: chk.volume.last_tested || end}, lv: 'amber'};
+    if (RCV.items.length && !notPassed.length) return {key: 'working', v: {}, lv: 'green'};
+    if (chk.letting_out && chk.letting_out.status === 'notyet') {
       const last = [...(M.fails_by_day || [])].reverse().find(r => r.failed > 0);
-      parts.push(last ? fill(SL.failing, {count: n(last.failed), day: last.label}) : chk.letting_out.detail);
-    } else if (notPassed.length) parts.push(fill(SL.checks_open, {k: word(notPassed.length).toLowerCase(), N: word(RCV.items.length).toLowerCase(), names: notPassed.map(x => x.short).join(', ')}).replace(/^(\w)/, c => c.toUpperCase()));
+      return {key: 'failing', v: {count: last ? n(last.failed) : 'some', day: last ? last.label : 'a recent day'}, lv: 'amber'};
+    }
+    return {key: 'checks_open', v: {k: word(notPassed.length).toLowerCase(), N: word(RCV.items.length).toLowerCase(), names: notPassed.map(x => x.short).join(', '), end}, lv: 'amber'};
+  })();
+  const reds = boxItems.filter(x => x.level === 'red'), ambers = boxItems.filter(x => x.level !== 'red');
+  {
+    const parts = [];
+    const cap = (t) => t.replace(/^(\w)/, c => c.toUpperCase());
+    parts.push(cap(fill(SL[standing.key], standing.v)));
     lateParts.forEach(x => parts.push(fill(SL.late, {part: (SL.part_names || {})[x.key] || x.key, is: (SL.part_is || {})[x.key] || 'is', when: x.at ? longT(x.at) : 'never'})));
-    const reds = boxItems.filter(x => x.level === 'red'), ambers = boxItems.filter(x => x.level !== 'red');
     const heads = ambers.length === 1 ? SL.heads_1 : fill(SL.heads_n, {N: word(ambers.length)});
     if (reds.length) {
       parts.push(fill(reds.length === 1 ? SL.fix_1 : SL.fix_n, {N: word(reds.length), names: reds.map(x => x.short).join(', ')}));
@@ -355,8 +375,39 @@ function render(D) {
     } else parts.push(!ambers.length ? SL.none : fill(ambers.length === 1 ? SL.none_heads_1 : SL.none_heads_n, {N: word(ambers.length)}));
     const sl = document.getElementById('sline');
     sl.textContent = parts.filter(Boolean).join(' ');
-    sl.className = 'sline ' + (reds.length || (s.state === 'blocked' && !over) ? 'red' : (ambers.length || notPassed.length || lateParts.length) ? 'amber' : 'green');
+    sl.className = 'sline ' + (reds.length || standing.lv === 'red' ? 'red' : (ambers.length || standing.lv === 'amber' || lateParts.length) ? 'amber' : 'green');
     sl.hidden = false;
+  }
+
+  // Executive summary (config.json → plain.summary): lines 1–3 from data, 4–5 hand-written with their edit date
+  const SM = PL.summary || {};
+  const summaryLines = [];
+  if (SM.labels) {
+    const W = SM.where || {};
+    summaryLines.push({k: 'where', t: fill(W[standing.key] || SL[standing.key], standing.v)});
+    const from = SM.happened_from || '0000';
+    const ps = (D.history || {pauses: []}).pauses.filter(r => ['blocked', 'limited'].includes(r.kind) && (r.start || '') >= from);
+    const md = (x) => new Date((x.length === 10 ? x + 'T12:00:00-05:00' : x)).toLocaleDateString('en-US', {timeZone: 'America/New_York', month: 'short', day: 'numeric'});
+    const range = (r) => { const a = md(r.start), b = r.end ? md(r.end) : 'now'; return a.split(' ')[0] === b.split(' ')[0] ? `${a}–${b.split(' ')[1]}` : `${a}–${b}`; };
+    const tot = ps.reduce((a, r) => a + (r.failed || 0), 0);
+    const about = tot >= 1000 ? n(Math.round(tot / 1000) * 1000) : n(tot);
+    summaryLines.push({k: 'happened', t: (ps.length ? fill(SM.happened, {times: (SM.times || {})[ps.length] || `${ps.length} times`, ranges: ps.map(range).join(' and '), failed: about})
+      : fill(SM.happened_none, {from: md(from)})) + (SM.causes ? ' ' + SM.causes : '')});
+    const redImp = reds.map(x => x.impact).filter(Boolean);
+    let imp = redImp.length ? redImp[0] + (redImp.length > 1 ? ' ' + fill(SM.impact_more, {n: redImp.length - 1}) : '') : SM.impact_none;
+    const e1 = (D.reach || {}).email1;
+    if (SM.impact_extra && e1 && e1.meant) imp += ' ' + fill(SM.impact_extra, {delivered: n(e1.delivered), meant: n(e1.meant)});
+    summaryLines.push({k: 'impact', t: imp});
+    ['doing', 'asks'].forEach(k => { const x = SM[k] || {}; const age = x.edited ? (Date.now() - new Date(x.edited + 'T12:00:00-05:00')) / 864e5 : Infinity;
+      summaryLines.push({k, t: x.text || '', edited: x.edited, stale: age > (SM.stale_days ?? 7)}); });
+    const ex = document.getElementById('exec');
+    const edd = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : 'never';
+    ex.innerHTML = `<div class="exh"><h2>${esc(SM.title || 'Executive summary')}</h2><span class="note">${esc(fill(SM.as_of || 'as of {when}', {when: D.updated_label}))}</span></div>
+      <dl>${summaryLines.map(l => `<dt>${esc(SM.labels[l.k])}</dt><dd>${esc(l.t)}${l.k === 'doing' || l.k === 'asks'
+        ? ` <span class="ed${l.stale ? ' stale' : ''}">${esc(fill(l.stale ? SM.stale_note : SM.edited_note, {date: edd(l.edited)}))}</span>` : ''}</dd>`).join('')}</dl>`;
+    ex.hidden = false;
+    window.__summaryText = `${SM.title || 'Executive summary'} (${fill(SM.as_of || 'as of {when}', {when: D.updated_label})})\n` +
+      summaryLines.map((l, i) => `${i + 1}. ${SM.labels[l.k]}: ${l.t}`).join('\n');
   }
 
   const partsHtml = D.parts.map(pt => box(NAME[pt.key] || pt.label, esc(pt.read_at ? `${short(pt.read_at)} · ${agoS(pt.read_at)}` : (pt.read_label || 'not read yet')),
@@ -386,6 +437,7 @@ function render(D) {
   app.append(rep);
   rep.querySelector('#copy').onclick = async (ev) => {
     let txt = `${Rp.headline}\n${Rp.win}\n${Rp.watch}`; try { txt = (await (await fetch('report.txt?t=' + Date.now())).text()).trim(); } catch (e) {}
+    if (window.__summaryText) txt = window.__summaryText + '\n\n' + txt;          // executive summary first
     try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
     ev.target.textContent = 'Copied'; setTimeout(() => ev.target.textContent = 'Copy daily report', 1800);
   };

@@ -495,7 +495,7 @@
   "pj_note": "Only matters to whoever runs this page. Not counted above.",
   "details_label": "Details",
   "status_line": {
-   "_how": "One sentence at the top, rebuilt from data.json on every load. First part: 'paused' if GHL's notice is on; else 'gmail_rejecting' if the recovery check 'Gmail is accepting our email' is Not yet; else 'untested' if the recovery check 'Tested at real volume' is Not yet; else 'working' if every recovery check passes; else 'failing' if GHL still held back emails recently; else 'checks_open' (names the checks that haven't passed). Then 'late' for each part over its limit (8 h; Postmaster 14 h). Then the open items in the box (red = 'fix', amber = 'heads'), or 'none'. 'For PJ' items are not counted.",
+   "_how": "One sentence at the top, rebuilt from data.json on every load. First part: 'paused' if GHL's notice is on; else 'gmail_rejecting' if the check 'Gmail is accepting our email' is Not yet, or 'gmail_toofew' if it is Too few to tell; else 'untested' if 'Tested at real volume' is Not yet ({end} = last tested day, else the last pause end); else 'working' if every recovery check passes; else 'failing' if GHL still held back emails recently; else 'checks_open' (names the checks that haven't passed). Then 'late' for each part over its limit (8 h; Postmaster 14 h). Then the open items in the box (red = 'fix', amber = 'heads'), or 'none'. 'For PJ' items are not counted.",
    "paused": "GHL has paused NBR email sending until {until}.",
    "pause_over": "GHL paused NBR email sending until {until}; the next check will confirm it's back.",
    "working": "Sending is working again.",
@@ -535,7 +535,13 @@
     "api": "is",
     "page": "is"
    },
-   "gmail_rejecting": "GHL is sending, but Gmail is rejecting {how_many} of our emails right now ({rate}% on {date}). Hold campaigns."
+   "gmail_rejecting": "GHL is sending, but Gmail is rejecting {how_many} of our emails right now ({rate}% on {date}). Hold campaigns.",
+   "gmail_toofew": "GHL is sending, but too few emails have gone out since {since} to tell whether Gmail accepts us; the last small sends were {how_many_turned}. Hold campaigns until a test send passes.",
+   "turned_words": {
+    "most": "mostly turned away",
+    "some": "partly turned away",
+    "none": "accepted"
+   }
   },
   "merge": [
    {
@@ -569,7 +575,8 @@
     "title": "ISLA approval emails aren't reaching anyone",
     "means": "Since {since}, stylists approved for ISLA get the text message but not the approval email or the shop login.",
     "todo": "Set the sender on the {steps} emails to support@mail.nbrtribe.com, then re-send to everyone approved since {since}.",
-    "who": "ghl"
+    "who": "ghl",
+    "impact": "Stylists approved for ISLA since {since} haven't received their approval email or shop login."
    }
   ],
   "types": {
@@ -579,7 +586,8 @@
     "title": "GHL has paused all NBR email",
     "means": "Until {until}, no NBR email reaches anyone. Emails sent before then are lost, not held.",
     "todo": "Hold every campaign until {until}, and send nothing by hand. Check that sending is back after {until}.",
-    "who": "ghl"
+    "who": "ghl",
+    "impact": "No NBR email reaches anyone until {until}."
    },
    "blocked:expired": {
     "audience": "team",
@@ -603,7 +611,8 @@
     "title": "An automation keeps sending while GHL has paused email",
     "means": "People who trigger “{short}” get nothing right now: {count} of its emails didn't arrive yesterday.",
     "todo": "Pause “{short}” until GHL lifts the pause, then re-send to anyone who missed it.",
-    "who": "ghl"
+    "who": "ghl",
+    "impact": "People who trigger “{short}” get nothing right now."
    },
    "into_block:campaign": {
     "audience": "team",
@@ -611,7 +620,8 @@
     "title": "A campaign is set to go out while email is paused",
     "means": "“{short}” is set for {when}, before GHL's pause ends ({until}). Nobody would get it.",
     "todo": "Move it to after {until}.",
-    "who": "ghl"
+    "who": "ghl",
+    "impact": "“{short}” would reach nobody if it goes out before {until}."
    },
    "not_delivering": {
     "audience": "team",
@@ -619,7 +629,8 @@
     "title": "“{short}” emails aren't reaching anyone",
     "means": "{since_text}, people who trigger the “{short}” automation get none of its emails.",
     "todo": "Fix the automation's emails, then re-send to everyone who missed them.",
-    "who": "ghl"
+    "who": "ghl",
+    "impact": "People who trigger “{short}” haven't received its emails {since_text_l}."
    },
    "sender:automation": {
     "audience": "team",
@@ -627,7 +638,8 @@
     "title": "“{short}” emails have no sender or the wrong one",
     "means": "{steps} of its emails have no sender, or one Gmail, Outlook and others don't trust, so they may not arrive or may land in spam.",
     "todo": "Set the sender on those emails to an @{domain} address.",
-    "who": "ghl"
+    "who": "ghl",
+    "impact": "“{short}” emails may not arrive or may land in spam."
    },
    "sender:campaign": {
     "audience": "team",
@@ -635,7 +647,8 @@
     "title": "A planned campaign has the wrong sender",
     "means": "“{short}” isn't set to send from NBR's own address, so it may not arrive or may land in spam.",
     "todo": "Set it to send from @{domain} before it goes out.",
-    "who": "ghl"
+    "who": "ghl",
+    "impact": "“{short}” may not arrive or may land in spam."
    },
    "automation_broken": {
     "audience": "team",
@@ -643,7 +656,8 @@
     "title": "“{short}” emails aren't reaching anyone",
     "means": "{since_text}, people who trigger the “{short}” automation get none of its emails, because {steps} of them have no sender or the wrong one.",
     "todo": "Set the sender on the {steps} emails to an @{domain} address, then re-send to everyone who missed them.",
-    "who": "ghl"
+    "who": "ghl",
+    "impact": "People who trigger “{short}” haven't received its emails {since_text_l}."
    },
    "stale:ghl": {
     "audience": "team",
@@ -683,7 +697,8 @@
     "title": "Too many emails aren't arriving",
     "means": "On {day}, {items}. If this keeps up, GHL may pause NBR email again.",
     "todo": "Keep sends small, to recent openers only, until the numbers are back under the line (section 1).",
-    "who": "ghl"
+    "who": "ghl",
+    "impact": "More emails than usual aren't arriving."
    },
    "changed:automation": {
     "audience": "pj",
@@ -707,7 +722,8 @@
     "title": "A big send is planned while email health is weak",
     "means": "“{short}” goes to about {contacts} people on {when}. A big send now can make more emails fail and get NBR paused again.",
     "todo": "Cut it to recent openers only, or move it until health is back to green.",
-    "who": "ghl"
+    "who": "ghl",
+    "impact": "A big send now could get NBR email paused again."
    },
    "nothing:all": {
     "audience": "team",
@@ -747,6 +763,53 @@
    "_how": "Who does the 'To do': ghl = anything that changes GHL (PJ makes every GHL change, Weston approves first); pj = page checks and the dashboard itself.",
    "ghl": "PJ, after Weston approves.",
    "pj": "PJ."
+  },
+  "summary": {
+   "_how": "Executive summary card at the very top (index.html), for Anna, Weston and Garrett. Lines 1–3 are built from data.json on every load: 'where' uses the same rules and state as the status line; 'happened' counts the pauses in history (from happened_from) and adds their failed emails, then the hand-written 'causes' sentence; 'impact' joins the 'impact' text of the open red alerts (plain.types / overrides), then 'impact_extra' from data. Lines 4–5 ('doing', 'asks') are hand-written: change the text AND its 'edited' date (YYYY-MM-DD). Over stale_days old, the page shows an amber 'Check this is still current' for PJ. Max 2 sentences per line, plain words. 'Copy daily report' copies this first.",
+   "title": "Executive summary",
+   "labels": {
+    "where": "Where we stand",
+    "happened": "What happened",
+    "impact": "Customer impact",
+    "doing": "What's being done",
+    "asks": "What we need from the team"
+   },
+   "where": {
+    "paused": "GHL has paused NBR email sending until {until}. Nothing reaches anyone until then.",
+    "pause_over": "GHL's pause ended {until}, but the page hasn't confirmed sending is back yet.",
+    "gmail_toofew": "GHL is sending NBR email again since {end}, but too few emails have gone out since {since} to tell whether Gmail accepts us; the last small sends were {how_many_turned}. Campaigns stay on hold until a test send passes.",
+    "gmail_rejecting": "GHL is sending NBR email again since {end}, but Gmail turned away {rate}% of our emails on {date}. Campaigns stay on hold until a test send passes.",
+    "untested": "GHL is sending NBR email again since {end}, but very little has gone out since {since}. It hasn't been tested at normal volume yet.",
+    "working": "Email is working again: GHL is sending and every recovery check passes.",
+    "failing": "GHL is still holding back some NBR emails ({count} on {day}).",
+    "checks_open": "GHL is sending NBR email again since {end}, but {k} of {N} recovery checks haven't passed yet ({names})."
+   },
+   "happened_from": "2026-11-01",
+   "happened": "GHL paused NBR email {times} ({ranges}) because too many emails bounced or were blocked; about {failed} emails failed.",
+   "happened_none": "GHL hasn't paused NBR email since {from}.",
+   "times": {
+    "1": "once",
+    "2": "twice",
+    "3": "three times",
+    "4": "four times"
+   },
+   "causes": "The causes: months of sending to the whole list on the old domain, a lot of Black Friday email on the new domain while it was still warming up, and old addresses still on the list.",
+   "causes_edited": "2026-12-10",
+   "impact_none": "No customer-facing problem is open right now.",
+   "impact_more": "Plus {n} more problem(s) in the box below.",
+   "impact_extra": "Black Friday Email 1 reached {delivered} of {meant} people.",
+   "doing": {
+    "text": "PJ, after Weston approves: fix the sender on the ISLA approval emails and re-send them; send a test email to check Gmail accepts us; then restart small with recent openers, one brand at a time.",
+    "edited": "2026-12-10"
+   },
+   "asks": {
+    "text": "Please don't schedule campaigns or restart automations for now. If a stylist says she never got her ISLA email, help her directly.",
+    "edited": "2026-12-10"
+   },
+   "stale_days": 7,
+   "stale_note": "Check this is still current (last edited {date})",
+   "edited_note": "last edited {date}",
+   "as_of": "as of {when}"
   }
  },
  "schedule": {
@@ -765,7 +828,7 @@
   "line": "Updates every 6 hours · next update {next}"
  },
  "recovery": {
-  "_how": "'Is it really working?' checklist in section 1 (scripts/pull.py → recovery_checks; 'fresh' is re-checked in the browser). Each line: pass / notyet ('Not yet') / notread ('Not read'). 'Sent' = emails GHL handed to Gmail, Outlook and others (the Mac read's 'accepted').",
+  "_how": "'Is it really working?' checklist in section 1 (scripts/pull.py → recovery_checks; 'fresh' is re-checked in the browser). Each line: pass / notyet ('Not yet') / notread ('Not read'). 'Sent' = emails GHL handed to Gmail, Outlook and others (the Mac read's 'accepted'). 'Too few to tell' (toofew): the latest Postmaster day had under gmail_min_sent emails sent; it isn't a pass or a fail (unless the last day with enough emails failed, then Not yet). 'Tested at real volume' passes only if a day in the last volume_recent_days had volume_min_sent+ sent.",
   "quiet_days": 3,
   "volume_min_sent": 300,
   "bounce_day_min_sent": 100,
@@ -781,7 +844,8 @@
   "status_words": {
    "pass": "Pass",
    "notyet": "Not yet",
-   "notread": "Not read"
+   "notread": "Not read",
+   "toofew": "Too few to tell"
   },
   "title": "Is it really working?",
   "intro": "Seven checks that tell us email works again, not just that GHL lifted the pause.",
@@ -797,9 +861,10 @@
    "volume": {
     "label": "Tested at real volume",
     "short": "real volume",
-    "pass": "{count} emails went out on {day}, after the last pause ended ({end}).",
-    "notyet": "The most sent on one day since the last pause ended ({end}) is {count}. We need about {min}.",
-    "notread": "The Mac hasn't read GHL yet."
+    "pass": "{count} emails went out on {day}, after the last pause ended ({end}). Last tested {last} ({last_count} sent).",
+    "notyet": "No day since the last pause ended ({end}) had about {min}+ emails sent.",
+    "notread": "The Mac hasn't read GHL yet.",
+    "notyet_old": "Last tested {last} ({last_count} sent): no day in the last {days} days had about {min}+ emails sent."
    },
    "bounces": {
     "label": "Bounces are low",
@@ -834,7 +899,9 @@
     "short": "Gmail accepting",
     "pass": "Gmail turned away {rate}% of our emails on {day} (under {max}%). Last 7 days: {trend}.",
     "notyet": "Gmail turned away {rate}% of our emails on {day} (needs under {max}%). Last 7 days: {trend}. Google reports 1–2 days late, and on very small days a few emails swing this a lot.",
-    "notread": "Google Postmaster's delivery errors haven't been read."
+    "notread": "Google Postmaster's delivery errors haven't been read.",
+    "toofew": "Too few emails to tell ({sent} sent on {day}, {rate}% turned away). Last day with {min}+ emails: {eday}, {erate}% turned away (under {max}% is OK). Last 7 days: {trend}.",
+    "toofew_fail": "Too few emails to tell on {day} ({sent} sent, {rate}% turned away), and the last day with {min}+ emails failed: {eday}, {erate}% turned away (needs under {max}%). Last 7 days: {trend}."
    }
   },
   "gmail_error_under_pct": 10,
@@ -846,10 +913,12 @@
    "title": "Opens and clicks (trend only)",
    "line": "{from}–{to}: {open_pct}% opened, {clicks} clicks ({delivered} delivered).",
    "note": "Opens are inflated by Apple Mail, so this is a trend, not a pass/fail check."
-  }
+  },
+  "volume_recent_days": 7,
+  "gmail_min_sent": 50
  },
  "history": {
-  "_how": "Sending pauses (history.json in the repo, kept for good, totals only). scripts/pull.py adds a row when a read sees a new GHL notice (blocked / limited) and extends it if GHL moves the end; days with GHL-failed sends that no row covers get a 'failed_only' row. Rows with seeded: true were added by hand with their own source. 'Emails that failed' = GHL-failed sends on the row's days (GHL API per day when complete, else the Mac read).",
+  "_how": "Sending pauses (history.json in the repo, kept for good, totals only). scripts/pull.py adds a row when a read sees a new GHL notice (blocked / limited) and extends it if GHL moves the end; days with GHL-failed sends that no row covers get a 'failed_only' row. Rows with seeded: true were added by hand with their own source. 'Emails that failed' = GHL-failed sends on the row's days (GHL API per day when complete, else the Mac read). Hand-written rows are in history.seeded and warning emails in history.warnings (edit them here, not in history.json): every run copies them into history.json by id.",
   "what": {
    "blocked": "GHL paused all NBR email {reason}.",
    "limited": "GHL limited how much NBR email can go out {reason}.",
@@ -867,6 +936,59 @@
   "title": "Sending pauses",
   "intro": "Every time GHL paused or limited NBR email, kept for good.",
   "warnings_title": "GHL block-rate warning emails",
-  "warnings_note": "Sent by GHL by email only, so they're added by hand. Healthy is under {healthy}%."
+  "warnings_note": "Sent by GHL by email only, so they're added by hand. Healthy is under {healthy}%.",
+  "seeded": [
+   {
+    "id": "2026-10-domains",
+    "kind": "domains",
+    "start": "2026-10",
+    "end": null,
+    "end_label": "Domains replaced",
+    "what": "GHL blocked, then suspended, NBR email on the old nbr.education sending domains after months of sends to the whole list. NBR moved to mail.nbrtribe.com.",
+    "ghl_text": null,
+    "source": "Greg's GHL handoff guide (Nov 18, 2026), Email & Domains tab (members.nbr.education; ghl-guide-06-email-domains.md in the NBR claude.ai project)",
+    "notes": "July–October 2026: NBR sent to the whole list on rotating nbr.education sub-domains (about 18,000 a day on most October days, ~10% opens, 0.06% clicks). Gmail flagged \"low domain reputation\"; GHL blocked and then suspended sending in October."
+   },
+   {
+    "id": "2026-11-21",
+    "kind": "blocked",
+    "start": "2026-11-21",
+    "end": "2026-11-24T15:04:00+00:00",
+    "what": "GHL paused all NBR email because Gmail, Outlook and others were turning away too many emails as spam.",
+    "ghl_text": "Email sending is blocked due to a high number of spam blocks from email providers.",
+    "notes": "PJ's list said Nov 22; GHL's daily numbers show GHL-failed sends from Sat Nov 21 (2,886 that day), the same day as GHL's 4.51% warning email. GHL doesn't show the start time.",
+    "source": "Nov 24 Mac read / 2026-11-24 audit (notice, end time); GHL email reporting per day (start)"
+   },
+   {
+    "id": "2026-11-30",
+    "kind": "blocked",
+    "start": "2026-11-30",
+    "end": "2026-12-03T13:07:00+00:00",
+    "what": "GHL paused all NBR email again for too many spam blocks and suspended the account for sending (error 101). It first said Dec 2, 8:05 AM ET, then moved the end to Dec 3, 8:07 AM ET.",
+    "ghl_text": "Email sending is blocked due to a high number of spam blocks from email providers. The services will resume at 03/12/2026 01:07 PM UTC. Failed emails: error 101, \"You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.\"",
+    "notes": "PJ's list said it ended Dec 2, 8:05 AM ET; the Mac read at 9:21 AM ET on Dec 2 shows GHL moved it to Dec 3, 8:07 AM ET (01:07 PM UTC). Notice gone at the Dec 3, 8:33 AM ET read.",
+    "source": "Dec 1 task report + Mac reads Dec 1–3 + GHL warning email Nov 30 (5.01%)"
+   }
+  ],
+  "warnings": [
+   {
+    "date": "2026-11-21",
+    "rate_pct": 4.51,
+    "healthy_under_pct": 1,
+    "source": "GHL warning email (also in the 2026-11-24 audit)"
+   },
+   {
+    "date": "2026-11-30",
+    "rate_pct": 5.01,
+    "healthy_under_pct": 1,
+    "source": "GHL warning email"
+   },
+   {
+    "date": "2026-12-03",
+    "rate_pct": 3.01,
+    "healthy_under_pct": 1,
+    "source": "GHL warning email"
+   }
+  ]
  }
 }
