@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-10T11:23:37.351955-05:00",
- "updated_label": "Thu Dec 10, 11:23 AM ET",
+ "updated_at": "2026-12-10T11:25:43.862064-05:00",
+ "updated_label": "Thu Dec 10, 11:25 AM ET",
  "today": "2026-12-10",
  "yesterday": "2026-12-09",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-10T15:38:08.648Z",
-   "read_label": "Thu Dec 10, 10:38 AM ET",
+   "read_at": "2026-12-10T16:24:58.001Z",
+   "read_label": "Thu Dec 10, 11:24 AM ET",
    "stale": false,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-10T15:34:53.854Z",
-   "read_label": "Thu Dec 10, 10:34 AM ET",
+   "read_at": "2026-12-10T16:17:21.580Z",
+   "read_label": "Thu Dec 10, 11:17 AM ET",
    "stale": false,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
@@ -52,7 +52,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 10, 10:38 AM ET",
+   "read_label": "Thu Dec 10, 11:24 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -74,7 +74,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 10, 10:38 AM ET",
+   "read_label": "Thu Dec 10, 11:24 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -95,7 +95,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 10, 10:38 AM ET",
+   "read_label": "Thu Dec 10, 11:24 AM ET",
    "vars": {
     "what": "failed sends",
     "day": "Dec 3",
@@ -540,8 +540,8 @@
     "status": "pass",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Thu Dec 10, 10:38 AM ET (under 8 h old).",
-    "read_at": "2026-12-10T15:38:08.648Z",
+    "detail": "Last read Thu Dec 10, 11:24 AM ET (under 8 h old).",
+    "read_at": "2026-12-10T16:24:58.001Z",
     "limit_h": 8
    },
    {
@@ -712,7 +712,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Thu Dec 10, 10:38 AM ET",
+   "read_label": "Thu Dec 10, 11:24 AM ET",
    "expired": false,
    "stale": false
   },
@@ -1349,7 +1349,7 @@
   "error_rate_pct": 88.89,
   "error_rate_date": "2026-12-09",
   "level": "amber",
-  "refreshed_label": "Thu Dec 10, 10:34 AM ET"
+  "refreshed_label": "Thu Dec 10, 11:17 AM ET"
  },
  "reach": {
   "rows": [
@@ -1485,7 +1485,7 @@
    "dnd_all": 7,
    "valid_checked": 18326,
    "cant": 9053,
-   "read_label": "Thu Dec 10, 11:23 AM ET"
+   "read_label": "Thu Dec 10, 11:24 AM ET"
   },
   "level": "amber"
  },
