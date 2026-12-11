@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-11T13:16:13.171945-05:00",
- "updated_label": "Fri Dec 11, 1:16 PM ET",
+ "updated_at": "2026-12-11T18:20:32.124403-05:00",
+ "updated_label": "Fri Dec 11, 6:20 PM ET",
  "today": "2026-12-11",
  "yesterday": "2026-12-10",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-11T09:57:50.694452-05:00",
-   "read_label": "Fri Dec 11, 9:57 AM ET",
+   "read_at": "2026-12-11T18:20:32.124403-05:00",
+   "read_label": "Fri Dec 11, 6:20 PM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -132,7 +132,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Fri Dec 11, 9:57 AM ET",
+   "read_label": "Fri Dec 11, 6:20 PM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -1566,16 +1566,16 @@
    "not_processed": 527
   },
   "list": {
-   "total": 26935,
-   "can_email": 17922,
-   "email_dnd": 8537,
+   "total": 26936,
+   "can_email": 17916,
+   "email_dnd": 8543,
    "invalid_email": 473,
    "invalid_and_dnd": 20,
-   "no_email": 16,
+   "no_email": 17,
    "dnd_all": 7,
    "valid_checked": 18401,
-   "cant": 9013,
-   "read_label": "Fri Dec 11, 1:15 PM ET"
+   "cant": 9020,
+   "read_label": "Fri Dec 11, 6:20 PM ET"
   },
   "level": "green"
  },
@@ -1629,7 +1629,7 @@
   "days": 529
  },
  "_api": {
-  "read_at": "2026-12-11T09:57:50.694452-05:00",
+  "read_at": "2026-12-11T18:20:32.124403-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5381,11 +5381,11 @@
    }
   ],
   "list": {
-   "total": 26934,
-   "can_email": 17921,
-   "email_dnd": 8537,
+   "total": 26936,
+   "can_email": 17916,
+   "email_dnd": 8543,
    "invalid_email": 473,
-   "no_email": 16,
+   "no_email": 17,
    "dnd_all": 7
   },
   "days": {
@@ -5496,7 +5496,7 @@
      "sent": 2
     },
     "complete": true,
-    "read_at": "2026-12-11T09:57:50.694452-05:00"
+    "read_at": "2026-12-11T18:20:32.124403-05:00"
    },
    "2026-12-10": {
     "total": 452,
@@ -5506,17 +5506,18 @@
      "sent": 452
     },
     "complete": true,
-    "read_at": "2026-12-11T09:57:50.694452-05:00"
+    "read_at": "2026-12-11T18:20:32.124403-05:00"
    },
    "2026-12-11": {
-    "total": 1,
-    "accepted": 1,
-    "failed": 0,
+    "total": 156,
+    "accepted": 155,
+    "failed": 1,
     "statuses": {
-     "sent": 1
+     "sent": 155,
+     "none": 1
     },
     "complete": false,
-    "read_at": "2026-12-11T09:57:50.694452-05:00"
+    "read_at": "2026-12-11T18:20:32.124403-05:00"
    }
   },
   "yesterday": "2026-12-10",
