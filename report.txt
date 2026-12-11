@@ -1,6 +1,6 @@
-NBR daily email report — Thu Dec 10
-Headline: 1 of 2 emails reached people yesterday.
+NBR daily email report — Fri Dec 11
+Headline: No complete day read yet.
 Win: WU 5 – Warm-up Sequence (Mon Dec 7) reached 97% (407 of 421).
-Watch: No campaign scheduled for 7 days.
-Status: email amber · reach amber · Gmail amber · next sends amber
-GHL numbers read Thu Dec 10, 10:38 AM ET. Page: https://pj807.github.io/nbr-kpi-45bl2l/
+Watch: The GHL numbers are from Thu Dec 10, 11:47 AM ET, over 8 hours old. No campaign scheduled for 7 days.
+Status: email amber · reach green · Gmail amber · next sends amber
+GHL numbers read Thu Dec 10, 11:47 AM ET. Page: https://pj807.github.io/nbr-kpi-45bl2l/

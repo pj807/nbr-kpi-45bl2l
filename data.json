@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-11T04:14:47.113466-05:00",
- "updated_label": "Fri Dec 11, 4:14 AM ET",
+ "updated_at": "2026-12-11T09:57:50.694452-05:00",
+ "updated_label": "Fri Dec 11, 9:57 AM ET",
  "today": "2026-12-11",
  "yesterday": "2026-12-10",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-11T04:14:47.113466-05:00",
-   "read_label": "Fri Dec 11, 4:14 AM ET",
+   "read_at": "2026-12-11T09:57:50.694452-05:00",
+   "read_label": "Fri Dec 11, 9:57 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -114,7 +114,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Fri Dec 11, 4:14 AM ET",
+   "read_label": "Fri Dec 11, 9:57 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -708,9 +708,9 @@
   "next": "amber"
  },
  "report": {
-  "headline": "1 of 2 emails reached people yesterday.",
+  "headline": "No complete day read yet.",
   "win": "WU 5 – Warm-up Sequence (Mon Dec 7) reached 97% (407 of 421).",
-  "watch": "No campaign scheduled for 7 days."
+  "watch": "The GHL numbers are from Thu Dec 10, 11:47 AM ET, over 8 hours old. No campaign scheduled for 7 days."
  },
  "mail": {
   "rate_day": "2026-12-09",
@@ -1416,15 +1416,15 @@
   },
   "list": {
    "total": 26934,
-   "can_email": 17935,
-   "email_dnd": 8522,
+   "can_email": 17921,
+   "email_dnd": 8537,
    "invalid_email": 473,
    "invalid_and_dnd": 19,
    "no_email": 16,
    "dnd_all": 7,
    "valid_checked": 18326,
-   "cant": 8999,
-   "read_label": "Fri Dec 11, 4:14 AM ET"
+   "cant": 9013,
+   "read_label": "Fri Dec 11, 9:57 AM ET"
   },
   "level": "green"
  },
@@ -1478,7 +1478,7 @@
   "days": 528
  },
  "_api": {
-  "read_at": "2026-12-11T04:14:47.113466-05:00",
+  "read_at": "2026-12-11T09:57:50.694452-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5231,8 +5231,8 @@
   ],
   "list": {
    "total": 26934,
-   "can_email": 17935,
-   "email_dnd": 8522,
+   "can_email": 17921,
+   "email_dnd": 8537,
    "invalid_email": 473,
    "no_email": 16,
    "dnd_all": 7
@@ -5345,7 +5345,7 @@
      "sent": 2
     },
     "complete": true,
-    "read_at": "2026-12-11T04:14:47.113466-05:00"
+    "read_at": "2026-12-11T09:57:50.694452-05:00"
    },
    "2026-12-10": {
     "total": 452,
@@ -5355,15 +5355,17 @@
      "sent": 452
     },
     "complete": true,
-    "read_at": "2026-12-11T04:14:47.113466-05:00"
+    "read_at": "2026-12-11T09:57:50.694452-05:00"
    },
    "2026-12-11": {
-    "total": 0,
-    "accepted": 0,
+    "total": 1,
+    "accepted": 1,
     "failed": 0,
-    "statuses": {},
+    "statuses": {
+     "sent": 1
+    },
     "complete": false,
-    "read_at": "2026-12-11T04:14:47.113466-05:00"
+    "read_at": "2026-12-11T09:57:50.694452-05:00"
    }
   },
   "yesterday": "2026-12-10",
@@ -5371,5 +5373,5 @@
    "sent": 452
   }
  },
- "report_date": "2026-12-10"
+ "report_date": "2026-12-11"
 }
