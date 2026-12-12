@@ -26868,7 +26868,11 @@
 },
 "by_source":{},
 "bounces":null,
-"gmail":null
+"gmail":null,
+"api":{
+"failed":1,
+"tried":156
+}
 }
 },
 "sends":{
