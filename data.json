@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-12T17:00:12.153218-05:00",
- "updated_label": "Sat Dec 12, 5:00 PM ET",
+ "updated_at": "2026-12-12T23:27:01.717128-05:00",
+ "updated_label": "Sat Dec 12, 11:27 PM ET",
  "today": "2026-12-12",
  "yesterday": "2026-12-11",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-12T17:00:12.153218-05:00",
-   "read_label": "Sat Dec 12, 5:00 PM ET",
+   "read_at": "2026-12-12T23:27:01.717128-05:00",
+   "read_label": "Sat Dec 12, 11:27 PM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -132,7 +132,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Sat Dec 12, 5:00 PM ET",
+   "read_label": "Sat Dec 12, 11:27 PM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -1487,7 +1487,7 @@
    "dnd_all": 7,
    "valid_checked": 18401,
    "cant": 9021,
-   "read_label": "Sat Dec 12, 5:00 PM ET"
+   "read_label": "Sat Dec 12, 11:27 PM ET"
   },
   "level": "green"
  },
@@ -1542,7 +1542,7 @@
   "days": 529
  },
  "_api": {
-  "read_at": "2026-12-12T17:00:12.153218-05:00",
+  "read_at": "2026-12-12T23:27:01.717128-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5419,7 +5419,7 @@
      "sent": 452
     },
     "complete": true,
-    "read_at": "2026-12-12T17:00:12.153218-05:00"
+    "read_at": "2026-12-12T23:27:01.717128-05:00"
    },
    "2026-12-11": {
     "total": 156,
@@ -5430,7 +5430,7 @@
      "none": 1
     },
     "complete": true,
-    "read_at": "2026-12-12T17:00:12.153218-05:00"
+    "read_at": "2026-12-12T23:27:01.717128-05:00"
    },
    "2026-12-12": {
     "total": 42,
@@ -5440,7 +5440,7 @@
      "sent": 42
     },
     "complete": false,
-    "read_at": "2026-12-12T17:00:12.153218-05:00"
+    "read_at": "2026-12-12T23:27:01.717128-05:00"
    }
   },
   "yesterday": "2026-12-11",
