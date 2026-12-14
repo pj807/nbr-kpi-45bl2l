@@ -1,9 +1,9 @@
 {
  "version": 2,
- "updated_at": "2026-12-13T22:47:18.024620-05:00",
- "updated_label": "Sun Dec 13, 10:47 PM ET",
- "today": "2026-12-13",
- "yesterday": "2026-12-12",
+ "updated_at": "2026-12-14T02:52:02.807252-05:00",
+ "updated_label": "Mon Dec 14, 2:52 AM ET",
+ "today": "2026-12-14",
+ "yesterday": "2026-12-13",
  "parts": [
   {
    "key": "ghl",
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-13T22:47:18.024620-05:00",
-   "read_label": "Sun Dec 13, 10:47 PM ET",
+   "read_at": "2026-12-14T02:52:02.807252-05:00",
+   "read_label": "Mon Dec 14, 2:52 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -111,7 +111,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Sun Dec 13, 10:47 PM ET",
+   "read_label": "Mon Dec 14, 2:52 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -758,29 +758,29 @@
   "yesterday_few": null,
   "tiles_day": null,
   "tiles_7d": {
-   "sent": 1718,
-   "delivered": 1633,
+   "sent": 879,
+   "delivered": 832,
    "failed": 0,
-   "tried": 1718,
+   "tried": 879,
    "complaint_pct": 0.0,
-   "bounce_pct": 4.95,
-   "hard_pct": 4.95,
+   "bounce_pct": 5.35,
+   "hard_pct": 5.35,
    "soft_pct": 0.0,
-   "block_pct": 1.51,
+   "block_pct": 1.59,
    "unsub_pct": 0.0,
    "click_pct": 0.12,
    "failed_pct": 0.0,
    "complained": 0,
    "unsubscribed": 0,
-   "blocks": 26,
-   "hard": 85,
+   "blocks": 14,
+   "hard": 47,
    "soft": 0,
-   "clicked": 2,
-   "opened": 71,
-   "accepted": 1718,
-   "days": 5,
-   "from": "2026-12-06",
-   "to": "2026-12-12"
+   "clicked": 1,
+   "opened": 55,
+   "accepted": 879,
+   "days": 4,
+   "from": "2026-12-07",
+   "to": "2026-12-13"
   },
   "metrics": [
    {
@@ -843,10 +843,10 @@
     "label": "Failed sends",
     "how": "emails GHL did not send ÷ emails GHL tried",
     "value": 0.0,
-    "level": "grey",
-    "day_label": "Sat Dec 12",
+    "level": "green",
+    "day_label": "Sun Dec 13",
     "thresholds": "green under 1% · amber 1–5% · red over 5%",
-    "note": "0 of 42 emails GHL tried were not sent (yesterday)",
+    "note": "0 of 74 emails GHL tried were not sent (yesterday)",
     "source": "GHL API (GitHub, every 6 h)"
    },
    {
@@ -862,24 +862,6 @@
    }
   ],
   "trend": [
-   {
-    "date": "2026-11-29",
-    "label": "Sun Nov 29",
-    "read": true,
-    "gmail_spam_pct": 0,
-    "sent": 4343,
-    "delivered": 4123,
-    "failed": 0,
-    "tried": 4343,
-    "complaint_pct": 0.0,
-    "bounce_pct": 5.07,
-    "hard_pct": 5.07,
-    "soft_pct": 0.0,
-    "block_pct": 4.31,
-    "unsub_pct": 0.024,
-    "click_pct": 0.32,
-    "failed_pct": 0.0
-   },
    {
     "date": "2026-11-30",
     "label": "Mon Nov 30",
@@ -1108,6 +1090,16 @@
     "tried": 42,
     "failed_pct": 0.0,
     "failed_src": "api"
+   },
+   {
+    "date": "2026-12-13",
+    "label": "Sun Dec 13",
+    "read": false,
+    "gmail_spam_pct": null,
+    "failed": 0,
+    "tried": 74,
+    "failed_pct": 0.0,
+    "failed_src": "api"
    }
   ],
   "reasons": [],
@@ -1116,12 +1108,6 @@
    "total": 0
   },
   "fails_by_day": [
-   {
-    "date": "2026-11-29",
-    "label": "Sun Nov 29",
-    "failed": 0,
-    "top": null
-   },
    {
     "date": "2026-11-30",
     "label": "Mon Nov 30",
@@ -1197,6 +1183,12 @@
    {
     "date": "2026-12-12",
     "label": "Sat Dec 12",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-12-13",
+    "label": "Sun Dec 13",
     "failed": 0,
     "top": null
    }
@@ -1391,28 +1383,6 @@
      "skipped": null
     },
     "clicked": 0
-   },
-   {
-    "kind": "warmup",
-    "name": "WU 5 – Warm-up Sequence",
-    "date": "2026-12-06",
-    "label": "Sun Dec 6",
-    "time": "all day",
-    "scheduled": false,
-    "status": "done",
-    "meant": 836,
-    "reached": 798,
-    "not_reached": 38,
-    "why": {
-     "ghl": 0,
-     "ghl_failed": 0,
-     "not_sent": 0,
-     "sender": 0,
-     "bounced": 26,
-     "provider": 12,
-     "skipped": null
-    },
-    "clicked": 1
    }
   ],
   "email1": {
@@ -1427,8 +1397,8 @@
    "not_processed": 527
   },
   "list": {
-   "total": 26936,
-   "can_email": 17912,
+   "total": 26937,
+   "can_email": 17913,
    "email_dnd": 8547,
    "invalid_email": 473,
    "invalid_and_dnd": 20,
@@ -1436,7 +1406,7 @@
    "dnd_all": 7,
    "valid_checked": 18401,
    "cant": 9024,
-   "read_label": "Sun Dec 13, 10:47 PM ET"
+   "read_label": "Mon Dec 14, 2:52 AM ET"
   },
   "level": "green"
  },
@@ -1456,7 +1426,7 @@
    "last_sent": "2026-12-11",
    "last_sent_label": "Fri Dec 11",
    "last_sent_count": 4,
-   "quiet_days": 1,
+   "quiet_days": 2,
    "active": 0,
    "total_enrolled": 6668,
    "enrolled_read_at": "2026-12-11T18:15:26.799Z",
@@ -1468,9 +1438,9 @@
  },
  "compare": {
   "state": "ok",
-  "day": "2026-12-12",
+  "day": "2026-12-13",
   "api_statuses": {
-   "sent": 42
+   "sent": 74
   },
   "screen": {
    "accepted": null,
@@ -1486,7 +1456,7 @@
   "days": 529
  },
  "_api": {
-  "read_at": "2026-12-13T22:47:18.024620-05:00",
+  "read_at": "2026-12-14T02:52:02.807252-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5238,8 +5208,8 @@
    }
   ],
   "list": {
-   "total": 26936,
-   "can_email": 17912,
+   "total": 26937,
+   "can_email": 17913,
    "email_dnd": 8547,
    "invalid_email": 473,
    "no_email": 17,
@@ -5384,7 +5354,7 @@
      "sent": 42
     },
     "complete": true,
-    "read_at": "2026-12-13T22:47:18.024620-05:00"
+    "read_at": "2026-12-14T02:52:02.807252-05:00"
    },
    "2026-12-13": {
     "total": 74,
@@ -5393,13 +5363,23 @@
     "statuses": {
      "sent": 74
     },
+    "complete": true,
+    "read_at": "2026-12-14T02:52:02.807252-05:00"
+   },
+   "2026-12-14": {
+    "total": 2,
+    "accepted": 2,
+    "failed": 0,
+    "statuses": {
+     "sent": 2
+    },
     "complete": false,
-    "read_at": "2026-12-13T22:47:18.024620-05:00"
+    "read_at": "2026-12-14T02:52:02.807252-05:00"
    }
   },
-  "yesterday": "2026-12-12",
+  "yesterday": "2026-12-13",
   "yesterday_statuses": {
-   "sent": 42
+   "sent": 74
   }
  },
  "report_date": "2026-12-13"
