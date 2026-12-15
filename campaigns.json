@@ -1,0 +1,570 @@
+{
+ "version": "1.0.0",
+ "generated_at": "2026-12-15T15:34:24.194773+00:00",
+ "as_of": "Tue Dec 15, 10:34 AM ET",
+ "today": "2026-12-15",
+ "yesterday": "2026-12-14",
+ "update_times_et": [
+  "02:00",
+  "08:00",
+  "14:00",
+  "20:00"
+ ],
+ "thresholds": {
+  "_how": "Colours on the Emails table and campaign card. Percent. Bounced and blocked are out of sent; unsub and complaints out of delivered.",
+  "bounce_pct": {
+   "amber": 2,
+   "red": 4
+  },
+  "block_pct": {
+   "amber": 1,
+   "red": 2
+  },
+  "unsub_pct": {
+   "amber": 0.5,
+   "red": 1
+  },
+  "complaint_pct": {
+   "amber": 0.1,
+   "red": 0.3
+  }
+ },
+ "stale_hours": 8,
+ "dates_label": "Dec 15–19",
+ "health": {
+  "bounce_pct": 4.83,
+  "block_pct": 2.81,
+  "sent_7d": 1139,
+  "as_of": "2026-12-15T15:28:36.182Z",
+  "as_of_label": "Tue Dec 15, 10:28 AM ET",
+  "notice": "none",
+  "notice_state": "normal",
+  "wu5": "paused (draft)",
+  "wu5_state": "draft",
+  "wu5_read_at": "2026-12-15T15:28:36.182Z",
+  "warmup": "Paused",
+  "warmup_checked_at": "2026-12-15T05:47:00-05:00",
+  "warmup_note": "Paused between 5:33 and 5:47 AM ET on Dec 15 (not by the dashboard). Daily goal still 25,000; GHL has no control to lower it."
+ },
+ "campaigns": [
+  {
+   "key": "isla-holiday-2026",
+   "name": "ISLA Holiday 2026 – Final Hurrah",
+   "short": "ISLA Holiday",
+   "start": "2026-12-15",
+   "end": "2026-12-19",
+   "sender": "Danielle K. White | ISLA",
+   "audience": "ISLA Holiday 2026 – AOL",
+   "audience_size": 210,
+   "utm_campaign": "isla-holiday-2026",
+   "planned": 6,
+   "survey_name": "ISLA Hair Application",
+   "read_at": "2026-12-15T15:28:36.182Z",
+   "read_label": "Tue Dec 15, 10:28 AM ET",
+   "stale": false,
+   "workflow_status": "published",
+   "workflow_version": 12,
+   "emails": [
+    {
+     "n": 1,
+     "step_id": "19607c5e-2e83-4618-ac5c-cd452b356722",
+     "step": "Email 1: The Gift That Keeps on Giving",
+     "subject": "Dear Santa, just bring me good hair. 🎁",
+     "send_at": "2026-12-15T09:30",
+     "date": "2026-12-15",
+     "time": "9:30 AM",
+     "manila": "10:30 PM Manila",
+     "status": "sending",
+     "waiting": 110,
+     "total": {
+      "tried": 100,
+      "sent": 100,
+      "delivered": 100,
+      "opened": 19,
+      "clicked": 0,
+      "unsub": 0,
+      "complaints": 0,
+      "hard": 0,
+      "soft": 0,
+      "blocked": 0,
+      "failed": 0
+     },
+     "by_day": {
+      "2026-12-15": {
+       "tried": 100,
+       "sent": 100,
+       "delivered": 100,
+       "opened": 19,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      }
+     },
+     "batches": [
+      {
+       "n": 1,
+       "at": "2026-12-15T14:30:00.000Z",
+       "time": "9:30 AM",
+       "manila": "10:30 PM Manila",
+       "status": "sent",
+       "stats": {
+        "tried": 100,
+        "sent": 100,
+        "delivered": 100,
+        "opened": 19,
+        "clicked": 0,
+        "unsub": 0,
+        "complaints": 0,
+        "hard": 0,
+        "soft": 0,
+        "blocked": 0,
+        "failed": 0
+       }
+      },
+      {
+       "n": 2,
+       "at": "2026-12-15T16:30:00.000Z",
+       "time": "11:30 AM",
+       "manila": "12:30 AM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 3,
+       "at": "2026-12-15T18:30:00.000Z",
+       "time": "1:30 PM",
+       "manila": "2:30 AM Manila",
+       "status": "scheduled",
+       "stats": null
+      }
+     ],
+     "levels": {
+      "bounce": "ok",
+      "block": "ok",
+      "unsub": "ok",
+      "complaint": "ok"
+     }
+    },
+    {
+     "n": 2,
+     "step_id": "46858bb7-f7be-4e20-8dee-00e6bfb9841d",
+     "step": "Email 2: The Psychology of Holiday Spending",
+     "subject": "Christmas math is basically girl math…",
+     "send_at": "2026-12-16T07:00",
+     "date": "2026-12-16",
+     "time": "7:00 AM",
+     "manila": "8:00 PM Manila",
+     "status": "scheduled",
+     "waiting": 210,
+     "total": {
+      "tried": 0,
+      "sent": 0,
+      "delivered": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "complaints": 0,
+      "hard": 0,
+      "soft": 0,
+      "blocked": 0,
+      "failed": 0
+     },
+     "by_day": {
+      "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      }
+     },
+     "batches": [
+      {
+       "n": 1,
+       "at": "2026-12-16T12:00:00.000Z",
+       "time": "7:00 AM",
+       "manila": "8:00 PM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 2,
+       "at": "2026-12-16T14:00:00.000Z",
+       "time": "9:00 AM",
+       "manila": "10:00 PM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 3,
+       "at": "2026-12-16T16:00:00.000Z",
+       "time": "11:00 AM",
+       "manila": "12:00 AM Manila",
+       "status": "scheduled",
+       "stats": null
+      }
+     ],
+     "levels": {
+      "bounce": "ok",
+      "block": "ok",
+      "unsub": "ok",
+      "complaint": "ok"
+     }
+    },
+    {
+     "n": 3,
+     "step_id": "9b287620-c3f1-4d00-8edf-bb9724ec4336",
+     "step": "Email 3: Let’s Talk Hair Cocktails",
+     "subject": "I’ll take a hair cocktail, please. 🍸",
+     "send_at": "2026-12-17T07:00",
+     "date": "2026-12-17",
+     "time": "7:00 AM",
+     "manila": "8:00 PM Manila",
+     "status": "scheduled",
+     "waiting": 210,
+     "total": {
+      "tried": 0,
+      "sent": 0,
+      "delivered": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "complaints": 0,
+      "hard": 0,
+      "soft": 0,
+      "blocked": 0,
+      "failed": 0
+     },
+     "by_day": {
+      "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      }
+     },
+     "batches": [
+      {
+       "n": 1,
+       "at": "2026-12-17T12:00:00.000Z",
+       "time": "7:00 AM",
+       "manila": "8:00 PM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 2,
+       "at": "2026-12-17T14:00:00.000Z",
+       "time": "9:00 AM",
+       "manila": "10:00 PM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 3,
+       "at": "2026-12-17T16:00:00.000Z",
+       "time": "11:00 AM",
+       "manila": "12:00 AM Manila",
+       "status": "scheduled",
+       "stats": null
+      }
+     ],
+     "levels": {
+      "bounce": "ok",
+      "block": "ok",
+      "unsub": "ok",
+      "complaint": "ok"
+     }
+    },
+    {
+     "n": 4,
+     "step_id": "013c88a6-a465-4400-88c8-51e97e108a59",
+     "step": "Email 4: Don’t Let January Sneak Up on You",
+     "subject": "January called… she wants you to have a plan.",
+     "send_at": "2026-12-18T07:00",
+     "date": "2026-12-18",
+     "time": "7:00 AM",
+     "manila": "8:00 PM Manila",
+     "status": "scheduled",
+     "waiting": 210,
+     "total": {
+      "tried": 0,
+      "sent": 0,
+      "delivered": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "complaints": 0,
+      "hard": 0,
+      "soft": 0,
+      "blocked": 0,
+      "failed": 0
+     },
+     "by_day": {
+      "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      }
+     },
+     "batches": [
+      {
+       "n": 1,
+       "at": "2026-12-18T12:00:00.000Z",
+       "time": "7:00 AM",
+       "manila": "8:00 PM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 2,
+       "at": "2026-12-18T14:00:00.000Z",
+       "time": "9:00 AM",
+       "manila": "10:00 PM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 3,
+       "at": "2026-12-18T16:00:00.000Z",
+       "time": "11:00 AM",
+       "manila": "12:00 AM Manila",
+       "status": "scheduled",
+       "stats": null
+      }
+     ],
+     "levels": {
+      "bounce": "ok",
+      "block": "ok",
+      "unsub": "ok",
+      "complaint": "ok"
+     }
+    },
+    {
+     "n": 5,
+     "step_id": "15015084-ceb9-4308-83e5-597bd693228d",
+     "step": "Email 5: Make More Money Before Christmas",
+     "subject": "There’s still money to be made before Christmas…",
+     "send_at": "2026-12-18T13:00",
+     "date": "2026-12-18",
+     "time": "1:00 PM",
+     "manila": "2:00 AM Manila",
+     "status": "scheduled",
+     "waiting": 210,
+     "total": {
+      "tried": 0,
+      "sent": 0,
+      "delivered": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "complaints": 0,
+      "hard": 0,
+      "soft": 0,
+      "blocked": 0,
+      "failed": 0
+     },
+     "by_day": {
+      "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      }
+     },
+     "batches": [
+      {
+       "n": 1,
+       "at": "2026-12-18T18:00:00.000Z",
+       "time": "1:00 PM",
+       "manila": "2:00 AM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 2,
+       "at": "2026-12-18T20:00:00.000Z",
+       "time": "3:00 PM",
+       "manila": "4:00 AM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 3,
+       "at": "2026-12-18T22:00:00.000Z",
+       "time": "5:00 PM",
+       "manila": "6:00 AM Manila",
+       "status": "scheduled",
+       "stats": null
+      }
+     ],
+     "levels": {
+      "bounce": "ok",
+      "block": "ok",
+      "unsub": "ok",
+      "complaint": "ok"
+     }
+    },
+    {
+     "n": 6,
+     "step_id": "ac12aa37-6055-435e-9001-4747a20d8033",
+     "step": "Email 6: Our Final Hurrah of 2026",
+     "subject": "That’s a wrap, babe! Our final sale of 2026.",
+     "send_at": "2026-12-19T07:00",
+     "date": "2026-12-19",
+     "time": "7:00 AM",
+     "manila": "8:00 PM Manila",
+     "status": "scheduled",
+     "waiting": 210,
+     "total": {
+      "tried": 0,
+      "sent": 0,
+      "delivered": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "complaints": 0,
+      "hard": 0,
+      "soft": 0,
+      "blocked": 0,
+      "failed": 0
+     },
+     "by_day": {
+      "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      }
+     },
+     "batches": [
+      {
+       "n": 1,
+       "at": "2026-12-19T12:00:00.000Z",
+       "time": "7:00 AM",
+       "manila": "8:00 PM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 2,
+       "at": "2026-12-19T14:00:00.000Z",
+       "time": "9:00 AM",
+       "manila": "10:00 PM Manila",
+       "status": "scheduled",
+       "stats": null
+      },
+      {
+       "n": 3,
+       "at": "2026-12-19T16:00:00.000Z",
+       "time": "11:00 AM",
+       "manila": "12:00 AM Manila",
+       "status": "scheduled",
+       "stats": null
+      }
+     ],
+     "levels": {
+      "bounce": "ok",
+      "block": "ok",
+      "unsub": "ok",
+      "complaint": "ok"
+     }
+    }
+   ],
+   "enrolled": 210,
+   "finished": 0,
+   "in_it_now": 210,
+   "left": {
+    "applied": 0,
+    "buyer": 0,
+    "blocklist": 0,
+    "dnd": 0
+   },
+   "next": {
+    "n": 1,
+    "subject": "Dear Santa, just bring me good hair. 🎁",
+    "at": "2026-12-15T16:30:00.000Z",
+    "contacts": 100,
+    "label": "Tue Dec 15, 11:30 AM ET",
+    "manila": "Wed Dec 16, 12:30 AM Manila"
+   },
+   "status": "live",
+   "emails_sent": 1,
+   "emails_left": 6,
+   "last_send": "2026-12-19",
+   "total": {
+    "tried": 100,
+    "sent": 100,
+    "delivered": 100,
+    "opened": 19,
+    "clicked": 0,
+    "unsub": 0,
+    "complaints": 0,
+    "hard": 0,
+    "soft": 0,
+    "blocked": 0,
+    "failed": 0
+   },
+   "levels": {
+    "bounce": "ok",
+    "block": "ok",
+    "unsub": "ok",
+    "complaint": "ok"
+   },
+   "apps": {
+    "total": 0,
+    "people": 0,
+    "from_campaign": 0,
+    "by_day": {}
+   },
+   "apps_error": null
+  }
+ ],
+ "past": [],
+ "frozen": {
+  "day": "2026-12-15",
+  "yesterday": "2026-12-14",
+  "at": "2026-12-15T15:33:05.365636+00:00",
+  "as_of": "Tue Dec 15, 10:33 AM ET",
+  "report": "NBR campaigns · daily report · Tue Dec 15 (covers Mon Dec 14, ET)\n\nISLA Holiday 2026 – Final Hurrah\nHeadline: no campaign email went out yesterday.\nWin: –\nWatch: nothing over the limits. Next: Email 1 Tue Dec 15, 11:30 AM ET (Wed Dec 16, 12:30 AM Manila), next batch 100 contacts.\nApplications: 0 yesterday · 0 since Dec 15 (0 from campaign contacts).\n\nAccount, last 7 days: bounces 4.83% · blocks 2.81% · sending notice: none · WU 5: paused (draft) · GHL warm-up: Paused.\n"
+ }
+}

@@ -110,6 +110,27 @@ any red flag is on (one reminder a day, not four). Each red flag is listed as an
 - Hand-written pause rows and warning emails now live in `config.json` → `history.seeded` / `history.warnings` (copied into `history.json`
   by id on every run, so a publish never loses an edit).
 
+## Campaigns page (campaigns.html, Dec 15, 2026)
+
+Page: https://pj807.github.io/nbr-kpi-45bl2l/campaigns.html (menu link both ways with the main page). Per-campaign email numbers, totals only.
+- **Sections:** Today's report (fixed by the first update after 7:00 AM ET whose GHL read is from today, Headline / Win / Watch, Copy button),
+  Active campaigns (status live / paused / finished, enrolled, still in the workflow, finished, left early by tag, next send in ET + Manila;
+  filter Yesterday / Last 7 days / Campaign to date), Emails sent so far (one row per email step, matched by step ID in builder order;
+  expandable drip batches), ISLA applications, What's left, Account health strip, Past campaigns (collapsed).
+- **Where the numbers come from (all read-only, Mac read `scripts/ghl_read.js` section 9, GET only except the contact count search):**
+  workflow `workflow/{loc}/{id}` (status, version, email steps and drip size/interval); `workflows/status/search/enroll-stats-cache`
+  (enrolled/finished, same as GHL's workflow list); `workflows/status/search/workflow-with-filter` (where each contact is now and when it moves:
+  used for "still waiting", "waiting per email" and "next send"; contact IDs stay in the GHL tab); `conversations-reporting/emails/aggregate`
+  with `source=workflow&sourceId={workflow}&subSourceId={email step}` (per email, per ET day, per batch window = batch time −10 min to the next
+  batch); `contacts/search/count` with `id` + tag filters (left early: applied `lead:isla_app_hair`, buyer `isla_hair:buyer`, blocklist
+  `email-blocklist:bounced`, Email DND); `surveys/submissions` (applications since the start; "from campaign contacts" = applicant is in the workflow).
+- **Bounced** = hard + soft bounces; **blocked** = provider blocks (a part of bounced). Both out of sent (accepted). Opened/clicked/unsub/complaints out of delivered.
+- **Not in GHL's data:** clicks by UTM (only the email's own click count), GHL's Automated Email Warm-Up status (hand-set in `config.json → campaigns.automated_warmup`).
+- **Build:** `scripts/campaigns_build.py` (no GHL calls) turns `ui.json → campaigns` + `config.json → campaigns` + `data.json` (health) into
+  `campaigns.json`. Runs in `refresh.sh` (Mac) and the Daily refresh Action after `pull.py`. Stale = GHL read over 8 h (amber).
+- **Add a campaign:** one entry in `config.json → campaigns.list` (copy the ISLA one: key, name, workflow_id, start, end, sender, audience,
+  audience_size, emails[subject, send_at], survey, exit_tags, active: true). Set `active: false` (or let the end date pass by 2 days) to move it to Past campaigns.
+
 ## Sources: what moved to the GitHub Action (API test, Dec 2, 2026)
 
 Tested with `scripts/api_probe.py` (Action "API test", read-only, totals only) against the Mac read for Nov 30 and Dec 1.
@@ -211,6 +232,7 @@ token: its publish keeps the Action's last API read (stored in data.json as `_ap
 `history.json`. GHL's email reporting, Bounce Classification, sending notice and Postmaster aren't in GHL's public API, so they stay on the Mac read.
 
 ## Files
+- `campaigns.html` + `campaigns.json` + `scripts/campaigns_build.py`: the Campaigns page (see above).
 `index.html` page · `data.json` totals · `history.json` sending pauses (kept for good) · `report.txt` daily report · `config.json` rules · `ui.json` totals from the Mac read ·
 `scripts/ghl_read.js` the read-only GHL read · `scripts/receive.py` local receiver · `scripts/mac_daily.sh` + `scripts/mac_daily.command` + `scripts/mac_daily_prompt.md`
 the daily Mac run · `scripts/ui_update.py` merge a read · `scripts/pull.py` build (+ API) · `scripts/plan_update.py` record the plan · `scripts/api_probe.py` API test · `scripts/privacy_scan.py` publish check ·

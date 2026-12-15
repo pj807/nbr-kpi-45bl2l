@@ -86,6 +86,14 @@ def main(path):
         "read_errors": r.get("errors", []),
         "automations": r.get("automations"),            # live automations: email steps, sender domains, 7-day delivery
     })
+    if r.get("campaigns"):                               # Campaigns page: last good read per campaign (a failed one keeps the last good)
+        camps = ui.get("campaigns") or {}
+        for k, c in r["campaigns"].items():
+            if c.get("ok") or k not in camps:
+                camps[k] = c
+            else:
+                camps[k]["last_error"] = {"at": c.get("read_at"), "error": c.get("error")}
+        ui["campaigns"] = camps
     en = r["warmup"].get("enrolled")                     # WU 5 contacts in it now: remember since when it's above 0
     if en is not None:
         if en.get("active", 0) > 0:

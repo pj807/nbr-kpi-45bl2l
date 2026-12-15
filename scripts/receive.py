@@ -23,6 +23,14 @@ class H(http.server.BaseHTTPRequestHandler):
         self.send_response(204); self._cors(); self.end_headers()
 
     def do_GET(self):   # serves scripts/ghl_read.js to the GHL tab, so the code that runs is exactly the file
+        if self.path == "/nbr-kpi/" + SECRET + "/campaigns.json":   # the active campaigns from config.json (Campaigns page)
+            import json
+            cfg = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config.json"), encoding="utf-8"))
+            keep = ("key", "workflow_id", "start", "end", "emails", "survey", "exit_tags")
+            camps = [{k: c.get(k) for k in keep} for c in (cfg.get("campaigns") or {}).get("list", []) if c.get("active")]
+            body = json.dumps({"list": camps}).encode()
+            self.send_response(200); self._cors(); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(body)
+            return
         if self.path != "/nbr-kpi/" + SECRET + "/read.js":
             self.send_response(404); self.end_headers(); return
         js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ghl_read.js"), "rb").read()

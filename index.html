@@ -199,11 +199,15 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
 .dfcus button{font:inherit;font-size:14px;font-weight:600;background:var(--blue);color:#0b1020;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
 .dferr{color:var(--red);font-size:13px}
 .nr{color:var(--muted);font-style:italic}
+.menu{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.menu a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px}
+.menu a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
 </style>
 </head>
 <body>
 <main id="app">
   <header class="top">
+    <nav class="menu" aria-label="Pages"><a href="./" aria-current="page">Email health</a><a href="campaigns.html">Campaigns</a></nav>
     <div>
       <p class="eyebrow">NBR Education · internal · totals only</p>
       <h1>Email health</h1>

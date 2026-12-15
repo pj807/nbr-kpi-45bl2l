@@ -225,7 +225,105 @@
 
   } else warmup = { name: WARMUP.name, days: warm };
 
-  const out = { v: 2, mode: BF ? 'backfill' : 'daily', read_at: now.toISOString(), tz: TZ, today, location_ok: true, days, warmup, sends, failed_reasons: reasons, bounces, bounces_by_day, sending, postmaster, list, automations, errors: errors.slice(0, 10) };
+  // ---- 9. Campaigns page (campaigns.html): per-campaign email numbers, read-only, totals only.
+  // The list of active campaigns comes from config.json → campaigns (served by scripts/receive.py as campaigns.json).
+  // Email steps are read from the workflow itself, in builder order, and matched by step ID (never by subject).
+  // Contact IDs are used only inside this tab (to count tags and applications among the campaign's contacts); they never leave it.
+  let campaigns = null;
+  if (!BF) {
+    let CC = window.__NBRKPI_CAMPAIGNS || null;
+    if (!CC && window.__NBRKPI_SINK) CC = await safe(() => fetch(window.__NBRKPI_SINK + '/campaigns.json').then(r => r.ok ? r.json() : null));
+    if (CC && Array.isArray(CC.list)) {
+      campaigns = {};
+      const etAt = (s) => { const [d, hm] = s.split('T'); const [h, m] = hm.split(':').map(Number); return new Date(etMidnight(d).getTime() + (h * 60 + m) * 60000); };
+      const wagg2 = (id, extra, a, b) => get(B + 'conversations-reporting/emails/aggregate', { locationId: LOC, provider: 'leadconnector', source: 'workflow', sourceId: id, ...extra, startDate: a.toISOString(), endDate: b.toISOString() }).then(pick);
+      const slim = (x) => x && { tried: x.total, sent: x.accepted, delivered: x.delivered, opened: x.opened, clicked: x.clicked, unsub: x.unsubscribed,
+        complaints: x.complained, hard: x.hard, soft: x.soft, blocked: x.blocks, failed: x.failed };
+      for (const c of CC.list) {
+        const R = { key: c.key, read_at: now.toISOString(), ok: false };
+        campaigns[c.key] = R;
+        const det = await safe(() => get(B + 'workflow/' + LOC + '/' + c.workflow_id));
+        if (!det || !det.workflowData) { R.error = 'workflow not readable'; continue; }
+        const tpl = det.workflowData.templates || [];
+        R.workflow = { status: det.status || null, version: det.version ?? null, updated_at: det.updatedAt || null, name: clean(det.name) };
+        const order = tpl.map(t => t.id);
+        const steps = tpl.filter(t => t.type === 'email').map(t => {
+          const i = order.indexOf(t.id), prev = tpl[i - 1], drip = prev && prev.type === 'drip' ? prev.attributes || {} : null;
+          return { step_id: t.id, idx: i, name: clean(t.name), drip: drip ? { size: drip.batchSize || null, every_h: drip.interval ? (drip.interval.timeUnit === 'minutes' ? drip.interval.value / 60 : drip.interval.timeUnit === 'days' ? drip.interval.value * 24 : drip.interval.value) : null } : null };
+        });
+        // contacts in it now (same numbers as GHL's workflow list) and where each one is (same read as the builder's step counts)
+        const es = await safe(() => get(B + 'workflows/status/search/enroll-stats-cache', { workflowIds: [c.workflow_id], locationId: LOC }));
+        const e1 = Array.isArray(es) ? es.find(x => x.workflowId === c.workflow_id) : null;
+        R.enrolled = e1 ? { total: e1.total || 0, finished: e1.finished || 0 } : null;
+        const st = await safe(() => get(B + 'workflows/status/search/workflow-with-filter', { workflowId: c.workflow_id, locationId: LOC }));
+        const rows = (st && st.statuses) || [];
+        R.status_rows = rows.length; R.status_count = st ? (st.count ?? rows.length) : null;
+        const ids = new Set(rows.map(s => s.contactId).filter(Boolean));
+        const active = rows.filter(s => s.status !== 'finished');
+        R.where = {};
+        for (const s of active) { const k = s.currentStepId || 'none'; R.where[k] = (R.where[k] || 0) + 1; }
+        // waiting for email k = active and not yet past that email's step
+        R.waiting = Object.fromEntries(steps.map(e => [e.step_id, active.filter(s => order.indexOf(s.currentStepId) > -1 && order.indexOf(s.currentStepId) <= e.idx).length]));
+        // next sends: the queued times of contacts who are at (or waiting for) the next email
+        const fut = {};
+        for (const s of active) {
+          const t = s.executeOn && new Date(s.executeOn); if (!t || t < now) continue;
+          const nx = steps.find(e => order.indexOf(s.currentStepId) <= e.idx); if (!nx) continue;
+          const k = nx.step_id + '|' + t.toISOString().slice(0, 16); fut[k] = (fut[k] || 0) + 1;
+        }
+        R.queued = Object.entries(fut).map(([k, n]) => ({ step_id: k.split('|')[0], at: k.split('|')[1] + ':00.000Z', contacts: n })).sort((a, b) => a.at < b.at ? -1 : 1).slice(0, 30);
+        // why people left early: tags among the campaign's contacts (count only, 100 IDs per search)
+        const cnt = (f) => post(S + 'contacts/search/count', { locationId: LOC, filters: [{ group: 'AND', filters: f }] }).then(r => r.count);
+        const idl = [...ids], tagCount = async (f) => { let n = 0; for (let i = 0; i < idl.length; i += 100) { const r = await cnt([{ field: 'id', operator: 'eq', value: idl.slice(i, i + 100) }, ...f]); if (r == null) return null; n += r; } return n; };
+        const T = c.exit_tags || {};
+        R.left = {};
+        for (const [k, tag] of Object.entries(T)) R.left[k] = await safe(() => tagCount([{ field: 'tags', operator: 'eq', value: tag }]));
+        R.left.dnd = await safe(() => tagCount([{ field: 'dnd_settings.Email.status', operator: 'eq', value: 'active' }]));
+        // per email: whole campaign, per ET day, per drip batch (by send time)
+        const start = etMidnight(c.start), endAll = new Date(Math.max(now.getTime(), start.getTime()));
+        const cdays = []; for (let d = c.start; d <= today && d <= addDays(c.end, 2); d = addDays(d, 1)) cdays.push(d);
+        R.emails = [];
+        for (let k = 0; k < steps.length; k++) {
+          const e = steps[k], conf = (c.emails || [])[k] || {};
+          const E = { step_id: e.step_id, n: k + 1, name: e.name, drip: e.drip, send_at: conf.send_at || null };
+          E.total = slim(await safe(() => wagg2(c.workflow_id, { subSourceId: e.step_id }, start, endAll)));
+          E.by_day = {};
+          await pool(cdays, 4, async d => { const r = await safe(() => wagg2(c.workflow_id, { subSourceId: e.step_id }, etMidnight(d), new Date(etMidnight(addDays(d, 1)) - 1))); if (r) E.by_day[d] = slim(r); });
+          if (conf.send_at && e.drip && e.drip.size && e.drip.every_h) {
+            const t0 = etAt(conf.send_at), stepMs = e.drip.every_h * 3600000;
+            const nb = Math.max(1, Math.ceil((((E.total && E.total.tried) || 0) + (R.waiting[e.step_id] || 0)) / e.drip.size));
+            E.batches = [];
+            for (let b = 0; b < nb; b++) {
+              const a = new Date(t0.getTime() + b * stepMs - 10 * 60000), z = b === nb - 1 ? new Date(a.getTime() + 3 * 86400000) : new Date(a.getTime() + stepMs);
+              const x = a > now ? null : slim(await safe(() => wagg2(c.workflow_id, { subSourceId: e.step_id }, a, z)));
+              E.batches.push({ n: b + 1, at: new Date(t0.getTime() + b * stepMs).toISOString(), stats: x });
+            }
+          }
+          R.emails.push(E);
+        }
+        // applications (survey submissions) since the campaign start, and how many came from the campaign's contacts
+        if (c.survey && c.survey.id) {
+          const subs = [];
+          for (let page = 1; page <= 20; page++) {
+            const r = await safe(() => get(S + 'surveys/submissions', { locationId: LOC, surveyId: c.survey.id, limit: 100, page }));
+            const xs = (r && r.submissions) || []; subs.push(...xs.filter(x => !x.surveyId || x.surveyId === c.survey.id));
+            if (!r) { subs.length = 0; R.apps_error = 'survey not readable'; break; }
+            if (xs.length < 100) break;
+          }
+          if (!R.apps_error) {
+            const since = etMidnight(c.survey.since || c.start);
+            const mine = subs.filter(x => x.createdAt && new Date(x.createdAt) >= since);
+            const by_day = {}; for (const x of mine) { const d = etDate(new Date(x.createdAt)); by_day[d] = (by_day[d] || 0) + 1; }
+            const people = new Set(mine.map(x => x.contactId).filter(Boolean));
+            R.apps = { total: mine.length, people: people.size, from_campaign: [...people].filter(p => ids.has(p)).length, by_day };
+          }
+        }
+        R.ok = true;
+      }
+    }
+  }
+
+  const out = { v: 2, mode: BF ? 'backfill' : 'daily', read_at: now.toISOString(), tz: TZ, today, location_ok: true, days, warmup, sends, failed_reasons: reasons, bounces, bounces_by_day, sending, postmaster, list, automations, campaigns, errors: errors.slice(0, 10) };
   const json = JSON.stringify(out);
   const block = json + '\n#check ' + (await sha(json)).slice(0, 12);
   window.__nbrkpi = block;

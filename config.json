@@ -1006,5 +1006,87 @@
         "source": "GHL warning email"
       }
     ]
+  },
+  "campaigns": {
+    "_how": "The Campaigns page (campaigns.html). One entry per campaign in 'list'. To add a campaign, copy an entry and change it: key (short, unique, letters/dashes), name, workflow_id (from the GHL workflow link), start/end (ET dates), sender, audience + audience_size, emails (one per email step, in builder order: subject + send_at = the first batch, ET 'YYYY-MM-DDTHH:MM'), survey (optional), exit_tags (optional). The Mac read finds the email steps in the workflow by itself and matches them by step ID, in order. 'active': true shows it on the page; set false (or let the end date pass) and it moves to 'Past campaigns'. No code changes needed.",
+    "thresholds": {
+      "_how": "Colours on the Emails table and campaign card. Percent. Bounced and blocked are out of sent; unsub and complaints out of delivered.",
+      "bounce_pct": {
+        "amber": 2,
+        "red": 4
+      },
+      "block_pct": {
+        "amber": 1,
+        "red": 2
+      },
+      "unsub_pct": {
+        "amber": 0.5,
+        "red": 1
+      },
+      "complaint_pct": {
+        "amber": 0.1,
+        "red": 0.3
+      }
+    },
+    "stale_hours": 8,
+    "report_hour_et": "07:00",
+    "report_until_et": "12:15",
+    "automated_warmup": {
+      "_how": "GHL's Automated Email Warm-Up (Settings > Email Services). The Mac read can't see it yet, so it is set by hand: update status + checked_at when it changes.",
+      "status": "Paused",
+      "checked_at": "2026-12-15T05:47:00-05:00",
+      "note": "Paused between 5:33 and 5:47 AM ET on Dec 15 (not by the dashboard). Daily goal still 25,000; GHL has no control to lower it."
+    },
+    "list": [
+      {
+        "key": "isla-holiday-2026",
+        "active": true,
+        "name": "ISLA Holiday 2026 – Final Hurrah",
+        "short": "ISLA Holiday",
+        "workflow_id": "9a85d2a0-a158-444a-89d4-717f82c035c6",
+        "start": "2026-12-15",
+        "end": "2026-12-19",
+        "sender": "Danielle K. White | ISLA",
+        "audience": "ISLA Holiday 2026 – AOL",
+        "audience_size": 210,
+        "utm_campaign": "isla-holiday-2026",
+        "survey": {
+          "id": "Q37kWpGrHZ2kPLklDOrz",
+          "name": "ISLA Hair Application",
+          "since": "2026-12-15"
+        },
+        "exit_tags": {
+          "applied": "lead:isla_app_hair",
+          "buyer": "isla_hair:buyer",
+          "blocklist": "email-blocklist:bounced"
+        },
+        "emails": [
+          {
+            "subject": "Dear Santa, just bring me good hair. 🎁",
+            "send_at": "2026-12-15T09:30"
+          },
+          {
+            "subject": "Christmas math is basically girl math…",
+            "send_at": "2026-12-16T07:00"
+          },
+          {
+            "subject": "I’ll take a hair cocktail, please. 🍸",
+            "send_at": "2026-12-17T07:00"
+          },
+          {
+            "subject": "January called… she wants you to have a plan.",
+            "send_at": "2026-12-18T07:00"
+          },
+          {
+            "subject": "There’s still money to be made before Christmas…",
+            "send_at": "2026-12-18T13:00"
+          },
+          {
+            "subject": "That’s a wrap, babe! Our final sale of 2026.",
+            "send_at": "2026-12-19T07:00"
+          }
+        ]
+      }
+    ]
   }
 }

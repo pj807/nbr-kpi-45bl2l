@@ -23,7 +23,8 @@ PATTERNS = {
 # Strings that look like a match but are safe to publish
 ALLOW = {"JResmiMkYCKiyhmQ3Aa3",                                   # the NBR location ID (in GHL links)
          "41898282+github-actions[bot]@users.noreply.github.com",
-         "support@mail.nbrtribe.com"}                               # NBR's own shared support sender (the ISLA fix text), not a person
+         "support@mail.nbrtribe.com",                               # NBR's own shared support sender (the ISLA fix text), not a person
+         "Q37kWpGrHZ2kPLklDOrz"}                                    # the "ISLA Hair Application" survey (a form, not a person): campaigns page
 
 
 def staged():

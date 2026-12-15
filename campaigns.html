@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NBR Campaigns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9;--panel:#fff;--ink:#161a22;--muted:#5b6372;--line:#dfe3ea;--soft:#eef0f3;
+  --blue:#2f6fd6;--blue-bg:#e8f0fc;--green:#23804a;--green-bg:#e3f3e8;--amber:#a8610a;--amber-bg:#fbf0dd;
+  --red:#b3261e;--red-bg:#fbe7e5;--grey:#6b7280;--grey-bg:#eef0f3;
+  --display:"Newsreader",Georgia,serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f141d;--panel:#171d28;--ink:#e8ebf1;--muted:#9aa3b2;--line:#2b3342;--soft:#1f2633;
+  --blue:#7fb0f5;--blue-bg:#1a2a44;--green:#6fd394;--green-bg:#15321f;--amber:#f0b45c;--amber-bg:#3a2a12;
+  --red:#f28b82;--red-bg:#3d1c1a;--grey:#9aa3b2;--grey-bg:#1f2633;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141d;--panel:#171d28;--ink:#e8ebf1;--muted:#9aa3b2;--line:#2b3342;--soft:#1f2633;
+  --blue:#7fb0f5;--blue-bg:#1a2a44;--green:#6fd394;--green-bg:#15321f;--amber:#f0b45c;--amber-bg:#3a2a12;
+  --red:#f28b82;--red-bg:#3d1c1a;--grey:#9aa3b2;--grey-bg:#1f2633;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 80px;display:grid;gap:34px}
+h1,h2{font-family:var(--display);font-weight:500;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15}
+h2{font-size:24px}
+h3{font-size:16px;margin:0;font-weight:600}
+p{margin:0}
+a{color:var(--blue)}
+section{display:grid;gap:12px;min-width:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sub{color:var(--muted);font-size:14px;max-width:70ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+/* menu */
+.menu{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.menu a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px}
+.menu a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.top{display:grid;gap:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.asof{display:inline-flex;align-items:center;gap:6px}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+.dot.amber{background:var(--amber)}.dot.red{background:var(--red)}.dot.grey{background:var(--grey)}
+/* report */
+.rstat{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
+.rtag{font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 9px}
+.rtag.ready{color:var(--green)}.rtag.wait{color:var(--grey)}.rtag.old{color:var(--amber)}
+pre.rep{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border-radius:8px;padding:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.hint{font-size:13px;color:var(--muted)}
+.btn{font:inherit;font-size:14px;font-weight:600;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#0b1020}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0b1020}}
+.btn.grey{background:var(--grey)}
+/* campaign card */
+.ccard{display:grid;gap:12px}
+.chead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.pill{font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid currentColor}
+.pill.live{color:var(--green);background:var(--green-bg)}.pill.paused{color:var(--amber);background:var(--amber-bg)}
+.pill.finished{color:var(--grey);background:var(--grey-bg)}.pill.unknown{color:var(--grey)}
+.cs{font-size:13.5px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.stat .k{font-size:12px;color:var(--muted);font-weight:600}
+.stat .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}
+.stat .v.dim{color:var(--muted);font-size:17px}
+.stat .n{font-size:12.5px;color:var(--muted)}
+.stat.amber{border-color:var(--amber);background:var(--amber-bg)}.stat.red{border-color:var(--red);background:var(--red-bg)}
+.nextbox{border-left:4px solid var(--blue);padding:4px 0 4px 12px;font-size:14.5px}
+.nextbox b{font-weight:600}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border-radius:10px;padding:4px;justify-self:start;max-width:100%}
+.seg button{font:inherit;font-size:13.5px;border:0;background:none;color:var(--muted);border-radius:7px;padding:6px 12px;cursor:pointer}
+.seg button.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.rng{font-size:13px;color:var(--muted)}
+.warnbox{border:1px solid var(--amber);border-left:4px solid var(--amber);background:var(--amber-bg);border-radius:10px;padding:10px 14px;font-size:14px}
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--panel);max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--soft);position:sticky;top:0}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:190px;position:sticky;left:0;background:var(--panel);z-index:1}
+th:first-child{background:var(--soft);z-index:2}
+td .per{display:block;font-size:12px;color:var(--muted)}
+td.amber{background:var(--amber-bg)}td.amber .per{color:var(--amber);font-weight:600}
+td.red{background:var(--red-bg)}td.red .per{color:var(--red);font-weight:600}
+td .sj{display:block;font-size:12.5px;color:var(--muted)}
+tr.sch td{color:var(--muted)}
+tr.bat td{font-size:13px;background:var(--soft)}
+tr.bat td:first-child{background:var(--soft);padding-left:24px}
+tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+.xbtn{font:inherit;font-size:12.5px;color:var(--blue);background:none;border:0;padding:0;margin-top:2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.note{font-size:13px;color:var(--muted)}
+/* left / apps / health */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.lbar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin:8px 0}
+.lbar i{display:block;height:100%;background:var(--blue)}
+.wl{display:grid;gap:2px;font-size:13.5px;margin-top:6px}
+.wl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:3px 0}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+.days div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;color:var(--muted)}
+.days div b{display:block;font-size:17px;color:var(--ink)}
+.days .fut b{color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:860px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip .stat .v{font-size:18px}
+.ok{color:var(--green)}.amb{color:var(--amber)}.bad{color:var(--red)}
+details.past>summary{cursor:pointer;font-weight:600;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.newver{position:sticky;top:0;z-index:5;background:var(--blue-bg);border-bottom:1px solid var(--blue);padding:8px 16px;font-size:14px;display:flex;gap:10px;justify-content:center;align-items:center}
+.newver[hidden]{display:none}
+.newver button{font:inherit;font-weight:600;color:var(--blue);background:none;border:1px solid var(--blue);border-radius:6px;padding:2px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="newver" id="newBar" hidden><span>New numbers are in.</span><button id="newBtn" type="button">Show</button></div>
+<main>
+  <header class="top">
+    <nav class="menu" aria-label="Pages"><a href="./">Email health</a><a href="campaigns.html" aria-current="page">Campaigns</a></nav>
+    <p class="eyebrow">NBR Education · internal · totals only</p>
+    <h1>NBR Campaigns<span id="dates"></span></h1>
+    <div class="meta">
+      <span>Version <b id="ver">–</b></span>
+      <span>Last updated (ET) <b id="asof">–</b></span>
+      <span id="nxt"></span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-rep">
+    <h2 id="h-rep">Today's report</h2>
+    <p class="sub">Fixed by the morning update (first update after 7:00 AM ET) and kept for the day. Covers yesterday, midnight to midnight ET.</p>
+    <div class="panel">
+      <div class="rstat"><span class="rtag" id="rTag">…</span><span id="rStat"></span></div>
+      <pre class="rep" id="rep">Loading…</pre>
+      <div class="row"><span class="hint">Copies the text above, ready to paste.</span><button class="btn" id="copyBtn" type="button"><span id="copyLbl">Copy report</span></button></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-camp">
+    <h2 id="h-camp">Active campaigns</h2>
+    <div class="seg" id="seg" role="group" aria-label="Date range">
+      <button type="button" data-r="y">Yesterday</button><button type="button" data-r="7">Last 7 days</button><button type="button" data-r="all" class="on">Campaign to date</button>
+    </div>
+    <p class="rng" id="rng" aria-live="polite"></p>
+    <div id="camps" style="display:grid;gap:14px">Loading…</div>
+  </section>
+
+  <section aria-labelledby="h-mail">
+    <h2 id="h-mail">Emails sent so far</h2>
+    <p class="sub">One row per email step in the GHL workflow (matched by step, not subject). Tap “batches” to see each drip batch. Numbers keep growing as people open and click. Follows the date filter above; batches always show the whole email.</p>
+    <div id="tables"></div>
+    <p class="note">Opened, clicked, unsubscribed and spam complaints are out of delivered; bounced and blocked are out of sent (blocks are bounces where the provider refused the email, so they're counted inside bounced too). Opens include Apple Mail auto-opens, so <b>clicks are the stronger signal</b>. Colours: bounced over <span id="thB"></span>, blocked over <span id="thK"></span>, unsub over <span id="thU"></span>, complaints over <span id="thC"></span> (amber / red).</p>
+  </section>
+
+  <section aria-labelledby="h-apps">
+    <h2 id="h-apps">ISLA applications</h2>
+    <p class="sub" id="appsSub"></p>
+    <div id="apps"></div>
+  </section>
+
+  <section aria-labelledby="h-left">
+    <h2 id="h-left">What's left</h2>
+    <p class="sub">The whole campaign, not affected by the date filter.</p>
+    <div class="grid2" id="left"></div>
+  </section>
+
+  <section aria-labelledby="h-hl">
+    <h2 id="h-hl">Account health</h2>
+    <p class="sub">The whole NBR account, from the <a href="./">Email health</a> page. Each box shows when it was read.</p>
+    <div class="strip" id="health"></div>
+  </section>
+
+  <section id="pastSec" hidden>
+    <details class="past"><summary id="pastSum">Past campaigns</summary><div id="past" style="display:grid;gap:10px;margin-top:10px"></div></details>
+  </section>
+
+  <footer>
+    <p>Read-only, totals only, from GHL location “Natural Beaded Rows (NBR)”. No names, emails, phone numbers or contact IDs are on this page. Updated every 6 hours, by 2:00 AM, 8:00 AM, 2:00 PM and 8:00 PM ET; days are Eastern Time. Manila times are shown for the next send.</p>
+    <p><b>Please don't share this link.</b></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const ET = 'America/New_York';
+const $ = id => document.getElementById(id);
+const N = v => v == null ? '–' : Number(v).toLocaleString('en-US');
+const P = (a, b, d = 1) => b ? (100 * a / b).toFixed(d) : (0).toFixed(d);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const ymd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const fmtD = (s, wd = true) => { const d = ymd(s); return (wd ? WD[d.getUTCDay()] + ' ' : '') + MON[d.getUTCMonth()] + ' ' + d.getUTCDate(); };
+const addDays = (s, n) => { const d = ymd(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const parts = (t, tz = ET) => Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date(t)).map(p => [p.type, p.value]));
+const etDay = t => { const p = parts(t); return `${p.year}-${p.month}-${p.day}`; };
+const etClock = t => { const p = parts(t); return `${p.hour}:${p.minute}`; };
+const etOffset = t => { const p = parts(t); return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute) - Math.floor(t / 60000) * 60000; };
+const etInstant = (y, mo, d, hm) => { const [h, m] = hm.split(':').map(Number), g = Date.UTC(y, mo, d, h, m); return g - etOffset(g - etOffset(g)); };
+const short = iso => new Date(iso).toLocaleString('en-US', {timeZone: ET, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' ET';
+const ageH = iso => iso ? (Date.now() - new Date(iso)) / 36e5 : 1e9;
+let D = null, RANGE = 'all', latestGen = 0;
+const open = new Set();
+
+function inRange(day) {
+  if (RANGE === 'y') return day === D.yesterday;
+  if (RANGE === '7') return day >= addDays(D.yesterday, -6) && day <= D.yesterday;
+  return true;
+}
+const KEYS = ['tried','sent','delivered','opened','clicked','unsub','complaints','hard','soft','blocked','failed'];
+function rangeTotals(e) {
+  if (RANGE === 'all') return e.total;
+  const t = Object.fromEntries(KEYS.map(k => [k, 0]));
+  for (const [d, x] of Object.entries(e.by_day || {})) if (inRange(d)) for (const k of KEYS) t[k] += x[k] || 0;
+  return t;
+}
+const sum = rows => { const t = Object.fromEntries(KEYS.map(k => [k, 0])); for (const r of rows) for (const k of KEYS) t[k] += (r && r[k]) || 0; return t; };
+const bnc = x => (x.hard || 0) + (x.soft || 0);
+const lvl = (v, th) => v > th.red ? 'red' : v > th.amber ? 'amber' : '';
+const rangeLabel = () => RANGE === 'y' ? `Yesterday, ${fmtD(D.yesterday)}` : RANGE === '7' ? `Last 7 days, ${fmtD(addDays(D.yesterday, -6), false)} – ${fmtD(D.yesterday, false)}` : 'Campaign to date (through now)';
+
+function renderTop() {
+  $('ver').textContent = 'v' + D.version;
+  $('asof').textContent = D.as_of;
+  $('dates').textContent = D.dates_label ? ' · ' + D.dates_label : '';
+  const T = D.thresholds, f = x => `${x.amber}% / ${x.red}%`;
+  $('thB').textContent = f(T.bounce_pct); $('thK').textContent = f(T.block_pct); $('thU').textContent = f(T.unsub_pct); $('thC').textContent = f(T.complaint_pct);
+  renderNext();
+}
+function renderNext(now = Date.now()) {
+  const p = parts(now), list = [];
+  for (let k = 0; k <= 1; k++) for (const s of D.update_times_et) list.push(etInstant(+p.year, p.month - 1, +p.day + k, s));
+  const nx = list.filter(t => t > now).sort((a, b) => a - b)[0];
+  const late = ageH(D.generated_at) > D.stale_hours;
+  const mins = Math.max(1, Math.ceil((nx - now) / 60000)), h = Math.floor(mins / 60), m = mins % 60;
+  $('nxt').innerHTML = late ? '<span class="asof"><i class="dot amber"></i>Update is late: showing the last numbers</span>' : `Next update in about ${h ? h + 'h ' : ''}${m}m`;
+}
+function reportStatus(now = Date.now()) {
+  const F = D.frozen || {}, today = etDay(now);
+  if (F.day === today) return 'ready';
+  const [y, mo, d] = today.split('-').map(Number);
+  return now < etInstant(y, mo - 1, d, '08:00') ? 'wait' : 'old';
+}
+function renderReport() {
+  const F = D.frozen || {}, st = reportStatus();
+  $('rep').textContent = F.report || 'No report yet. The first one is made by the next morning update.';
+  const tag = $('rTag'); tag.className = 'rtag ' + st;
+  if (st === 'ready') { tag.textContent = '✓ Ready'; $('rStat').textContent = `Covers ${fmtD(F.yesterday)} · fixed ${F.as_of}`; }
+  else if (st === 'wait') { tag.textContent = 'Not updated yet'; $('rStat').textContent = (F.yesterday ? `This is the previous report (covers ${fmtD(F.yesterday)}). ` : '') + 'Today’s report is made by the morning update (live by 8:00 AM ET).'; }
+  else { tag.textContent = 'Out of date'; $('rStat').textContent = (F.yesterday ? `Covers ${fmtD(F.yesterday)}. ` : '') + 'This morning’s update didn’t make a new report. Check before sending.'; }
+  $('copyBtn').classList.toggle('grey', st !== 'ready');
+  $('copyLbl').textContent = st === 'ready' ? 'Copy report' : 'Copy anyway';
+}
+const stat = (k, v, n, cls = '', vcls = '') => `<div class="stat ${cls}"><div class="k">${k}</div><div class="v ${vcls}">${v}</div>${n ? `<div class="n">${n}</div>` : ''}</div>`;
+const STATUS = {live: 'Live', paused: 'Paused', finished: 'Finished', unknown: 'Not read yet'};
+function asofLine(c) {
+  if (!c.read_at) return '<span class="asof"><i class="dot grey"></i>Not read from GHL yet</span>';
+  const late = ageH(c.read_at) > D.stale_hours;
+  return `<span class="asof"><i class="dot ${late ? 'amber' : ''}"></i>GHL read ${esc(short(c.read_at))}${late ? ' · out of date' : ''}</span>`;
+}
+function card(c, past = false) {
+  const T = D.thresholds, rows = (c.emails || []).map(rangeTotals), t = sum(rows), L = c.left || {};
+  const none = !t.tried;
+  let h = stat('Enrolled', N(c.enrolled), `audience “${esc(c.audience)}” (${N(c.audience_size)})`);
+  h += stat('Still waiting', N(c.in_it_now), 'in the workflow now');
+  h += stat('Finished', N(c.finished), 'went all the way through or left');
+  const leftN = ['applied', 'buyer', 'blocklist'].reduce((a, k) => a + (L[k] || 0), 0);
+  h += stat('Left early', N(leftN), `applied ${N(L.applied)} · became buyer ${N(L.buyer)} · blocklist ${N(L.blocklist)} · Email DND ${N(L.dnd)}`);
+  h += stat('Delivered', none ? '–' : P(t.delivered, t.sent) + '%', none ? 'no email in range' : `${N(t.delivered)} of ${N(t.sent)} sent`, '', none ? 'dim' : '');
+  h += stat('Opened', none ? '–' : P(t.opened, t.delivered) + '%', none ? '' : `${N(t.opened)} · incl. Apple auto-opens`, '', none ? 'dim' : '');
+  h += stat('Clicked', none ? '–' : P(t.clicked, t.delivered, 2) + '%', none ? '' : `${N(t.clicked)} clicks`, '', none ? 'dim' : '');
+  const bl = none ? '' : lvl(+P(bnc(t), t.sent, 2), T.bounce_pct), kl = none ? '' : lvl(+P(t.blocked, t.sent, 2), T.block_pct);
+  h += stat('Bounced / blocked', none ? '–' : `${N(bnc(t))} / ${N(t.blocked)}`, none ? '' : `${P(bnc(t), t.sent, 2)}% / ${P(t.blocked, t.sent, 2)}% of sent`, bl === 'red' || kl === 'red' ? 'red' : bl || kl, none ? 'dim' : '');
+  const n = c.next;
+  const nx = n ? `<div class="nextbox">Next send: <b>Email ${n.n}</b>, “${esc(n.subject)}”, <b>${esc(n.label)}</b> (${esc(n.manila)}) · next batch ${N(n.contacts)} contacts</div>`
+               : `<div class="nextbox">${c.status === 'finished' ? 'All emails have been sent.' : 'No send queued in GHL right now.'}</div>`;
+  const warn = c.plan_warning ? `<div class="warnbox">${esc(c.plan_warning)}</div>` : '';
+  return `<article class="panel ccard"><div class="chead"><h3>${esc(c.name)}</h3><span class="pill ${c.status}">${STATUS[c.status] || esc(c.status)}</span></div>
+    <div class="cs">${fmtD(c.start, false)} – ${fmtD(c.end, false)} · ${N(c.planned)} emails · from ${esc(c.sender)} · ${asofLine(c)}${c.workflow_version != null ? ` · workflow v${c.workflow_version}` : ''}</div>
+    ${warn}<div class="stats">${h}</div>${past ? '' : nx}</article>`;
+}
+function renderCamps() {
+  $('rng').textContent = 'Showing: ' + rangeLabel() + ' (by the ET day each email was sent). Enrolled, waiting and left early are always “now”.';
+  $('camps').innerHTML = D.campaigns.length ? D.campaigns.map(c => card(c)).join('') : '<div class="panel">No active campaigns.</div>';
+}
+function cells(x, T) {
+  const c = (v, d, dec, th) => { const pv = +P(v, d, dec); const l = th && d ? lvl(pv, th) : ''; return `<td class="${l}"><b>${N(v)}</b><span class="per">${d ? pv.toFixed(dec) + '%' : '–'}</span></td>`; };
+  return `<td><b>${N(x.sent)}</b>${x.failed ? `<span class="per">${N(x.failed)} not sent</span>` : ''}</td>` + c(x.delivered, x.sent, 1) + c(x.opened, x.delivered, 1) + c(x.clicked, x.delivered, 2) +
+    c(x.unsub, x.delivered, 2, T.unsub_pct) + c(bnc(x), x.sent, 2, T.bounce_pct) + c(x.blocked, x.sent, 2, T.block_pct) + c(x.complaints, x.delivered, 2, T.complaint_pct);
+}
+function renderTables() {
+  const T = D.thresholds;
+  $('tables').innerHTML = D.campaigns.map(c => {
+    let h = '';
+    for (const e of c.emails || []) {
+      const x = rangeTotals(e), key = c.key + ':' + e.n, isOpen = open.has(key), bs = e.batches || [];
+      const when = e.date ? `${fmtD(e.date)}, ${esc(e.time)} ET` : '';
+      const name = `<td><b>Email ${e.n}</b> · ${when}<span class="sj">${esc(e.subject)}</span>${bs.length ? `<button class="xbtn" type="button" data-k="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? 'Hide' : 'Show'} ${bs.length} batches</button>` : ''}</td>`;
+      if (e.status === 'scheduled') { h += `<tr class="sch">${name}<td colspan="8" style="text-align:left">scheduled · ${when}${e.waiting != null ? ` · ${N(e.waiting)} waiting` : ''}</td></tr>`; }
+      else if (!x.tried && RANGE !== 'all') { h += `<tr class="sch">${name}<td colspan="8" style="text-align:left">nothing sent in this range</td></tr>`; }
+      else h += `<tr>${name}${cells(x, T)}</tr>`;
+      if (isOpen) for (const b of bs) {
+        const lab = `<td>Batch ${b.n} · ${esc(b.time)} ET</td>`;
+        h += b.stats && b.stats.tried ? `<tr class="bat">${lab}${cells(b.stats, T)}</tr>` : `<tr class="bat">${lab}<td colspan="8" style="text-align:left">${b.status === 'scheduled' ? 'scheduled' : 'nothing sent'}</td></tr>`;
+      }
+    }
+    const tot = sum((c.emails || []).map(rangeTotals));
+    if (tot.tried) h += `<tr class="tot"><td>${esc(c.short || c.name)} total</td>${cells(tot, T)}</tr>`;
+    return `<h3 style="margin:6px 0 8px">${esc(c.name)}</h3><div class="tbl"><table><thead><tr><th scope="col">Email</th><th scope="col">Sent</th><th scope="col">Delivered</th><th scope="col">Opened</th><th scope="col">Clicked</th><th scope="col">Unsub</th><th scope="col">Bounced</th><th scope="col">Blocked</th><th scope="col">Spam complaints</th></tr></thead><tbody>${h}</tbody></table></div>`;
+  }).join('') || '<div class="panel">No active campaigns.</div>';
+}
+function renderApps() {
+  const cs = D.campaigns.filter(c => c.survey_name);
+  $('appsSub').textContent = cs.length ? `Submissions of the “${cs[0].survey_name}” survey since ${fmtD(cs[0].start, false)}, and how many came from people in the campaign. Totals only.` : 'No campaign has an application survey set.';
+  $('apps').innerHTML = cs.map(c => {
+    const A = c.apps;
+    if (!A) return `<div class="panel">Not read yet${c.apps_error ? ` (${esc(c.apps_error)})` : ''}.</div>`;
+    let days = '';
+    for (let d = c.start; d <= c.end; d = addDays(d, 1)) { const fut = d > D.today; days += `<div class="${fut ? 'fut' : ''}">${fmtD(d)}<b>${fut ? '–' : N((A.by_day || {})[d] || 0)}</b></div>`; }
+    return `<div class="panel" style="display:grid;gap:10px"><div class="stats">${stat('Since ' + fmtD(c.start, false), N(A.total), `${N(A.people)} ${A.people === 1 ? 'person' : 'people'}`)}${stat('Yesterday', N((A.by_day || {})[D.yesterday] || 0), fmtD(D.yesterday))}${stat('From campaign contacts', N(A.from_campaign), 'applicants who are in the workflow')}${stat('Button clicks', N(c.total ? c.total.clicked : null), `email clicks (utm_campaign=${esc(c.utm_campaign)}); page visits aren’t in GHL`)}</div><div class="days">${days}</div><div class="cs">${asofLine(c)}</div></div>`;
+  }).join('');
+}
+function renderLeft() {
+  $('left').innerHTML = D.campaigns.map(c => {
+    const done = (c.emails || []).filter(e => e.status === 'sent').length, pc = c.planned ? Math.round(100 * done / c.planned) : 0;
+    const wl = (c.emails || []).filter(e => e.status !== 'sent').map(e => `<div><span>Email ${e.n} · ${fmtD(e.date, false)}, ${esc(e.time)} ET</span><b>${e.waiting == null ? '–' : N(e.waiting) + ' waiting'}</b></div>`).join('');
+    return `<div class="panel"><div class="k" style="font-weight:600">${esc(c.name)}</div>
+      <div style="font-size:26px;font-weight:600">${N(c.emails_left)} <span style="font-size:14px;font-weight:400;color:var(--muted)">email${c.emails_left === 1 ? '' : 's'} still to send of ${N(c.planned)}</span></div>
+      <div class="lbar" role="img" aria-label="${done} of ${c.planned} finished sending"><i style="width:${pc}%"></i></div>
+      <div class="cs">${done} finished sending · last send ${c.last_send ? fmtD(c.last_send) : '–'}</div>
+      <div class="wl">${wl || '<div><span>All emails have been sent.</span></div>'}</div></div>`;
+  }).join('') || '<div class="panel">No active campaigns.</div>';
+}
+function renderHealth() {
+  const H = D.health, T = D.thresholds;
+  const age = (iso, h) => iso ? `${ageH(iso) > h ? '<i class="dot amber"></i> ' : ''}as of ${esc(short(iso))}` : 'not read';
+  const b = H.bounce_pct, k = H.block_pct;
+  const cb = b == null ? '' : b > T.bounce_pct.red ? 'red' : b > T.bounce_pct.amber ? 'amber' : '';
+  const ck = k == null ? '' : k > T.block_pct.red ? 'red' : k > T.block_pct.amber ? 'amber' : '';
+  $('health').innerHTML =
+    stat('Bounces, last 7 days', b == null ? '–' : b + '%', `${N(H.sent_7d)} sent · ${age(H.as_of, D.stale_hours)}`, cb) +
+    stat('Blocks, last 7 days', k == null ? '–' : k + '%', age(H.as_of, D.stale_hours), ck) +
+    stat('GHL sending notice', H.notice_state === 'normal' ? 'None' : esc(H.notice), age(H.wu5_read_at, D.stale_hours), H.notice_state && H.notice_state !== 'normal' ? 'red' : '') +
+    stat('WU 5 warm-up workflow', esc(H.wu5), age(H.wu5_read_at, D.stale_hours), H.wu5_state === 'published' ? 'amber' : '') +
+    stat('GHL Automated Email Warm-Up', esc(H.warmup), `checked by hand ${age(H.warmup_checked_at, 24)}`, ageH(H.warmup_checked_at) > 24 ? 'amber' : '');
+}
+function renderPast() {
+  const P2 = D.past || [];
+  $('pastSec').hidden = !P2.length;
+  $('pastSum').textContent = `Past campaigns (${P2.length})`;
+  $('past').innerHTML = P2.map(c => card(c, true)).join('');
+}
+function renderAll() { renderTop(); renderReport(); renderCamps(); renderTables(); renderApps(); renderLeft(); renderHealth(); renderPast(); }
+
+$('seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  RANGE = b.dataset.r; [...$('seg').children].forEach(x => x.classList.toggle('on', x === b));
+  try { localStorage.setItem('nbr-camp-range', RANGE); } catch (_) {}
+  renderCamps(); renderTables();
+});
+$('tables').addEventListener('click', e => {
+  const b = e.target.closest('.xbtn'); if (!b) return;
+  const k = b.dataset.k; open.has(k) ? open.delete(k) : open.add(k); renderTables();
+});
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1800); }
+$('copyBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('rep').textContent); toast('Report copied'); }
+  catch (_) { const r = document.createRange(); r.selectNodeContents($('rep')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Press ⌘C to copy'); }
+});
+$('newBtn').addEventListener('click', () => location.reload());
+async function load(first) {
+  const d = await (await fetch('campaigns.json?t=' + Date.now(), {cache: 'no-store'})).json();
+  const g = new Date(d.generated_at).getTime();
+  if (first) { D = d; latestGen = g; renderAll(); return; }
+  if (g > latestGen) $('newBar').hidden = false;
+}
+try { const r = localStorage.getItem('nbr-camp-range'); if (r) { RANGE = r; [...$('seg').children].forEach(x => x.classList.toggle('on', x.dataset.r === r)); } } catch (_) {}
+load(true).catch(e => { $('camps').textContent = 'Couldn’t load the numbers. Refresh to try again.'; console.error(e); });
+setInterval(() => { if (D) { renderNext(); renderReport(); } }, 30000);
+setInterval(() => load(false).catch(() => {}), 120000);
+</script>
+</body>
+</html>

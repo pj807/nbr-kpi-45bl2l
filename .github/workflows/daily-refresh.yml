@@ -75,15 +75,20 @@ jobs:
         # the repo owner) and nothing below runs, so the last good numbers stay live.
         run: python3 -I scripts/pull.py || { echo "First try stopped; trying again in 3 minutes."; sleep 180; python3 -I scripts/pull.py; }
 
+      # Campaigns page (campaigns.html): re-arranges the Mac's read into campaigns.json (no GHL calls). Fixes today's report
+      # at the first run after 7:00 AM ET whose read is from today.
+      - name: Build the campaigns page data
+        run: python3 -I scripts/campaigns_build.py
+
       # If anything private slipped in, the run stops here and nothing is published.
       - name: Privacy scan
-        run: python3 -I scripts/privacy_scan.py index.html data.json history.json daily.json report.txt config.json ui.json README.md scripts/pull.py scripts/ui_update.py scripts/ghl_read.js scripts/plan_update.py
+        run: python3 -I scripts/privacy_scan.py index.html campaigns.html campaigns.json data.json history.json daily.json report.txt config.json ui.json README.md scripts/pull.py scripts/campaigns_build.py scripts/ui_update.py scripts/ghl_read.js scripts/plan_update.py
 
       - name: Publish
         run: |
           git config user.name "nbr-kpi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json report.txt history.json daily.json
+          git add data.json report.txt history.json daily.json campaigns.json
           git diff --cached --quiet && { echo "No changes."; exit 0; }
           python3 -I scripts/privacy_scan.py
           git commit -q -m "Numbers $(date -u '+%Y-%m-%d %H:%M') UTC"
