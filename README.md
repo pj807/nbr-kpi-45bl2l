@@ -208,7 +208,11 @@ A small check inside the plist (only `date` and `open`, because launchd can't re
 Terminal only when New York time is inside a read window, so the other set does nothing and the ET times hold after daylight saving.
 Each start is one try (the 4 starts per window are the retries); a read that works is published at once and later starts for that
 update exit. If the Mac was asleep, launchd runs a missed start once on wake: that start is off the :x5 minutes, so the check opens
-Terminal and `scripts/mac_daily.sh` catches up the missed update (up to 3 tries) or exits if it was read. One read at a time (lock).
+Terminal and `scripts/mac_daily.sh` catches up the missed update (up to 3 tries) or exits if it was read. One read at a time (the lock holds the running process ID; it is stale only once that process has ended).
+Network check (Dec 15): each start first checks that app.gohighlevel.com and api.anthropic.com resolve. With the lid closed, launchd's
+missed starts run in a few-second "dark wake" with no network, so the start waits (up to 10 min of awake time; time asleep doesn't count),
+then reads when the Mac really wakes. No network, or back more than 30 min late: it logs "skip" and does NOT use a catch-up try. The headless
+read starts `ghl_read.js` and checks it every 30 s (the read takes over the 45 s JavaScript limit).
 It needs the Mac awake and logged in, Chrome open with the Claude extension, GHL logged in (Chrome profile "WUW") and **claude logged in**.
 Log: `data/raw/mac_daily.log`. Run by hand: `scripts/mac_daily.sh --now`. Turn off: `launchctl bootout gui/$(id -u)/com.nbr.kpi.daily`.
 Turn on: `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.nbr.kpi.daily.plist`.

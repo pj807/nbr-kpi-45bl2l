@@ -33,6 +33,28 @@ DONE="data/raw/.done_$SLOT"
 log() { echo "$(TZ=America/New_York date '+%F %H:%M:%S ET') $*" >> "$LOG"; }
 notify() { osascript -e "display notification \"$1\" with title \"NBR KPI dashboard\"" >/dev/null 2>&1 || true; }
 
+# Wait for the network. When the lid is closed, launchd runs missed starts in "dark wakes": a few seconds awake, no network,
+# then back to sleep (Dec 15: every try failed with ENOTFOUND). Check that GHL and Claude's API resolve; if not, wait.
+# `sleep` doesn't count time the Mac is asleep, so up to 10 min of AWAKE time: a start made in a dark wake waits through the
+# night and goes on when the Mac really wakes. A start with no network, or one that wakes more than 30 min late, exits
+# WITHOUT using a catch-up try; the next start or wake tries again. Read-only: it only looks up two host names.
+net_ok() { python3 -I -c 'import socket,sys
+try:
+    [socket.getaddrinfo(h, 443) for h in ("app.gohighlevel.com", "api.anthropic.com")]
+except OSError:
+    sys.exit(1)' >/dev/null 2>&1; }
+[ "${1:-}" != "--now" ] && [ -f "$DONE" ] && { log "skip: update $SLOT already read"; exit 0; }
+T0=$(date +%s)
+if ! net_ok; then
+  log "waiting for the network (Mac asleep or just woke; update $SLOT)"
+  for _ in $(seq 1 60); do sleep 10; net_ok && break; done
+  if ! net_ok; then log "skip: no network after 10 min awake (update $SLOT); not counted as a try"; exit 0; fi
+  if [ $(( $(date +%s) - T0 )) -gt 1800 ]; then
+    log "skip: the network came back $(( ($(date +%s) - T0) / 60 )) min later (the Mac slept); this start was for update $SLOT; not counted, the next start reads"; exit 0
+  fi
+  log "network back after $(( ($(date +%s) - T0) )) s"
+fi
+
 TRIES=1
 if [ "${1:-}" = "--now" ]; then
   TRIES=3
@@ -46,10 +68,16 @@ else
   fi
 fi
 # one read at a time (a start 10 min later must not overlap a read still running)
+# The lock holds the running start's process ID. It is stale only if that process has ended (the old rule, "older than
+# 14 min", counted time asleep, so on Dec 15 a second start took over a read that was still running: port 8765 clash).
 LOCK=data/raw/.lock
 if ! mkdir "$LOCK" 2>/dev/null; then
-  if [ -n "$(find "$LOCK" -maxdepth 0 -mmin +14 2>/dev/null)" ]; then rm -rf "$LOCK"; mkdir "$LOCK"; else log "skip: another read is running"; exit 0; fi
+  LP=$(cat "$LOCK/pid" 2>/dev/null)
+  if [ -n "$LP" ] && kill -0 "$LP" 2>/dev/null; then log "skip: another read is running (process $LP)"; exit 0; fi
+  if [ -z "$LP" ] && [ -z "$(find "$LOCK" -maxdepth 0 -mmin +14 2>/dev/null)" ]; then log "skip: another read is running"; exit 0; fi
+  rm -rf "$LOCK"; mkdir "$LOCK" || { log "skip: another read is running"; exit 0; }
 fi
+echo $$ > "$LOCK/pid"
 trap 'rm -rf "$LOCK"' EXIT
 log "start (ET $HM, update $SLOT)"
 
