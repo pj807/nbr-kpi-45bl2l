@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-14T13:16:23.266421-05:00",
- "updated_label": "Mon Dec 14, 1:16 PM ET",
+ "updated_at": "2026-12-14T19:16:08.820832-05:00",
+ "updated_label": "Mon Dec 14, 7:16 PM ET",
  "today": "2026-12-14",
  "yesterday": "2026-12-13",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-14T18:15:30.703Z",
-   "read_label": "Mon Dec 14, 1:15 PM ET",
+   "read_at": "2026-12-15T00:15:23.665Z",
+   "read_label": "Mon Dec 14, 7:15 PM ET",
    "stale": false,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-14T11:15:43.189Z",
-   "read_label": "Mon Dec 14, 6:15 AM ET",
+   "read_at": "2026-12-14T18:15:49.581Z",
+   "read_label": "Mon Dec 14, 1:15 PM ET",
    "stale": false,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
@@ -30,7 +30,7 @@
    "label": "GHL API",
    "read_at": "2026-12-14T08:57:21.301973-05:00",
    "read_label": "Mon Dec 14, 8:57 AM ET",
-   "stale": false,
+   "stale": true,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
    "red_h": 48
@@ -47,19 +47,19 @@
    "key": "warmup:WU 5 – Warm-up Sequence",
    "level": "red",
    "label": "The warm-up is sending again",
-   "text": "WU 5 – Warm-up Sequence: It has sent 685 emails since Dec 10.",
+   "text": "WU 5 – Warm-up Sequence: It has sent 901 emails since Dec 10.",
    "sections": [
     "next",
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Mon Dec 14, 1:15 PM ET",
+   "read_label": "Mon Dec 14, 7:15 PM ET",
    "vars": {
     "name": "WU 5 – Warm-up Sequence",
     "short": "WU 5 – Warm-up Sequence",
-    "what": "It has sent 685 emails since Dec 10.",
+    "what": "It has sent 901 emails since Dec 10.",
     "active": "0",
-    "sent": "685",
+    "sent": "901",
     "since": "Dec 10"
    }
   },
@@ -73,7 +73,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Mon Dec 14, 1:15 PM ET",
+   "read_label": "Mon Dec 14, 7:15 PM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -93,7 +93,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Mon Dec 14, 1:15 PM ET",
+   "read_label": "Mon Dec 14, 7:15 PM ET",
    "vars": {
     "keys": [
      "block_pct"
@@ -106,19 +106,57 @@
    "key": "xcheck",
    "level": "amber",
    "label": "Sources disagree",
-   "text": "The Mac read and the GHL API differ by more than 5%: emails GHL tried (2026-12-01): Mac 2,754, API 3,102 (11.2%); failed sends (2026-12-01): Mac 2,204, API 2,518 (12.5%); emails GHL tried (2026-12-02): Mac 2,468, API 2,661 (7.3%); failed sends (2026-12-02): Mac 867, API 992 (12.6%). The page shows the API number; check before using it.",
+   "text": "The Mac read and the GHL API differ by more than 5%: emails GHL tried (2026-12-01): Mac 2,708, API 3,102 (12.7%); failed sends (2026-12-01): Mac 2,158, API 2,518 (14.3%); emails GHL tried (2026-12-02): Mac 2,430, API 2,661 (8.7%); failed sends (2026-12-02): Mac 830, API 992 (16.3%). The page shows the API number; check before using it.",
    "sections": [
     "email",
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Mon Dec 14, 1:15 PM ET",
+   "read_label": "Mon Dec 14, 7:15 PM ET",
    "vars": {
     "what": "emails GHL tried",
     "day": "Dec 1",
-    "mac": "2,754",
+    "mac": "2,708",
     "api": "3,102",
     "more": 4
+   }
+  },
+  {
+   "id": "changed",
+   "key": "changed:Danielle K. White Coaching Application",
+   "level": "amber",
+   "label": "New or changed, not in the plan",
+   "text": "Danielle K. White Coaching Application was changed Mon Dec 14, 6:24 PM ET, after the plan was read. Counts may be off until config.json is updated.",
+   "sections": [
+    "next",
+    "reach"
+   ],
+   "cmd": "plan_update",
+   "read_label": "Mon Dec 14, 8:57 AM ET",
+   "vars": {
+    "kind": "automation",
+    "name": "Danielle K. White Coaching Application",
+    "short": "Danielle K. White Coaching Application",
+    "when": "Mon Dec 14, 6:24 PM ET"
+   }
+  },
+  {
+   "id": "changed",
+   "key": "changed:NBR Certification Host Application",
+   "level": "amber",
+   "label": "New or changed, not in the plan",
+   "text": "NBR Certification Host Application was changed Mon Dec 14, 6:23 PM ET, after the plan was read. Counts may be off until config.json is updated.",
+   "sections": [
+    "next",
+    "reach"
+   ],
+   "cmd": "plan_update",
+   "read_label": "Mon Dec 14, 8:57 AM ET",
+   "vars": {
+    "kind": "automation",
+    "name": "NBR Certification Host Application",
+    "short": "NBR Certification Host Application",
+    "when": "Mon Dec 14, 6:23 PM ET"
    }
   },
   {
@@ -161,37 +199,37 @@
   {
    "date": "2026-12-01",
    "what": "emails GHL tried",
-   "mac": 2754,
+   "mac": 2708,
    "api": 3102,
-   "diff_pct": 11.2
+   "diff_pct": 12.7
   },
   {
    "date": "2026-12-01",
    "what": "failed sends",
-   "mac": 2204,
+   "mac": 2158,
    "api": 2518,
-   "diff_pct": 12.5
+   "diff_pct": 14.3
   },
   {
    "date": "2026-12-02",
    "what": "emails GHL tried",
-   "mac": 2468,
+   "mac": 2430,
    "api": 2661,
-   "diff_pct": 7.3
+   "diff_pct": 8.7
   },
   {
    "date": "2026-12-02",
    "what": "failed sends",
-   "mac": 867,
+   "mac": 830,
    "api": 992,
-   "diff_pct": 12.6
+   "diff_pct": 16.3
   },
   {
    "date": "2026-12-03",
    "what": "failed sends",
-   "mac": 78,
+   "mac": 73,
    "api": 111,
-   "diff_pct": 29.7
+   "diff_pct": 34.2
   }
  ],
  "plain": {
@@ -593,8 +631,8 @@
     "status": "pass",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Mon Dec 14, 1:15 PM ET (under 8 h old).",
-    "read_at": "2026-12-14T18:15:30.703Z",
+    "detail": "Last read Mon Dec 14, 7:15 PM ET (under 8 h old).",
+    "read_at": "2026-12-15T00:15:23.665Z",
     "limit_h": 8
    },
    {
@@ -777,7 +815,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Mon Dec 14, 1:15 PM ET",
+   "read_label": "Mon Dec 14, 7:15 PM ET",
    "expired": false,
    "stale": false
   },
@@ -922,15 +960,15 @@
     "label": "Mon Nov 30",
     "read": true,
     "gmail_spam_pct": 0,
-    "sent": 1891,
+    "sent": 1890,
     "delivered": 1727,
     "failed": 5889,
     "tried": 7788,
     "complaint_pct": 0.0,
-    "bounce_pct": 8.78,
-    "hard_pct": 8.78,
+    "bounce_pct": 8.73,
+    "hard_pct": 8.73,
     "soft_pct": 0.0,
-    "block_pct": 5.92,
+    "block_pct": 5.87,
     "unsub_pct": 0.0,
     "click_pct": 0.0,
     "failed_pct": 75.6,
@@ -941,15 +979,15 @@
     "label": "Tue Dec 1",
     "read": true,
     "gmail_spam_pct": 0,
-    "sent": 576,
-    "delivered": 529,
+    "sent": 574,
+    "delivered": 527,
     "failed": 2518,
     "tried": 3102,
     "complaint_pct": 0.0,
-    "bounce_pct": 7.99,
-    "hard_pct": 7.99,
+    "bounce_pct": 8.01,
+    "hard_pct": 8.01,
     "soft_pct": 0.0,
-    "block_pct": 5.38,
+    "block_pct": 5.4,
     "unsub_pct": 0.0,
     "click_pct": 0.0,
     "failed_pct": 81.2,
@@ -960,15 +998,15 @@
     "label": "Wed Dec 2",
     "read": true,
     "gmail_spam_pct": 0,
-    "sent": 1655,
-    "delivered": 1519,
+    "sent": 1650,
+    "delivered": 1515,
     "failed": 992,
     "tried": 2661,
     "complaint_pct": 0.0,
-    "bounce_pct": 7.85,
-    "hard_pct": 7.85,
+    "bounce_pct": 7.82,
+    "hard_pct": 7.82,
     "soft_pct": 0.0,
-    "block_pct": 5.5,
+    "block_pct": 5.45,
     "unsub_pct": 0.0,
     "click_pct": 0.0,
     "failed_pct": 37.3,
@@ -979,15 +1017,15 @@
     "label": "Thu Dec 3",
     "read": true,
     "gmail_spam_pct": 0,
-    "sent": 2065,
+    "sent": 2064,
     "delivered": 1942,
     "failed": 111,
     "tried": 2194,
     "complaint_pct": 0.0,
-    "bounce_pct": 5.71,
-    "hard_pct": 5.71,
+    "bounce_pct": 5.67,
+    "hard_pct": 5.67,
     "soft_pct": 0.0,
-    "block_pct": 3.34,
+    "block_pct": 3.29,
     "unsub_pct": 0.0,
     "click_pct": 0.0,
     "failed_pct": 5.1,
@@ -998,15 +1036,15 @@
     "label": "Fri Dec 4",
     "read": true,
     "gmail_spam_pct": 0,
-    "sent": 1743,
+    "sent": 1742,
     "delivered": 1654,
     "failed": 0,
     "tried": 1746,
     "complaint_pct": 0.0,
-    "bounce_pct": 4.88,
-    "hard_pct": 4.88,
+    "bounce_pct": 4.82,
+    "hard_pct": 4.82,
     "soft_pct": 0.0,
-    "block_pct": 1.84,
+    "block_pct": 1.78,
     "unsub_pct": 0.0,
     "click_pct": 0.06,
     "failed_pct": 0.0,
@@ -1017,15 +1055,15 @@
     "label": "Sat Dec 5",
     "read": true,
     "gmail_spam_pct": 0,
-    "sent": 1321,
+    "sent": 1320,
     "delivered": 1273,
     "failed": 0,
     "tried": 1330,
     "complaint_pct": 0.0,
-    "bounce_pct": 3.71,
-    "hard_pct": 3.71,
+    "bounce_pct": 3.64,
+    "hard_pct": 3.64,
     "soft_pct": 0.0,
-    "block_pct": 0.45,
+    "block_pct": 0.38,
     "unsub_pct": 0.0,
     "click_pct": 0.08,
     "failed_pct": 0.0,
@@ -1405,10 +1443,106 @@
   "error_rate_pct": 3.28,
   "error_rate_date": "2026-12-13",
   "level": "amber",
-  "refreshed_label": "Mon Dec 14, 6:15 AM ET"
+  "refreshed_label": "Mon Dec 14, 1:15 PM ET"
  },
  "reach": {
   "rows": [
+   {
+    "kind": "campaign",
+    "name": "ISLA Holiday 2026 – Email 4 – Don’t Let January Sneak Up on You",
+    "date": "2026-12-14",
+    "label": "Mon Dec 14",
+    "time": "6:38 PM",
+    "scheduled": false,
+    "status": "draft",
+    "meant": 0,
+    "reached": 0,
+    "not_reached": 0,
+    "why": {
+     "ghl": 0,
+     "ghl_failed": 0,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 0,
+     "provider": 0,
+     "skipped": 0
+    },
+    "clicked": null,
+    "processed": null,
+    "accepted": 0
+   },
+   {
+    "kind": "campaign",
+    "name": "ISLA Holiday 2026 – Email 3 – Let’s Talk Hair Cocktails",
+    "date": "2026-12-14",
+    "label": "Mon Dec 14",
+    "time": "6:36 PM",
+    "scheduled": false,
+    "status": "draft",
+    "meant": 0,
+    "reached": 0,
+    "not_reached": 0,
+    "why": {
+     "ghl": 0,
+     "ghl_failed": 0,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 0,
+     "provider": 0,
+     "skipped": 0
+    },
+    "clicked": null,
+    "processed": null,
+    "accepted": 0
+   },
+   {
+    "kind": "campaign",
+    "name": "ISLA Holiday 2026 – Email 2 – The Psychology of Holiday Spending",
+    "date": "2026-12-14",
+    "label": "Mon Dec 14",
+    "time": "6:34 PM",
+    "scheduled": false,
+    "status": "draft",
+    "meant": 0,
+    "reached": 0,
+    "not_reached": 0,
+    "why": {
+     "ghl": 0,
+     "ghl_failed": 0,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 0,
+     "provider": 0,
+     "skipped": 0
+    },
+    "clicked": null,
+    "processed": null,
+    "accepted": 0
+   },
+   {
+    "kind": "campaign",
+    "name": "ISLA Holiday 2026 – Email 1 – The Gift That Keeps on Giving",
+    "date": "2026-12-14",
+    "label": "Mon Dec 14",
+    "time": "6:32 PM",
+    "scheduled": false,
+    "status": "draft",
+    "meant": 0,
+    "reached": 0,
+    "not_reached": 0,
+    "why": {
+     "ghl": 0,
+     "ghl_failed": 0,
+     "not_sent": 0,
+     "sender": 0,
+     "bounced": 0,
+     "provider": 0,
+     "skipped": 0
+    },
+    "clicked": null,
+    "processed": null,
+    "accepted": 0
+   },
    {
     "kind": "warmup",
     "name": "WU 5 – Warm-up Sequence",
@@ -1417,16 +1551,16 @@
     "time": "today so far",
     "scheduled": false,
     "status": "partial",
-    "meant": 145,
-    "reached": 133,
-    "not_reached": 12,
+    "meant": 361,
+    "reached": 342,
+    "not_reached": 19,
     "why": {
      "ghl": 0,
      "ghl_failed": 0,
      "not_sent": 0,
      "sender": 0,
      "bounced": 0,
-     "provider": 12,
+     "provider": 19,
      "skipped": null
     },
     "clicked": 0
@@ -1554,16 +1688,16 @@
    "not_processed": 527
   },
   "list": {
-   "total": 26938,
-   "can_email": 17909,
+   "total": 26941,
+   "can_email": 17912,
    "email_dnd": 8551,
    "invalid_email": 474,
    "invalid_and_dnd": 20,
    "no_email": 17,
    "dnd_all": 7,
-   "valid_checked": 18405,
+   "valid_checked": 18407,
    "cant": 9029,
-   "read_label": "Mon Dec 14, 1:15 PM ET"
+   "read_label": "Mon Dec 14, 7:15 PM ET"
   },
   "level": "green"
  },
@@ -1586,12 +1720,12 @@
    },
    "last_sent": "2026-12-14",
    "last_sent_label": "Mon Dec 14",
-   "last_sent_count": 145,
+   "last_sent_count": 361,
    "quiet_days": -1,
    "active": 0,
    "total_enrolled": 6668,
-   "enrolled_read_at": "2026-12-14T18:15:30.703Z",
-   "enrolled_read_label": "Mon Dec 14, 1:15 PM ET",
+   "enrolled_read_at": "2026-12-15T00:15:23.665Z",
+   "enrolled_read_label": "Mon Dec 14, 7:15 PM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
    "enrolled_stale": false
   },
