@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-15T13:56:34.851328-05:00",
- "updated_label": "Tue Dec 15, 1:56 PM ET",
+ "updated_at": "2026-12-15T14:29:34.152876-05:00",
+ "updated_label": "Tue Dec 15, 2:29 PM ET",
  "today": "2026-12-15",
  "yesterday": "2026-12-14",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-15T10:34:45.058403-05:00",
-   "read_label": "Tue Dec 15, 10:34 AM ET",
+   "read_at": "2026-12-15T14:29:34.152876-05:00",
+   "read_label": "Tue Dec 15, 2:29 PM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -113,7 +113,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 15, 10:34 AM ET",
+   "read_label": "Tue Dec 15, 2:29 PM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -132,7 +132,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 15, 10:34 AM ET",
+   "read_label": "Tue Dec 15, 2:29 PM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -151,7 +151,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 15, 10:34 AM ET",
+   "read_label": "Tue Dec 15, 2:29 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -170,7 +170,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 15, 10:34 AM ET",
+   "read_label": "Tue Dec 15, 2:29 PM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -188,7 +188,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Tue Dec 15, 10:34 AM ET",
+   "read_label": "Tue Dec 15, 2:29 PM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -1743,7 +1743,7 @@
    "dnd_all": 7,
    "valid_checked": 18409,
    "cant": 9028,
-   "read_label": "Tue Dec 15, 1:35 PM ET"
+   "read_label": "Tue Dec 15, 2:29 PM ET"
   },
   "level": "green"
  },
@@ -1798,7 +1798,7 @@
   "days": 533
  },
  "_api": {
-  "read_at": "2026-12-15T10:34:45.058403-05:00",
+  "read_at": "2026-12-15T14:29:34.152876-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5173,7 +5173,7 @@
    {
     "name": "0.0 Application Alert → Danielle (full answers)",
     "status": "published",
-    "updated_at": "2026-12-14T23:17:35.204Z"
+    "updated_at": "2026-12-15T18:07:29.821Z"
    },
    {
     "name": "0.1 - ISLA Hair Application Submitted",
@@ -5756,7 +5756,7 @@
      "sent": 74
     },
     "complete": true,
-    "read_at": "2026-12-15T10:34:45.058403-05:00"
+    "read_at": "2026-12-15T14:29:34.152876-05:00"
    },
    "2026-12-14": {
     "total": 412,
@@ -5767,18 +5767,18 @@
      "failed": 1
     },
     "complete": true,
-    "read_at": "2026-12-15T10:34:45.058403-05:00"
+    "read_at": "2026-12-15T14:29:34.152876-05:00"
    },
    "2026-12-15": {
-    "total": 120,
-    "accepted": 114,
+    "total": 239,
+    "accepted": 233,
     "failed": 0,
     "statuses": {
-     "sent": 114,
+     "sent": 233,
      "failed": 6
     },
     "complete": false,
-    "read_at": "2026-12-15T10:34:45.058403-05:00"
+    "read_at": "2026-12-15T14:29:34.152876-05:00"
    }
   },
   "yesterday": "2026-12-14",
