@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET, MNL = ZoneInfo("America/New_York"), ZoneInfo("Asia/Manila")
-PAGE_VERSION = "1.0.0"
+PAGE_VERSION = "1.0.1"
 
 
 def load(name, default=None):
