@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-15T15:01:51.529642-05:00",
- "updated_label": "Tue Dec 15, 3:01 PM ET",
+ "updated_at": "2026-12-15T15:14:56.356759-05:00",
+ "updated_label": "Tue Dec 15, 3:14 PM ET",
  "today": "2026-12-15",
  "yesterday": "2026-12-14",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-15T19:44:53.021Z",
-   "read_label": "Tue Dec 15, 2:44 PM ET",
+   "read_at": "2026-12-15T20:11:52.741Z",
+   "read_label": "Tue Dec 15, 3:11 PM ET",
    "stale": false,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-15T19:43:13.325Z",
-   "read_label": "Tue Dec 15, 2:43 PM ET",
+   "read_at": "2026-12-15T19:45:09.426Z",
+   "read_label": "Tue Dec 15, 2:45 PM ET",
    "stale": false,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
@@ -53,7 +53,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Tue Dec 15, 2:44 PM ET",
+   "read_label": "Tue Dec 15, 3:11 PM ET",
    "vars": {
     "name": "WU 5 – Warm-up Sequence",
     "short": "WU 5 – Warm-up Sequence",
@@ -73,7 +73,7 @@
     "email"
    ],
    "cmd": "mac_read",
-   "read_label": "Tue Dec 15, 2:44 PM ET",
+   "read_label": "Tue Dec 15, 3:11 PM ET",
    "vars": {
     "keys": [
      "bounce_pct",
@@ -93,7 +93,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Tue Dec 15, 2:44 PM ET",
+   "read_label": "Tue Dec 15, 3:11 PM ET",
    "vars": {
     "what": "emails GHL tried",
     "day": "Dec 1",
@@ -650,8 +650,8 @@
     "status": "pass",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Tue Dec 15, 2:44 PM ET (under 8 h old).",
-    "read_at": "2026-12-15T19:44:53.021Z",
+    "detail": "Last read Tue Dec 15, 3:11 PM ET (under 8 h old).",
+    "read_at": "2026-12-15T20:11:52.741Z",
     "limit_h": 8
    },
    {
@@ -846,7 +846,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Tue Dec 15, 2:44 PM ET",
+   "read_label": "Tue Dec 15, 3:11 PM ET",
    "expired": false,
    "stale": false
   },
@@ -1489,7 +1489,7 @@
   "error_rate_pct": 13.12,
   "error_rate_date": "2026-12-14",
   "level": "amber",
-  "refreshed_label": "Tue Dec 15, 2:43 PM ET"
+  "refreshed_label": "Tue Dec 15, 2:45 PM ET"
  },
  "reach": {
   "rows": [
@@ -1743,7 +1743,7 @@
    "dnd_all": 7,
    "valid_checked": 18409,
    "cant": 9028,
-   "read_label": "Tue Dec 15, 2:44 PM ET"
+   "read_label": "Tue Dec 15, 3:11 PM ET"
   },
   "level": "green"
  },
@@ -1770,8 +1770,8 @@
    "quiet_days": -1,
    "active": 0,
    "total_enrolled": 6668,
-   "enrolled_read_at": "2026-12-15T19:44:53.021Z",
-   "enrolled_read_label": "Tue Dec 15, 2:44 PM ET",
+   "enrolled_read_at": "2026-12-15T20:11:52.741Z",
+   "enrolled_read_label": "Tue Dec 15, 3:11 PM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
    "enrolled_stale": false
   },

@@ -327,7 +327,7 @@
           const E = { step_id: e.step_id, n: k + 1, name: e.name, drip: e.drip, send_at: conf.send_at || null };
           E.total = slim(await safe(() => wagg2(c.workflow_id, { subSourceId: e.step_id }, start, endAll)));
           E.by_day = {};
-          await pool(cdays, 4, async d => { const r = await safe(() => wagg2(c.workflow_id, { subSourceId: e.step_id }, etMidnight(d), new Date(etMidnight(addDays(d, 1)) - 1))); if (r) E.by_day[d] = slim(r); });
+          if (E.total && E.total.tried) await pool(cdays, 4, async d => { const r = await safe(() => wagg2(c.workflow_id, { subSourceId: e.step_id }, etMidnight(d), new Date(etMidnight(addDays(d, 1)) - 1))); if (r) E.by_day[d] = slim(r); });
           if (conf.send_at && e.drip && e.drip.size && e.drip.every_h) {
             const t0 = etAt(conf.send_at), stepMs = e.drip.every_h * 3600000;
             const nb = Math.max(1, Math.ceil((((E.total && E.total.tried) || 0) + (R.waiting[e.step_id] || 0)) / e.drip.size));

@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET, MNL = ZoneInfo("America/New_York"), ZoneInfo("Asia/Manila")
-PAGE_VERSION = "2.0"
+PAGE_VERSION = "2.1"
 LOC = "JResmiMkYCKiyhmQ3Aa3"
 GHL = f"https://app.gohighlevel.com/v2/location/{LOC}"
 
@@ -87,6 +87,11 @@ def build_campaign(c, R, now, TH, stale_h):
     out = {k: c.get(k) for k in ("key", "name", "short", "start", "end", "sender", "audience", "audience_size", "utm_campaign")}
     out["planned"] = len(c.get("emails") or [])
     out["auto"] = bool(c.get("auto"))
+    out["ongoing"] = bool(c.get("ongoing"))
+    if out["ongoing"]:   # no end date: the card runs to today; numbers cover the read's rolling window
+        out["end"] = today
+        out["window_start"] = max(c.get("start") or today, (now.astimezone(ET).date() - timedelta(days=(c.get("window_days") or 14) - 1)).isoformat())
+        out["window_days"] = c.get("window_days") or 14
     out["workflow_id"] = c.get("workflow_id")
     out["survey_name"] = (c.get("survey") or {}).get("name")
     if not R or not R.get("ok"):
@@ -99,7 +104,7 @@ def build_campaign(c, R, now, TH, stale_h):
     out["stale"] = (now - ts(R["read_at"])).total_seconds() / 3600 > stale_h
     W = R.get("workflow") or {}
     out["workflow_status"], out["workflow_version"] = W.get("status"), W.get("version")
-    if out["auto"]:
+    if out["auto"] or out["ongoing"]:
         out["planned"] = len(R.get("emails") or [])
     if len(R.get("emails") or []) != out["planned"]:
         out["plan_warning"] = (f"GHL shows {len(R.get('emails') or [])} email steps in the workflow; config.json lists {out['planned']}. "
@@ -145,10 +150,12 @@ def build_campaign(c, R, now, TH, stale_h):
     last_e = emails[-1] if emails else None
     all_done = bool(emails) and all(e["status"] == "sent" for e in emails) and not active
     out["status"] = ("paused" if W.get("status") != "published" and not all_done else
+                     "live" if out["ongoing"] else
                      "finished" if all_done or (today > c["end"] and not out["next"]) else "live")
     out["emails_sent"] = len(sent_emails)
     out["emails_left"] = len(emails) - len([e for e in emails if e["status"] == "sent"])
-    out["last_send"] = last_e["date"] if last_e else c.get("end")
+    out["last_send"] = (max((d for e in emails for d, x in (e["by_day"] or {}).items() if x and x.get("tried")), default=None)
+                        if out["ongoing"] else last_e["date"] if last_e else c.get("end"))
     out["total"] = {k: sum((e["total"] or {}).get(k) or 0 for e in emails) for k in KEYS}
     out["levels"] = checks(out["total"], TH)
     out["apps"] = R.get("apps")
@@ -243,6 +250,17 @@ def report_text(camps, day, health, cfg):
                 y = add(y, x); sent_names.append(f"Email {e['n']}")
         A = c.get("apps") or {}
         ay = (A.get("by_day") or {}).get(day, 0)
+        if c.get("ongoing"):   # ongoing sequence: left out unless one of yesterday's numbers crossed a red line
+            red = [k for k, v in checks(y, TH).items() if v == "red"]
+            if not red:
+                continue
+            names = {"bounce": f"bounces {pct(bounced(y), y['sent'], 2)}% (red line {TH['bounce_pct']['red']}%)",
+                     "block": f"blocks {pct(y['blocked'], y['sent'], 2)}% (red line {TH['block_pct']['red']}%)",
+                     "unsub": f"unsubscribes {pct(y['unsub'], y['delivered'], 2)}% (red line {TH['unsub_pct']['red']}%)",
+                     "complaint": f"spam complaints {pct(y['complaints'], y['delivered'], 2)}% (red line {TH['complaint_pct']['red']}%)"}
+            lines += [f"{c['name']} (ongoing sequence)",
+                      f"Red line crossed yesterday: {'; '.join(names[k] for k in red)}. {y['sent']:,} sent, {' + '.join(sent_names)}.", ""]
+            continue
         lines.append(c["name"])
         if y["tried"]:
             lines.append(f"Headline: {' + '.join(sent_names)} went to {y['sent']:,} people: {y['delivered']:,} delivered ({pct(y['delivered'], y['sent'])}%), "
@@ -320,7 +338,7 @@ def main():
         autos[w["id"]] = a
     active, past = [], []
     for c in cfg["list"]:
-        is_active = c.get("active") and today <= (datetime.fromisoformat(c["end"]) + timedelta(days=2)).date().isoformat()
+        is_active = c.get("active") and (c.get("ongoing") or today <= (datetime.fromisoformat(c["end"]) + timedelta(days=2)).date().isoformat())
         R = reads.get(c["key"])
         if R or is_active:
             card = build_campaign(c, R, now, cfg["thresholds"], cfg["stale_hours"])
