@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-15T10:34:24.084461-05:00",
+ "updated_at": "2026-12-15T10:34:45.058403-05:00",
  "updated_label": "Tue Dec 15, 10:34 AM ET",
  "today": "2026-12-15",
  "yesterday": "2026-12-14",
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-15T08:54:52.387626-05:00",
-   "read_label": "Tue Dec 15, 8:54 AM ET",
+   "read_at": "2026-12-15T10:34:45.058403-05:00",
+   "read_label": "Tue Dec 15, 10:34 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -113,7 +113,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 15, 8:54 AM ET",
+   "read_label": "Tue Dec 15, 10:34 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -132,7 +132,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 15, 8:54 AM ET",
+   "read_label": "Tue Dec 15, 10:34 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -151,7 +151,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 15, 8:54 AM ET",
+   "read_label": "Tue Dec 15, 10:34 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -170,7 +170,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 15, 8:54 AM ET",
+   "read_label": "Tue Dec 15, 10:34 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -188,7 +188,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Tue Dec 15, 8:54 AM ET",
+   "read_label": "Tue Dec 15, 10:34 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -1743,7 +1743,7 @@
    "dnd_all": 7,
    "valid_checked": 18408,
    "cant": 9028,
-   "read_label": "Tue Dec 15, 10:28 AM ET"
+   "read_label": "Tue Dec 15, 10:34 AM ET"
   },
   "level": "green"
  },
@@ -1798,7 +1798,7 @@
   "days": 533
  },
  "_api": {
-  "read_at": "2026-12-15T08:54:52.387626-05:00",
+  "read_at": "2026-12-15T10:34:45.058403-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5472,8 +5472,8 @@
    },
    {
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
-    "status": "draft",
-    "updated_at": "2026-12-15T10:46:34.306Z"
+    "status": "published",
+    "updated_at": "2026-12-15T13:59:39.992Z"
    },
    {
     "name": "Jenn Johnson Pre-Training Emails",
@@ -5602,8 +5602,8 @@
    },
    {
     "name": "WU 5 – Warm-up Sequence",
-    "status": "published",
-    "updated_at": "2026-11-30T05:59:02.419Z"
+    "status": "draft",
+    "updated_at": "2026-12-15T13:58:57.235Z"
    },
    {
     "name": "When Purchase Wig, then add tag",
@@ -5756,7 +5756,7 @@
      "sent": 74
     },
     "complete": true,
-    "read_at": "2026-12-15T08:54:52.387626-05:00"
+    "read_at": "2026-12-15T10:34:45.058403-05:00"
    },
    "2026-12-14": {
     "total": 412,
@@ -5767,18 +5767,18 @@
      "failed": 1
     },
     "complete": true,
-    "read_at": "2026-12-15T08:54:52.387626-05:00"
+    "read_at": "2026-12-15T10:34:45.058403-05:00"
    },
    "2026-12-15": {
-    "total": 19,
-    "accepted": 13,
+    "total": 120,
+    "accepted": 114,
     "failed": 0,
     "statuses": {
-     "sent": 13,
+     "sent": 114,
      "failed": 6
     },
     "complete": false,
-    "read_at": "2026-12-15T08:54:52.387626-05:00"
+    "read_at": "2026-12-15T10:34:45.058403-05:00"
    }
   },
   "yesterday": "2026-12-14",
