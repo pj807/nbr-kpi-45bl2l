@@ -124,6 +124,9 @@ any red flag is on (one reminder a day, not four). Each red flag is listed as an
 - No campaign running (no dated campaign started): one "No campaign running" card; the date-filtered sections, needs a look
   and what's left are hidden.
 - Light by default; "Dark mode" in the header (localStorage `nbr-theme`).
+- v3.0.1: the "yesterday over a red line with 300+ sent" HOLD rule counts only while the send that caused most of yesterday's
+  bounces + blocks is still sending (published and sent in the last 24 h; `config.json` → `one_page.verdict.cause`). If it is
+  paused, finished or a draft, the call is SEND SMALL and the sentence names the cause and says it stopped.
 - Data files are read as they are: nothing in `data.json`, `campaigns.json` or `status.json` changed.
 
 ## Campaigns page (campaigns.html, Dec 15, 2026)

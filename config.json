@@ -1184,7 +1184,7 @@
     "_how": "v3.0 one page (index.html). The page reads these rules and works out the call itself from data.json (mail.sending, mail.tiles_day = yesterday, mail.tiles_7d = last 7 complete days, mail.trend, gmail). Nobody types the call by hand. Percent values; bounces and blocks are out of sent, complaints and unsubscribes out of delivered.",
     "verdict": {
       "hold": {
-        "_how": "HOLD (red) if ANY of these",
+        "_how": "HOLD (red) if ANY of these. The 'yesterday' rule counts only while the send that caused most of yesterday's bounces + blocks is still sending (see cause); if that cause is paused, finished or a draft, the call is SEND SMALL and the sentence says so.",
         "ghl_notice_states": [
           "blocked",
           "limited"
@@ -1227,6 +1227,26 @@
       "paused_words": {
         "_how": "send names (letters and digits only, start of name) known to be paused now; the page adds 'now paused' after them. WU 5 also reads campaigns.json health.wu5_state.",
         "names": []
+      },
+      "cause": {
+        "_how": "Still sending = published / still going AND sent in the last 24 h (today or yesterday, ET). Warm-up: data.json next.warmup.status (published = sending) and last_sent. Bulk campaign: its send-row status. A cause that can't be identified counts as still sending.",
+        "published_statuses": [
+          "published"
+        ],
+        "campaign_sending_statuses": [
+          "scheduled",
+          "sending",
+          "processing",
+          "partial"
+        ],
+        "status_words": {
+          "draft": "paused",
+          "paused": "paused",
+          "complete": "finished",
+          "done": "finished",
+          "inactive": "paused"
+        },
+        "paused_names": []
       }
     },
     "owners": {

@@ -304,7 +304,7 @@ body.nc .cmp{display:none!important}
     <h2 id="h-call">Can we send <em>email today?</em></h2>
     <p class="sub" id="callSub">The whole NBR account. Not affected by the date filter. Worked out by fixed rules in config.json.</p>
     <div class="vd" id="vd"><div>Loading…</div></div>
-    <div class="vkey"><span><b class="g">Send</b> every number green 3 days in a row and Gmail OK</span><span><b class="a">Send small</b> over a line, or not green 3 days yet</span><span><b class="r">Hold</b> GHL notice, complaints over 0.3%, or yesterday over a red line with 300+ sent</span></div>
+    <div class="vkey"><span><b class="g">Send</b> every number green 3 days in a row and Gmail OK</span><span><b class="a">Send small</b> over a line, or not green 3 days yet</span><span><b class="r">Hold</b> GHL notice, complaints over 0.3%, or yesterday over a red line with 300+ sent while its cause is still sending</span></div>
   </section>
 
   <section class="nocamp" id="noCamp" hidden aria-label="No campaign running"><div class="one" id="noCampBox"></div></section>
@@ -415,6 +415,7 @@ body.nc .cmp{display:none!important}
 
 <script>
 const REL = [
+  {v: '3.0.1', when: 'Dec 15, 2026', items: ['Hold: yesterday over a red line counts only while the send that caused it is still sending (published and sent in the last 24 h). If it’s paused, finished or a draft, the call is Send small and says why']},
   {v: '3.0', when: 'Dec 15, 2026', items: ['<b>One page</b> instead of two: the Campaigns layout plus the account. Old Campaigns and Email health links still work', '<b>Can we send email today?</b> One call for the whole account (Send / Send small / Hold), worked out by fixed rules in config.json', 'One so what and one daily report, now for Anna and Danielle, with the account call on top', '<b>Account: to do</b> (at most 3) and <b>Details for PJ</b>: everything from the old Email health page, folded', '<b>Light mode</b> by default; switch to dark at the top (remembered)']},
   {v: '2.1.1', when: 'Dec 15, 2026', items: ['Home Study waitlist goes into Anna’s daily report only when 20+ of its emails went out that day and a red line is crossed', 'Monday’s report adds one line when its last 7 days are over the bounce or block red line (5+ sent)']},
   {v: '2.1', when: 'Dec 15, 2026', items: ['<b>Home Study 50% off - Waitlist</b> added as an ongoing sequence (pick it at the top; ISLA stays the default)', 'Ongoing sequences: no end date, last 14 days of numbers, only the emails that sent', 'They stay out of Anna’s daily report unless a number crosses a red line']},
@@ -470,20 +471,47 @@ function verdict() {
   const gmOk = G.compliance === V.gmail_ok.compliance && !!G.verdict && !(V.gmail_ok.not_ok_verdicts || []).includes(G.verdict);
   const gmWord = G.verdict ? G.verdict.toLowerCase().replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase()) : 'not read';
   // biggest cause: the send with the most bounces + provider blocks in the window (send rows in data.json → reach)
-  const cause = (from, to) => { const agg = {};
+  const topCause = (from, to) => { const agg = {}, last = {};
     for (const r of ((DD.reach || {}).rows || [])) if (r.date >= from && r.date <= to) { const x = r.why || {}; agg[r.name] = (agg[r.name] || 0) + (x.bounced || 0) + (x.provider || 0); }
-    const top = Object.entries(agg).sort((a, b) => b[1] - a[1])[0]; if (!top || !top[1]) return '';
-    const k = keyName(top[0]), paused = (/^wu5/.test(k) && H.wu5_state === 'draft') || ((V.paused_words || {}).names || []).some(n => k.startsWith(keyName(n)));
-    return ` Most came from ${top[0]}${paused ? ', which is now paused' : ''}.`; };
+    const top = Object.entries(agg).sort((a, b) => b[1] - a[1])[0]; if (!top || !top[1]) return null;
+    const rows = ((DD.reach || {}).rows || []).filter(r => r.name === top[0]).sort((a, b) => a.date < b.date ? 1 : -1);
+    return {name: top[0], kind: rows[0] && rows[0].kind, rows}; };
+  // is that cause still sending? (rules: config.json → one_page.verdict.cause) = published / still going AND sent in the last 24 h
+  const CZ = V.cause || {};
+  const causeState = (c) => {
+    if (!c) return {sending: true, word: 'not identified'};                                   // unknown cause: stay careful
+    const today = DD.today, since = addDays(today, -1), k = keyName(c.name);
+    if (c.kind === 'warmup' || /^wu5/.test(k)) {
+      const WU = (DD.next || {}).warmup || {}, st = WU.status || H.wu5_state || '';
+      const sent24 = (WU.last_sent || '') >= since;
+      const pub = (CZ.published_statuses || ['published']).includes(st);
+      return {sending: pub && sent24, word: pub ? (sent24 ? 'still sending' : 'quiet') : (CZ.status_words || {})[st] || st || 'not sending'};
+    }
+    if (c.kind === 'campaign') {
+      const r = c.rows[0] || {}, st = r.status || '';
+      const going = (CZ.campaign_sending_statuses || ['scheduled', 'sending', 'processing', 'partial']).includes(st);
+      return {sending: going && (r.date || '') >= since, word: going ? 'still sending' : (CZ.status_words || {})[st] || st};
+    }
+    if (((CZ.paused_names || [])).some(n => k.startsWith(keyName(n)))) return {sending: false, word: 'paused'};
+    return {sending: true, word: 'still sending'};
+  };
+  const cause = (from, to) => { const c = topCause(from, to); if (!c) return ''; const cs = causeState(c);
+    return ` Most came from ${c.name}${cs.sending ? '' : `, which is ${cs.word}`}.`; };
+  // running dated campaigns: clean or not, from their own numbers to date (campaigns.json)
+  const campLine = () => running().map(c => { const t = c.total || zero(), b = bnc(t), k = t.blocked || 0;
+    return b + k ? ` ${c.short || c.name}: ${pl(b, 'bounce')} and ${pl(k, 'block')} so far.` : ` ${c.short || c.name} is clean.`; }).join('');
   const gl = notice ? ` GHL is ${s.state === 'blocked' ? 'blocking' : 'limiting'} NBR email${s.until_label ? ' until ' + s.until_label : ''}.` : ' GHL isn’t pausing or limiting sending.';
   const yb = y.bounce_pct, yk = y.block_pct, H1 = V.hold, S1 = V.send_small;
   let call, why;
-  const yRed = (y.sent || 0) >= H1.yesterday_min_sent && (yb > H1.yesterday_bounce_pct_over || yk > H1.yesterday_block_pct_over);
+  const yOver = (y.sent || 0) >= H1.yesterday_min_sent && (yb > H1.yesterday_bounce_pct_over || yk > H1.yesterday_block_pct_over);
+  const yCause = yOver ? topCause(DD.yesterday, DD.yesterday) : null, yState = yOver ? causeState(yCause) : null;
+  const yRed = yOver && yState.sending;                                                     // counts toward HOLD only while its cause is still sending
+  const yWhat = `${[yb > H1.yesterday_bounce_pct_over ? `bounces ${pct2(yb)}` : '', yk > H1.yesterday_block_pct_over ? `blocks ${pct2(yk)}` : ''].filter(Boolean).join(', ')} on ${N(y.sent)} sent`;
   if (notice || (w.complaint_pct || 0) > H1.complaint_pct_7d_over || yRed) {
     call = 'hold';
     if (notice) why = `GHL is ${s.state === 'blocked' ? 'blocking' : 'limiting'} NBR email${s.until_label ? ' until ' + s.until_label : ''}.`;
     else if ((w.complaint_pct || 0) > H1.complaint_pct_7d_over) why = `Spam complaints are ${pct2(w.complaint_pct)} over the last 7 days, over the ${H1.complaint_pct_7d_over}% red line.` + gl;
-    else why = `Yesterday (${fmtD(DD.yesterday)}) ${[yb > H1.yesterday_bounce_pct_over ? `bounces were ${pct2(yb)}` : '', yk > H1.yesterday_block_pct_over ? `blocks were ${pct2(yk)}` : ''].filter(Boolean).join(' and ')} on ${N(y.sent)} sent, over the red line${yb > H1.yesterday_bounce_pct_over && yk > H1.yesterday_block_pct_over ? 's' : ''}.` + cause(DD.yesterday, DD.yesterday) + gl;
+    else why = `Yesterday (${fmtD(DD.yesterday)}) was over the red line (${yWhat}), and the cause${yCause ? ` (${yCause.name})` : ''} is ${yCause ? 'still sending' : 'not identified'}.` + campLine() + gl;
   } else {
     const ov = [];
     if ((w.bounce_pct || 0) >= S1.bounce_pct_7d_at_least) ov.push(`bounces ${pct2(w.bounce_pct)} (line ${S1.bounce_pct_7d_at_least}%)`);
@@ -491,11 +519,16 @@ function verdict() {
     if ((w.complaint_pct || 0) >= S1.complaint_pct_7d_at_least) ov.push(`spam complaints ${pct2(w.complaint_pct)} (line ${S1.complaint_pct_7d_at_least}%)`);
     const SD = V.send, L = SD.day_lines, days = (M.trend || []).filter(d => d.read && d.date <= DD.yesterday).slice(-SD.green_days);
     const green = days.length === SD.green_days && days.every(d => !d.sent || ((d.bounce_pct || 0) < L.bounce_pct && (d.block_pct || 0) < L.block_pct && (d.complaint_pct || 0) < L.complaint_pct && (d.unsub_pct || 0) < L.unsub_pct));
-    if (ov.length || (S1.gmail_not_ok && !gmOk)) {
+    if (yOver) {
+      // yesterday was over the red line, but its cause has stopped: SEND SMALL, and say so
       call = 'small';
-      why = (ov.length ? `Over the line in the last 7 days: ${ov.join(', ')}.` + cause(w.from, w.to) : '') + (!gmOk ? ` Gmail’s verdict is “${gmWord}”.` : '') + gl;
-    } else if (!green) { call = 'small'; why = `Every 7-day number is under its line, but not green ${SD.green_days} days in a row yet.` + gl; }
-    else { call = 'send'; why = `Every number has been green ${SD.green_days} days in a row and Gmail says OK.` + gl; }
+      why = `Yesterday (${fmtD(DD.yesterday)}) was over the line (${yWhat}), but the cause (${yCause.name}) is ${yState.word}.` + campLine()
+        + (ov.length ? ` Last 7 days still over: ${ov.join(', ')}.` : '') + (!gmOk ? ` Gmail’s verdict is “${gmWord}”.` : '') + gl;
+    } else if (ov.length || (S1.gmail_not_ok && !gmOk)) {
+      call = 'small';
+      why = (ov.length ? `Over the line in the last 7 days: ${ov.join(', ')}.` + cause(w.from, w.to) : '') + campLine() + (!gmOk ? ` Gmail’s verdict is “${gmWord}”.` : '') + gl;
+    } else if (!green) { call = 'small'; why = `Every 7-day number is under its line, but not green ${SD.green_days} days in a row yet.` + campLine() + gl; }
+    else { call = 'send'; why = `Every number has been green ${SD.green_days} days in a row and Gmail says OK.` + campLine() + gl; }
   }
   return {call, word: {hold: 'Hold', small: 'Send small', send: 'Send'}[call], cls: {hold: 'r', small: 'a', send: 'g'}[call], why: why.trim(), w, from: w.from, to: w.to};
 }
