@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-14T19:16:08.820832-05:00",
- "updated_label": "Mon Dec 14, 7:16 PM ET",
+ "updated_at": "2026-12-14T20:27:13.173794-05:00",
+ "updated_label": "Mon Dec 14, 8:27 PM ET",
  "today": "2026-12-14",
  "yesterday": "2026-12-13",
  "parts": [
@@ -28,9 +28,9 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-14T08:57:21.301973-05:00",
-   "read_label": "Mon Dec 14, 8:57 AM ET",
-   "stale": true,
+   "read_at": "2026-12-14T20:27:13.173794-05:00",
+   "read_label": "Mon Dec 14, 8:27 PM ET",
+   "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
    "red_h": 48
@@ -132,7 +132,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Mon Dec 14, 8:57 AM ET",
+   "read_label": "Mon Dec 14, 8:27 PM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -151,7 +151,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Mon Dec 14, 8:57 AM ET",
+   "read_label": "Mon Dec 14, 8:27 PM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -169,7 +169,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Mon Dec 14, 8:57 AM ET",
+   "read_label": "Mon Dec 14, 8:27 PM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -1697,7 +1697,7 @@
    "dnd_all": 7,
    "valid_checked": 18407,
    "cant": 9029,
-   "read_label": "Mon Dec 14, 7:15 PM ET"
+   "read_label": "Mon Dec 14, 8:27 PM ET"
   },
   "level": "green"
  },
@@ -1751,9 +1751,61 @@
   "days": 532
  },
  "_api": {
-  "read_at": "2026-12-14T08:57:21.301973-05:00",
+  "read_at": "2026-12-14T20:27:13.173794-05:00",
   "scheduled": [],
   "campaigns": [
+   {
+    "name": "ISLA Holiday 2026 – Email 4 – Don’t Let January Sneak Up on You",
+    "status": "draft",
+    "updated_at": "2026-12-14T23:38:03.059Z",
+    "at": null,
+    "meant": null,
+    "processed": null,
+    "sent_counter": null,
+    "not_sent": null,
+    "skipped": null,
+    "queued": null,
+    "selected_domain": "mail.nbrtribe.com"
+   },
+   {
+    "name": "ISLA Holiday 2026 – Email 3 – Let’s Talk Hair Cocktails",
+    "status": "draft",
+    "updated_at": "2026-12-14T23:36:29.740Z",
+    "at": null,
+    "meant": null,
+    "processed": null,
+    "sent_counter": null,
+    "not_sent": null,
+    "skipped": null,
+    "queued": null,
+    "selected_domain": "mail.nbrtribe.com"
+   },
+   {
+    "name": "ISLA Holiday 2026 – Email 2 – The Psychology of Holiday Spending",
+    "status": "draft",
+    "updated_at": "2026-12-14T23:34:49.474Z",
+    "at": null,
+    "meant": null,
+    "processed": null,
+    "sent_counter": null,
+    "not_sent": null,
+    "skipped": null,
+    "queued": null,
+    "selected_domain": "mail.nbrtribe.com"
+   },
+   {
+    "name": "ISLA Holiday 2026 – Email 1 – The Gift That Keeps on Giving",
+    "status": "draft",
+    "updated_at": "2026-12-14T23:32:24.571Z",
+    "at": null,
+    "meant": null,
+    "processed": null,
+    "sent_counter": null,
+    "not_sent": null,
+    "skipped": null,
+    "queued": null,
+    "selected_domain": "mail.nbrtribe.com"
+   },
    {
     "name": "[ISLA] BFCM Email 7 - Last Day - 11.30.26",
     "status": "complete",
@@ -5072,6 +5124,11 @@
   ],
   "workflows": [
    {
+    "name": "0.0 Application Alert → Danielle (full answers)",
+    "status": "published",
+    "updated_at": "2026-12-14T23:17:35.204Z"
+   },
+   {
     "name": "0.1 - ISLA Hair Application Submitted",
     "status": "published",
     "updated_at": "2026-11-06T23:26:55.222Z"
@@ -5189,7 +5246,7 @@
    {
     "name": "2.0 In-Person Certification WAITLIST",
     "status": "published",
-    "updated_at": "2026-11-21T17:35:24.481Z"
+    "updated_at": "2026-12-14T23:25:55.993Z"
    },
    {
     "name": "2.1 HSC: Address Confirmation INCOMPLETE",
@@ -5309,7 +5366,7 @@
    {
     "name": "Danielle K. White Coaching Application",
     "status": "published",
-    "updated_at": "2026-11-19T03:03:16.035Z"
+    "updated_at": "2026-12-14T23:24:30.416Z"
    },
    {
     "name": "EBook Opt in Zapier + Non Stylist Emails",
@@ -5367,6 +5424,11 @@
     "updated_at": "2026-11-19T03:04:33.164Z"
    },
    {
+    "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
+    "status": "draft",
+    "updated_at": "2026-12-15T00:04:42.978Z"
+   },
+   {
     "name": "Jenn Johnson Pre-Training Emails",
     "status": "published",
     "updated_at": "2026-11-07T01:09:48.824Z"
@@ -5399,7 +5461,7 @@
    {
     "name": "NBR Certification Host Application",
     "status": "published",
-    "updated_at": "2026-11-07T01:14:57.243Z"
+    "updated_at": "2026-12-14T23:23:13.645Z"
    },
    {
     "name": "NBR Directory Submissions",
@@ -5503,9 +5565,9 @@
    }
   ],
   "list": {
-   "total": 26938,
-   "can_email": 17913,
-   "email_dnd": 8547,
+   "total": 26941,
+   "can_email": 17912,
+   "email_dnd": 8551,
    "invalid_email": 474,
    "no_email": 17,
    "dnd_all": 7
@@ -5649,7 +5711,7 @@
      "sent": 42
     },
     "complete": true,
-    "read_at": "2026-12-14T08:57:21.301973-05:00"
+    "read_at": "2026-12-14T20:27:13.173794-05:00"
    },
    "2026-12-13": {
     "total": 74,
@@ -5659,17 +5721,18 @@
      "sent": 74
     },
     "complete": true,
-    "read_at": "2026-12-14T08:57:21.301973-05:00"
+    "read_at": "2026-12-14T20:27:13.173794-05:00"
    },
    "2026-12-14": {
-    "total": 38,
-    "accepted": 38,
+    "total": 412,
+    "accepted": 411,
     "failed": 0,
     "statuses": {
-     "sent": 38
+     "sent": 411,
+     "failed": 1
     },
     "complete": false,
-    "read_at": "2026-12-14T08:57:21.301973-05:00"
+    "read_at": "2026-12-14T20:27:13.173794-05:00"
    }
   },
   "yesterday": "2026-12-13",
