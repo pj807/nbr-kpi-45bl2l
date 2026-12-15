@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-15T01:29:28.758687-05:00",
- "updated_label": "Tue Dec 15, 1:29 AM ET",
+ "updated_at": "2026-12-15T05:04:54.644623-05:00",
+ "updated_label": "Tue Dec 15, 5:04 AM ET",
  "today": "2026-12-15",
  "yesterday": "2026-12-14",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-14T20:27:13.173794-05:00",
-   "read_label": "Mon Dec 14, 8:27 PM ET",
+   "read_at": "2026-12-15T05:04:54.644623-05:00",
+   "read_label": "Tue Dec 15, 5:04 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -133,7 +133,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Mon Dec 14, 8:27 PM ET",
+   "read_label": "Tue Dec 15, 5:04 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -152,7 +152,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Mon Dec 14, 8:27 PM ET",
+   "read_label": "Tue Dec 15, 5:04 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -170,7 +170,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Mon Dec 14, 8:27 PM ET",
+   "read_label": "Tue Dec 15, 5:04 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -589,10 +589,10 @@
   "items": [
    {
     "key": "letting_out",
-    "status": "notyet",
+    "status": "pass",
     "label": "GHL is letting emails out",
     "short": "GHL letting emails out",
-    "detail": "GHL held back 1 emails on Mon Dec 14. We need 3 clear days in a row."
+    "detail": "No pause notice, and GHL hasn't held back any email for 3 days in a row."
    },
    {
     "key": "volume",
@@ -782,7 +782,7 @@
     "ghl_text": null,
     "source": "GHL email reporting per day (GHL API / Mac read)",
     "auto": true,
-    "failed": 1,
+    "failed": 0,
     "failed_days": 1
    }
   ],
@@ -948,12 +948,12 @@
     "key": "failed_pct",
     "label": "Failed sends",
     "how": "emails GHL did not send ÷ emails GHL tried",
-    "value": 0.2,
+    "value": 0.0,
     "level": "green",
     "day_label": "Mon Dec 14",
     "thresholds": "green under 1% · amber 1–5% · red over 5%",
-    "note": "1 of 412 emails GHL tried were not sent",
-    "source": "GHL email reporting (daily Mac read)"
+    "note": "0 of 412 emails GHL tried were not sent (yesterday)",
+    "source": "GHL API (GitHub, every 6 h)"
    },
    {
     "key": "click_pct",
@@ -1222,7 +1222,7 @@
     "gmail_spam_pct": null,
     "sent": 411,
     "delivered": 392,
-    "failed": 1,
+    "failed": 0,
     "tried": 412,
     "complaint_pct": 0.0,
     "bounce_pct": 4.62,
@@ -1231,7 +1231,8 @@
     "block_pct": 4.62,
     "unsub_pct": 0.0,
     "click_pct": 0.77,
-    "failed_pct": 0.2
+    "failed_pct": 0.0,
+    "failed_src": "api"
    }
   ],
   "reasons": [
@@ -1328,7 +1329,7 @@
    {
     "date": "2026-12-14",
     "label": "Mon Dec 14",
-    "failed": 1,
+    "failed": 0,
     "top": "Cannot send message as DND is active for Email."
    }
   ],
@@ -1694,15 +1695,15 @@
   },
   "list": {
    "total": 26941,
-   "can_email": 17912,
-   "email_dnd": 8551,
+   "can_email": 17913,
+   "email_dnd": 8550,
    "invalid_email": 474,
    "invalid_and_dnd": 20,
    "no_email": 17,
    "dnd_all": 7,
    "valid_checked": 18407,
-   "cant": 9029,
-   "read_label": "Tue Dec 15, 1:28 AM ET"
+   "cant": 9028,
+   "read_label": "Tue Dec 15, 5:04 AM ET"
   },
   "level": "green"
  },
@@ -1738,15 +1739,16 @@
  },
  "compare": {
   "state": "ok",
-  "day": "2026-12-13",
+  "day": "2026-12-14",
   "api_statuses": {
-   "sent": 74
+   "sent": 411,
+   "failed": 1
   },
   "screen": {
-   "accepted": 74,
-   "delivered": 73,
-   "failed": 0,
-   "hard": 1,
+   "accepted": 411,
+   "delivered": 392,
+   "failed": 1,
+   "hard": 19,
    "soft": 0
   }
  },
@@ -1756,7 +1758,7 @@
   "days": 533
  },
  "_api": {
-  "read_at": "2026-12-14T20:27:13.173794-05:00",
+  "read_at": "2026-12-15T05:04:54.644623-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5431,7 +5433,7 @@
    {
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
     "status": "draft",
-    "updated_at": "2026-12-15T00:04:42.978Z"
+    "updated_at": "2026-12-15T08:46:55.784Z"
    },
    {
     "name": "Jenn Johnson Pre-Training Emails",
@@ -5571,25 +5573,13 @@
   ],
   "list": {
    "total": 26941,
-   "can_email": 17912,
-   "email_dnd": 8551,
+   "can_email": 17913,
+   "email_dnd": 8550,
    "invalid_email": 474,
    "no_email": 17,
    "dnd_all": 7
   },
   "days": {
-   "2026-11-30": {
-    "total": 7788,
-    "accepted": 1899,
-    "failed": 5889,
-    "statuses": {
-     "none": 5889,
-     "sent": 1898,
-     "delivered": 1
-    },
-    "complete": true,
-    "read_at": "2026-12-02T19:00:27.011116-05:00"
-   },
    "2026-12-01": {
     "total": 3102,
     "accepted": 584,
@@ -5726,7 +5716,7 @@
      "sent": 74
     },
     "complete": true,
-    "read_at": "2026-12-14T20:27:13.173794-05:00"
+    "read_at": "2026-12-15T05:04:54.644623-05:00"
    },
    "2026-12-14": {
     "total": 412,
@@ -5736,13 +5726,25 @@
      "sent": 411,
      "failed": 1
     },
+    "complete": true,
+    "read_at": "2026-12-15T05:04:54.644623-05:00"
+   },
+   "2026-12-15": {
+    "total": 18,
+    "accepted": 12,
+    "failed": 0,
+    "statuses": {
+     "sent": 12,
+     "failed": 6
+    },
     "complete": false,
-    "read_at": "2026-12-14T20:27:13.173794-05:00"
+    "read_at": "2026-12-15T05:04:54.644623-05:00"
    }
   },
-  "yesterday": "2026-12-13",
+  "yesterday": "2026-12-14",
   "yesterday_statuses": {
-   "sent": 74
+   "sent": 411,
+   "failed": 1
   }
  },
  "report_date": "2026-12-14"

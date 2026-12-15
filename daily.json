@@ -27062,7 +27062,11 @@
 "count":7
 }
 ],
-"gmail":null
+"gmail":null,
+"api":{
+"failed":0,
+"tried":412
+}
 },
 "2026-12-15":{
 "t":{

@@ -62,7 +62,7 @@
    "ghl_text": null,
    "source": "GHL email reporting per day (GHL API / Mac read)",
    "auto": true,
-   "failed": 1,
+   "failed": 0,
    "failed_days": 1
   }
  ],
@@ -196,8 +196,8 @@
    "src": "api"
   },
   "2026-12-14": {
-   "failed": 1,
-   "src": "mac"
+   "failed": 0,
+   "src": "api"
   }
  }
 }
