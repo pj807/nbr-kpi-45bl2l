@@ -1,7 +1,7 @@
 {
- "version": "2.1",
- "generated_at": "2026-12-15T20:14:56.471645+00:00",
- "as_of": "Tue Dec 15, 3:14 PM ET",
+ "version": "2.1.1",
+ "generated_at": "2026-12-15T20:23:22.201303+00:00",
+ "as_of": "Tue Dec 15, 3:23 PM ET",
  "today": "2026-12-15",
  "yesterday": "2026-12-14",
  "update_times_et": [
@@ -554,6 +554,16 @@
    "ongoing": true,
    "window_start": "2026-12-02",
    "window_days": 14,
+   "report_rules": {
+    "_how": "Anna's daily report. Daily: this sequence is added only when at least min_sent_day of its emails went out yesterday AND one of yesterday's numbers crossed a red line. Weekly (Monday's report, covering the 7 days to Sunday): one line when bounces or blocks over those 7 days are over the red line with at least min_sent_7d sent; the note is PJ's wording.",
+    "min_sent_day": 20,
+    "weekly": {
+     "weekday": "Mon",
+     "min_sent_7d": 5,
+     "label": "Home Study waitlist",
+     "note": "it doesn't skip blocklisted contacts"
+    }
+   },
    "workflow_id": "869540b7-22da-49be-9e41-ff4a39ce18cd",
    "survey_name": null,
    "read_at": "2026-12-15T20:11:52.741Z",

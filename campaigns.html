@@ -352,6 +352,7 @@ footer b{color:var(--soft);font-weight:600}
 
 <script>
 const REL = [
+  {v: '2.1.1', when: 'Dec 15, 2026', items: ['Home Study waitlist goes into Anna’s daily report only when 20+ of its emails went out that day and a red line is crossed', 'Monday’s report adds one line when its last 7 days are over the bounce or block red line (5+ sent)']},
   {v: '2.1', when: 'Dec 15, 2026', items: ['<b>Home Study 50% off - Waitlist</b> added as an ongoing sequence (pick it at the top; ISLA stays the default)', 'Ongoing sequences: no end date, last 14 days of numbers, only the emails that sent', 'They stay out of Anna’s daily report unless a number crosses a red line']},
   {v: '2.0', when: 'Dec 15, 2026', items: ['New look, matching the WC6 KPI page, in NBR gold', '<b>Custom dates</b> in the date filter, plus the day-by-day chart', '<b>Needs a look</b>: NBR email sends that aren’t on this page yet; ones that send are added automatically', '<b>Plan out of date</b> warning when a tracked workflow is edited in GHL', '“Update is late” says why, when the Mac knows; each part shows when it was read']},
   {v: '1.0.2', when: 'Dec 15, 2026', items: ['Next send shows how many contacts are still to get the email']},
@@ -445,9 +446,10 @@ function renderSoWhat() {
   if (c && c.ongoing && !(F.report || '').includes(c.name + ' (ongoing sequence)')) {
     const y = zero(), yd = F.yesterday || addDays(D.today, -1); for (const e of c.emails || []) addT(y, (e.by_day || {})[yd]);
     const T = D.thresholds, red = [['bounces', pnum(bnc(y), y.sent), T.bounce_pct], ['blocks', pnum(y.blocked, y.sent), T.block_pct], ['unsubscribes', pnum(y.unsub, y.delivered), T.unsub_pct]].filter(([, v, th]) => v != null && v > th.red);
-    $('swSub').textContent = 'Ongoing sequence: not in Anna\u2019s daily report unless one of its numbers crosses a red line.';
+    const minDay = (c.report_rules || {}).min_sent_day || 0, inRep = red.length > 0 && y.sent >= minDay;
+    $('swSub').textContent = `Ongoing sequence: in Anna\u2019s daily report only when ${minDay ? N(minDay) + '+ of its emails went out that day and ' : ''}one of its numbers crosses a red line.`;
     $('sowhat').innerHTML = `<div class="ex"><div class="ex-k">Headline</div><div class="ex-big">${N(y.sent)} sent ${esc(fmtD(yd))}</div><div class="ex-sub">${N(y.delivered)} delivered · ${N(y.opened)} opened · ${N(y.clicked)} clicked.</div></div>`
-      + `<div class="ex win"><div class="ex-k">In the report?</div><div class="ex-big">${red.length ? 'Yes' : 'No'}</div><div class="ex-sub">${red.length ? 'A red line was crossed, so it is in Anna\u2019s report.' : 'Nothing crossed a red line, so it stays out of Anna\u2019s report.'}</div></div>`
+      + `<div class="ex win"><div class="ex-k">In the report?</div><div class="ex-big">${inRep ? 'Yes' : 'No'}</div><div class="ex-sub">${inRep ? 'A red line was crossed with enough sent, so it is in Anna\u2019s report.' : red.length ? `A red line was crossed, but only ${N(y.sent)} sent (under ${N(minDay)}), so it stays out.` : 'Nothing crossed a red line, so it stays out of Anna\u2019s report.'}</div></div>`
       + `<div class="ex watch"><div class="ex-k">Watch</div><div class="ex-big">${red.length ? esc(red.map(r => r[0]).join(', ')) + ' over the red line' : 'Nothing over the red lines'}</div><div class="ex-sub">Yesterday, ET.</div></div>`;
     return;
   }

@@ -1096,7 +1096,7 @@
         "key": "home-study-waitlist",
         "active": true,
         "ongoing": true,
-        "_how": "Ongoing sequence (no end date): its own card, in the campaign picker, never the default. Not in Anna's daily report unless one of its numbers (yesterday) crosses a red line. The Mac read covers a rolling window of window_days (ET days, today included).",
+        "_how": "Ongoing sequence (no end date): its own card, in the campaign picker, never the default, never moves to Past while active is true (its end is today's date on each build). Anna's daily report rules: see report. The Mac read covers a rolling window of window_days (ET days, today included).",
         "name": "Home Study 50% off - Waitlist",
         "short": "Home Study waitlist",
         "workflow_id": "869540b7-22da-49be-9e41-ff4a39ce18cd",
@@ -1114,6 +1114,16 @@
           "_how": "Workflow version when this entry was added; a higher version shows 'Plan out of date'.",
           "version": 21,
           "read_at": "2026-12-15T14:44:53-05:00"
+        },
+        "report": {
+          "_how": "Anna's daily report. Daily: this sequence is added only when at least min_sent_day of its emails went out yesterday AND one of yesterday's numbers crossed a red line. Weekly (Monday's report, covering the 7 days to Sunday): one line when bounces or blocks over those 7 days are over the red line with at least min_sent_7d sent; the note is PJ's wording.",
+          "min_sent_day": 20,
+          "weekly": {
+            "weekday": "Mon",
+            "min_sent_7d": 5,
+            "label": "Home Study waitlist",
+            "note": "it doesn't skip blocklisted contacts"
+          }
         }
       }
     ],

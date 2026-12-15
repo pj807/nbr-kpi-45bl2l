@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET, MNL = ZoneInfo("America/New_York"), ZoneInfo("Asia/Manila")
-PAGE_VERSION = "2.1"
+PAGE_VERSION = "2.1.1"
 LOC = "JResmiMkYCKiyhmQ3Aa3"
 GHL = f"https://app.gohighlevel.com/v2/location/{LOC}"
 
@@ -92,6 +92,7 @@ def build_campaign(c, R, now, TH, stale_h):
         out["end"] = today
         out["window_start"] = max(c.get("start") or today, (now.astimezone(ET).date() - timedelta(days=(c.get("window_days") or 14) - 1)).isoformat())
         out["window_days"] = c.get("window_days") or 14
+        out["report_rules"] = c.get("report") or {}
     out["workflow_id"] = c.get("workflow_id")
     out["survey_name"] = (c.get("survey") or {}).get("name")
     if not R or not R.get("ok"):
@@ -250,9 +251,9 @@ def report_text(camps, day, health, cfg):
                 y = add(y, x); sent_names.append(f"Email {e['n']}")
         A = c.get("apps") or {}
         ay = (A.get("by_day") or {}).get(day, 0)
-        if c.get("ongoing"):   # ongoing sequence: left out unless one of yesterday's numbers crossed a red line
+        if c.get("ongoing"):   # ongoing sequence: left out unless enough went out yesterday AND a red line was crossed
             red = [k for k, v in checks(y, TH).items() if v == "red"]
-            if not red:
+            if not red or y["sent"] < ((c.get("report_rules") or {}).get("min_sent_day") or 0):
                 continue
             names = {"bounce": f"bounces {pct(bounced(y), y['sent'], 2)}% (red line {TH['bounce_pct']['red']}%)",
                      "block": f"blocks {pct(y['blocked'], y['sent'], 2)}% (red line {TH['block_pct']['red']}%)",
@@ -290,6 +291,20 @@ def report_text(camps, day, health, cfg):
         if A:
             lines.append(f"Applications: {ay} yesterday · {A.get('total', 0)} since {day_label(c['start'], False)} ({A.get('from_campaign', 0)} from campaign contacts).")
         lines.append("")
+    # Monday's report: one line per ongoing sequence whose last 7 days (to Sunday) are over a bounce or block red line
+    for c in camps:
+        Wk = (c.get("report_rules") or {}).get("weekly")
+        if not (c.get("ongoing") and Wk and day_label(datetime.fromisoformat(day) + timedelta(days=1)).startswith(Wk.get("weekday", "Mon"))):
+            continue
+        w7 = zero()
+        for e in c.get("emails") or []:
+            for d, x in (e.get("by_day") or {}).items():
+                if x and (datetime.fromisoformat(day) - timedelta(days=6)).date().isoformat() <= d <= day:
+                    w7 = add(w7, x)
+        lv = checks(w7, TH)
+        if w7["sent"] >= (Wk.get("min_sent_7d") or 0) and "red" in (lv["bounce"], lv["block"]):
+            lines += [f"{Wk.get('label') or c['name']}: {bounced(w7):,} bounce{'s' if bounced(w7) != 1 else ''} + {w7['blocked']:,} block{'s' if w7['blocked'] != 1 else ''} in 7 days"
+                      + (f"; {Wk['note']}." if Wk.get("note") else "."), ""]
     h = health
     for c in camps:
         if c.get("auto"):
