@@ -30,7 +30,7 @@ python3 -I scripts/pull.py
 python3 -I scripts/campaigns_build.py      # Campaigns page (campaigns.html): no GHL calls, re-arranges the read
 
 echo "3/4 Privacy check…"
-FILES="index.html campaigns.html campaigns.json data.json history.json daily.json report.txt config.json ui.json README.md robots.txt .nojekyll .gitignore refresh.sh scripts/pull.py scripts/campaigns_build.py scripts/daily_store.py scripts/privacy_scan.py scripts/ui_update.py scripts/plan_update.py scripts/api_probe.py scripts/ghl_read.js scripts/receive.py scripts/mac_daily.sh scripts/mac_daily.command scripts/mac_daily_prompt.md .github/workflows/daily-refresh.yml .github/workflows/api-test.yml"
+FILES="index.html campaigns.html campaigns.json data.json history.json daily.json report.txt config.json ui.json README.md robots.txt .nojekyll .gitignore refresh.sh scripts/pull.py scripts/campaigns_build.py scripts/daily_store.py scripts/privacy_scan.py scripts/ui_update.py scripts/plan_update.py scripts/api_probe.py scripts/ghl_read.js scripts/receive.py scripts/mac_daily.sh scripts/mac_daily.command scripts/mac_daily_prompt.md scripts/publish_status.sh .github/workflows/daily-refresh.yml .github/workflows/api-test.yml"
 python3 -I scripts/privacy_scan.py $FILES
 for f in $FILES; do mkdir -p "$TMP/site/$(dirname "$f")"; cp "$f" "$TMP/site/$f"; done
 

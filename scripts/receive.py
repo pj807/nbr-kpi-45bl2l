@@ -28,6 +28,12 @@ class H(http.server.BaseHTTPRequestHandler):
             cfg = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config.json"), encoding="utf-8"))
             keep = ("key", "workflow_id", "start", "end", "emails", "survey", "exit_tags")
             camps = [{k: c.get(k) for k in keep} for c in (cfg.get("campaigns") or {}).get("list", []) if c.get("active")]
+            try:   # campaigns found automatically by campaigns_build.py ("Found automatically · check settings"), until added to config
+                cj = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "campaigns.json"), encoding="utf-8"))
+                have = {c["workflow_id"] for c in camps if c.get("workflow_id")}
+                camps += [{k: a.get(k) for k in keep} for a in cj.get("auto") or [] if a.get("active") and a.get("workflow_id") not in have]
+            except Exception:
+                pass
             body = json.dumps({"list": camps}).encode()
             self.send_response(200); self._cors(); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(body)
             return

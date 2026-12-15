@@ -1008,7 +1008,7 @@
     ]
   },
   "campaigns": {
-    "_how": "The Campaigns page (campaigns.html). One entry per campaign in 'list'. To add a campaign, copy an entry and change it: key (short, unique, letters/dashes), name, workflow_id (from the GHL workflow link), start/end (ET dates), sender, audience + audience_size, emails (one per email step, in builder order: subject + send_at = the first batch, ET 'YYYY-MM-DDTHH:MM'), survey (optional), exit_tags (optional). The Mac read finds the email steps in the workflow by itself and matches them by step ID, in order. 'active': true shows it on the page; set false (or let the end date pass) and it moves to 'Past campaigns'. No code changes needed.",
+    "_how": "The Campaigns page (campaigns.html). One entry per campaign in 'list'. To add a campaign, copy an entry and change it: key (short, unique, letters/dashes), name, workflow_id (from the GHL workflow link), start/end (ET dates), sender, audience + audience_size, emails (one per email step, in builder order: subject + send_at = the first batch, ET 'YYYY-MM-DDTHH:MM'), survey (optional), exit_tags (optional). The Mac read finds the email steps in the workflow by itself and matches them by step ID, in order. 'active': true shows it on the page; set false (or let the end date pass) and it moves to 'Past campaigns'. No code changes needed. 'plan' = the workflow version the emails/send_at were set from (the page warns when GHL has a newer one).",
     "thresholds": {
       "_how": "Colours on the Emails table and campaign card. Percent. Bounced and blocked are out of sent; unsub and complaints out of delivered.",
       "bounce_pct": {
@@ -1085,8 +1085,67 @@
             "subject": "That’s a wrap, babe! Our final sale of 2026.",
             "send_at": "2026-12-19T07:00"
           }
-        ]
+        ],
+        "plan": {
+          "_how": "The workflow version the page's plan (emails, send times, drips) was set from. A higher version in GHL shows 'Plan out of date' until you update emails/send_at here and this version.",
+          "version": 12,
+          "read_at": "2026-12-15T08:59:39-05:00"
+        }
       }
-    ]
+    ],
+    "account": {
+      "_how": "Account health rows the Mac read can't see. Set by hand: change status + checked_at when they change.",
+      "blocklist": {
+        "label": "Bounced blocklist (do not email)",
+        "value": "10,521",
+        "checked_at": "2026-12-15T04:00:00-05:00",
+        "note": "tag email-blocklist:bounced, GHL ticket #6854397 cleanup"
+      },
+      "microsoft": {
+        "label": "Microsoft addresses (Outlook, Hotmail, Live, MSN)",
+        "value": "Paused",
+        "state": "amber",
+        "checked_at": "2026-12-15T04:00:00-05:00",
+        "note": "left out of the ISLA lists"
+      },
+      "email_verification": {
+        "label": "Email Verification",
+        "value": "On",
+        "state": "good",
+        "checked_at": "2026-12-15T05:30:00-05:00"
+      }
+    },
+    "watch": {
+      "_how": "'Needs a look' on the Campaigns page. Each read lists GHL email campaigns / bulk emails (last 7, next 14 days) and every published workflow with email steps. Shown: anything not tracked in 'list' and not in 'ignore' that has sent in the last 7 days, has a fixed-date wait in the next 14 days, or (with a drip or fixed-date wait) was created or edited since it was first seen. 'ignore' = ongoing automations, matched by the start of the workflow or campaign name. Once a shown workflow has sent, the page adds it as its own card ('Found automatically · check settings') until you add it to 'list'.",
+      "ignore": [
+        "0.1 - ISLA Hair Application Submitted",
+        "0.1 - ISLA Wig Application Submitted",
+        "0.1 NBR Cert: Application Submitted",
+        "1.0 - NBR Cert Purchase",
+        "1.1 Certification: Post-Purchase Check-Ins",
+        "1.1 HSC w/ Feedback: Access, Tags & Welcome",
+        "1.1 Support Request Received",
+        "1.1: BMS Access, Tags & Welcome",
+        "1.2 HSC: Abandoned Cart",
+        "1.2 HSC: Access, Tags & Welcome",
+        "2.1 HSC: Address Confirmation INCOMPLETE",
+        "3.0 - ISLA Application Approved",
+        "BMS Academy: Abandoned Cart",
+        "BMS Audiobook: Abandoned Cart",
+        "BMS Audiobook: Access, Tags & Welcome",
+        "Danielle (PME, Discovery) | Roundrobin Discovery Call",
+        "Danielle K. White Coaching Application",
+        "Email Deliverability Testing",
+        "God is my Ghostwriter - Free Copy Email",
+        "Home Study 50% off - Waitlist",
+        "Jenn Johnson Pre-Training Emails",
+        "Mastermind Order Submitted",
+        "NBR Certification Host Application",
+        "NBR Webinar Registration Form Submitted",
+        "Send Mastermind Intake Form to Mastermind Buyers",
+        "WU 5 – Warm-up Sequence"
+      ],
+      "ignore_checked_at": "2026-12-15T14:40:00-05:00"
+    }
   }
 }

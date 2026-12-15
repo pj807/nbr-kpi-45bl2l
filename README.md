@@ -131,6 +131,28 @@ Page: https://pj807.github.io/nbr-kpi-45bl2l/campaigns.html (menu link both ways
 - **Add a campaign:** one entry in `config.json → campaigns.list` (copy the ISLA one: key, name, workflow_id, start, end, sender, audience,
   audience_size, emails[subject, send_at], survey, exit_tags, active: true). Set `active: false` (or let the end date pass by 2 days) to move it to Past campaigns.
 
+### Campaigns page v2.0 (Dec 15, 2026)
+- **Look:** the WC6 KPI page's colors, type and components (black, Saira Condensed headings, Inter body), with NBR gold `#D7B065` as the
+  accent (black text on gold). Red only for numbers over a line. The "Agency FB" font file is not linked (it lives on another account's media).
+- **Order:** header (Last updated ET, late warning, version / What's new, menu) · hero · The so what · Daily report for Anna · At a glance
+  (Yesterday / Last 7 days / Campaign to date / Custom dates, kept in the browser) · By email (batches underneath, planned emails) · Day by day ·
+  gold "End of date-filtered numbers" line · Needs a look · What's left · Account health · Past campaigns.
+- **Date rule:** a batch counts in a range if it was sent inside it (ET days); its opens/clicks/unsubs are all of that batch's, even later ones.
+- **Late warning (as WC6):** amber "Update is late — showing the last numbers" when the newest read is over 1 h past an update time
+  (or over 7 h old), red after 24 h. The reason comes from `status.json`, which `scripts/publish_status.sh` publishes when a Mac read fails
+  (Mac had no network / Chrome or the extension wasn't running / GHL page didn't load / GHL logged out / read timed out / Claude login expired).
+  Each part shows its own "read at" time; the Daily report shows "Not updated today" when the morning update didn't make it.
+- **Needs a look (Mac read `ghl_read.js` section 10, GET only):** GHL email campaigns (not drafts) in the last 7 / next 14 days, and every
+  published workflow with email steps (fixed-date waits, drips, sender, contacts in it, emails sent in the last 7 days incl. today). `campaigns_build.py`
+  shows those not in `config.json → campaigns.list` and not on `campaigns.watch.ignore` (ongoing automations; names compared on letters and
+  digits, starts-with). Reasons: sent in the last 7 days, a fixed-date wait in the next 14 days, new with a drip or fixed date, or edited.
+  The first build after this change records every workflow as the baseline (`campaigns.json → watch_seen`).
+- **Found automatically:** a flagged workflow that has actually sent becomes its own card ("Found automatically · check settings") and is named in
+  the Daily report, until it's added to `config.json` (then the config entry wins) or it ends (+2 days → Past).
+- **Plan out of date:** `config.json → campaigns.list[].plan.version` is the workflow version the plan was checked against. When GHL shows a
+  higher version, an amber "! Plan out of date" banner names the edit time. After checking the plan, set `plan.version` / `plan.read_at`.
+- **Account health by hand:** `config.json → campaigns.account` (blocklist count, Microsoft, Email Verification) with the date checked.
+
 ## Sources: what moved to the GitHub Action (API test, Dec 2, 2026)
 
 Tested with `scripts/api_probe.py` (Action "API test", read-only, totals only) against the Mac read for Nov 30 and Dec 1.
@@ -236,7 +258,7 @@ token: its publish keeps the Action's last API read (stored in data.json as `_ap
 `history.json`. GHL's email reporting, Bounce Classification, sending notice and Postmaster aren't in GHL's public API, so they stay on the Mac read.
 
 ## Files
-- `campaigns.html` + `campaigns.json` + `scripts/campaigns_build.py`: the Campaigns page (see above).
+- `campaigns.html` + `campaigns.json` + `scripts/campaigns_build.py`: the Campaigns page (see above). `status.json` + `scripts/publish_status.sh`: why the last Mac read failed (for the late warning).
 `index.html` page · `data.json` totals · `history.json` sending pauses (kept for good) · `report.txt` daily report · `config.json` rules · `ui.json` totals from the Mac read ·
 `scripts/ghl_read.js` the read-only GHL read · `scripts/receive.py` local receiver · `scripts/mac_daily.sh` + `scripts/mac_daily.command` + `scripts/mac_daily_prompt.md`
 the daily Mac run · `scripts/ui_update.py` merge a read · `scripts/pull.py` build (+ API) · `scripts/plan_update.py` record the plan · `scripts/api_probe.py` API test · `scripts/privacy_scan.py` publish check ·

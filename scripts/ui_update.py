@@ -86,6 +86,8 @@ def main(path):
         "read_errors": r.get("errors", []),
         "automations": r.get("automations"),            # live automations: email steps, sender domains, 7-day delivery
     })
+    if r.get("watch") and (r["watch"].get("workflows") or not (ui.get("watch") or {}).get("workflows")):
+        ui["watch"] = r["watch"]                         # Campaigns page "Needs a look" (a read that got no workflows keeps the last good)
     if r.get("campaigns"):                               # Campaigns page: last good read per campaign (a failed one keeps the last good)
         camps = ui.get("campaigns") or {}
         for k, c in r["campaigns"].items():

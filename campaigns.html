@@ -7,194 +7,359 @@
 <title>NBR Campaigns</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
+/* NBR KPI Campaigns page v2.0. Colors, type and components copied from the WC6 KPI page's own CSS; the ONE change is the
+   accent: NBR gold #D7B065 (black text on gold) instead of WC6's red. Red (#ee2b2b) is only for over-the-line numbers. */
 :root{
-  --bg:#f6f7f9;--panel:#fff;--ink:#161a22;--muted:#5b6372;--line:#dfe3ea;--soft:#eef0f3;
-  --blue:#2f6fd6;--blue-bg:#e8f0fc;--green:#23804a;--green-bg:#e3f3e8;--amber:#a8610a;--amber-bg:#fbf0dd;
-  --red:#b3261e;--red-bg:#fbe7e5;--grey:#6b7280;--grey-bg:#eef0f3;
-  --display:"Newsreader",Georgia,serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:light;
+  --bg:#000; --panel:#0b0b0b; --panel2:#111; --line:rgba(255,255,255,.12);
+  --fg:#fafafa; --muted:#a3a6a5; --soft:#cfd4d2;
+  --gold:#D7B065; --gold-dark:#b8924a; --amber:#f5a524; --red:#ee2b2b; --good:#37ca37;
+  --head:"Agency FB","Saira Condensed",Impact,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f141d;--panel:#171d28;--ink:#e8ebf1;--muted:#9aa3b2;--line:#2b3342;--soft:#1f2633;
-  --blue:#7fb0f5;--blue-bg:#1a2a44;--green:#6fd394;--green-bg:#15321f;--amber:#f0b45c;--amber-bg:#3a2a12;
-  --red:#f28b82;--red-bg:#3d1c1a;--grey:#9aa3b2;--grey-bg:#1f2633;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f141d;--panel:#171d28;--ink:#e8ebf1;--muted:#9aa3b2;--line:#2b3342;--soft:#1f2633;
-  --blue:#7fb0f5;--blue-bg:#1a2a44;--green:#6fd394;--green-bg:#15321f;--amber:#f0b45c;--amber-bg:#3a2a12;
-  --red:#f28b82;--red-bg:#3d1c1a;--grey:#9aa3b2;--grey-bg:#1f2633;color-scheme:dark}
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:var(--bg);color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{padding-bottom:64px;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+a{color:var(--soft)}
+button{font-family:var(--body)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
-main{max-width:1040px;margin:0 auto;padding:20px 16px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
-h1,h2{font-family:var(--display);font-weight:500;margin:0;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(28px,5vw,38px);line-height:1.15}
-h2{font-size:24px}
-h3{font-size:16px;margin:0;font-weight:600}
-p{margin:0}
-a{color:var(--blue)}
-section{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
-#tables{min-width:0}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.sub{color:var(--muted);font-size:14px;max-width:70ch}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
-/* menu */
-.menu{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.menu a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px}
-.menu a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
-.top{display:grid;gap:10px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}
-.meta b{color:var(--ink);font-weight:600}
-.asof{display:inline-flex;align-items:center;gap:6px}
-.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
-.dot.amber{background:var(--amber)}.dot.red{background:var(--red)}.dot.grey{background:var(--grey)}
+/* new numbers bar */
+.newver{position:sticky;top:0;z-index:60;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 12px;background:#1a1a1a;border-bottom:1px solid var(--gold);font-size:13px;color:var(--soft)}
+.newver button{background:var(--gold);border:0;color:#000;min-height:44px;padding:0 14px;border-radius:2px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{font:700 26px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
+.brand sup{font-size:11px;vertical-align:10px}
+.brand small{display:block;font:500 11px var(--body);letter-spacing:.12em;color:var(--muted);margin-top:6px;text-transform:none}
+.barr{display:flex;align-items:center;gap:14px}
+.stamp{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right}
+.stamp strong{display:block;color:var(--fg);font-weight:600}
+.stamp .nxt{display:block;margin-top:5px;text-transform:none;letter-spacing:.01em;font-size:12px;color:var(--soft)}
+.stamp .nxt.late{color:var(--amber)} .stamp .nxt.verylate{color:var(--red)}
+.stamp .nxt .why{display:block;color:var(--muted);margin-top:2px}
+.ver{position:relative;background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:2px;min-height:44px;padding:0 12px;font:600 11px var(--body);letter-spacing:.08em;cursor:pointer}
+.ver:hover{border-color:var(--fg);color:var(--fg)}
+.ver .dot{position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--gold);display:none}
+.ver .dot.on{display:block}
+.menu{display:flex;justify-content:flex-end;gap:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);color:var(--soft);text-decoration:none;font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase}
+.menu a+a{border-left:0}
+.menu a[aria-current=page]{background:var(--gold);color:#000;border-color:var(--gold)}
+/* hero */
+.hero{text-align:center;padding:56px 0 36px}
+.eyebrow{color:var(--gold);font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+h1{font:700 clamp(40px,6vw,64px)/1 var(--head);text-transform:uppercase;letter-spacing:.01em}
+h1 em,h2 em{color:var(--gold);font-style:normal}
+.hero p{color:var(--muted);margin:14px auto 0;font-size:15px;max-width:640px}
+.facts{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0;margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+       font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-align:center}
+.facts span::before{content:"/";color:var(--gold);margin-right:10px}
+.facts .r{color:var(--red)} .facts .a{color:var(--amber)}
+section{padding:56px 0 8px}
+h2{font:700 clamp(32px,4.4vw,48px)/1 var(--head);text-transform:uppercase;margin-bottom:8px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:26px;max-width:680px;line-height:1.5}
+.asof{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.asof i{width:7px;height:7px;border-radius:50%;background:var(--good);display:inline-block}
+.asof.old i{background:var(--amber)} .asof.old{color:var(--amber)}
+.note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6;max-width:820px}
+/* executive summary */
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.ex{background:var(--bg);padding:24px 22px;border-top:3px solid var(--fg)}
+.ex.win{border-top-color:var(--good)} .ex.watch{border-top-color:var(--amber)}
+.ex-k{display:flex;align-items:center;gap:8px;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.win .ex-k{color:var(--good)} .watch .ex-k{color:var(--amber)}
+.ex-big{font:700 30px/1.05 var(--head);text-transform:uppercase;margin:14px 0 10px}
+.ex-sub{font-size:14px;color:var(--soft);line-height:1.5}
 /* report */
-.rstat{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
-.rtag{font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 9px}
-.rtag.ready{color:var(--green)}.rtag.wait{color:var(--grey)}.rtag.old{color:var(--amber)}
-pre.rep{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border-radius:8px;padding:12px}
-.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.hint{font-size:13px;color:var(--muted)}
-.btn{font:inherit;font-size:14px;font-weight:600;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
-:root[data-theme="dark"] .btn{color:#0b1020}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0b1020}}
-.btn.grey{background:var(--grey)}
-/* campaign card */
-.ccard{display:grid;gap:12px}
-.chead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
-.pill{font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid currentColor}
-.pill.live{color:var(--green);background:var(--green-bg)}.pill.paused{color:var(--amber);background:var(--amber-bg)}
-.pill.finished{color:var(--grey);background:var(--grey-bg)}.pill.unknown{color:var(--grey)}
-.cs{font-size:13.5px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
-.stat{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
-.stat .k{font-size:12px;color:var(--muted);font-weight:600}
-.stat .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}
-.stat .v.dim{color:var(--muted);font-size:17px}
-.stat .n{font-size:12.5px;color:var(--muted)}
-.stat.amber{border-color:var(--amber);background:var(--amber-bg)}.stat.red{border-color:var(--red);background:var(--red-bg)}
-.nextbox{border-left:4px solid var(--blue);padding:4px 0 4px 12px;font-size:14.5px}
-.nextbox b{font-weight:600}
-.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border-radius:10px;padding:4px;justify-self:start;max-width:100%}
-.seg button{font:inherit;font-size:13.5px;border:0;background:none;color:var(--muted);border-radius:7px;padding:6px 12px;cursor:pointer}
-.seg button.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.rng{font-size:13px;color:var(--muted)}
-.warnbox{border:1px solid var(--amber);border-left:4px solid var(--amber);background:var(--amber-bg);border-radius:10px;padding:10px 14px;font-size:14px}
-/* table */
-.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--panel);max-width:100%}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:600;background:var(--soft);position:sticky;top:0}
-th:first-child,td:first-child{text-align:left;white-space:normal;min-width:190px;position:sticky;left:0;background:var(--panel);z-index:1}
-th:first-child{background:var(--soft);z-index:2}
-td .per{display:block;font-size:12px;color:var(--muted)}
-td.amber{background:var(--amber-bg)}td.amber .per{color:var(--amber);font-weight:600}
-td.red{background:var(--red-bg)}td.red .per{color:var(--red);font-weight:600}
-td .sj{display:block;font-size:12.5px;color:var(--muted)}
-tr.sch td{color:var(--muted)}
-tr.bat td{font-size:13px;background:var(--soft)}
-tr.bat td:first-child{background:var(--soft);padding-left:24px}
-tr.tot td{font-weight:600;border-top:2px solid var(--line)}
-.xbtn{font:inherit;font-size:12.5px;color:var(--blue);background:none;border:0;padding:0;margin-top:2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.note{font-size:13px;color:var(--muted)}
-/* left / apps / health */
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.lbar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin:8px 0}
-.lbar i{display:block;height:100%;background:var(--blue)}
-.wl{display:grid;gap:2px;font-size:13.5px;margin-top:6px}
-.wl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:3px 0}
-.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
-.days div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;color:var(--muted)}
-.days div b{display:block;font-size:17px;color:var(--ink)}
-.days .fut b{color:var(--muted)}
-.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-@media (max-width:860px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.strip .stat .v{font-size:18px}
-.ok{color:var(--green)}.amb{color:var(--amber)}.bad{color:var(--red)}
-details.past>summary{cursor:pointer;font-weight:600;color:var(--muted)}
-footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
-.toast.on{opacity:1;transform:translateX(-50%)}
-.newver{position:sticky;top:0;z-index:5;background:var(--blue-bg);border-bottom:1px solid var(--blue);padding:8px 16px;font-size:14px;display:flex;gap:10px;justify-content:center;align-items:center}
-.newver[hidden]{display:none}
-.newver button{font:inherit;font-weight:600;color:var(--blue);background:none;border:1px solid var(--blue);border-radius:6px;padding:2px 10px;cursor:pointer}
+.report{border:1px solid var(--line);background:var(--panel);border-left:3px solid var(--gold)}
+.rstat{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft);line-height:1.45}
+.rtag{flex:none;font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:2px;border:1px solid transparent}
+.rtag.ready{background:var(--good);color:#06130a} .rtag.wait{background:var(--amber);color:#1a1200} .rtag.old{border-color:var(--red);color:var(--red)}
+.report pre{font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);padding:22px 24px;white-space:pre-wrap;word-break:break-word}
+.report .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-top:1px solid var(--line)}
+.report .hint{font-size:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#000;border:0;border-radius:2px;min-height:44px;
+     font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:0 22px;cursor:pointer}
+.btn:hover{background:var(--gold-dark)}
+.btn.grey{background:#3a3d3c;color:var(--fg)} .btn.grey:hover{background:#4a4d4c}
+/* campaign picker + date filter */
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.chips{display:inline-flex;border:1px solid var(--line);flex-wrap:wrap}
+.chips button{background:transparent;color:var(--soft);border:0;min-height:44px;padding:0 14px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.chips button+button{border-left:1px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--gold);color:#000}
+.filter{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.94);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:22px}
+.filter .in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.dates{display:flex;align-items:flex-end;gap:8px 10px;flex-wrap:wrap}
+.dates label{display:grid;gap:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dates input{background:#0b0b0b;color:var(--fg);border:1px solid var(--line);border-radius:2px;min-height:44px;padding:0 10px;font:500 13px var(--body);color-scheme:dark;min-width:150px}
+.dates input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.dates .btn{padding:0 18px}
+.err{flex-basis:100%;color:var(--red);font-size:13px;min-height:0}
+.rlab{font-size:12px;color:var(--muted)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.tile{background:var(--bg);padding:22px 20px}
+.tile .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:700 44px/1.05 var(--head);margin-top:10px}
+.tile .n{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.g{color:var(--good)!important} .a{color:var(--amber)!important} .r{color:var(--red)!important}
+/* by email table */
+.camp{border:1px solid var(--line);margin-bottom:18px}
+.camp header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+.camp h3{font:700 26px/1 var(--head);text-transform:uppercase}
+.camp header span{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.autotag{display:inline-block;font:700 10px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--amber);color:var(--amber);margin-left:8px;vertical-align:4px}
+.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.swipe{display:none;padding:8px 18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+table.k{width:100%;border-collapse:collapse;font-size:14px;min-width:820px}
+table.k th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.k th:first-child,table.k td:first-child{text-align:left}
+table.k td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap;vertical-align:top}
+table.k td b{color:var(--fg);font-weight:600}
+table.k tr:last-child td{border-bottom:0}
+table.k tr.em td:first-child b{font:700 20px/1 var(--head);text-transform:uppercase;letter-spacing:.02em}
+table.k .sj{display:block;font-size:12px;color:var(--muted);margin-top:4px;white-space:normal;max-width:280px}
+table.k tr.bat td{background:var(--panel)}
+table.k tr.bat td:first-child{padding-left:38px}
+table.k tr.plan td{color:var(--muted)}
+table.k td.pl{text-align:left;white-space:normal}
+table.k tr.tot td{border-top:1px solid var(--line)}
+.per{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.pill{display:inline-block;font:700 10px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border:1px solid currentColor}
+.pill.plan{color:var(--muted)} .pill.sent{color:var(--soft)}
+.empty td{color:var(--muted)!important;text-align:left!important;padding:22px!important;white-space:normal!important}
+/* day by day */
+.chart{border:1px solid var(--line);padding:22px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin-bottom:14px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.days{display:grid;gap:12px;align-items:end;height:220px;border-bottom:1px solid var(--soft);padding-top:12px}
+.day{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:6px;text-align:center;font-size:12px;color:var(--soft)}
+.day.out{opacity:.3}
+.bar2{background:var(--gold);min-height:2px}
+.bar2.p{background:transparent;border:1px dashed var(--muted)}
+.dl{display:grid;gap:12px;text-align:center;font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:8px}
+/* end of date-filtered part */
+.enddiv{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;margin-top:64px;padding:14px 0;border-top:2px solid var(--gold);border-bottom:1px solid var(--line);
+        font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.enddiv .g2{font-weight:500;letter-spacing:.02em;text-transform:none;font-size:13px;color:var(--muted)}
+/* plan out of date */
+.pwarn{border:1px solid var(--amber);border-left:4px solid var(--amber);background:rgba(245,165,36,.08);padding:14px 18px;margin:0 0 20px;font-size:14px;line-height:1.55;color:var(--soft)}
+.pwarn .pk{display:inline-block;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-right:8px}
+.pwarn b{color:var(--fg);font-weight:600}
+/* needs a look */
+.looks{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.look{background:var(--bg);padding:20px 22px;border-left:3px solid var(--amber)}
+.look h3{font:700 24px/1.05 var(--head);text-transform:uppercase}
+.look .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:10px}
+.look .meta b{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
+.look .why{font-size:13px;color:var(--amber);margin-top:8px}
+.look .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.look .act a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase}
+.look .act a:hover{border-color:var(--gold);color:var(--gold)}
+.calm{border:1px solid var(--line);padding:18px 22px;font-size:14px;color:var(--soft);line-height:1.5}
+/* what's left + account health */
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.lcard{background:var(--bg);padding:24px 24px 22px;border-top:3px solid var(--gold)}
+.lcard .lk{font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
+.lbig{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.lbig b{font:700 64px/0.9 var(--head);color:var(--fg)}
+.lbig span{font:700 22px/1 var(--head);text-transform:uppercase;color:var(--muted)}
+.lbar{height:8px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.lbar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold)}
+.lmeta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--muted)}
+.lnext{border-top:1px solid var(--line);padding-top:16px;margin-top:16px;font-size:14px;line-height:1.5;color:var(--soft)}
+.lnext .nk{display:block;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.lnext b{color:var(--fg);font-weight:600}
+.rowl{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.rowl:last-child{border-bottom:0}
+.rowl span:last-child{text-align:right;color:var(--fg)}
+.rowl small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.hcard{border-top-color:var(--fg)}
+/* past campaigns */
+details.past{border:1px solid var(--line)}
+details.past summary{min-height:44px;display:flex;align-items:center;padding:0 22px;cursor:pointer;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+details.past .pc{padding:16px 22px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+details.past .pc b{color:var(--fg)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer b{color:var(--soft);font-weight:600}
+/* what's new */
+.wn{position:fixed;inset:0;z-index:50}
+.wn-back{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+.wn-panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#0b0b0b;border-left:1px solid var(--line);padding:28px 26px;overflow-y:auto}
+.wn-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.wn-x{background:transparent;border:1px solid var(--line);color:var(--fg);width:44px;height:44px;cursor:pointer;font-size:14px}
+.rel{border-top:1px solid var(--line);padding:18px 0}
+.rel h4{font:700 22px/1 var(--head);text-transform:uppercase;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rel h4 .latest{font:700 10px var(--body);letter-spacing:.12em;background:var(--gold);color:#000;padding:3px 7px}
+.rel .when{font-size:12px;color:var(--muted);margin:6px 0 10px}
+.rel ul{list-style:none}
+.rel li{font-size:14px;color:var(--soft);line-height:1.5;padding:4px 0 4px 18px;position:relative}
+.rel li::before{content:"/";color:var(--gold);position:absolute;left:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--fg);color:#000;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (max-width:1000px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.lgrid{grid-template-columns:1fr}.lbig b{font-size:56px}}
+/* ---------- phone ---------- */
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  h1{font-size:40px} h2{font-size:32px}
+  .bar{flex-wrap:wrap}
+  .barr{width:100%;justify-content:space-between}
+  .stamp{text-align:left}
+  .menu{justify-content:stretch}.menu a{flex:1;justify-content:center}
+  .ex-grid{grid-template-columns:1fr} .ex-big{font-size:26px}
+  .tile .v{font-size:34px}
+  .filter{position:static}
+  .filter .in{display:block}
+  .chips{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .chips button{padding:0 4px;font-size:10px;border-left:0!important;border-top:1px solid var(--line)}
+  .chips button:nth-child(-n+2){border-top:0}
+  .chips button:nth-child(even){border-left:1px solid var(--line)!important}
+  .dates{margin-top:12px}.dates label{flex:1}.dates input{min-width:0;width:100%}.dates .btn{flex-basis:100%}
+  .report .row .btn{width:100%}
+  .rstat{padding:12px 18px}.report pre{padding:18px}
+  .camp header{padding:16px 18px}
+  .swipe{display:block}
+  .chart{padding:16px}
+  .days,.dl{gap:6px}
+}
 </style>
 </head>
 <body>
-<div class="newver" id="newBar" hidden><span>New numbers are in.</span><button id="newBtn" type="button">Show</button></div>
-<main>
-  <header class="top">
-    <nav class="menu" aria-label="Pages"><a href="./">Email health</a><a href="campaigns.html" aria-current="page">Campaigns</a></nav>
-    <p class="eyebrow">NBR Education · internal · totals only</p>
-    <h1>NBR Campaigns<span id="dates"></span></h1>
-    <div class="meta">
-      <span>Version <b id="ver">–</b></span>
-      <span>Last updated (ET) <b id="asof">–</b></span>
-      <span id="nxt"></span>
+<div class="newver" id="newBar" hidden><span>New numbers are in.</span><button id="newBtn" type="button">Show them</button></div>
+<div class="wrap">
+  <header class="bar">
+    <div class="brand">NBR<sup>®</sup> Education<small>ISLA® Hair · campaign KPIs</small></div>
+    <div class="barr">
+      <div class="stamp">Last updated (ET)<strong id="asof">–</strong><span class="nxt" id="nxt"></span></div>
+      <button class="ver" id="verBtn" type="button" aria-haspopup="dialog">v–<span class="dot" id="verDot"></span></button>
     </div>
   </header>
+  <nav class="menu" aria-label="Pages"><a href="./">Email health</a><a href="campaigns.html" aria-current="page">Campaigns</a></nav>
+
+  <div class="hero">
+    <div class="eyebrow">ISLA® Hair · Campaign KPIs</div>
+    <h1>The numbers. <em>Every day.</em></h1>
+    <p id="heroSub">Loading…</p>
+    <div class="facts" id="facts"></div>
+  </div>
+
+  <section aria-labelledby="h-sw">
+    <div class="eyebrow">Executive summary</div>
+    <h2 id="h-sw">The <em>so what.</em></h2>
+    <p class="sub" id="swSub">Three lines, written by fixed rules from this morning's report. Read this first.</p>
+    <div class="ex-grid" id="sowhat"></div>
+  </section>
 
   <section aria-labelledby="h-rep">
-    <h2 id="h-rep">Today's report</h2>
-    <p class="sub">Fixed by the morning update (first update after 7:00 AM ET) and kept for the day. Covers yesterday, midnight to midnight ET.</p>
-    <div class="panel">
+    <div class="eyebrow">Copy and send</div>
+    <h2 id="h-rep">Daily report <em>for Anna.</em></h2>
+    <p class="sub">Made by the first update after 7:00 AM ET and kept for the day. Covers yesterday, midnight to midnight ET. Tap the button and paste it into Slack.</p>
+    <div class="report">
       <div class="rstat"><span class="rtag" id="rTag">…</span><span id="rStat"></span></div>
-      <pre class="rep" id="rep">Loading…</pre>
-      <div class="row"><span class="hint">Copies the text above, ready to paste.</span><button class="btn" id="copyBtn" type="button"><span id="copyLbl">Copy report</span></button></div>
+      <pre id="rep">Loading…</pre>
+      <div class="row"><span class="hint">Copies the text above, ready to paste.</span><button class="btn" id="copyBtn" type="button">Copy report</button></div>
     </div>
   </section>
 
-  <section aria-labelledby="h-camp">
-    <h2 id="h-camp">Active campaigns</h2>
-    <div class="seg" id="seg" role="group" aria-label="Date range">
-      <button type="button" data-r="y">Yesterday</button><button type="button" data-r="7">Last 7 days</button><button type="button" data-r="all" class="on">Campaign to date</button>
-    </div>
-    <p class="rng" id="rng" aria-live="polite"></p>
-    <div id="camps" style="display:grid;gap:14px">Loading…</div>
+  <section aria-labelledby="h-gl">
+    <div class="eyebrow">At a glance</div>
+    <h2 id="h-gl"><span id="rangeT">Campaign to date.</span></h2>
+    <p class="sub">Pick a range. Everything down to the gold line follows it. <span class="asof" id="glAsof"></span></p>
+    <div class="pick" id="pick" hidden><span>Campaign</span><div class="chips" id="campChips" role="group" aria-label="Campaign"></div></div>
+    <div class="filter"><div class="in">
+      <div class="chips" id="chips" role="group" aria-label="Date range">
+        <button type="button" data-r="y" aria-pressed="false">Yesterday</button><button type="button" data-r="7" aria-pressed="false">Last 7 days</button><button type="button" data-r="all" aria-pressed="true">Campaign to date</button><button type="button" data-r="c" aria-pressed="false" id="customBtn">Custom dates</button>
+      </div>
+      <div class="dates" id="dates" hidden>
+        <label>From<input type="date" id="from"></label>
+        <label>To<input type="date" id="to"></label>
+        <button class="btn" id="apply" type="button">Apply</button>
+        <span class="err" id="err" role="alert"></span>
+      </div>
+      <span class="rlab" id="rlab"></span>
+    </div></div>
+    <div class="tiles" id="tiles"></div>
+    <p class="note">Opens include Apple Mail auto-opens, so clicks and applications are the stronger signal. Bounced and blocked are out of sent; delivered, opened and clicked are out of delivered or sent as labelled. Colors follow the warm-up plan's lines in config.json: bounced <span id="thB"></span>, blocked <span id="thK"></span> (amber / red).</p>
   </section>
 
-  <section aria-labelledby="h-mail">
-    <h2 id="h-mail">Emails sent so far</h2>
-    <p class="sub">One row per email step in the GHL workflow (matched by step, not subject). Tap “batches” to see each drip batch. Numbers keep growing as people open and click. Follows the date filter above; batches always show the whole email.</p>
+  <section aria-labelledby="h-by">
+    <div class="eyebrow">By email</div>
+    <h2 id="h-by">Email by email. <em>Batch by batch.</em></h2>
+    <p class="sub">Each email with its drip batches underneath. Emails not sent yet show their plan. Follows the date filter.</p>
     <div id="tables"></div>
-    <p class="note">Opened, clicked, unsubscribed and spam complaints are out of delivered; bounced and blocked are out of sent (blocks are bounces where the provider refused the email, so they're counted inside bounced too). Opens include Apple Mail auto-opens, so <b>clicks are the stronger signal</b>. Colours: bounced over <span id="thB"></span>, blocked over <span id="thK"></span>, unsub over <span id="thU"></span>, complaints over <span id="thC"></span> (amber / red).</p>
+    <p class="note"><b>Date rule:</b> a batch counts in a range if it was <b>sent</b> inside the range (ET days). Its opens, clicks and unsubscribes are all of that batch's, including ones that came in later. Numbers keep growing for a few days as people open and click.</p>
   </section>
 
-  <section aria-labelledby="h-apps">
-    <h2 id="h-apps">ISLA applications</h2>
-    <p class="sub" id="appsSub"></p>
-    <div id="apps"></div>
+  <section aria-labelledby="h-day">
+    <div class="eyebrow">Day by day</div>
+    <h2 id="h-day">Sends <em>across the week.</em></h2>
+    <p class="sub">Gold bars are emails sent. Dashed bars are planned. Days outside the range are dimmed.</p>
+    <div class="chart">
+      <div class="legend"><span><i style="background:var(--gold)"></i>Sent</span><span><i style="border:1px dashed var(--muted)"></i>Planned</span></div>
+      <div class="days" id="days"></div><div class="dl" id="dl"></div>
+    </div>
+  </section>
+
+  <div class="enddiv"><span>End of date-filtered numbers</span><span class="g2">Everything below is the whole campaign</span></div>
+
+  <section aria-labelledby="h-look">
+    <div class="eyebrow">New sends</div>
+    <h2 id="h-look">Needs <em>a look.</em></h2>
+    <p class="sub">NBR email sends in GoHighLevel that aren't on this page. Checked every update. <span class="asof" id="lookAsof"></span></p>
+    <div id="planWarn"></div>
+    <div id="looks"></div>
   </section>
 
   <section aria-labelledby="h-left">
-    <h2 id="h-left">What's left</h2>
-    <p class="sub">The whole campaign, not affected by the date filter.</p>
-    <div class="grid2" id="left"></div>
+    <div class="eyebrow">Still to send</div>
+    <h2 id="h-left">What's <em>left.</em></h2>
+    <p class="sub">From the workflow in GoHighLevel. Not affected by the date filter. <span class="asof" id="leftAsof"></span></p>
+    <div class="lgrid" id="left"></div>
   </section>
 
   <section aria-labelledby="h-hl">
-    <h2 id="h-hl">Account health</h2>
-    <p class="sub">The whole NBR account, from the <a href="./">Email health</a> page. Each box shows when it was read.</p>
-    <div class="strip" id="health"></div>
+    <div class="eyebrow">Account health</div>
+    <h2 id="h-hl">Can we <em>keep sending?</em></h2>
+    <p class="sub">The whole NBR account, not just this campaign. Details on the <a href="./">Email health</a> page.</p>
+    <div class="lgrid" id="health"></div>
   </section>
 
-  <section id="pastSec" hidden>
-    <details class="past"><summary id="pastSum">Past campaigns</summary><div id="past" style="display:grid;gap:10px;margin-top:10px"></div></details>
+  <section id="pastSec" hidden aria-label="Past campaigns">
+    <details class="past"><summary id="pastSum">Past campaigns</summary><div id="past"></div></details>
   </section>
 
   <footer>
-    <p>Read-only, totals only, from GHL location “Natural Beaded Rows (NBR)”. No names, emails, phone numbers or contact IDs are on this page. Updated every 6 hours, by 2:00 AM, 8:00 AM, 2:00 PM and 8:00 PM ET; days are Eastern Time. Manila times are shown for the next send.</p>
-    <p><b>Please don't share this link.</b></p>
+    <span>© NBR® Education · Big Money Stylist® · totals only</span>
+    <span><b>Please don't share this link.</b></span>
   </footer>
-</main>
+</div>
+
+<div class="wn" id="wn" hidden role="dialog" aria-modal="true" aria-labelledby="wnT">
+  <div class="wn-back" data-close></div>
+  <div class="wn-panel">
+    <div class="wn-head"><div><div class="eyebrow">What's new</div><h2 id="wnT" style="font-size:32px">Page <em>updates.</em></h2></div><button class="wn-x" type="button" data-close aria-label="Close">✕</button></div>
+    <div id="rels"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
+const REL = [
+  {v: '2.0', when: 'Dec 15, 2026', items: ['New look, matching the WC6 KPI page, in NBR gold', '<b>Custom dates</b> in the date filter, plus the day-by-day chart', '<b>Needs a look</b>: NBR email sends that aren’t on this page yet; ones that send are added automatically', '<b>Plan out of date</b> warning when a tracked workflow is edited in GHL', '“Update is late” says why, when the Mac knows; each part shows when it was read']},
+  {v: '1.0.2', when: 'Dec 15, 2026', items: ['Next send shows how many contacts are still to get the email']},
+  {v: '1.0', when: 'Dec 15, 2026', items: ['First Campaigns page: ISLA Holiday 2026']}
+];
 const ET = 'America/New_York';
 const $ = id => document.getElementById(id);
 const N = v => v == null ? '–' : Number(v).toLocaleString('en-US');
-const P = (a, b, d = 1) => b ? (100 * a / b).toFixed(d) : (0).toFixed(d);
+const P = (a, b, d = 1) => b ? (100 * a / b).toFixed(d) + '%' : '–';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const ymd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
@@ -202,47 +367,60 @@ const fmtD = (s, wd = true) => { const d = ymd(s); return (wd ? WD[d.getUTCDay()
 const addDays = (s, n) => { const d = ymd(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const parts = (t, tz = ET) => Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date(t)).map(p => [p.type, p.value]));
 const etDay = t => { const p = parts(t); return `${p.year}-${p.month}-${p.day}`; };
-const etClock = t => { const p = parts(t); return `${p.hour}:${p.minute}`; };
 const etOffset = t => { const p = parts(t); return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute) - Math.floor(t / 60000) * 60000; };
 const etInstant = (y, mo, d, hm) => { const [h, m] = hm.split(':').map(Number), g = Date.UTC(y, mo, d, h, m); return g - etOffset(g - etOffset(g)); };
 const short = iso => new Date(iso).toLocaleString('en-US', {timeZone: ET, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' ET';
+const clockET = iso => new Date(iso).toLocaleString('en-US', {timeZone: ET, hour: 'numeric', minute: '2-digit'});
+const span = (a, b) => a.slice(0, 7) === b.slice(0, 7) ? `${fmtD(a, false)}–${ymd(b).getUTCDate()}` : `${fmtD(a, false)} – ${fmtD(b, false)}`;
 const ageH = iso => iso ? (Date.now() - new Date(iso)) / 36e5 : 1e9;
-let D = null, RANGE = 'all', latestGen = 0;
-const open = new Set();
-
-function inRange(day) {
-  if (RANGE === 'y') return day === D.yesterday;
-  if (RANGE === '7') return day >= addDays(D.yesterday, -6) && day <= D.yesterday;
-  return true;
-}
 const KEYS = ['tried','sent','delivered','opened','clicked','unsub','complaints','hard','soft','blocked','failed'];
-function rangeTotals(e) {
-  if (RANGE === 'all') return e.total;
-  const t = Object.fromEntries(KEYS.map(k => [k, 0]));
-  for (const [d, x] of Object.entries(e.by_day || {})) if (inRange(d)) for (const k of KEYS) t[k] += x[k] || 0;
-  return t;
-}
-const sum = rows => { const t = Object.fromEntries(KEYS.map(k => [k, 0])); for (const r of rows) for (const k of KEYS) t[k] += (r && r[k]) || 0; return t; };
+const zero = () => Object.fromEntries(KEYS.map(k => [k, 0]));
+const addT = (a, b) => { for (const k of KEYS) a[k] += (b && b[k]) || 0; return a; };
 const bnc = x => (x.hard || 0) + (x.soft || 0);
-const lvl = (v, th) => v > th.red ? 'red' : v > th.amber ? 'amber' : '';
-const rangeLabel = () => RANGE === 'y' ? `Yesterday, ${fmtD(D.yesterday)}` : RANGE === '7' ? `Last 7 days, ${fmtD(addDays(D.yesterday, -6), false)} – ${fmtD(D.yesterday, false)}` : 'Campaign to date (through now)';
+const lv = (v, th) => v == null ? '' : v > th.red ? 'r' : v > th.amber ? 'a' : 'g';
+const pnum = (a, b) => b ? 100 * a / b : null;
 
-function renderTop() {
-  $('ver').textContent = 'v' + D.version;
-  $('asof').textContent = D.as_of;
-  $('dates').textContent = D.dates_label ? ' · ' + D.dates_label : '';
-  const T = D.thresholds, f = x => `${x.amber}% / ${x.red}%`;
-  $('thB').textContent = f(T.bounce_pct); $('thK').textContent = f(T.block_pct); $('thU').textContent = f(T.unsub_pct); $('thC').textContent = f(T.complaint_pct);
-  renderNext();
+let D = null, ST = null, latestGen = 0, CAMP = null;
+let range = {r: 'all', f: null, t: null};
+
+// ---------- which campaign ----------
+const camps = () => D.campaigns || [];
+const cur = () => camps().find(c => c.key === CAMP) || newest();
+const newest = () => [...camps()].sort((a, b) => (b.start || '') < (a.start || '') ? -1 : 1)[0] || null;
+
+// ---------- late-update logic (copied from WC6: an update counts as late if no newer read arrived an hour after its time) ----------
+const READ_LEAD = 45 * 60000, LATE_AFTER = 60 * 60000;
+function newestRead() { const c = cur(); return (c && c.read_at) || (D.health && D.health.as_of) || D.generated_at; }
+function lateState(now = Date.now()) {
+  const slots = D.update_times_et || ['02:00', '08:00', '14:00', '20:00'], p = parts(now), list = [];
+  for (let k = -1; k <= 1; k++) for (const s of slots) list.push(etInstant(+p.year, p.month - 1, +p.day + k, s));
+  list.sort((a, b) => a - b);
+  const read = new Date(newestRead()).getTime(), age = now - read;
+  const due = list.filter(t => t + LATE_AFTER <= now).pop();                    // the latest update that should have landed by now
+  const missed = due && read < due - READ_LEAD;
+  const next = list.find(t => t > now);
+  if (!missed && age < 7 * 3600000) return {state: 'ok', next};
+  let why = null;
+  if (ST && ST.at && new Date(ST.at).getTime() > read && ST.reason) why = 'Last Mac read failed: ' + ST.reason + ' (' + short(ST.at) + ').';
+  else if (D.generated_at && due && new Date(D.generated_at).getTime() < due - READ_LEAD) why = 'The GitHub update didn’t run either.';
+  else why = 'No new read from the Mac (asleep, offline or Chrome closed?).';
+  return {state: age > 24 * 3600000 ? 'verylate' : 'late', next, why};
 }
-function renderNext(now = Date.now()) {
-  const p = parts(now), list = [];
-  for (let k = 0; k <= 1; k++) for (const s of D.update_times_et) list.push(etInstant(+p.year, p.month - 1, +p.day + k, s));
-  const nx = list.filter(t => t > now).sort((a, b) => a - b)[0];
-  const late = ageH(D.generated_at) > D.stale_hours;
-  const mins = Math.max(1, Math.ceil((nx - now) / 60000)), h = Math.floor(mins / 60), m = mins % 60;
-  $('nxt').innerHTML = late ? '<span class="asof"><i class="dot amber"></i>Update is late: showing the last numbers</span>' : `Next update in about ${h ? h + 'h ' : ''}${m}m`;
+function renderStamp() {
+  $('asof').textContent = short(newestRead()).replace(',', ' ·');
+  const st = lateState(), el = $('nxt');
+  el.className = 'nxt';
+  if (st.state === 'ok') {
+    const mins = Math.max(1, Math.ceil((st.next - Date.now()) / 60000)), h = Math.floor(mins / 60), m = mins % 60;
+    el.textContent = 'Next update in about ' + (h ? `${h}h ${m}m` : `${m}m`);
+  } else {
+    el.classList.add(st.state);
+    el.innerHTML = 'Update is late — showing the last numbers' + (st.why ? `<span class="why">${esc(st.why)}</span>` : '');
+  }
 }
+const asofTag = (iso, h = (D && D.stale_hours) || 8, what = 'Read') => iso ? `<span class="asof ${ageH(iso) > h ? 'old' : ''}"><i></i>${what} ${esc(short(iso))}${ageH(iso) > h ? ' · out of date' : ''}</span>` : '<span class="asof old"><i></i>Not read yet</span>';
+
+// ---------- report ----------
 function reportStatus(now = Date.now()) {
   const F = D.frozen || {}, today = etDay(now);
   if (F.day === today) return 'ready';
@@ -250,141 +428,279 @@ function reportStatus(now = Date.now()) {
   return now < etInstant(y, mo - 1, d, '08:00') ? 'wait' : 'old';
 }
 function renderReport() {
-  const F = D.frozen || {}, st = reportStatus();
+  const F = D.frozen || {}, st = reportStatus(), tag = $('rTag');
   $('rep').textContent = F.report || 'No report yet. The first one is made by the next morning update.';
-  const tag = $('rTag'); tag.className = 'rtag ' + st;
-  if (st === 'ready') { tag.textContent = '✓ Ready'; $('rStat').textContent = `Covers ${fmtD(F.yesterday)} · fixed ${F.as_of}`; }
-  else if (st === 'wait') { tag.textContent = 'Not updated yet'; $('rStat').textContent = (F.yesterday ? `This is the previous report (covers ${fmtD(F.yesterday)}). ` : '') + 'Today’s report is made by the morning update (live by 8:00 AM ET).'; }
-  else { tag.textContent = 'Out of date'; $('rStat').textContent = (F.yesterday ? `Covers ${fmtD(F.yesterday)}. ` : '') + 'This morning’s update didn’t make a new report. Check before sending.'; }
+  tag.className = 'rtag ' + st;
+  if (st === 'ready') { tag.textContent = '✓ Ready to send'; $('rStat').textContent = `Covers ${fmtD(F.yesterday)} · made ${F.as_of}`; }
+  else if (st === 'wait') { tag.textContent = 'Not ready yet'; $('rStat').textContent = (F.yesterday ? `Below is the previous report (covers ${fmtD(F.yesterday)}). ` : '') + 'Today’s report is made by the morning update, live by about 8:00 AM ET.'; }
+  else { tag.textContent = 'Not updated today'; $('rStat').textContent = 'This morning’s update didn’t make today’s report.' + (F.yesterday ? ` Below is the last one (covers ${fmtD(F.yesterday)}, made ${F.as_of}). Check before sending.` : ''); }
   $('copyBtn').classList.toggle('grey', st !== 'ready');
-  $('copyLbl').textContent = st === 'ready' ? 'Copy report' : 'Copy anyway';
+  $('copyBtn').textContent = st === 'ready' ? 'Copy report' : 'Copy anyway';
 }
-const stat = (k, v, n, cls = '', vcls = '') => `<div class="stat ${cls}"><div class="k">${k}</div><div class="v ${vcls}">${v}</div>${n ? `<div class="n">${n}</div>` : ''}</div>`;
-const STATUS = {live: 'Live', paused: 'Paused', finished: 'Finished', unknown: 'Not read yet'};
-function asofLine(c) {
-  if (!c.read_at) return '<span class="asof"><i class="dot grey"></i>Not read from GHL yet</span>';
-  const late = ageH(c.read_at) > D.stale_hours;
-  return `<span class="asof"><i class="dot ${late ? 'amber' : ''}"></i>GHL read ${esc(short(c.read_at))}${late ? ' · out of date' : ''}</span>`;
+function renderSoWhat() {
+  const F = D.frozen || {}, st = reportStatus(), c = cur();
+  const lines = (F.report || '').split('\n');
+  let start = c ? lines.findIndex(l => l.trim() === c.name.trim()) : -1; if (start < 0) start = 0;
+  const pick = k => { const l = lines.slice(start).find(x => x.startsWith(k + ':')); return l ? l.slice(k.length + 1).trim() : ''; };
+  const split = t => { if (!t || t === '–') return ['Nothing yet', '']; const m = t.match(/^(.{6,90}?)([:.])\s+(.*)$/); return m ? [m[1], m[3]] : [t.replace(/\.$/, ''), '']; };
+  const card = (cls, k, t) => { const [big, sub] = split(t); return `<div class="ex ${cls}"><div class="ex-k">${k}</div><div class="ex-big">${esc(big)}</div><div class="ex-sub">${esc(sub)}</div></div>`; };
+  $('swSub').textContent = st === 'old' ? `Not updated today: these are from the last report (covers ${F.yesterday ? fmtD(F.yesterday) : '–'}).`
+    : `Three lines, written by fixed rules${F.yesterday ? ` for ${fmtD(F.yesterday)}` : ''} (the morning report). Read this first.`;
+  $('sowhat').innerHTML = card('', 'Headline', pick('Headline')) + card('win', 'Win', pick('Win')) + card('watch', 'Watch', pick('Watch'));
 }
-function card(c, past = false) {
-  const T = D.thresholds, rows = (c.emails || []).map(rangeTotals), t = sum(rows), L = c.left || {};
-  const none = !t.tried;
-  let h = stat('Enrolled', N(c.enrolled), `audience “${esc(c.audience)}” (${N(c.audience_size)})`);
-  h += stat('Still waiting', N(c.in_it_now), 'in the workflow now');
-  h += stat('Finished', N(c.finished), 'went all the way through or left');
-  const leftN = ['applied', 'buyer', 'blocklist'].reduce((a, k) => a + (L[k] || 0), 0);
-  h += stat('Left early', N(leftN), `applied ${N(L.applied)} · became buyer ${N(L.buyer)} · blocklist ${N(L.blocklist)} · Email DND ${N(L.dnd)}`);
-  h += stat('Delivered', none ? '–' : P(t.delivered, t.sent) + '%', none ? 'no email in range' : `${N(t.delivered)} of ${N(t.sent)} sent`, '', none ? 'dim' : '');
-  h += stat('Opened', none ? '–' : P(t.opened, t.delivered) + '%', none ? '' : `${N(t.opened)} · incl. Apple auto-opens`, '', none ? 'dim' : '');
-  h += stat('Clicked', none ? '–' : P(t.clicked, t.delivered, 2) + '%', none ? '' : `${N(t.clicked)} clicks`, '', none ? 'dim' : '');
-  const bl = none ? '' : lvl(+P(bnc(t), t.sent, 2), T.bounce_pct), kl = none ? '' : lvl(+P(t.blocked, t.sent, 2), T.block_pct);
-  h += stat('Bounced / blocked', none ? '–' : `${N(bnc(t))} / ${N(t.blocked)}`, none ? '' : `${P(bnc(t), t.sent, 2)}% / ${P(t.blocked, t.sent, 2)}% of sent`, bl === 'red' || kl === 'red' ? 'red' : bl || kl, none ? 'dim' : '');
-  const n = c.next;
-  const nx = n ? `<div class="nextbox">Next send: <b>Email ${n.n}</b>, “${esc(n.subject)}”, <b>${esc(n.label)}</b> (${esc(n.manila)}) · next batch ${N(n.contacts)} contacts${(() => { const e = (c.emails || []).find(x => x.n === n.n); return e && e.waiting != null ? ` · <b>${N(e.waiting)}</b> still to get Email ${n.n}` : ''; })()}</div>`
-               : `<div class="nextbox">${c.status === 'finished' ? 'All emails have been sent.' : 'No send queued in GHL right now.'}</div>`;
-  const warn = c.plan_warning ? `<div class="warnbox">${esc(c.plan_warning)}</div>` : '';
-  return `<article class="panel ccard"><div class="chead"><h3>${esc(c.name)}</h3><span class="pill ${c.status}">${STATUS[c.status] || esc(c.status)}</span></div>
-    <div class="cs">${fmtD(c.start, false)} – ${fmtD(c.end, false)} · ${N(c.planned)} emails · from ${esc(c.sender)} · ${asofLine(c)}${c.workflow_version != null ? ` · workflow v${c.workflow_version}` : ''}</div>
-    ${warn}<div class="stats">${h}</div>${past ? '' : nx}</article>`;
+
+// ---------- date filter ----------
+function bounds() {
+  const c = cur(), F = D.frozen || {};
+  if (range.r === 'y') { const y = F.yesterday || D.yesterday; return [y, y]; }
+  if (range.r === '7') return [addDays(D.today, -6), D.today];
+  if (range.r === 'c' && range.f && range.t) return [range.f, range.t];
+  return [null, null];
 }
-function renderCamps() {
-  $('rng').textContent = 'Showing: ' + rangeLabel() + ' (by the ET day each email was sent). Enrolled, waiting and left early are always “now”.';
-  $('camps').innerHTML = D.campaigns.length ? D.campaigns.map(c => card(c)).join('') : '<div class="panel">No active campaigns.</div>';
+const inR = d => { const [f, t] = bounds(); return !f || (d >= f && d <= t); };
+function rangeName() {
+  const [f, t] = bounds();
+  if (range.r === 'y') return `Yesterday, ${fmtD(f, false)}.`;
+  if (range.r === '7') return 'Last 7 days.';
+  if (range.r === 'c' && f) return f === t ? `${fmtD(f, false)}.` : `${fmtD(f, false)} to ${fmtD(t, false)}.`;
+  return 'Campaign to date.';
+}
+// batches of one email: real drip batches, or (no batch plan) one row per ET day it sent
+function batchesOf(e) {
+  const bs = (e.batches || []).map(b => ({n: b.n, day: etDay(b.at), at: b.at, label: `Batch ${b.n} · ${clockET(b.at)} ET`, stats: b.stats && b.stats.tried ? b.stats : null, planned: !(b.stats && b.stats.tried) && new Date(b.at) > Date.now()}));
+  if (bs.length) return bs;
+  return Object.entries(e.by_day || {}).filter(([, x]) => x && x.tried).sort().map(([d, x], i) => ({n: i + 1, day: d, label: `${fmtD(d)} (whole day)`, stats: x, planned: false}));
+}
+function emailInRange(e) { const t = zero(); let n = 0; for (const b of batchesOf(e)) if (b.stats && inR(b.day)) { addT(t, b.stats); n++; } return {t, n}; }
+function campTotals(c) { const t = zero(); let n = 0; for (const e of c.emails || []) { const x = emailInRange(e); addT(t, x.t); n += x.n; } return {t, n}; }
+
+function renderTiles() {
+  const c = cur(), T = D.thresholds;
+  if (!c) { $('tiles').innerHTML = ''; return; }
+  const {t, n} = campTotals(c), A = c.apps || {};
+  const apps = range.r === 'all' ? A.total : Object.entries(A.by_day || {}).filter(([d]) => inR(d)).reduce((s, [, v]) => s + v, 0);
+  const bp = pnum(bnc(t), t.sent), kp = pnum(t.blocked, t.sent), dp = pnum(t.delivered, t.sent);
+  const none = !t.sent;
+  const tile = (k, v, s, cls = '') => `<div class="tile"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="n">${s}</div></div>`;
+  $('tiles').innerHTML =
+    tile('Emails sent', N(t.sent), none ? 'No sends in this range' : `${n} batch${n === 1 ? '' : 'es'}`) +
+    tile('Delivered', none ? '–' : P(t.delivered, t.sent), none ? '' : `${N(t.delivered)} of ${N(t.sent)}`, none ? '' : dp >= 100 - T.bounce_pct.amber ? 'g' : '') +
+    tile('Opened', none ? '–' : P(t.opened, t.delivered), none ? '' : `${N(t.opened)} opens · incl. Apple auto-opens`) +
+    tile('Clicked', none ? '–' : P(t.clicked, t.delivered, 2), `${N(t.clicked)} clicks · ${N(apps || 0)} application${apps === 1 ? '' : 's'}${range.r === 'all' && A.total != null ? ` (${N(A.from_campaign)} from campaign contacts)` : ''}`) +
+    tile('Bounced', none ? '–' : P(bnc(t), t.sent, 2), `${N(bnc(t))} · line is ${T.bounce_pct.amber}%`, none ? '' : lv(bp, T.bounce_pct)) +
+    tile('Blocked', none ? '–' : P(t.blocked, t.sent, 2), `${N(t.blocked)} · line is ${T.block_pct.amber}%`, none ? '' : lv(kp, T.block_pct));
+  $('glAsof').innerHTML = asofTag(c.read_at, D.stale_hours, 'GHL email numbers read');
 }
 function cells(x, T) {
-  const c = (v, d, dec, th) => { const pv = +P(v, d, dec); const l = th && d ? lvl(pv, th) : ''; return `<td class="${l}"><b>${N(v)}</b><span class="per">${d ? pv.toFixed(dec) + '%' : '–'}</span></td>`; };
+  const c = (v, d, dec, th) => { const p = pnum(v, d); const l = th && d ? lv(p, th) : ''; return `<td class="${l === 'g' ? '' : l}"><b>${N(v)}</b><span class="per">${d ? p.toFixed(dec) + '%' : '–'}</span></td>`; };
   return `<td><b>${N(x.sent)}</b>${x.failed ? `<span class="per">${N(x.failed)} not sent</span>` : ''}</td>` + c(x.delivered, x.sent, 1) + c(x.opened, x.delivered, 1) + c(x.clicked, x.delivered, 2) +
-    c(x.unsub, x.delivered, 2, T.unsub_pct) + c(bnc(x), x.sent, 2, T.bounce_pct) + c(x.blocked, x.sent, 2, T.block_pct) + c(x.complaints, x.delivered, 2, T.complaint_pct);
+    c(x.unsub, x.delivered, 2, T.unsub_pct) + c(bnc(x), x.sent, 2, T.bounce_pct) + c(x.blocked, x.sent, 2, T.block_pct);
+}
+function pillFor(x, T) {
+  const ls = [lv(pnum(bnc(x), x.sent), T.bounce_pct), lv(pnum(x.blocked, x.sent), T.block_pct), lv(pnum(x.unsub, x.delivered), T.unsub_pct), lv(pnum(x.complaints, x.delivered), T.complaint_pct)];
+  const w = ls.includes('r') ? ['r', 'Red'] : ls.includes('a') ? ['a', 'Amber'] : ['g', 'Green'];
+  return `<span class="pill ${w[0]}">${w[1]}</span>`;
 }
 function renderTables() {
-  const T = D.thresholds;
-  $('tables').innerHTML = D.campaigns.map(c => {
+  const T = D.thresholds, list = cur() ? [cur()] : [];
+  $('tables').innerHTML = list.map(c => {
     let h = '';
     for (const e of c.emails || []) {
-      const x = rangeTotals(e), key = c.key + ':' + e.n, isOpen = open.has(key), bs = e.batches || [];
+      const bs = batchesOf(e), x = emailInRange(e);
       const when = e.date ? `${fmtD(e.date)}, ${esc(e.time)} ET` : '';
-      const name = `<td><b>Email ${e.n}</b> · ${when}<span class="sj">${esc(e.subject)}</span>${bs.length ? `<button class="xbtn" type="button" data-k="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? 'Hide' : 'Show'} ${bs.length} batches</button>` : ''}</td>`;
-      if (e.status === 'scheduled') { h += `<tr class="sch">${name}<td colspan="8" style="text-align:left">scheduled · ${when}${e.waiting != null ? ` · ${N(e.waiting)} waiting` : ''}</td></tr>`; }
-      else if (!x.tried && RANGE !== 'all') { h += `<tr class="sch">${name}<td colspan="8" style="text-align:left">nothing sent in this range</td></tr>`; }
-      else h += `<tr>${name}${cells(x, T)}</tr>`;
-      if (isOpen) for (const b of bs) {
-        const lab = `<td>Batch ${b.n} · ${esc(b.time)} ET</td>`;
-        h += b.stats && b.stats.tried ? `<tr class="bat">${lab}${cells(b.stats, T)}</tr>` : `<tr class="bat">${lab}<td colspan="8" style="text-align:left">${b.status === 'scheduled' ? 'scheduled' : 'nothing sent'}</td></tr>`;
+      const name = `<td><b>Email ${e.n}</b>${when ? ' · ' + when : ''}<span class="sj">${esc(e.subject)}</span></td>`;
+      const planned = bs.filter(b => b.planned && inR(b.day));
+      if (e.status === 'scheduled') {
+        if (!(e.date ? inR(e.date) : range.r === 'all')) continue;
+        h += `<tr class="em plan">${name}<td class="pl" colspan="7">Planned · ${N(e.waiting)} contacts in ${bs.length || 1} batch${bs.length === 1 ? '' : 'es'}${bs.length ? ` (${bs.map(b => clockET(b.at)).join(', ')} ET)` : ''}</td><td><span class="pill plan">Planned</span></td></tr>`;
+        continue;
+      }
+      if (!x.n && !planned.length) continue;
+      h += x.n ? `<tr class="em">${name}${cells(x.t, T)}<td>${pillFor(x.t, T)}</td></tr>` : `<tr class="em plan">${name}<td class="pl" colspan="7">Nothing sent in this range yet</td><td></td></tr>`;
+      for (const b of bs) {
+        if (!inR(b.day)) continue;
+        if (b.stats) h += `<tr class="bat"><td>${esc(b.label)}</td>${cells(b.stats, T)}<td><span class="pill sent">Sent</span></td></tr>`;
+        else if (b.planned) h += `<tr class="bat plan"><td>${esc(b.label)}</td><td class="pl" colspan="7">Planned${e.waiting != null ? ` · ${N(e.waiting)} still to get this email` : ''}</td><td><span class="pill plan">Planned</span></td></tr>`;
       }
     }
-    const tot = sum((c.emails || []).map(rangeTotals));
-    if (tot.tried) h += `<tr class="tot"><td>${esc(c.short || c.name)} total</td>${cells(tot, T)}</tr>`;
-    return `<h3 style="margin:6px 0 8px">${esc(c.name)}</h3><div class="tbl"><table><thead><tr><th scope="col">Email</th><th scope="col">Sent</th><th scope="col">Delivered</th><th scope="col">Opened</th><th scope="col">Clicked</th><th scope="col">Unsub</th><th scope="col">Bounced</th><th scope="col">Blocked</th><th scope="col">Spam complaints</th></tr></thead><tbody>${h}</tbody></table></div>`;
-  }).join('') || '<div class="panel">No active campaigns.</div>';
+    const tot = campTotals(c);
+    if (tot.n) h += `<tr class="tot"><td><b>Total</b></td>${cells(tot.t, T)}<td>${pillFor(tot.t, T)}</td></tr>`;
+    if (!h) h = '<tr class="empty"><td colspan="9">No emails sent or planned in this date range.</td></tr>';
+    const tag = c.auto ? '<span class="autotag">Found automatically · check settings</span>' : '';
+    return `<div class="camp"><header><h3>${esc(c.name)}${tag}</h3><span>${fmtD(c.start, false)} – ${fmtD(c.end, false)} · from ${esc(c.sender)} · ${asofTag(c.read_at)}</span></header><div class="swipe">Swipe the table sideways for every column →</div>
+      <div class="tblw" tabindex="0" role="region" aria-label="Emails and batches"><table class="k"><thead><tr><th scope="col">Email</th><th scope="col">Sent</th><th scope="col">Delivered</th><th scope="col">Opened</th><th scope="col">Clicked</th><th scope="col">Unsub</th><th scope="col">Bounced</th><th scope="col">Blocked</th><th scope="col">Status</th></tr></thead><tbody>${h}</tbody></table></div></div>`;
+  }).join('') || '<div class="calm">No active campaigns.</div>';
 }
-function renderApps() {
-  const cs = D.campaigns.filter(c => c.survey_name);
-  $('appsSub').textContent = cs.length ? `Submissions of the “${cs[0].survey_name}” survey since ${fmtD(cs[0].start, false)}, and how many came from people in the campaign. Totals only.` : 'No campaign has an application survey set.';
-  $('apps').innerHTML = cs.map(c => {
-    const A = c.apps;
-    if (!A) return `<div class="panel">Not read yet${c.apps_error ? ` (${esc(c.apps_error)})` : ''}.</div>`;
-    let days = '';
-    for (let d = c.start; d <= c.end; d = addDays(d, 1)) { const fut = d > D.today; days += `<div class="${fut ? 'fut' : ''}">${fmtD(d)}<b>${fut ? '–' : N((A.by_day || {})[d] || 0)}</b></div>`; }
-    return `<div class="panel" style="display:grid;gap:10px"><div class="stats">${stat('Since ' + fmtD(c.start, false), N(A.total), `${N(A.people)} ${A.people === 1 ? 'person' : 'people'}`)}${stat('Yesterday', N((A.by_day || {})[D.yesterday] || 0), fmtD(D.yesterday))}${stat('From campaign contacts', N(A.from_campaign), 'applicants who are in the workflow')}${stat('Button clicks', N(c.total ? c.total.clicked : null), `email clicks (utm_campaign=${esc(c.utm_campaign)}); page visits aren’t in GHL`)}</div><div class="days">${days}</div><div class="cs">${asofLine(c)}</div></div>`;
-  }).join('');
+function renderDays() {
+  const c = cur(); if (!c) { $('days').innerHTML = $('dl').innerHTML = ''; return; }
+  const days = []; for (let d = c.start; d <= c.end; d = addDays(d, 1)) days.push(d);
+  const per = Object.fromEntries(days.map(d => [d, {s: 0, p: 0}]));
+  for (const e of c.emails || []) {
+    const bs = batchesOf(e);
+    for (const b of bs) if (b.stats && per[b.day]) per[b.day].s += b.stats.sent || 0;
+    const pend = e.waiting || 0;
+    if (pend) { const first = bs.find(b => b.planned); const d = first ? first.day : e.date; if (d && per[d]) per[d].p += pend; }
+  }
+  const max = Math.max(1, ...days.map(d => per[d].s + per[d].p)), cols = `repeat(${days.length},minmax(0,1fr))`;
+  $('days').style.gridTemplateColumns = $('dl').style.gridTemplateColumns = cols;
+  $('days').innerHTML = days.map(d => { const x = per[d];
+    return `<div class="day ${inR(d) ? '' : 'out'}" title="${fmtD(d)}: ${x.s} sent${x.p ? ', ' + x.p + ' planned' : ''}">
+      <span>${x.s ? N(x.s) + ' sent' : x.p ? N(x.p) + ' planned' : '–'}</span>${x.p ? `<div class="bar2 p" style="height:${x.p / max * 80}%"></div>` : ''}${x.s ? `<div class="bar2" style="height:${x.s / max * 80}%"></div>` : ''}</div>`; }).join('');
+  $('dl').innerHTML = days.map(d => `<span>${WD[ymd(d).getUTCDay()]} ${ymd(d).getUTCDate()}</span>`).join('');
 }
+function renderRange() {
+  $('rangeT').textContent = rangeName();
+  const [f, t] = bounds();
+  $('rlab').textContent = range.r === 'all' ? 'Every batch since the campaign started' : f === t ? `ET day ${fmtD(f)}` : `ET days ${fmtD(f, false)} – ${fmtD(t, false)}`;
+  document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === range.r)));
+  $('dates').hidden = range.r !== 'c';
+  renderTiles(); renderTables(); renderDays();
+}
+function saveRange() { try { localStorage.setItem('nbr-camp-v2', JSON.stringify({...range, camp: CAMP})); } catch (_) {} }
+function setDateLimits() {
+  const c = cur(); if (!c) return;
+  for (const id of ['from', 'to']) { $(id).min = c.start; $(id).max = c.end; }
+  if (!$('from').value) $('from').value = range.f || c.start;
+  if (!$('to').value) $('to').value = range.t || (D.today < c.end ? D.today : c.end);
+}
+
+// ---------- hero ----------
+function renderHero() {
+  const c = cur();
+  if (!c) { $('heroSub').textContent = 'No active campaign right now.'; $('facts').innerHTML = ''; return; }
+  const t = c.total || zero(), sentN = (c.emails || []).filter(e => e.status !== 'scheduled').length;
+  const left = Math.round((ymd(c.end) - ymd(D.today)) / 864e5);
+  $('heroSub').textContent = `Email results for ${c.name}, ${span(c.start, c.end)}. Sent by ${c.sender}${c.audience ? ' to the “' + c.audience + '” list' : ''}, in drip batches.`;
+  const bp = pnum(bnc(t), t.sent), kp = pnum(t.blocked, t.sent);
+  $('facts').innerHTML = `<span>${N(c.enrolled ?? c.audience_size)} contacts · ${esc(c.audience || 'list')}</span>`
+    + `<span>${sentN} of ${N(c.planned)} emails sent · <b class="${lv(bp, D.thresholds.bounce_pct) === 'g' ? '' : lv(bp, D.thresholds.bounce_pct)}">${N(bnc(t))} bounces</b> · <b class="${lv(kp, D.thresholds.block_pct) === 'g' ? '' : lv(kp, D.thresholds.block_pct)}">${N(t.blocked)} blocks</b></span>`
+    + `<span>${left > 1 ? left + ' days to go' : left === 1 ? '1 day to go' : left === 0 ? 'Last day' : 'Finished'}</span>`;
+}
+
+// ---------- needs a look + plan out of date ----------
+function renderLooks() {
+  const L = D.needs_a_look || {}, items = L.items || [];
+  $('lookAsof').innerHTML = asofTag(L.read_at, D.stale_hours, 'Checked');
+  const plans = camps().flatMap(c => (c.plan_items || []));
+  $('planWarn').innerHTML = plans.length ? `<div class="pwarn"><span class="pk">! Plan out of date</span>${plans.map(t => esc(t) + '.').join(' ')} The planned numbers (batches, “what’s left”) may be off until config.json → campaigns is updated.</div>` : '';
+  const found = (L.found || []).length ? `<div class="pwarn"><span class="pk">Found automatically</span>${L.found.map(n => '<b>' + esc(n) + '</b>').join(', ')} ${L.found.length === 1 ? 'is' : 'are'} sending and now on this page (pick it above). Check its settings, then add it to config.json → campaigns.</div>` : '';
+  if (!items.length) {
+    $('looks').innerHTML = found + `<div class="calm">Nothing new. Every NBR email send in the last 7 and next 14 days is on this page or is one of the ${N(L.ignore_count)} ongoing automations on the ignore list (application alerts, access and receipt emails, support, the Home Study waitlist…).</div>`;
+    return;
+  }
+  const m = (k, v) => v == null || v === '' ? '' : `<span><b>${k}</b>${esc(v)}</span>`;
+  $('looks').innerHTML = found + '<div class="looks">' + items.map(x => `<div class="look"><h3>${esc(x.name)}</h3>
+    <div class="meta">${m('Type', x.kind)}${m('Status', x.status)}${m('First send', x.first || '–')}${m('Next send', x.next || '–')}${m('Audience', x.audience == null ? '–' : N(x.audience) + ' ' + (x.audience_note || ''))}${m('Sender', x.sender || '–')}</div>
+    <div class="why">Why it’s here: ${esc(x.why)}</div>
+    <div class="act"><a href="${esc(x.link)}" target="_blank" rel="noopener">Open in GHL ↗</a><span>Not on this page yet: add it in config.json.</span></div></div>`).join('') + '</div>';
+}
+
+// ---------- what's left ----------
 function renderLeft() {
-  $('left').innerHTML = D.campaigns.map(c => {
-    const done = (c.emails || []).filter(e => e.status === 'sent').length, pc = c.planned ? Math.round(100 * done / c.planned) : 0;
-    const wl = (c.emails || []).filter(e => e.status !== 'sent').map(e => `<div><span>Email ${e.n} · ${fmtD(e.date, false)}, ${esc(e.time)} ET</span><b>${e.waiting == null ? '–' : N(e.waiting) + ' waiting'}</b></div>`).join('');
-    return `<div class="panel"><div class="k" style="font-weight:600">${esc(c.name)}</div>
-      <div style="font-size:26px;font-weight:600">${N(c.emails_left)} <span style="font-size:14px;font-weight:400;color:var(--muted)">email${c.emails_left === 1 ? '' : 's'} still to send of ${N(c.planned)}</span></div>
-      <div class="lbar" role="img" aria-label="${done} of ${c.planned} finished sending"><i style="width:${pc}%"></i></div>
-      <div class="cs">${done} finished sending · last send ${c.last_send ? fmtD(c.last_send) : '–'}</div>
-      <div class="wl">${wl || '<div><span>All emails have been sent.</span></div>'}</div></div>`;
-  }).join('') || '<div class="panel">No active campaigns.</div>';
+  const c = cur();
+  if (!c) { $('left').innerHTML = '<div class="lcard">No active campaign.</div>'; return; }
+  $('leftAsof').innerHTML = asofTag(c.read_at, D.stale_hours, 'Workflow read');
+  const done = (c.emails || []).filter(e => e.status === 'sent').length, pc = c.planned ? Math.round(100 * done / c.planned) : 0;
+  const up = (c.emails || []).filter(e => e.status !== 'sent').map(e => { const bs = batchesOf(e).filter(b => b.planned);
+    return `<div class="rowl"><span>Email ${e.n} · ${e.date ? fmtD(e.date) + ', ' + esc(e.time) + ' ET' : '–'}<small>${esc(e.subject)}</small></span><span>${N(e.waiting)} contacts${bs.length ? ' · ' + bs.length + ' batch' + (bs.length === 1 ? '' : 'es') : ''}</span></div>`; }).join('');
+  const n = c.next, L = c.left || {}, A = c.apps || {};
+  const nx = n ? `<div class="lnext"><span class="nk">Next send</span><b>Email ${n.n}</b>, “${esc(n.subject)}”<br><b>${esc(n.label)}</b> · ${esc(n.manila)}<br>Next batch ${N(n.contacts)} contacts${(c.emails || []).find(e => e.n === n.n) ? ` · ${N((c.emails.find(e => e.n === n.n) || {}).waiting)} still to get Email ${n.n}` : ''}</div>`
+    : `<div class="lnext"><span class="nk">Next send</span>${c.status === 'finished' ? 'All emails have been sent.' : 'No send queued in GHL right now.'}</div>`;
+  $('left').innerHTML = `<div class="lcard"><div class="lk">The emails</div>
+      <div class="lbig"><b>${N(c.emails_left)}</b><span>of ${N(c.planned)} still to send</span></div>
+      <div class="lbar" role="img" aria-label="${done} of ${c.planned} emails finished sending"><i style="width:${pc}%"></i></div>
+      <div class="lmeta"><span>${done} finished sending</span><span>last send ${c.last_send ? fmtD(c.last_send) : '–'}</span></div>
+      ${nx}${up ? `<div style="margin-top:14px">${up}</div>` : ''}</div>
+    <div class="lcard"><div class="lk">The ${N(c.enrolled)} contacts</div>
+      <div class="lbig"><b>${N(c.in_it_now)}</b><span>still in the campaign</span></div>
+      <div class="rowl"><span>Finished</span><span>${N(c.finished)}</span></div>
+      <div class="rowl"><span>Left early: applied</span><span>${N(L.applied)}</span></div>
+      <div class="rowl"><span>Left early: became a buyer</span><span>${N(L.buyer)}</span></div>
+      <div class="rowl"><span>Left early: bounce blocklist</span><span>${N(L.blocklist)}</span></div>
+      <div class="rowl"><span>Email DND<small>stay in the workflow; GHL skips their emails</small></span><span>${N(L.dnd)}</span></div>
+      ${A.total != null ? `<div class="rowl"><span>ISLA applications since ${fmtD(c.start, false)}<small>${asofTag(c.read_at, D.stale_hours, 'Applications read')}</small></span><span>${N(A.total)} · ${N(A.from_campaign)} from campaign contacts</span></div>` : ''}</div>`;
 }
+
+// ---------- account health ----------
 function renderHealth() {
-  const H = D.health, T = D.thresholds;
-  const age = (iso, h) => iso ? `${ageH(iso) > h ? '<i class="dot amber"></i> ' : ''}as of ${esc(short(iso))}` : 'not read';
-  const b = H.bounce_pct, k = H.block_pct;
-  const cb = b == null ? '' : b > T.bounce_pct.red ? 'red' : b > T.bounce_pct.amber ? 'amber' : '';
-  const ck = k == null ? '' : k > T.block_pct.red ? 'red' : k > T.block_pct.amber ? 'amber' : '';
-  $('health').innerHTML =
-    stat('Bounces, last 7 days', b == null ? '–' : b + '%', `${N(H.sent_7d)} sent · ${age(H.as_of, D.stale_hours)}`, cb) +
-    stat('Blocks, last 7 days', k == null ? '–' : k + '%', age(H.as_of, D.stale_hours), ck) +
-    stat('GHL sending notice', H.notice_state === 'normal' ? 'None' : esc(H.notice), age(H.wu5_read_at, D.stale_hours), H.notice_state && H.notice_state !== 'normal' ? 'red' : '') +
-    stat('WU 5 warm-up workflow', esc(H.wu5), age(H.wu5_read_at, D.stale_hours), H.wu5_state === 'published' ? 'amber' : '') +
-    stat('GHL Automated Email Warm-Up', esc(H.warmup), `checked by hand ${age(H.warmup_checked_at, 24)}`, ageH(H.warmup_checked_at) > 24 ? 'amber' : '');
+  const H = D.health || {}, T = D.thresholds, AC = H.account || {};
+  const row = (k, v, cls, iso, h = D.stale_hours, note = '') => `<div class="rowl"><span>${k}<small>${note ? esc(note) + ' · ' : ''}${iso ? (ageH(iso) > h ? '<span class="a">as of ' + esc(short(iso)) + '</span>' : 'as of ' + esc(short(iso))) : 'not read'}</small></span><span class="${cls || ''}">${esc(v)}</span></div>`;
+  const bl = H.bounce_pct == null ? '' : lv(H.bounce_pct, T.bounce_pct), kl = H.block_pct == null ? '' : lv(H.block_pct, T.block_pct);
+  const wu = H.wu5_state === 'published' ? 'a' : H.wu5_state === 'draft' ? 'g' : '';
+  const acc = k => { const x = AC[k] || {}; return row(x.label || k, x.value || '–', x.state === 'good' ? 'g' : x.state === 'amber' ? 'a' : x.state === 'red' ? 'r' : '', x.checked_at, 24 * 7, ('set by hand' + (x.note ? ' · ' + x.note : ''))); };
+  $('health').innerHTML = `<div class="lcard hcard"><div class="lk">Sending</div>
+      ${row('GHL sending notice', H.notice_state === 'normal' ? 'None' : (H.notice || '–'), H.notice_state === 'normal' ? 'g' : H.notice_state ? 'r' : '', H.wu5_read_at)}
+      ${row('GHL Automated Email Warm-Up', H.warmup || '–', /paused/i.test(H.warmup || '') ? 'a' : /warming|on/i.test(H.warmup || '') ? 'g' : '', H.warmup_checked_at, 24, 'set by hand in config.json')}
+      ${row('Bounces, last 7 days', H.bounce_pct == null ? '–' : H.bounce_pct + '%', bl, H.as_of, D.stale_hours, `line ${T.bounce_pct.amber}% / ${T.bounce_pct.red}%`)}
+      ${row('Provider blocks, last 7 days', H.block_pct == null ? '–' : H.block_pct + '%', kl, H.as_of, D.stale_hours, `line ${T.block_pct.amber}% / ${T.block_pct.red}%`)}</div>
+    <div class="lcard hcard"><div class="lk">Lists and settings</div>
+      ${acc('blocklist')}${acc('microsoft')}${acc('email_verification')}
+      ${row('WU 5 warm-up sequence', H.wu5 || '–', wu, H.wu5_read_at)}</div>`;
 }
 function renderPast() {
   const P2 = D.past || [];
   $('pastSec').hidden = !P2.length;
   $('pastSum').textContent = `Past campaigns (${P2.length})`;
-  $('past').innerHTML = P2.map(c => card(c, true)).join('');
+  $('past').innerHTML = P2.map(c => { const t = c.total || zero();
+    return `<div class="pc"><b>${esc(c.name)}</b>${c.auto ? ' <span class="autotag">Found automatically</span>' : ''}<br>${fmtD(c.start, false)} – ${fmtD(c.end, false)} · ${N(t.sent)} sent · ${P(t.delivered, t.sent)} delivered · ${P(t.opened, t.delivered)} opened · ${P(t.clicked, t.delivered, 2)} clicked · ${N(bnc(t))} bounced · ${N(t.blocked)} blocked</div>`; }).join('');
 }
-function renderAll() { renderTop(); renderReport(); renderCamps(); renderTables(); renderApps(); renderLeft(); renderHealth(); renderPast(); }
+function renderPicker() {
+  const cs = camps();
+  $('pick').hidden = cs.length < 2;
+  $('campChips').innerHTML = cs.map(c => `<button type="button" data-k="${esc(c.key)}" aria-pressed="${String(c.key === (cur() || {}).key)}">${esc(c.short || c.name)}${c.auto ? ' · auto' : ''}</button>`).join('');
+}
+function renderRels() {
+  $('verBtn').firstChild.textContent = 'v' + D.version;
+  $('rels').innerHTML = REL.map((r, i) => `<div class="rel"><h4>v${r.v}${i === 0 ? '<span class="latest">Latest</span>' : ''}</h4><div class="when">${r.when}</div><ul>${r.items.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+  let seenV = null; try { seenV = localStorage.getItem('nbr-camp-seen-ver'); } catch (_) {}
+  $('verDot').classList.toggle('on', seenV !== REL[0].v);
+}
+function renderAll() {
+  const T = D.thresholds; $('thB').textContent = `${T.bounce_pct.amber}% / ${T.bounce_pct.red}%`; $('thK').textContent = `${T.block_pct.amber}% / ${T.block_pct.red}%`;
+  renderRels(); renderStamp(); renderPicker(); renderHero(); renderSoWhat(); renderReport(); setDateLimits(); renderRange(); renderLooks(); renderLeft(); renderHealth(); renderPast();
+}
 
-$('seg').addEventListener('click', e => {
+// ---------- events ----------
+$('chips').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  RANGE = b.dataset.r; [...$('seg').children].forEach(x => x.classList.toggle('on', x === b));
-  try { localStorage.setItem('nbr-camp-range', RANGE); } catch (_) {}
-  renderCamps(); renderTables();
+  $('err').textContent = '';
+  if (b.dataset.r === 'c') { range = {...range, r: 'c'}; if (!range.f) { range.f = $('from').value; range.t = $('to').value; } }
+  else range = {r: b.dataset.r, f: range.f, t: range.t};
+  saveRange(); renderRange();
 });
-$('tables').addEventListener('click', e => {
-  const b = e.target.closest('.xbtn'); if (!b) return;
-  const k = b.dataset.k; open.has(k) ? open.delete(k) : open.add(k); renderTables();
+['from', 'to'].forEach(id => $(id).addEventListener('input', () => { $('err').textContent = ''; }));
+$('apply').addEventListener('click', () => {
+  const f = $('from').value, t = $('to').value, c = cur();
+  if (!f || !t) { $('err').textContent = 'Pick both dates first.'; return; }
+  if (f > t) { $('err').textContent = 'The From date is after the To date.'; return; }
+  if (c && (f < c.start || t > c.end)) { $('err').textContent = `Pick dates inside the campaign, ${fmtD(c.start, false)} – ${fmtD(c.end, false)}.`; return; }
+  range = {r: 'c', f, t}; saveRange(); renderRange();
 });
-function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1800); }
+$('campChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  CAMP = b.dataset.k; $('from').value = $('to').value = ''; range = {r: range.r === 'c' ? 'all' : range.r, f: null, t: null}; saveRange(); renderAll();
+});
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); }
 $('copyBtn').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('rep').textContent); toast('Report copied'); }
   catch (_) { const r = document.createRange(); r.selectNodeContents($('rep')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Press ⌘C to copy'); }
 });
+$('verBtn').addEventListener('click', () => { $('wn').hidden = false; try { localStorage.setItem('nbr-camp-seen-ver', REL[0].v); } catch (_) {} $('verDot').classList.remove('on'); $('wn').querySelector('.wn-x').focus(); });
+$('wn').addEventListener('click', e => { if (e.target.closest('[data-close]')) { $('wn').hidden = true; $('verBtn').focus(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('wn').hidden) { $('wn').hidden = true; $('verBtn').focus(); } });
 $('newBtn').addEventListener('click', () => location.reload());
+
 async function load(first) {
   const d = await (await fetch('campaigns.json?t=' + Date.now(), {cache: 'no-store'})).json();
+  ST = await fetch('status.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
   const g = new Date(d.generated_at).getTime();
   if (first) { D = d; latestGen = g; renderAll(); return; }
   if (g > latestGen) $('newBar').hidden = false;
+  renderStamp();
 }
-try { const r = localStorage.getItem('nbr-camp-range'); if (r) { RANGE = r; [...$('seg').children].forEach(x => x.classList.toggle('on', x.dataset.r === r)); } } catch (_) {}
-load(true).catch(e => { $('camps').textContent = 'Couldn’t load the numbers. Refresh to try again.'; console.error(e); });
-setInterval(() => { if (D) { renderNext(); renderReport(); } }, 30000);
+try { const s = JSON.parse(localStorage.getItem('nbr-camp-v2') || 'null'); if (s && s.r) { range = {r: s.r, f: s.f || null, t: s.t || null}; CAMP = s.camp || null; if (s.r === 'c') { $('from').value = s.f || ''; $('to').value = s.t || ''; } } } catch (_) {}
+load(true).catch(e => { $('heroSub').textContent = 'Couldn’t load the numbers. Refresh to try again.'; console.error(e); });
+setInterval(() => { if (D) { renderStamp(); renderReport(); } }, 30000);
 setInterval(() => load(false).catch(() => {}), 120000);
 </script>
 </body>

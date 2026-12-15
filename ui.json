@@ -240,7 +240,7 @@
    "failed": 2155,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-02": {
    "total": 2429,
@@ -256,7 +256,7 @@
    "failed": 829,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-03": {
    "total": 2137,
@@ -272,7 +272,7 @@
    "failed": 73,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-04": {
    "total": 1742,
@@ -288,7 +288,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-05": {
    "total": 1320,
@@ -304,7 +304,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-06": {
    "total": 835,
@@ -320,7 +320,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-07": {
    "total": 422,
@@ -336,7 +336,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-08": {
    "total": 3,
@@ -352,7 +352,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-09": {
    "total": 2,
@@ -368,7 +368,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-10": {
    "total": 452,
@@ -384,7 +384,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-11": {
    "total": 155,
@@ -400,7 +400,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-12": {
    "total": 42,
@@ -416,7 +416,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-13": {
    "total": 74,
@@ -432,7 +432,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-14": {
    "total": 412,
@@ -448,13 +448,13 @@
    "failed": 1,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   },
   "2026-12-15": {
    "total": 239,
    "accepted": 233,
    "delivered": 233,
-   "opened": 52,
+   "opened": 56,
    "clicked": 2,
    "complained": 0,
    "unsubscribed": 0,
@@ -464,7 +464,7 @@
    "failed": 6,
    "rejected": 0,
    "complete": false,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   }
  },
  "warmup_days": {
@@ -1018,7 +1018,7 @@
    "complete": false
   }
  },
- "read_at": "2026-12-15T18:35:27.018Z",
+ "read_at": "2026-12-15T19:44:53.021Z",
  "read_today": "2026-12-15",
  "warmup": {
   "name": "WU 5 – Warm-up Sequence",
@@ -1028,7 +1028,7 @@
    "total": 6668,
    "finished": 6668,
    "active": 0,
-   "read_at": "2026-12-15T18:35:27.018Z"
+   "read_at": "2026-12-15T19:44:53.021Z"
   }
  },
  "sends": [
@@ -1219,7 +1219,7 @@
   "connected": true,
   "domain": "mail.nbrtribe.com",
   "compliance": "COMPLIANT",
-  "refreshed_at": "2026-12-15T18:25:48.397Z",
+  "refreshed_at": "2026-12-15T19:43:13.325Z",
   "days": [
    {
     "date": "2026-11-30",
@@ -1415,9 +1415,7 @@
   "title": "",
   "until": null
  },
- "read_errors": [
-  "Network Error"
- ],
+ "read_errors": [],
  "email1_check": {
   "name": "[ISLA] BFCM Email 1 - Sale Launch - 11.23.26",
   "status": "paused",
@@ -2114,7 +2112,7 @@
    "name": "Grant Courses",
    "status": "published",
    "updated_at": "2026-08-04T17:36:12.331Z",
-   "email_steps": null,
+   "email_steps": 0,
    "senders": []
   },
   {
@@ -2537,7 +2535,7 @@
  "campaigns": {
   "isla-holiday-2026": {
    "key": "isla-holiday-2026",
-   "read_at": "2026-12-15T18:35:27.018Z",
+   "read_at": "2026-12-15T19:44:53.021Z",
    "ok": true,
    "workflow": {
     "status": "published",
@@ -2589,7 +2587,7 @@
       "tried": 210,
       "sent": 210,
       "delivered": 210,
-      "opened": 38,
+      "opened": 42,
       "clicked": 0,
       "unsub": 0,
       "complaints": 0,
@@ -2603,7 +2601,7 @@
        "tried": 210,
        "sent": 210,
        "delivered": 210,
-       "opened": 38,
+       "opened": 42,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -2621,7 +2619,7 @@
         "tried": 100,
         "sent": 100,
         "delivered": 100,
-        "opened": 26,
+        "opened": 27,
         "clicked": 0,
         "unsub": 0,
         "complaints": 0,
@@ -2638,7 +2636,7 @@
         "tried": 100,
         "sent": 100,
         "delivered": 100,
-        "opened": 12,
+        "opened": 14,
         "clicked": 0,
         "unsub": 0,
         "complaints": 0,
@@ -2655,7 +2653,7 @@
         "tried": 10,
         "sent": 10,
         "delivered": 10,
-        "opened": 0,
+        "opened": 1,
         "clicked": 0,
         "unsub": 0,
         "complaints": 0,
@@ -2952,5 +2950,395 @@
     }
    }
   }
+ },
+ "watch": {
+  "read_at": "2026-12-15T19:44:53.021Z",
+  "bulk": [],
+  "workflows": [
+   {
+    "id": "1b431d3f-0724-4b28-8b00-4370a5ad0097",
+    "name": "0.1 - ISLA Hair Application Submitted",
+    "version": 21,
+    "created_at": "2025-08-19T13:06:50.730Z",
+    "updated_at": "2026-11-06T23:26:55.222Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White",
+    "sent_7d": 4,
+    "in_now": 0,
+    "enrolled": 264
+   },
+   {
+    "id": "f4d5b30c-f58c-4268-baad-0c3fc1ad62c3",
+    "name": "0.1 NBR Cert: Application Submitted",
+    "version": 28,
+    "created_at": "2026-01-14T20:10:08.919Z",
+    "updated_at": "2026-11-17T20:24:08.143Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White | NBR® Education",
+    "sent_7d": 1,
+    "in_now": 0,
+    "enrolled": 102
+   },
+   {
+    "id": "8384d3dc-8a1b-4165-a1e9-bedf8d5499f6",
+    "name": "0.1 - ISLA Wig Application Submitted",
+    "version": 13,
+    "created_at": "2025-12-25T04:26:28.044Z",
+    "updated_at": "2026-11-06T23:28:14.216Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White",
+    "sent_7d": 4,
+    "in_now": 0,
+    "enrolled": 16
+   },
+   {
+    "id": "bdd159eb-a135-4a8e-b724-149c9d15d999",
+    "name": "1.0 - NBR Cert Purchase",
+    "version": 29,
+    "created_at": "2026-01-12T20:48:59.307Z",
+    "updated_at": "2026-11-06T23:36:24.391Z",
+    "email_steps": 2,
+    "drips": 0,
+    "dates": [],
+    "from_name": "NBR® Education Team",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 21
+   },
+   {
+    "id": "1c1fece1-4a91-4acb-a2c6-52cff0d35fa3",
+    "name": "1.1 Certification: Post-Purchase Check-Ins",
+    "version": 4,
+    "created_at": "2026-02-04T03:27:36.616Z",
+    "updated_at": "2026-11-06T23:38:44.399Z",
+    "email_steps": 4,
+    "drips": 0,
+    "dates": [],
+    "from_name": "NBR® Education Team",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 14
+   },
+   {
+    "id": "22a09fe9-477d-4ee7-8b0e-5c8772d8ba7c",
+    "name": "1.1 HSC w/ Feedback: Access, Tags Welcome",
+    "version": 15,
+    "created_at": "2026-01-21T17:44:16.139Z",
+    "updated_at": "2026-11-19T03:07:28.983Z",
+    "email_steps": 3,
+    "drips": 0,
+    "dates": [],
+    "from_name": "The Academy | NBR® Education",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 21
+   },
+   {
+    "id": "7042a295-e701-4d5e-8871-d4cfe9eaea06",
+    "name": "1.1 Support Request Received",
+    "version": 9,
+    "created_at": "2026-06-18T02:55:13.822Z",
+    "updated_at": "2026-11-06T23:16:58.705Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "NBR® Education",
+    "sent_7d": 2,
+    "in_now": 0,
+    "enrolled": 23
+   },
+   {
+    "id": "fbdb4f61-441f-4327-8fb4-91f869c153e3",
+    "name": "1.1: BMS Access, Tags Welcome",
+    "version": 9,
+    "created_at": "2026-02-27T19:53:56.670Z",
+    "updated_at": "2026-11-06T23:44:33.846Z",
+    "email_steps": 2,
+    "drips": 0,
+    "dates": [],
+    "from_name": "The Academy | NBR® Education",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 8
+   },
+   {
+    "id": "91e20a1c-a028-41af-a591-f8bfe81e5c14",
+    "name": "1.2 HSC: Abandoned Cart",
+    "version": 5,
+    "created_at": "2026-04-10T16:25:10.794Z",
+    "updated_at": "2026-11-06T23:46:30.781Z",
+    "email_steps": 5,
+    "drips": 0,
+    "dates": [],
+    "from_name": "The Academy | NBR® Education",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 0
+   },
+   {
+    "id": "3c764ce3-bbdf-4151-8b3b-05a2dcde487c",
+    "name": "1.2 HSC: Access, Tags Welcome",
+    "version": 24,
+    "created_at": "2026-01-28T05:21:58.960Z",
+    "updated_at": "2026-11-19T03:06:24.674Z",
+    "email_steps": 6,
+    "drips": 0,
+    "dates": [],
+    "from_name": "The Academy | NBR® Education",
+    "sent_7d": 2,
+    "in_now": 1,
+    "enrolled": 44
+   },
+   {
+    "id": "787fb620-cd3c-406c-a9ab-f829f4166656",
+    "name": "2.1 HSC: Address Confirmation INCOMPLETE",
+    "version": 9,
+    "created_at": "2026-01-28T05:15:17.053Z",
+    "updated_at": "2026-11-06T23:53:13.520Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White | NBR® Education",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 62
+   },
+   {
+    "id": "7ee40dd9-d6f2-4f87-95aa-e5f0e4d08c3c",
+    "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
+    "version": 9,
+    "created_at": "2026-01-27T17:00:55.626Z",
+    "updated_at": "2026-12-15T10:31:43.666Z",
+    "email_steps": 4,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White | ISLA",
+    "sent_7d": 25,
+    "in_now": 1,
+    "enrolled": 196
+   },
+   {
+    "id": "012935c8-d8eb-4942-8131-8147ce2b5e64",
+    "name": "BMS Academy: Abandoned Cart",
+    "version": 6,
+    "created_at": "2026-04-13T17:34:46.233Z",
+    "updated_at": "2026-11-06T23:59:57.841Z",
+    "email_steps": 5,
+    "drips": 0,
+    "dates": [],
+    "from_name": "The Academy | NBR® Education",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 4
+   },
+   {
+    "id": "43cdba3c-a882-43c4-b6b4-e52dfcd6ce63",
+    "name": "BMS Audiobook: Access, Tags Welcome",
+    "version": 18,
+    "created_at": "2026-02-18T13:56:08.097Z",
+    "updated_at": "2026-11-19T02:54:25.004Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 54
+   },
+   {
+    "id": "e9321ea8-b4de-4d2c-acc3-1d4f2d3dc58f",
+    "name": "Danielle (PME, Discovery) | Roundrobin Discovery Call Reminder",
+    "version": 10,
+    "created_at": "2026-02-02T16:08:00.387Z",
+    "updated_at": "2026-11-07T00:07:30.846Z",
+    "email_steps": 2,
+    "drips": 0,
+    "dates": [],
+    "from_name": "NBR® Education Team",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 15
+   },
+   {
+    "id": "a3fe52a7-6673-4f3b-98e1-bfa614f520f0",
+    "name": "BMS Audiobook: Abandoned Cart",
+    "version": 9,
+    "created_at": "2026-04-10T19:19:47.653Z",
+    "updated_at": "2026-11-19T02:54:26.004Z",
+    "email_steps": 5,
+    "drips": 0,
+    "dates": [],
+    "from_name": "The Academy | NBR® Education",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 0
+   },
+   {
+    "id": "8db6fb85-058a-4eb5-8869-4882360edf50",
+    "name": "God is my Ghostwriter - Free Copy Email",
+    "version": 6,
+    "created_at": "2026-04-14T17:10:59.529Z",
+    "updated_at": "2026-11-07T00:20:49.037Z",
+    "email_steps": 4,
+    "drips": 0,
+    "dates": [],
+    "from_name": "The Academy | NBR® Education",
+    "sent_7d": 0,
+    "in_now": 3,
+    "enrolled": 26646
+   },
+   {
+    "id": "aa04c5e5-bc4e-4239-bdae-e94a2d86614c",
+    "name": "Email Deliverability Testing",
+    "version": 6,
+    "created_at": "2026-03-04T13:40:43.108Z",
+    "updated_at": "2026-11-07T00:12:54.881Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "ISLA Hair",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 167
+   },
+   {
+    "id": "86a69b98-1939-4123-a7c0-721dda490281",
+    "name": "Danielle K. White Coaching Application",
+    "version": 11,
+    "created_at": "2026-06-05T15:41:38.584Z",
+    "updated_at": "2026-12-14T23:24:30.416Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 5
+   },
+   {
+    "id": "41ecc235-20ce-4a21-b797-5883d8f23e47",
+    "name": "Jenn Johnson Pre-Training Emails",
+    "version": 4,
+    "created_at": "2026-02-03T19:57:28.167Z",
+    "updated_at": "2026-11-07T01:09:48.824Z",
+    "email_steps": 4,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White | NBR® Education",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 1
+   },
+   {
+    "id": "869540b7-22da-49be-9e41-ff4a39ce18cd",
+    "name": "Home Study 50% off - Waitlist",
+    "version": 21,
+    "created_at": "2026-03-20T22:11:28.823Z",
+    "updated_at": "2026-11-07T03:49:22.923Z",
+    "email_steps": 28,
+    "drips": 0,
+    "dates": [],
+    "from_name": "NBR® Education",
+    "sent_7d": 10,
+    "in_now": 2,
+    "enrolled": 27
+   },
+   {
+    "id": "9a85d2a0-a158-444a-89d4-717f82c035c6",
+    "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
+    "version": 12,
+    "created_at": "2026-12-14T23:42:57.067Z",
+    "updated_at": "2026-12-15T13:59:39.992Z",
+    "email_steps": 6,
+    "drips": 6,
+    "dates": [
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18",
+     "2026-12-19"
+    ],
+    "from_name": "Danielle K. White | ISLA",
+    "sent_7d": 210,
+    "in_now": 210,
+    "enrolled": 210
+   },
+   {
+    "id": "e0bc5fdd-30d9-4f34-9f06-17493fea8baa",
+    "name": "NBR Certification Host Application",
+    "version": 10,
+    "created_at": "2026-06-19T21:39:35.212Z",
+    "updated_at": "2026-12-14T23:23:13.645Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 2
+   },
+   {
+    "id": "de3bdf29-f020-491b-9963-6cbc845b0457",
+    "name": "Mane Monday Email Blast 04.13.26",
+    "version": 4,
+    "created_at": "2026-04-13T17:49:29.479Z",
+    "updated_at": "2026-11-07T01:11:39.962Z",
+    "email_steps": 1,
+    "drips": 1,
+    "dates": [],
+    "from_name": "ISLA Hair",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 26638
+   },
+   {
+    "id": "b1fe7cb2-f598-4d94-98d9-29b15e431143",
+    "name": "Mastermind Order Submitted",
+    "version": 16,
+    "created_at": "2025-10-08T15:27:22.278Z",
+    "updated_at": "2026-11-07T01:13:09.556Z",
+    "email_steps": 2,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 4
+   },
+   {
+    "id": "ee0c69d5-1b30-41c6-b7ca-04eab2ae90e1",
+    "name": "Send Mastermind Intake Form to Mastermind Buyers",
+    "version": 6,
+    "created_at": "2025-10-23T06:14:57.364Z",
+    "updated_at": "2026-11-19T03:51:10.588Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 7
+   },
+   {
+    "id": "49985dc2-3e53-4214-99ac-599908f39b7c",
+    "name": "NBR Webinar Registration Form Submitted",
+    "version": 9,
+    "created_at": "2025-10-09T18:56:42.933Z",
+    "updated_at": "2026-11-07T01:17:51.070Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K White",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 167
+   }
+  ]
  }
 }

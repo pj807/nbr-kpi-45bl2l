@@ -117,6 +117,17 @@ done
 if [ ! -s "$OUT" ]; then
   log "FAILED: no GHL read received for update $SLOT (Chrome closed, extension not connected, GHL or claude logged out, or Mac asleep). The next start retries; the page keeps the last numbers."
   notify "GHL read failed (update $SLOT). The next start retries; the page flags late numbers."
+  # why, from this start's lines in the log, for the page's "Update is late" line (published alone, no numbers)
+  T=$(awk -v s="start (ET $HM, update $SLOT)" 'index($0,s){f=1;print;next} f&&/ start \(ET /{exit} f' "$LOG")
+  WHY="no GHL read arrived"
+  echo "$T" | grep -q "ENOTFOUND\|Can't reach the API" && WHY="the Mac had no network"
+  echo "$T" | grep -q "extension isn't connected\|tabs_context_mcp failed" && WHY="Chrome or the Claude extension wasn't running"
+  echo "$T" | grep -q "is not on screen\|the URL is not the NBR location" && WHY="the GHL page didn't load (or showed another account)"
+  echo "$T" | grep -q "not logged in to GHL" && WHY="GHL was logged out in Chrome"
+  echo "$T" | grep -q "timed out\|still running" && WHY="the GHL read timed out"
+  echo "$T" | grep -q "Failed to authenticate\|LOGIN EXPIRED" && WHY="Claude's login on the Mac expired"
+  log "reason for the page: $WHY"
+  scripts/publish_status.sh "$SLOT" "$WHY" >> "$LOG" 2>&1 || true
   exit 1
 fi
 if python3 -I scripts/ui_update.py "$OUT" >> "$LOG" 2>&1 && ./refresh.sh >> "$LOG" 2>&1; then

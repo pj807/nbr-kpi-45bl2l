@@ -144,7 +144,7 @@
   const bounces_by_day = {};
   await pool(days8.filter(d => d < today), 4, async d => { const r = await bounce(d, d); bounces_by_day[d] = r; });
 
-  let sending = null, list = null, automations = null, warmup = null;
+  let sending = null, list = null, automations = null, warmup = null, watch = null;
   const loc = await safe(() => get(B + 'locations/' + LOC).then(r => r.location || r), {});
   const C = loc && loc.companyId;
   if (!BF) {
@@ -190,12 +190,20 @@
   const span = (a, b) => ({ startDate: etMidnight(a).toISOString(), endDate: new Date(etMidnight(addDays(b, 1)) - 1).toISOString() });
   const wagg = (id, a, b) => get(B + 'conversations-reporting/emails/aggregate', { locationId: LOC, provider: 'leadconnector', source: 'workflow', sourceId: id, ...span(a, b) }).then(pick);
   automations = [];
+  const wplan = [];   // section 10: plan summary of every published workflow with email steps (no contact data)
   const live = wfs.filter(x => x.status === 'published');
   for (let i = 0; i < live.length; i += 6) {
     await Promise.all(live.slice(i, i + 6).map(async x => {
       const det = await safe(() => get(B + 'workflow/' + LOC + '/' + x.id));
       const tpl = (det && det.workflowData && det.workflowData.templates) || [];
       const em = tpl.filter(t => t.type === 'email');
+      if (det && em.length) {
+        const dates = [...new Set(tpl.filter(t => t.type === 'wait' && t.attributes && t.attributes.type === 'specific_date' && t.attributes.specificDate)
+          .map(t => t.attributes.specificDate))].sort();
+        wplan.push({ id: x.id, name: clean(x.name), version: x.version ?? null, created_at: x.createdAt || null, updated_at: x.updatedAt || null,
+          email_steps: em.length, drips: tpl.filter(t => t.type === 'drip').length, dates,
+          from_name: clean((em[0].attributes || {}).from_name || ''), sent_7d: null });
+      }
       const a = { name: clean(x.name), status: x.status, updated_at: x.updatedAt || null, email_steps: det ? em.length : null,
         senders: em.map(t => ({ step: clean(t.name), from_domain: fromDomain(t.attributes && t.attributes.from_email) })) };
       if (em.length) {
@@ -216,6 +224,35 @@
     }));
   }
   automations.sort((a, b) => a.name < b.name ? -1 : 1);
+
+  // ---- 10. Campaigns page "Needs a look": email sends that may be campaigns not yet on the page (names and totals only).
+  // (a) GHL email campaigns / bulk emails (not drafts) scheduled, sent or edited in the last 7 or next 14 days;
+  // (b) every published workflow with email steps: its fixed-date waits, drips, sender name, contacts in it, emails in 7 days.
+  // scripts/campaigns_build.py decides what to show (config.json -> campaigns.watch.ignore, campaigns already tracked).
+  if (!BF) {
+    const lo = etMidnight(addDays(today, -7)).getTime(), hi = etMidnight(addDays(today, 15)).getTime();
+    const bulk = [];
+    for (const c of camps) {
+      if (c.deleted || c.archived || c.status === 'draft' || c.emailStatus === 'draft') continue;
+      const ts = [c.dateScheduled, c.nextProcessingOn, c.updatedAt, c.lastUpdatedAt].map(tms).filter(t => t >= lo && t < hi);
+      if (!ts.length) continue;
+      let b = null;
+      if (c.bulkRequestId) b = await safe(() => get(B + 'bulk-actions/request/' + c.bulkRequestId + '/').then(r => r.bulkRequest));
+      const at = (b && b.sprintSchedule && tms(b.sprintSchedule.startAt)) || tms(c.dateScheduled) || tms(c.nextProcessingOn) || Math.max(...ts);
+      const from = String((b && b.opSpecs && b.opSpecs.from) || '').split('<')[0];
+      bulk.push({ name: clean(c.name), status: c.emailStatus || c.status || null, type: c.campaignType || null, at: new Date(at).toISOString(),
+        updated_at: c.updatedAt || c.lastUpdatedAt || null, audience: (b && (b.totalCount || b.total)) || c.totalCount || null, from_name: clean(from) });
+    }
+    // emails each one sent in the last 7 days INCLUDING today, and contacts in it (one workflow per call: GHL refuses a long list)
+    await pool(wplan, 6, async w => {
+      const r = await safe(() => wagg(w.id, addDays(today, -6), today));
+      w.sent_7d = r ? r.total : null;
+      const es = await safe(() => get(B + 'workflows/status/search/enroll-stats-cache', { workflowIds: [w.id], locationId: LOC }));
+      const e = Array.isArray(es) ? es.find(x => x.workflowId === w.id) : null;
+      w.in_now = e ? Math.max(0, (e.total || 0) - (e.finished || 0)) : null; w.enrolled = e ? e.total || 0 : null;
+    });
+    watch = { read_at: now.toISOString(), bulk, workflows: wplan };
+  }
 
   // ---- 8. the warm-up workflow's status
   const w = wfs.find(x => x.id === WARMUP.id);
@@ -325,7 +362,7 @@
     }
   }
 
-  const out = { v: 2, mode: BF ? 'backfill' : 'daily', read_at: now.toISOString(), tz: TZ, today, location_ok: true, days, warmup, sends, failed_reasons: reasons, bounces, bounces_by_day, sending, postmaster, list, automations, campaigns, errors: errors.slice(0, 10) };
+  const out = { v: 2, mode: BF ? 'backfill' : 'daily', read_at: now.toISOString(), tz: TZ, today, location_ok: true, days, warmup, sends, failed_reasons: reasons, bounces, bounces_by_day, sending, postmaster, list, automations, campaigns, watch, errors: errors.slice(0, 10) };
   const json = JSON.stringify(out);
   const block = json + '\n#check ' + (await sha(json)).slice(0, 12);
   window.__nbrkpi = block;

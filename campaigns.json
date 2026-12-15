@@ -1,7 +1,7 @@
 {
- "version": "1.0.2",
- "generated_at": "2026-12-15T19:29:42.596688+00:00",
- "as_of": "Tue Dec 15, 2:29 PM ET",
+ "version": "2.0",
+ "generated_at": "2026-12-15T19:49:38.498755+00:00",
+ "as_of": "Tue Dec 15, 2:49 PM ET",
  "today": "2026-12-15",
  "yesterday": "2026-12-14",
  "update_times_et": [
@@ -35,16 +35,37 @@
   "bounce_pct": 4.83,
   "block_pct": 2.81,
   "sent_7d": 1139,
-  "as_of": "2026-12-15T18:35:27.018Z",
-  "as_of_label": "Tue Dec 15, 1:35 PM ET",
+  "as_of": "2026-12-15T19:44:53.021Z",
+  "as_of_label": "Tue Dec 15, 2:44 PM ET",
   "notice": "none",
   "notice_state": "normal",
   "wu5": "paused (draft)",
   "wu5_state": "draft",
-  "wu5_read_at": "2026-12-15T18:35:27.018Z",
+  "wu5_read_at": "2026-12-15T19:44:53.021Z",
   "warmup": "Paused",
   "warmup_checked_at": "2026-12-15T05:47:00-05:00",
-  "warmup_note": "Paused between 5:33 and 5:47 AM ET on Dec 15 (not by the dashboard). Daily goal still 25,000; GHL has no control to lower it."
+  "warmup_note": "Paused between 5:33 and 5:47 AM ET on Dec 15 (not by the dashboard). Daily goal still 25,000; GHL has no control to lower it.",
+  "account": {
+   "blocklist": {
+    "label": "Bounced blocklist (do not email)",
+    "value": "10,521",
+    "checked_at": "2026-12-15T04:00:00-05:00",
+    "note": "tag email-blocklist:bounced, GHL ticket #6854397 cleanup"
+   },
+   "microsoft": {
+    "label": "Microsoft addresses (Outlook, Hotmail, Live, MSN)",
+    "value": "Paused",
+    "state": "amber",
+    "checked_at": "2026-12-15T04:00:00-05:00",
+    "note": "left out of the ISLA lists"
+   },
+   "email_verification": {
+    "label": "Email Verification",
+    "value": "On",
+    "state": "good",
+    "checked_at": "2026-12-15T05:30:00-05:00"
+   }
+  }
  },
  "campaigns": [
   {
@@ -58,9 +79,11 @@
    "audience_size": 210,
    "utm_campaign": "isla-holiday-2026",
    "planned": 6,
+   "auto": false,
+   "workflow_id": "9a85d2a0-a158-444a-89d4-717f82c035c6",
    "survey_name": "ISLA Hair Application",
-   "read_at": "2026-12-15T18:35:27.018Z",
-   "read_label": "Tue Dec 15, 1:35 PM ET",
+   "read_at": "2026-12-15T19:44:53.021Z",
+   "read_label": "Tue Dec 15, 2:44 PM ET",
    "stale": false,
    "workflow_status": "published",
    "workflow_version": 12,
@@ -80,7 +103,7 @@
       "tried": 210,
       "sent": 210,
       "delivered": 210,
-      "opened": 38,
+      "opened": 42,
       "clicked": 0,
       "unsub": 0,
       "complaints": 0,
@@ -94,7 +117,7 @@
        "tried": 210,
        "sent": 210,
        "delivered": 210,
-       "opened": 38,
+       "opened": 42,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -115,7 +138,7 @@
         "tried": 100,
         "sent": 100,
         "delivered": 100,
-        "opened": 26,
+        "opened": 27,
         "clicked": 0,
         "unsub": 0,
         "complaints": 0,
@@ -135,7 +158,7 @@
         "tried": 100,
         "sent": 100,
         "delivered": 100,
-        "opened": 12,
+        "opened": 14,
         "clicked": 0,
         "unsub": 0,
         "complaints": 0,
@@ -155,7 +178,7 @@
         "tried": 10,
         "sent": 10,
         "delivered": 10,
-        "opened": 0,
+        "opened": 1,
         "clicked": 0,
         "unsub": 0,
         "complaints": 0,
@@ -559,7 +582,7 @@
     "tried": 210,
     "sent": 210,
     "delivered": 210,
-    "opened": 38,
+    "opened": 42,
     "clicked": 0,
     "unsub": 0,
     "complaints": 0,
@@ -582,7 +605,8 @@
      "2026-12-15": 1
     }
    },
-   "apps_error": null
+   "apps_error": null,
+   "plan_items": []
   }
  ],
  "past": [],
@@ -592,5 +616,176 @@
   "at": "2026-12-15T15:33:05.365636+00:00",
   "as_of": "Tue Dec 15, 10:33 AM ET",
   "report": "NBR campaigns · daily report · Tue Dec 15 (covers Mon Dec 14, ET)\n\nISLA Holiday 2026 – Final Hurrah\nHeadline: no campaign email went out yesterday.\nWin: –\nWatch: nothing over the limits. Next: Email 1 Tue Dec 15, 11:30 AM ET (Wed Dec 16, 12:30 AM Manila), next batch 100 contacts.\nApplications: 0 yesterday · 0 since Dec 15 (0 from campaign contacts).\n\nAccount, last 7 days: bounces 4.83% · blocks 2.81% · sending notice: none · WU 5: paused (draft) · GHL warm-up: Paused.\n"
- }
+ },
+ "needs_a_look": {
+  "read_at": "2026-12-15T19:44:53.021Z",
+  "items": [],
+  "ignore_count": 26,
+  "found": []
+ },
+ "watch_seen": {
+  "1b431d3f-0724-4b28-8b00-4370a5ad0097": {
+   "version": 21,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "f4d5b30c-f58c-4268-baad-0c3fc1ad62c3": {
+   "version": 28,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "8384d3dc-8a1b-4165-a1e9-bedf8d5499f6": {
+   "version": 13,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "bdd159eb-a135-4a8e-b724-149c9d15d999": {
+   "version": 29,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "1c1fece1-4a91-4acb-a2c6-52cff0d35fa3": {
+   "version": 4,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "22a09fe9-477d-4ee7-8b0e-5c8772d8ba7c": {
+   "version": 15,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "7042a295-e701-4d5e-8871-d4cfe9eaea06": {
+   "version": 9,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "fbdb4f61-441f-4327-8fb4-91f869c153e3": {
+   "version": 9,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "91e20a1c-a028-41af-a591-f8bfe81e5c14": {
+   "version": 5,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "3c764ce3-bbdf-4151-8b3b-05a2dcde487c": {
+   "version": 24,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "787fb620-cd3c-406c-a9ab-f829f4166656": {
+   "version": 9,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "7ee40dd9-d6f2-4f87-95aa-e5f0e4d08c3c": {
+   "version": 9,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "012935c8-d8eb-4942-8131-8147ce2b5e64": {
+   "version": 6,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "43cdba3c-a882-43c4-b6b4-e52dfcd6ce63": {
+   "version": 18,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "e9321ea8-b4de-4d2c-acc3-1d4f2d3dc58f": {
+   "version": 10,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "a3fe52a7-6673-4f3b-98e1-bfa614f520f0": {
+   "version": 9,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "8db6fb85-058a-4eb5-8869-4882360edf50": {
+   "version": 6,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "aa04c5e5-bc4e-4239-bdae-e94a2d86614c": {
+   "version": 6,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "86a69b98-1939-4123-a7c0-721dda490281": {
+   "version": 11,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "41ecc235-20ce-4a21-b797-5883d8f23e47": {
+   "version": 4,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "869540b7-22da-49be-9e41-ff4a39ce18cd": {
+   "version": 21,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "9a85d2a0-a158-444a-89d4-717f82c035c6": {
+   "version": 12,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "e0bc5fdd-30d9-4f34-9f06-17493fea8baa": {
+   "version": 10,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "de3bdf29-f020-491b-9963-6cbc845b0457": {
+   "version": 4,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "b1fe7cb2-f598-4d94-98d9-29b15e431143": {
+   "version": 16,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "ee0c69d5-1b30-41c6-b7ca-04eab2ae90e1": {
+   "version": 6,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  },
+  "49985dc2-3e53-4214-99ac-599908f39b7c": {
+   "version": 9,
+   "first_seen": "2026-12-15T19:44:53.021Z",
+   "baseline": true,
+   "new": false
+  }
+ },
+ "auto": []
 }

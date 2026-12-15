@@ -16,7 +16,9 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET, MNL = ZoneInfo("America/New_York"), ZoneInfo("Asia/Manila")
-PAGE_VERSION = "1.0.2"
+PAGE_VERSION = "2.0"
+LOC = "JResmiMkYCKiyhmQ3Aa3"
+GHL = f"https://app.gohighlevel.com/v2/location/{LOC}"
 
 
 def load(name, default=None):
@@ -84,6 +86,8 @@ def build_campaign(c, R, now, TH, stale_h):
     today = now.astimezone(ET).date().isoformat()
     out = {k: c.get(k) for k in ("key", "name", "short", "start", "end", "sender", "audience", "audience_size", "utm_campaign")}
     out["planned"] = len(c.get("emails") or [])
+    out["auto"] = bool(c.get("auto"))
+    out["workflow_id"] = c.get("workflow_id")
     out["survey_name"] = (c.get("survey") or {}).get("name")
     if not R or not R.get("ok"):
         out.update(status="unknown", read_at=(R or {}).get("read_at"), emails=[
@@ -95,6 +99,8 @@ def build_campaign(c, R, now, TH, stale_h):
     out["stale"] = (now - ts(R["read_at"])).total_seconds() / 3600 > stale_h
     W = R.get("workflow") or {}
     out["workflow_status"], out["workflow_version"] = W.get("status"), W.get("version")
+    if out["auto"]:
+        out["planned"] = len(R.get("emails") or [])
     if len(R.get("emails") or []) != out["planned"]:
         out["plan_warning"] = (f"GHL shows {len(R.get('emails') or [])} email steps in the workflow; config.json lists {out['planned']}. "
                                "Steps are matched in builder order: check config.json → campaigns.")
@@ -150,6 +156,80 @@ def build_campaign(c, R, now, TH, stale_h):
     return out
 
 
+def plan_check(c, card, R):
+    """'Plan out of date': the workflow in GHL is newer than the version config.json's emails/send_at were set from."""
+    P, W = c.get("plan") or {}, (R or {}).get("workflow") or {}
+    items = []
+    if P.get("version") is not None and W.get("version") is not None and W["version"] > P["version"]:
+        when = stamp(ts(W["updated_at"])) if W.get("updated_at") else "time not known"
+        items.append(f"“{card['name']}” was edited in GHL {when} (workflow v{W['version']}; the plan here is from v{P['version']}, "
+                     f"{stamp(ts(P['read_at'])) if P.get('read_at') else 'date not set'})")
+    if card.get("plan_warning"):
+        items.append(card["plan_warning"])
+    return items
+
+
+def _key(s):
+    """letters and digits only: the Mac read's text cleaner drops & and some punctuation from names"""
+    return "".join(ch for ch in (s or "").lower() if ch.isalnum())
+
+
+def ignored(name, ignore):
+    n = _key(name)
+    return any(_key(i) and n.startswith(_key(i)) for i in ignore)
+
+
+def needs_a_look(ui, cfg, prev, now, tracked_ids):
+    """Email sends that aren't on the page: GHL email campaigns / bulk emails and list-style workflows (names and totals only).
+    Returns (items, seen, auto): items for 'Needs a look', the remembered first-seen state, and workflows that have sent
+    (added to the page as 'Found automatically · check settings')."""
+    W = (ui or {}).get("watch") or {}
+    ign = (cfg.get("watch") or {}).get("ignore") or []
+    today = now.astimezone(ET).date()
+    soon = (today + timedelta(days=14)).isoformat()
+    first_run = not prev.get("watch_seen")   # the first read with workflows sets the baseline: nothing is "new" then
+    seen = dict(prev.get("watch_seen") or {})
+    items, auto = [], []
+    for w in W.get("workflows") or []:
+        old = seen.get(w["id"])
+        if old is None:
+            seen[w["id"]] = old = {"version": w.get("version"), "first_seen": W.get("read_at"), "baseline": first_run,
+                                   "new": not first_run and bool(w.get("drips") or w.get("dates"))}
+        if w["id"] in tracked_ids or ignored(w["name"], ign):
+            continue
+        listy = bool(w.get("drips") or w.get("dates"))
+        nxt = next((d for d in w.get("dates") or [] if today.isoformat() <= d <= soon), None)
+        why = []
+        if (w.get("sent_7d") or 0) > 0:
+            why.append(f"sent {w['sent_7d']:,} emails in the last 7 days")
+        if nxt:
+            why.append(f"fixed-date wait on {day_label(nxt)}")
+        if old.get("new"):
+            why.append("new workflow with a drip or fixed-date wait")
+        if listy and old.get("version") is not None and (w.get("version") or 0) > old["version"]:
+            old["edited"] = {"version": w.get("version"), "at": w.get("updated_at")}
+        if listy and old.get("edited"):
+            why.append(f"edited {stamp(ts(old['edited']['at'])) if old['edited'].get('at') else ''} (v{old['edited']['version']})".replace("  ", " "))
+        if not why:
+            continue
+        dates = w.get("dates") or []
+        items.append({"kind": "Workflow", "name": w["name"], "status": "published", "why": "; ".join(why),
+                      "first": day_label(dates[0]) if dates else None, "next": day_label(nxt) if nxt else None,
+                      "audience": w.get("in_now"), "audience_note": "in the workflow now", "sender": w.get("from_name") or None,
+                      "link": f"{GHL}/automation/workflow/{w['id']}", "id": w["id"]})
+        if (w.get("sent_7d") or 0) > 0:
+            auto.append(w)
+    for b in W.get("bulk") or []:
+        if ignored(b["name"], ign):
+            continue
+        at = ts(b["at"]) if b.get("at") else None
+        items.append({"kind": "Email campaign", "name": b["name"], "status": b.get("status"),
+                      "why": "GHL email campaign in the last 7 / next 14 days", "first": stamp(at) if at else None,
+                      "next": stamp(at) if at and at > now else None, "audience": b.get("audience"), "audience_note": "contacts",
+                      "sender": b.get("from_name") or None, "link": f"{GHL}/marketing/emails/scheduled"})
+    return items, seen, auto
+
+
 def report_text(camps, day, health, cfg):
     """Headline / Win / Watch for yesterday (ET), one block per active campaign. Plain text, ready to paste."""
     TH = cfg["thresholds"]
@@ -193,6 +273,9 @@ def report_text(camps, day, health, cfg):
             lines.append(f"Applications: {ay} yesterday · {A.get('total', 0)} since {day_label(c['start'], False)} ({A.get('from_campaign', 0)} from campaign contacts).")
         lines.append("")
     h = health
+    for c in camps:
+        if c.get("auto"):
+            lines.append(f"Found automatically: “{c['name']}” is sending and isn't in config.json yet. Its card is on the page; check its settings.")
     lines.append(f"Account, last 7 days: bounces {h['bounce_pct']}% · blocks {h['block_pct']}% · sending notice: {h['notice']} · WU 5: {h['wu5']} · GHL warm-up: {h['warmup']}.")
     return "\n".join(lines).strip() + "\n"
 
@@ -224,6 +307,17 @@ def main():
     yday = (now_et.date() - timedelta(days=1)).isoformat()
     reads = (ui or {}).get("campaigns") or {}
     prev_by_key = {c["key"]: c for c in (prev.get("campaigns") or []) + (prev.get("past") or [])}
+    tracked = {c.get("workflow_id") for c in cfg["list"] if c.get("workflow_id")}
+    looks, seen, found = needs_a_look(ui, cfg, prev, now, tracked)
+    # campaigns found automatically: kept in campaigns.json ("auto") until added to config.json; the Mac read serves them too
+    autos = {a["workflow_id"]: a for a in prev.get("auto") or [] if a.get("workflow_id") not in tracked}
+    for w in found:
+        a = autos.get(w["id"]) or {"key": "auto-" + w["id"][:8], "workflow_id": w["id"], "auto": True, "active": True,
+                                   "start": (w.get("dates") or [None])[0] or (now_et.date() - timedelta(days=7)).isoformat(),
+                                   "emails": [], "audience": "found automatically", "utm_campaign": None}
+        a.update(name=w["name"], short=w["name"][:40], sender=w.get("from_name") or "–", audience_size=w.get("enrolled"))
+        a["end"] = max([a.get("end") or today, today] + list(w.get("dates") or []))
+        autos[w["id"]] = a
     active, past = [], []
     for c in cfg["list"]:
         is_active = c.get("active") and today <= (datetime.fromisoformat(c["end"]) + timedelta(days=2)).date().isoformat()
@@ -232,8 +326,18 @@ def main():
             card = build_campaign(c, R, now, cfg["thresholds"], cfg["stale_hours"])
         else:
             card = prev_by_key.get(c["key"]) or build_campaign(c, None, now, cfg["thresholds"], cfg["stale_hours"])
+        card["plan_items"] = plan_check(c, card, R)
         (active if is_active else past).append(card)
+    for a in autos.values():   # found automatically: same card, marked; ends 2 days after its last send like the others
+        if not a.get("active") or today > (datetime.fromisoformat(a["end"]) + timedelta(days=2)).date().isoformat():
+            a["active"] = False
+        R = reads.get(a["key"])
+        card = build_campaign(a, R, now, cfg["thresholds"], cfg["stale_hours"])
+        card["plan_items"] = []
+        (active if a["active"] else past).append(card)
     health = health_strip(data, ui, cfg)
+    health["account"] = {k: v for k, v in (cfg.get("account") or {}).items() if not k.startswith("_")}
+    W = (ui or {}).get("watch") or {}
     # today's report: fixed by the first build after 7:00 AM ET whose campaign reads are from today; kept until tomorrow's
     F = prev.get("frozen") or {}
     hm = now_et.strftime("%H:%M")
@@ -244,7 +348,10 @@ def main():
     out = {"version": PAGE_VERSION, "generated_at": now.isoformat(), "as_of": stamp(now), "today": today, "yesterday": yday,
            "update_times_et": cfg_all["schedule"]["update_times_et"], "thresholds": cfg["thresholds"], "stale_hours": cfg["stale_hours"],
            "dates_label": f"{day_label(head['start'], False)}–{datetime.fromisoformat(head['end']).day}" if head else None,
-           "health": health, "campaigns": active, "past": past, "frozen": F}
+           "health": health, "campaigns": active, "past": past, "frozen": F,
+           "needs_a_look": {"read_at": W.get("read_at"), "items": looks,
+                            "ignore_count": len((cfg.get("watch") or {}).get("ignore") or []), "found": [c["name"] for c in active if c.get("auto")]},
+           "watch_seen": seen, "auto": list(autos.values())}
     json.dump(out, open(os.path.join(ROOT, "campaigns.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"campaigns.json: {len(active)} active, {len(past)} past; report {'fixed ' + F.get('as_of', '') if F else 'not made yet'}.")
 
