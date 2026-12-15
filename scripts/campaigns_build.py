@@ -128,7 +128,11 @@ def build_campaign(c, R, now, TH, stale_h):
     if nxt:
         ne = next((e for e in emails if e["step_id"] == nxt["step_id"]), None)
         at = ts(nxt["at"])
-        out["next"] = {"n": ne["n"] if ne else None, "subject": ne["subject"] if ne else None, "at": nxt["at"], "contacts": nxt["contacts"],
+        # contacts queued for the next email all wait for the same time; the drip step then sends them in batches of its size
+        raw = next((x for x in (R.get("emails") or []) if x.get("step_id") == nxt["step_id"]), {})
+        size = ((raw.get("drip") or {}).get("size")) or None
+        nb = min(nxt["contacts"], size) if size else nxt["contacts"]
+        out["next"] = {"n": ne["n"] if ne else None, "subject": ne["subject"] if ne else None, "at": nxt["at"], "contacts": nb,
                        "label": f"{day_label(at.astimezone(ET))}, {clock(at)} ET", "manila": f"{day_label(at.astimezone(MNL))}, {clock(at, MNL)} Manila"}
     else:
         out["next"] = None
