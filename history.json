@@ -52,6 +52,18 @@
    "auto": true,
    "failed": 1,
    "failed_days": 1
+  },
+  {
+   "id": "2026-12-14",
+   "kind": "failed_only",
+   "start": "2026-12-14",
+   "end": "2026-12-14",
+   "what": "GHL held back some emails without a pause notice.",
+   "ghl_text": null,
+   "source": "GHL email reporting per day (GHL API / Mac read)",
+   "auto": true,
+   "failed": 1,
+   "failed_days": 1
   }
  ],
  "warnings": [
@@ -182,6 +194,10 @@
   "2026-12-13": {
    "failed": 0,
    "src": "api"
+  },
+  "2026-12-14": {
+   "failed": 1,
+   "src": "mac"
   }
  }
 }

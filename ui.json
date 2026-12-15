@@ -240,7 +240,7 @@
    "failed": 2158,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-02": {
    "total": 2430,
@@ -256,7 +256,7 @@
    "failed": 830,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-03": {
    "total": 2137,
@@ -272,7 +272,7 @@
    "failed": 73,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-04": {
    "total": 1742,
@@ -288,7 +288,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-05": {
    "total": 1320,
@@ -304,7 +304,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-06": {
    "total": 835,
@@ -320,7 +320,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-07": {
    "total": 422,
@@ -336,7 +336,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-08": {
    "total": 3,
@@ -352,7 +352,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-09": {
    "total": 2,
@@ -368,7 +368,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-10": {
    "total": 452,
@@ -384,7 +384,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-11": {
    "total": 155,
@@ -400,7 +400,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-12": {
    "total": 42,
@@ -416,7 +416,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-13": {
    "total": 74,
@@ -432,13 +432,13 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   },
   "2026-12-14": {
    "total": 412,
    "accepted": 411,
    "delivered": 392,
-   "opened": 12,
+   "opened": 35,
    "clicked": 3,
    "complained": 0,
    "unsubscribed": 0,
@@ -447,8 +447,24 @@
    "blocks": 19,
    "failed": 1,
    "rejected": 0,
+   "complete": true,
+   "read_at": "2026-12-15T06:28:34.039Z"
+  },
+  "2026-12-15": {
+   "total": 0,
+   "accepted": 0,
+   "delivered": 0,
+   "opened": 0,
+   "clicked": 0,
+   "complained": 0,
+   "unsubscribed": 0,
+   "hard": 0,
+   "soft": 0,
+   "blocks": 0,
+   "failed": 0,
+   "rejected": 0,
    "complete": false,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   }
  },
  "warmup_days": {
@@ -756,13 +772,28 @@
    "total": 361,
    "accepted": 361,
    "delivered": 342,
-   "opened": 3,
+   "opened": 26,
    "clicked": 0,
    "complained": 0,
    "unsubscribed": 0,
    "hard": 19,
    "soft": 0,
    "blocks": 19,
+   "failed": 0,
+   "rejected": 0,
+   "complete": true
+  },
+  "2026-12-15": {
+   "total": 0,
+   "accepted": 0,
+   "delivered": 0,
+   "opened": 0,
+   "clicked": 0,
+   "complained": 0,
+   "unsubscribed": 0,
+   "hard": 0,
+   "soft": 0,
+   "blocks": 0,
    "failed": 0,
    "rejected": 0,
    "complete": false
@@ -971,11 +1002,18 @@
      "Cannot send message as DND is active for Email.": 1
     }
    },
+   "complete": true
+  },
+  "2026-12-15": {
+   "total": 0,
+   "sampled": 0,
+   "reasons": {},
+   "by_source": {},
    "complete": false
   }
  },
- "read_at": "2026-12-15T00:15:23.665Z",
- "read_today": "2026-12-14",
+ "read_at": "2026-12-15T06:28:34.039Z",
+ "read_today": "2026-12-15",
  "warmup": {
   "name": "WU 5 – Warm-up Sequence",
   "status": "published",
@@ -984,7 +1022,7 @@
    "total": 6668,
    "finished": 6668,
    "active": 0,
-   "read_at": "2026-12-15T00:15:23.665Z"
+   "read_at": "2026-12-15T06:28:34.039Z"
   }
  },
  "sends": [
@@ -1101,41 +1139,7 @@
     "code": "550",
     "enhanced": "5.7.1",
     "kind": "espblock",
-    "count": 1
-   }
-  ],
-  "last7": [
-   {
-    "provider": "Gmail",
-    "category": "Multiple Issues Detected",
-    "code": "602",
-    "enhanced": "NA",
-    "kind": "old",
-    "count": 21
-   },
-   {
-    "provider": "Gmail",
-    "category": "Low Domain Reputation",
-    "code": "550",
-    "enhanced": "5.7.1",
-    "kind": "espblock",
-    "count": 15
-   },
-   {
-    "provider": "Apple",
-    "category": "Mailbox Full/Unavailable",
-    "code": "552",
-    "enhanced": "5.2.2",
-    "kind": "overquota",
-    "count": 4
-   },
-   {
-    "provider": "Unknown Email Provider",
-    "category": "Uncategorized",
-    "code": "554",
-    "enhanced": "5.2.2",
-    "kind": "overquota",
-    "count": 4
+    "count": 12
    },
    {
     "provider": "Outlook US",
@@ -1143,7 +1147,33 @@
     "code": "550",
     "enhanced": "5.7.1",
     "kind": "espblock",
-    "count": 2
+    "count": 7
+   }
+  ],
+  "last7": [
+   {
+    "provider": "Gmail",
+    "category": "Low Domain Reputation",
+    "code": "550",
+    "enhanced": "5.7.1",
+    "kind": "espblock",
+    "count": 25
+   },
+   {
+    "provider": "Gmail",
+    "category": "Multiple Issues Detected",
+    "code": "602",
+    "enhanced": "NA",
+    "kind": "old",
+    "count": 20
+   },
+   {
+    "provider": "Outlook US",
+    "category": "Uncategorized",
+    "code": "550",
+    "enhanced": "5.7.1",
+    "kind": "espblock",
+    "count": 8
    },
    {
     "provider": "Outlook US",
@@ -1162,26 +1192,18 @@
     "count": 1
    },
    {
-    "provider": "Canadian",
-    "category": "Unknown Recipient",
-    "code": "550",
-    "enhanced": "5.1.1",
-    "kind": "generic",
-    "count": 1
-   },
-   {
-    "provider": "Apple",
-    "category": "Unknown Recipient",
-    "code": "550",
-    "enhanced": "5.1.6",
-    "kind": "generic",
-    "count": 1
-   },
-   {
     "provider": "Gmail",
     "category": "Mailbox Full/Unavailable",
     "code": "452",
     "enhanced": "4.2.2",
+    "kind": "overquota",
+    "count": 1
+   },
+   {
+    "provider": "Apple",
+    "category": "Mailbox Full/Unavailable",
+    "code": "552",
+    "enhanced": "5.2.2",
     "kind": "overquota",
     "count": 1
    }
@@ -1191,16 +1213,8 @@
   "connected": true,
   "domain": "mail.nbrtribe.com",
   "compliance": "COMPLIANT",
-  "refreshed_at": "2026-12-14T18:15:49.581Z",
+  "refreshed_at": "2026-12-15T00:15:40.200Z",
   "days": [
-   {
-    "date": "2026-11-29",
-    "spam": 0,
-    "spf": 1,
-    "dkim": 1,
-    "dmarc": 1,
-    "error_rate": 0.05965909
-   },
    {
     "date": "2026-11-30",
     "spam": 0,
@@ -1433,13 +1447,13 @@
     }
    ],
    "d7": {
-    "total": 2,
-    "delivered": 1,
+    "total": 3,
+    "delivered": 2,
     "failed": 0
    },
    "yday": {
-    "total": 0,
-    "delivered": 0,
+    "total": 1,
+    "delivered": 1,
     "failed": 0
    }
   },
@@ -1455,13 +1469,13 @@
     }
    ],
    "d7": {
-    "total": 2,
-    "delivered": 1,
+    "total": 4,
+    "delivered": 3,
     "failed": 0
    },
    "yday": {
-    "total": 0,
-    "delivered": 0,
+    "total": 2,
+    "delivered": 2,
     "failed": 0
    }
   },
@@ -1730,13 +1744,13 @@
     }
    ],
    "d7": {
-    "total": 0,
-    "delivered": 0,
+    "total": 2,
+    "delivered": 2,
     "failed": 0
    },
    "yday": {
-    "total": 0,
-    "delivered": 0,
+    "total": 2,
+    "delivered": 2,
     "failed": 0
    }
   },
@@ -2002,7 +2016,7 @@
    "name": "Educator Feedback Form Submission",
    "status": "published",
    "updated_at": "2026-10-13T14:06:04.391Z",
-   "email_steps": null,
+   "email_steps": 0,
    "senders": []
   },
   {
@@ -2079,7 +2093,7 @@
    "name": "Grant Access to NBRMastermind Community",
    "status": "published",
    "updated_at": "2025-11-08T19:34:49.243Z",
-   "email_steps": 0,
+   "email_steps": null,
    "senders": []
   },
   {
@@ -2215,7 +2229,7 @@
    },
    "yday": {
     "total": 1,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0
    }
   },
@@ -2495,13 +2509,13 @@
     }
    ],
    "d7": {
-    "total": 961,
-    "delivered": 939,
+    "total": 901,
+    "delivered": 874,
     "failed": 0
    },
    "yday": {
-    "total": 73,
-    "delivered": 73,
+    "total": 361,
+    "delivered": 342,
     "failed": 0
    }
   },
