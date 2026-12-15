@@ -36,8 +36,8 @@ notify() { osascript -e "display notification \"$1\" with title \"NBR KPI dashbo
 # Wait for the network. When the lid is closed, launchd runs missed starts in "dark wakes": a few seconds awake, no network,
 # then back to sleep (Dec 15: every try failed with ENOTFOUND). Check that GHL and Claude's API resolve; if not, wait.
 # `sleep` doesn't count time the Mac is asleep, so up to 10 min of AWAKE time: a start made in a dark wake waits through the
-# night and goes on when the Mac really wakes. A start with no network, or one that wakes more than 30 min late, exits
-# WITHOUT using a catch-up try; the next start or wake tries again. Read-only: it only looks up two host names.
+# night and goes on when the Mac really wakes. Back more than 30 min late: it starts over, so it reads for the update that
+# is due now. Still no network after 10 min awake: it exits WITHOUT using a catch-up try; the next start tries again. Read-only: it only looks up two host names.
 net_ok() { python3 -I -c 'import socket,sys
 try:
     [socket.getaddrinfo(h, 443) for h in ("app.gohighlevel.com", "api.anthropic.com")]
@@ -50,7 +50,8 @@ if ! net_ok; then
   for _ in $(seq 1 60); do sleep 10; net_ok && break; done
   if ! net_ok; then log "skip: no network after 10 min awake (update $SLOT); not counted as a try"; exit 0; fi
   if [ $(( $(date +%s) - T0 )) -gt 1800 ]; then
-    log "skip: the network came back $(( ($(date +%s) - T0) / 60 )) min later (the Mac slept); this start was for update $SLOT; not counted, the next start reads"; exit 0
+    log "network back $(( ($(date +%s) - T0) / 60 )) min later (the Mac slept): starting over with the current time"
+    exec "$0" "$@"   # works out the update again (catch-up rules as usual); the network is up now, so no second wait
   fi
   log "network back after $(( ($(date +%s) - T0) )) s"
 fi
