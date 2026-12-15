@@ -110,6 +110,22 @@ any red flag is on (one reminder a day, not four). Each red flag is listed as an
 - Hand-written pause rows and warning emails now live in `config.json` → `history.seeded` / `history.warnings` (copied into `history.json`
   by id on every run, so a publish never loses an edit).
 
+## v3.0 (Dec 15, 2026): ONE page
+- `index.html` is the only page: the Campaigns layout, plus **Can we send email today?** (whole account, last 7 complete days;
+  Send / Send small / Hold, worked out in the browser from `data.json` by the rules in `config.json` → `one_page.verdict`),
+  one so what, one **Daily report for Anna and Danielle** (the account line on top, then the fixed campaign lines from
+  `campaigns.json` → `frozen`), and **Account: to do** (at most 3; rules + hand items in `config.json` → `one_page.todo`, each
+  hidden after its `until` date).
+- **Details for PJ** (collapsed) holds the old Email health page as `details.html` in a frame: same code, same numbers, own
+  date filter, loaded only when opened. Its executive summary, status line, daily report and menu are hidden (shown once above).
+  Draft and 0-contact sends no longer show in section 2.
+- `campaigns.html` redirects to `./` keeping `?query` and `#hash`. Old Email health links (`?from=…&to=…`, `#email`, `#gmail`…)
+  open Details for PJ on the same days.
+- No campaign running (no dated campaign started): one "No campaign running" card; the date-filtered sections, needs a look
+  and what's left are hidden.
+- Light by default; "Dark mode" in the header (localStorage `nbr-theme`).
+- Data files are read as they are: nothing in `data.json`, `campaigns.json` or `status.json` changed.
+
 ## Campaigns page (campaigns.html, Dec 15, 2026)
 
 Page: https://pj807.github.io/nbr-kpi-45bl2l/campaigns.html (menu link both ways with the main page). Per-campaign email numbers, totals only.

@@ -1179,5 +1179,88 @@
       ],
       "ignore_checked_at": "2026-12-15T15:00:00-05:00"
     }
+  },
+  "one_page": {
+    "_how": "v3.0 one page (index.html). The page reads these rules and works out the call itself from data.json (mail.sending, mail.tiles_day = yesterday, mail.tiles_7d = last 7 complete days, mail.trend, gmail). Nobody types the call by hand. Percent values; bounces and blocks are out of sent, complaints and unsubscribes out of delivered.",
+    "verdict": {
+      "hold": {
+        "_how": "HOLD (red) if ANY of these",
+        "ghl_notice_states": [
+          "blocked",
+          "limited"
+        ],
+        "complaint_pct_7d_over": 0.3,
+        "yesterday_bounce_pct_over": 4,
+        "yesterday_block_pct_over": 2,
+        "yesterday_min_sent": 300
+      },
+      "send_small": {
+        "_how": "SEND SMALL (amber) if not HOLD and ANY of these (or if SEND isn't earned yet)",
+        "bounce_pct_7d_at_least": 2,
+        "block_pct_7d_at_least": 1,
+        "complaint_pct_7d_at_least": 0.1,
+        "gmail_not_ok": true
+      },
+      "send": {
+        "_how": "SEND (green) only when every day of the last N complete days is under all four amber lines and the Gmail verdict is OK",
+        "green_days": 3,
+        "day_lines": {
+          "bounce_pct": 2,
+          "block_pct": 1,
+          "complaint_pct": 0.1,
+          "unsub_pct": 0.5
+        }
+      },
+      "gmail_ok": {
+        "_how": "Gmail verdict counts as OK when compliance is COMPLIANT and the verdict isn't one of these",
+        "compliance": "COMPLIANT",
+        "not_ok_verdicts": [
+          "NEEDS_WORK"
+        ]
+      },
+      "lines": {
+        "bounce_pct": 2,
+        "block_pct": 1,
+        "complaint_pct": 0.1,
+        "unsub_pct": 0.5
+      },
+      "paused_words": {
+        "_how": "send names (letters and digits only, start of name) known to be paused now; the page adds 'now paused' after them. WU 5 also reads campaigns.json health.wu5_state.",
+        "names": []
+      }
+    },
+    "owners": {
+      "pj": "PJ",
+      "anna": "Anna",
+      "pj_anna": "PJ + Anna"
+    },
+    "todo": {
+      "_how": "At most 3 on the page. Rule-made items first (keep sends small / hold, fix a watched workflow over the red line), then these hand items, each hidden after its 'until' date (ET).",
+      "rules": {
+        "send_small": {
+          "title": "Keep sends small",
+          "text": "Recent openers only, 100 at a time, until bounces stay under 2% for 3 days",
+          "owner": "pj"
+        },
+        "hold": {
+          "title": "Hold bulk sends",
+          "text": "No new bulk sends until yesterday’s bounces and blocks are back under the red lines",
+          "owner": "pj"
+        },
+        "fix": {
+          "title": "Fix {name}",
+          "text": "{bounces} + {blocks} in the last 7 days; {note}",
+          "owner": "pj_anna"
+        }
+      },
+      "hand": [
+        {
+          "title": "Hear back from GHL support",
+          "text": "Lower the Automated Warm-Up; Microsoft status (#6854397)",
+          "owner": "pj",
+          "until": "2026-12-22"
+        }
+      ]
+    }
   }
 }

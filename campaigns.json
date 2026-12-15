@@ -1,7 +1,7 @@
 {
  "version": "2.1.1",
- "generated_at": "2026-12-15T20:23:22.201303+00:00",
- "as_of": "Tue Dec 15, 3:23 PM ET",
+ "generated_at": "2026-12-15T21:50:34.078883+00:00",
+ "as_of": "Tue Dec 15, 4:50 PM ET",
  "today": "2026-12-15",
  "yesterday": "2026-12-14",
  "update_times_et": [
@@ -3885,10 +3885,10 @@
    "next": {
     "n": 19,
     "subject": "Email 5",
-    "at": "2026-12-15T21:36:00.000Z",
+    "at": "2026-12-16T15:22:00.000Z",
     "contacts": 1,
-    "label": "Tue Dec 15, 4:36 PM ET",
-    "manila": "Wed Dec 16, 5:36 AM Manila"
+    "label": "Wed Dec 16, 10:22 AM ET",
+    "manila": "Wed Dec 16, 11:22 PM Manila"
    },
    "status": "live",
    "emails_sent": 13,

@@ -4,793 +4,934 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>NBR Email Health</title>
+<title>NBR email KPIs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('nbr-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <style>
+/* NBR email KPIs v3.0: ONE page (the Campaigns v2.1.1 layout + the account call + "Details for PJ").
+   WC6 layout and type with the NBR gold accent. LIGHT is the default; "Dark mode" switches to the WC6 dark tokens
+   (choice kept in localStorage nbr-theme). Red is only for over-the-line numbers. */
 :root{
-  --bg:#f6f7f9;--panel:#fff;--ink:#161a22;--muted:#5b6372;--line:#dfe3ea;--soft:#eef0f3;
-  --blue:#2f6fd6;--blue-bg:#e8f0fc;--green:#23804a;--green-bg:#e3f3e8;--amber:#a8610a;--amber-bg:#fbf0dd;
-  --red:#b3261e;--red-bg:#fbe7e5;--grey:#6b7280;--grey-bg:#eef0f3;
-  --c1:#2f6fd6;--miss:#c9ced8;
-  --display:"Newsreader",Georgia,serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F4F2F0; --panel:#FFFFFF; --panel2:#ece8e4; --line:rgba(0,0,0,.12);
+  --fg:#0b0b0b; --muted:#5f6362; --soft:#3d4140;
+  --gold:#8F6B24; --gold-dark:#6f521a; --on-gold:#fff; --amber:#a35f00; --red:#c41d1d; --good:#1f7a1f;
+  --on-good:#fff; --on-amber:#fff; --goldtx:#86641f; --ambertx:#985900; --filterbg:rgba(244,242,240,.95); --greybtn:#dcd7d2; --scrim:rgba(0,0,0,.45);
+  --head:"Agency FB","Saira Condensed",Impact,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f141d;--panel:#171d28;--ink:#e8ebf1;--muted:#9aa3b2;--line:#2b3342;--soft:#1f2633;
-  --blue:#7fb0f5;--blue-bg:#1a2a44;--green:#6fd394;--green-bg:#15321f;--amber:#f0b45c;--amber-bg:#3a2a12;
-  --red:#f28b82;--red-bg:#3d1c1a;--grey:#9aa3b2;--grey-bg:#1f2633;--c1:#7fb0f5;--miss:#3b4455;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f141d;--panel:#171d28;--ink:#e8ebf1;--muted:#9aa3b2;--line:#2b3342;--soft:#1f2633;
-  --blue:#7fb0f5;--blue-bg:#1a2a44;--green:#6fd394;--green-bg:#15321f;--amber:#f0b45c;--amber-bg:#3a2a12;
-  --red:#f28b82;--red-bg:#3d1c1a;--grey:#9aa3b2;--grey-bg:#1f2633;--c1:#7fb0f5;--miss:#3b4455;color-scheme:dark}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
-main{max-width:1040px;margin:0 auto;padding:28px 16px 80px;display:grid;gap:34px}
-h1,h2{font-family:var(--display);font-weight:500;margin:0;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(28px,5vw,38px);line-height:1.15}
-h2{font-size:24px}
-h3{font-size:14px;margin:0;font-weight:600}
-p{margin:0}
-a{color:var(--blue)}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.top{display:grid;gap:14px}
-.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:620px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.part{display:grid;gap:3px;align-content:start;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;min-width:0}
-.part .pt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink);padding-bottom:5px;margin-bottom:2px;border-bottom:1px solid var(--line);min-width:0}
-.part .pt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.part .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}
-.part .dot.amber{background:var(--amber)}
-.part .dot.red{background:var(--red)}
-/* "Needs attention": one bordered box per problem, most serious first (same pattern as the WC6 "Plan out of date" flag) */
-.attn{display:grid;gap:8px}
-.attn[hidden]{display:none}
-.attn .ah{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.flag{border:1px solid var(--amber);border-left:4px solid var(--amber);background:var(--amber-bg);border-radius:10px;padding:11px 14px;
-  font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere;min-width:0}
-.flag.red{border-color:var(--red);background:var(--red-bg)}
-.flag{display:grid;gap:5px}
-.flag .fk{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--amber);border:1px solid currentColor;border-radius:999px;padding:2px 9px}
-.flag .fk::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.flag.red .fk{color:var(--red)}
-.flag .ft{font-size:16px;font-weight:600;line-height:1.35;margin:2px 0 0}
-.flag .fmn,.flag .ftd{margin:0}
-.flag .ftd b{font-weight:600}
-.flag details{margin-top:2px;font-size:12.5px;color:var(--muted)}
-.flag summary,.pjx>summary{cursor:pointer;width:max-content;max-width:100%;font-weight:600;color:var(--muted)}
-.flag details[open] summary{margin-bottom:4px}
-.flag .fdl{display:grid;gap:4px}
-.flag .fdl p{margin:0}
-.fcopy{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
-.sline{font-size:17px;line-height:1.45;font-weight:500;border-left:4px solid var(--green);padding:2px 0 2px 12px;text-wrap:pretty}
-.sline.amber{border-color:var(--amber)}.sline.red{border-color:var(--red)}
-.pjx{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;font-size:14px;line-height:1.55}
-.pjx>summary{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.pjx[open]>summary{margin-bottom:8px}
-.pjx .pjn{font-size:12.5px;color:var(--muted);margin:0 0 8px}
-.pjx .flag{border-color:var(--line);border-left-color:var(--muted);background:var(--soft)}
-.pjx .flag .fk{color:var(--muted)}
-.ntag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.ntag.red{color:var(--red)}.ntag.amber{color:var(--amber)}
-.strip a{align-content:start}.strip .ntag{justify-self:start}
-.part .tm{font-size:12px;color:var(--ink);overflow-wrap:anywhere}
-.part .nt{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-.note{color:var(--muted);font-size:13px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.pad{padding:16px 18px}
-section{display:grid;gap:14px;scroll-margin-top:12px}
-.shead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.shead .l{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.rag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.rag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.rag.red{background:var(--red-bg);color:var(--red)}.rag.amber{background:var(--amber-bg);color:var(--amber)}
-.rag.green{background:var(--green-bg);color:var(--green)}.rag.grey{background:var(--grey-bg);color:var(--grey)}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media (max-width:760px){.strip{grid-template-columns:1fr 1fr}}
-.strip a{display:grid;gap:8px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
-.strip a:hover{border-color:var(--muted)}
-.strip .t{font-size:13px;color:var(--muted)}
-.report{border-left:4px solid var(--blue)}
-.report dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
-.report dt{font-weight:600;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
-.report dd{margin:0;overflow-wrap:anywhere}
-@media (max-width:520px){.report dl{grid-template-columns:1fr;gap:2px}.report dd{margin-bottom:8px}}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--ink);color:var(--panel);border-radius:8px;padding:9px 14px;font:600 13px var(--body);cursor:pointer}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:760px){.grid2{grid-template-columns:1fr}}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media (max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.grid3{grid-template-columns:1fr}}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:10px 12px;border-bottom:1px solid var(--line)}
-td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
-th:first-child,td:first-child{text-align:left}
-table.lt th,table.lt td{text-align:left}
-table.lt th.r,table.lt td.r{text-align:right}
-tr:last-child td{border-bottom:0}
-td .s{display:block;font-size:12px;color:var(--muted)}
-.lvl{font-weight:600}.lvl.red{color:var(--red)}.lvl.amber{color:var(--amber)}.lvl.green{color:var(--green)}.lvl.grey{color:var(--grey)}
-.callout{border-radius:12px;padding:14px 16px;font-size:14px;overflow-wrap:anywhere}
-.callout.red{background:var(--red-bg);color:var(--red)}.callout.amber{background:var(--amber-bg);color:var(--amber)}
-.callout.green{background:var(--green-bg);color:var(--green)}.callout.grey{background:var(--grey-bg);color:var(--muted)}
-.callout b{font-weight:600}
-.flags{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.flags li{border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
-.flags li.red{background:var(--red-bg);color:var(--red)}.flags li.amber{background:var(--amber-bg);color:var(--amber)}
-.src{font-size:12px;color:var(--muted)}
-.wrapname{overflow-wrap:anywhere}
-/* metric cards */
-.card{padding:14px 16px;display:grid;gap:6px;align-content:start;min-width:0}
-.card .top2{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.card .k{font-size:13.5px;font-weight:600}
-.card .v{font-size:28px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
-.card .how,.card .th{font-size:12px;color:var(--muted)}
-.spark{position:relative;margin-top:4px}
-.spark svg{display:block;width:100%;height:auto;touch-action:pan-y}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--panel);font-size:12.5px;line-height:1.45;padding:7px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:3}
-.tip b{font-weight:600}
-/* reach */
-.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--soft);gap:2px;min-width:90px}
-.bar i{display:block;height:100%}
-.bar .ok{background:var(--c1);border-radius:4px 0 0 4px}.bar .no{background:var(--miss);border-radius:0 4px 4px 0}
-.bar .ok:last-child{border-radius:4px}.bar .no:first-child{border-radius:4px}
-.why{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted)}
-.why b{color:var(--ink);font-weight:600}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.legend i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.req{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
-.req li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
-.req li:last-child{border-bottom:0}
-@media (max-width:620px){
-  .stack thead{display:none}
-  .stack tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-  .stack tr:last-child{border-bottom:0}
-  .stack td{border:0;padding:2px 12px;text-align:left}
-  .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px}
-  .stack td.first{grid-column:1/-1;font-weight:600}
-  .stack td.full{grid-column:1/-1}
+:root[data-theme=dark]{
+  --bg:#000; --panel:#0b0b0b; --panel2:#111; --line:rgba(255,255,255,.12);
+  --fg:#fafafa; --muted:#a3a6a5; --soft:#cfd4d2;
+  --gold:#D7B065; --gold-dark:#b8924a; --on-gold:#000; --amber:#f5a524; --red:#ee2b2b; --good:#37ca37;
+  --on-good:#06130a; --on-amber:#1a1200; --goldtx:#D7B065; --ambertx:#f5a524; --filterbg:rgba(0,0,0,.94); --greybtn:#3a3d3c; --scrim:rgba(0,0,0,.7);
+  color-scheme:dark;
 }
-footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
-.nextup{font-size:12.5px;color:var(--muted);margin:-4px 0 0}
-.rc{display:grid;gap:0;margin:0;padding:0;list-style:none}
-.rc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
-.rc li:last-child{border-bottom:0}
-.rc .rl{font-weight:600;font-size:14px}
-.rc .rd{grid-column:1/2;font-size:13px;color:var(--muted)}
-.rc .rs{grid-row:1/3;grid-column:2;align-self:center}
-.rs{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.rs::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.rs.pass{background:var(--green-bg);color:var(--green)}.rs.notyet{background:var(--amber-bg);color:var(--amber)}.rs.notread,.rs.toofew{background:var(--grey-bg);color:var(--grey)}
-.exec{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:16px 18px;display:grid;gap:10px}
-.exec .exh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
-.exec h2{font-size:22px}
-.exec dl{margin:0;display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 16px}
-.exec dt{font-weight:600;font-size:13px;color:var(--muted);padding-top:2px}
-.exec dd{margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
-.exec .ed{font-size:12px;color:var(--muted);white-space:nowrap}
-.exec .ed.stale{color:var(--amber);font-weight:600;border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:normal}
-@media (max-width:560px){.exec dl{grid-template-columns:1fr;gap:2px}.exec dd{margin-bottom:8px}}
-.ph td,.ph th{text-align:left}
-.ph td.r,.ph th.r{text-align:right}
-.ph details{font-size:12.5px;color:var(--muted);margin-top:4px}
-.ph summary{cursor:pointer;width:max-content;max-width:100%}
-.ph details p{margin:4px 0 0}
-.warn{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:13.5px}
-.warn b{font-variant-numeric:tabular-nums}
-.eng{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
-.few{font-weight:600;color:var(--amber);font-size:12.5px;text-transform:none;letter-spacing:0;white-space:normal}
-.dfl{display:grid;gap:8px}
-.dfbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-.dfbtn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;max-width:100%;text-align:left}
-.dfbtn:hover,.dfbtn[aria-expanded=true]{border-color:var(--blue)}
-.dfbtn .car{color:var(--muted);font-size:12px}
-.dfpanel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px}
-.dfpre{display:flex;flex-wrap:wrap;gap:6px}
-.dfpre button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
-.dfpre button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#0b1020;font-weight:600}
-.dfcus{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px}
-.dfcus label{display:grid;gap:3px;font-size:12.5px;color:var(--muted)}
-.dfcus input{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;color-scheme:dark;min-width:0}
-.dfcus button{font:inherit;font-size:14px;font-weight:600;background:var(--blue);color:#0b1020;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
-.dferr{color:var(--red);font-size:13px}
-.nr{color:var(--muted);font-style:italic}
-.menu{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.menu a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px}
-.menu a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:var(--bg);color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{padding-bottom:64px;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+a{color:var(--soft)}
+button{font-family:var(--body)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+/* new numbers bar */
+.newver{position:sticky;top:0;z-index:60;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 12px;background:var(--panel2);border-bottom:1px solid var(--gold);font-size:13px;color:var(--soft)}
+.newver button{background:var(--gold);border:0;color:var(--on-gold);min-height:44px;padding:0 14px;border-radius:2px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{font:700 26px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
+.brand sup{font-size:11px;vertical-align:10px}
+.brand small{display:block;font:500 11px var(--body);letter-spacing:.12em;color:var(--muted);margin-top:6px;text-transform:none}
+.barr{display:flex;align-items:center;gap:14px}
+.stamp{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right}
+.stamp strong{display:block;color:var(--fg);font-weight:600}
+.stamp .nxt{display:block;margin-top:5px;text-transform:none;letter-spacing:.01em;font-size:12px;color:var(--soft)}
+.stamp .nxt.late{color:var(--amber)} .stamp .nxt.verylate{color:var(--red)}
+.stamp .nxt .why{display:block;color:var(--muted);margin-top:2px}
+.ver{position:relative;background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:2px;min-height:44px;padding:0 12px;font:600 11px var(--body);letter-spacing:.08em;cursor:pointer}
+.ver:hover{border-color:var(--fg);color:var(--fg)}
+.ver .dot{position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--gold);display:none}
+.ver .dot.on{display:block}
+.menu{display:flex;justify-content:flex-end;gap:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);color:var(--soft);text-decoration:none;font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase}
+.menu a+a{border-left:0}
+
+/* hero */
+.hero{text-align:center;padding:56px 0 36px}
+.eyebrow{color:var(--gold);font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+h1{font:700 clamp(40px,6vw,64px)/1 var(--head);text-transform:uppercase;letter-spacing:.01em}
+h1 em,h2 em{color:var(--gold);font-style:normal}
+.hero p{color:var(--muted);margin:14px auto 0;font-size:15px;max-width:640px}
+.facts{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0;margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+       font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-align:center}
+.facts:empty{display:none}
+.facts span::before{content:"/";color:var(--gold);margin-right:10px}
+.facts .r{color:var(--red)} .facts .a{color:var(--amber)}
+section{padding:56px 0 8px}
+h2{font:700 clamp(32px,4.4vw,48px)/1 var(--head);text-transform:uppercase;margin-bottom:8px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:26px;max-width:680px;line-height:1.5}
+.asof{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.asof i{width:7px;height:7px;border-radius:50%;background:var(--good);display:inline-block}
+.asof.old i{background:var(--amber)} .asof.old{color:var(--amber)}
+.note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6;max-width:820px}
+/* executive summary */
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.ex{background:var(--panel);padding:24px 22px;border-top:3px solid var(--fg)}
+.ex.win{border-top-color:var(--good)} .ex.watch{border-top-color:var(--amber)}
+.ex-k{display:flex;align-items:center;gap:8px;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.win .ex-k{color:var(--good)} .watch .ex-k{color:var(--amber)}
+.ex-big{font:700 30px/1.05 var(--head);text-transform:uppercase;margin:14px 0 10px}
+.ex-sub{font-size:14px;color:var(--soft);line-height:1.5}
+/* report */
+.report{border:1px solid var(--line);background:var(--panel);border-left:3px solid var(--gold)}
+.rstat{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft);line-height:1.45}
+.rtag{flex:none;font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:2px;border:1px solid transparent}
+.rtag.ready{background:var(--good);color:var(--on-good)} .rtag.wait{background:var(--amber);color:var(--on-amber)} .rtag.old{border-color:var(--red);color:var(--red)}
+.report pre{font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);padding:22px 24px;white-space:pre-wrap;word-break:break-word}
+.report .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-top:1px solid var(--line)}
+.report .hint{font-size:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--on-gold);border:0;border-radius:2px;min-height:44px;
+     font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:0 22px;cursor:pointer}
+.btn:hover{background:var(--gold-dark)}
+.btn.grey{background:var(--greybtn);color:var(--fg)} .btn.grey:hover{background:var(--line)}
+/* campaign picker + date filter */
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.chips{display:inline-flex;border:1px solid var(--line);flex-wrap:wrap}
+.chips button{background:transparent;color:var(--soft);border:0;min-height:44px;padding:0 14px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.chips button+button{border-left:1px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--gold);color:var(--on-gold)}
+.filter{position:sticky;top:0;z-index:10;background:var(--filterbg);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:22px}
+.filter .in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.dates{display:flex;align-items:flex-end;gap:8px 10px;flex-wrap:wrap}
+.dates label{display:grid;gap:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dates input{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:2px;min-height:44px;padding:0 10px;font:500 13px var(--body);min-width:150px}
+.dates input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.dates .btn{padding:0 18px}
+.err{flex-basis:100%;color:var(--red);font-size:13px;min-height:0}
+.rlab{font-size:12px;color:var(--muted)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.tile{background:var(--panel);padding:22px 20px}
+.tile .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:700 44px/1.05 var(--head);margin-top:10px}
+.tile .n{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.g{color:var(--good)!important} .a{color:var(--amber)!important} .r{color:var(--red)!important}
+/* by email table */
+.camp{border:1px solid var(--line);margin-bottom:18px}
+.camp header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+.camp h3{font:700 26px/1 var(--head);text-transform:uppercase}
+.camp header span{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.autotag{display:inline-block;font:700 10px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--amber);color:var(--amber);margin-left:8px;vertical-align:4px}
+.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.swipe{display:none;padding:8px 18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+table.k{width:100%;border-collapse:collapse;font-size:14px;min-width:820px}
+table.k th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.k th:first-child,table.k td:first-child{text-align:left}
+table.k td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap;vertical-align:top}
+table.k td b{color:var(--fg);font-weight:600}
+table.k tr:last-child td{border-bottom:0}
+table.k tr.em td:first-child b{font:700 20px/1 var(--head);text-transform:uppercase;letter-spacing:.02em}
+table.k .sj{display:block;font-size:12px;color:var(--muted);margin-top:4px;white-space:normal;max-width:280px}
+table.k tr.bat td{background:var(--panel)}
+table.k tr.bat td:first-child{padding-left:38px}
+table.k tr.plan td{color:var(--muted)}
+table.k td.pl{text-align:left;white-space:normal}
+table.k tr.tot td{border-top:1px solid var(--line)}
+.per{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.pill{display:inline-block;font:700 10px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border:1px solid currentColor}
+.pill.plan{color:var(--muted)} .pill.sent{color:var(--soft)}
+.empty td{color:var(--muted)!important;text-align:left!important;padding:22px!important;white-space:normal!important}
+/* day by day */
+.chart{border:1px solid var(--line);padding:22px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin-bottom:14px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.days{display:grid;gap:12px;align-items:end;height:220px;border-bottom:1px solid var(--soft);padding-top:12px}
+.day{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:6px;text-align:center;font-size:12px;color:var(--soft)}
+.day.out{opacity:.3}
+.bar2{background:var(--gold);min-height:2px}
+.bar2.p{background:transparent;border:1px dashed var(--muted)}
+.dl{display:grid;gap:12px;text-align:center;font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:8px}
+/* end of date-filtered part */
+.enddiv{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;margin-top:64px;padding:14px 0;border-top:2px solid var(--gold);border-bottom:1px solid var(--line);
+        font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.enddiv .g2{font-weight:500;letter-spacing:.02em;text-transform:none;font-size:13px;color:var(--muted)}
+/* plan out of date */
+.pwarn{border:1px solid var(--amber);border-left:4px solid var(--amber);background:rgba(245,165,36,.08);padding:14px 18px;margin:0 0 20px;font-size:14px;line-height:1.55;color:var(--soft)}
+.pwarn .pk{display:inline-block;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-right:8px}
+.pwarn b{color:var(--fg);font-weight:600}
+/* needs a look */
+.looks{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.look{background:var(--panel);padding:20px 22px;border-left:3px solid var(--amber)}
+.look h3{font:700 24px/1.05 var(--head);text-transform:uppercase}
+.look .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:10px}
+.look .meta b{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
+.look .why{font-size:13px;color:var(--amber);margin-top:8px}
+.look .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.look .act a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase}
+.look .act a:hover{border-color:var(--gold);color:var(--gold)}
+.calm{border:1px solid var(--line);padding:18px 22px;font-size:14px;color:var(--soft);line-height:1.5}
+/* what's left + account health */
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.lcard{background:var(--panel);padding:24px 24px 22px;border-top:3px solid var(--gold)}
+.lcard .lk{font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
+.lbig{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.lbig b{font:700 64px/0.9 var(--head);color:var(--fg)}
+.lbig span{font:700 22px/1 var(--head);text-transform:uppercase;color:var(--muted)}
+.lbar{height:8px;background:var(--line);position:relative;overflow:hidden}
+.lbar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold)}
+.lmeta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--muted)}
+.lnext{border-top:1px solid var(--line);padding-top:16px;margin-top:16px;font-size:14px;line-height:1.5;color:var(--soft)}
+.lnext .nk{display:block;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.lnext b{color:var(--fg);font-weight:600}
+.rowl{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.rowl:last-child{border-bottom:0}
+.rowl span:last-child{text-align:right;color:var(--fg)}
+.rowl small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.hcard{border-top-color:var(--fg)}
+/* past campaigns */
+details.past{border:1px solid var(--line)}
+details.past summary{min-height:44px;display:flex;align-items:center;padding:0 22px;cursor:pointer;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+details.past .pc{padding:16px 22px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+details.past .pc b{color:var(--fg)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer b{color:var(--soft);font-weight:600}
+/* what's new */
+.wn{position:fixed;inset:0;z-index:50}
+.wn-back{position:absolute;inset:0;background:var(--scrim)}
+.wn-panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);padding:28px 26px;overflow-y:auto}
+.wn-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.wn-x{background:transparent;border:1px solid var(--line);color:var(--fg);width:44px;height:44px;cursor:pointer;font-size:14px}
+.rel{border-top:1px solid var(--line);padding:18px 0}
+.rel h4{font:700 22px/1 var(--head);text-transform:uppercase;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rel h4 .latest{font:700 10px var(--body);letter-spacing:.12em;background:var(--gold);color:var(--on-gold);padding:3px 7px}
+.rel .when{font-size:12px;color:var(--muted);margin:6px 0 10px}
+.rel ul{list-style:none}
+.rel li{font-size:14px;color:var(--soft);line-height:1.5;padding:4px 0 4px 18px;position:relative}
+.rel li::before{content:"/";color:var(--gold);position:absolute;left:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--fg);color:var(--bg);font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+/* v3.0: text on the page background uses a slightly deeper gold / amber in light mode (4.5:1) */
+.eyebrow,h1 em,h2 em,.enddiv,.lnext .nk,.rel li::before,.facts span::before{color:var(--goldtx)}
+.vkey .a,.facts .a,.asof.old,.stamp .nxt.late,.pwarn .pk{color:var(--ambertx)!important}
+/* v3.0: theme switch, account call, no-campaign card, to do, details */
+.theme{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:2px;min-height:44px;padding:0 12px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.theme:hover{border-color:var(--fg)}
+.hero .pick{justify-content:center;margin:22px 0 0}
+.vd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border:1px solid var(--line);background:var(--panel)}
+.vd>div{padding:24px}.vd>div+div{border-left:1px solid var(--line)}
+.vd .call{font:700 clamp(48px,7vw,76px)/.95 var(--head);text-transform:uppercase;margin:10px 0 12px}
+.vd .why{color:var(--soft);font-size:15px;line-height:1.55}
+.vd .lk{font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.mini>div{padding:12px 0;border-bottom:1px solid var(--line)}
+.mini .k{font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.mini .v{font:700 36px/1.1 var(--head)}
+.mini .n{font-size:12px;color:var(--muted)}
+.vkey{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:13px;color:var(--muted)}.vkey b{font-weight:700}
+.one{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel);padding:20px 24px;border-top:3px solid var(--gold)}
+.one .big{display:block;font:700 30px/1.05 var(--head);text-transform:uppercase;margin:6px 0 8px}
+.one p{font-size:14px;color:var(--soft);line-height:1.6}
+.one a,.linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);color:var(--fg);background:transparent;text-decoration:none;font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.one a:hover,.linkbtn:hover{border-color:var(--gold);color:var(--gold)}
+.todo{border:1px solid var(--line);background:var(--panel)}
+.todo>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 22px;border-top:1px solid var(--line)}
+.todo>div:first-child{border-top:0}
+.todo b{font:700 22px/1.1 var(--head);text-transform:uppercase}.todo .tt{grid-column:1;font-size:14px;color:var(--soft)}
+.todo .own{grid-row:1/3;grid-column:2;font:700 10px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--gold);color:var(--gold);white-space:nowrap}
+.todo .src2{grid-column:1;font-size:11.5px;color:var(--muted)}
+details.dt{border:1px solid var(--line);margin-top:18px;background:var(--panel)}
+details.dt>summary{min-height:44px;display:flex;align-items:center;padding:0 22px;cursor:pointer;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+details.dt>.in{border-top:1px solid var(--line);padding:18px 22px 6px;background:var(--bg)}
+.dt .lgrid{margin-bottom:8px}
+.dt iframe{display:block;width:100%;border:0;height:600px;background:transparent}
+.dt .dk{font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--goldtx);margin:22px 0 4px}
+body.nc .cmp{display:none!important}
+@media (max-width:700px){.vd{grid-template-columns:minmax(0,1fr)}.vd>div+div{border-left:0;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (max-width:1000px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.lgrid{grid-template-columns:1fr}.lbig b{font-size:56px}}
+/* ---------- phone ---------- */
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  h1{font-size:40px} h2{font-size:32px}
+  .bar{flex-wrap:wrap}
+  .barr{width:100%;justify-content:space-between}
+  .stamp{text-align:left}
+  .todo>div{padding:14px 16px} details.dt>.in{padding:14px 12px 4px} .vd>div{padding:18px}
+  .ex-grid{grid-template-columns:1fr} .ex-big{font-size:26px}
+  .tile .v{font-size:34px}
+  .filter{position:static}
+  .filter .in{display:block}
+  .chips{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .chips button{padding:0 4px;font-size:10px;border-left:0!important;border-top:1px solid var(--line)}
+  .chips button:nth-child(-n+2){border-top:0}
+  .chips button:nth-child(even){border-left:1px solid var(--line)!important}
+  .dates{margin-top:12px}.dates label{flex:1}.dates input{min-width:0;width:100%}.dates .btn{flex-basis:100%}
+  .report .row .btn{width:100%}
+  .rstat{padding:12px 18px}.report pre{padding:18px}
+  .camp header{padding:16px 18px}
+  .swipe{display:block}
+  .chart{padding:16px}
+  .days,.dl{gap:6px}
+}
 </style>
 </head>
 <body>
-<main id="app">
-  <header class="top">
-    <nav class="menu" aria-label="Pages"><a href="./" aria-current="page">Email health</a><a href="campaigns.html">Campaigns</a></nav>
-    <div>
-      <p class="eyebrow">NBR Education · internal · totals only</p>
-      <h1>Email health</h1>
+<div class="newver" id="newBar" hidden><span>New numbers are in.</span><button id="newBtn" type="button">Show them</button></div>
+<div class="wrap">
+  <header class="bar">
+    <div class="brand">NBR<sup>®</sup> Education<small>Email KPIs · campaigns and account</small></div>
+    <div class="barr">
+      <div class="stamp">Last updated (ET)<strong id="asof">–</strong><span class="nxt" id="nxt"></span></div>
+      <button class="ver" id="verBtn" type="button" aria-haspopup="dialog">v–<span class="dot" id="verDot"></span></button>
+      <button class="theme" id="themeBtn" type="button">Dark mode</button>
     </div>
-    <section class="exec" id="exec" aria-label="Executive summary" hidden></section>
-    <p class="sline" id="sline" role="status" hidden></p>
-    <section class="attn" id="attn" aria-label="Needs attention" hidden></section>
-    <details class="pjx" id="pjx" hidden></details>
-    <div class="parts" id="parts">Loading…</div>
-    <p class="nextup" id="nextup"></p>
   </header>
-  <noscript>This page needs JavaScript to show the numbers.</noscript>
-</main>
-<script>
-const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const n = (v) => v == null ? '–' : Number(v).toLocaleString('en-US');
-const p = (v, d = 1) => v == null ? '–' : `${Number(v).toFixed(d)}%`;
-const RAG = {red:'Red', amber:'Amber', green:'Green', grey:'No rating'};
-const rag = (s, label) => `<span class="rag ${s}">${esc(label || RAG[s] || s)}</span>`;
-const day = (s) => new Date(s + 'T12:00:00').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
-const ago = (iso) => { if (!iso) return ''; const h = (Date.now() - new Date(iso)) / 36e5; return h < 1 ? 'under an hour ago' : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`; };
 
-Promise.all([fetch('data.json?t=' + Date.now()).then(r => r.json()),
-  fetch('daily.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)])
-  .then(([D, DS]) => render(D, DS)).catch((e) => { document.getElementById('parts').textContent = 'Could not load data.json'; console.error(e); });
+  <div class="hero">
+    <div class="eyebrow" id="heroLab">NBR® Education · Email KPIs</div>
+    <h1>The numbers. <em>Every day.</em></h1>
+    <p id="heroSub">Loading…</p>
+    <div class="facts" id="facts"></div>
+    <div class="pick cmp" id="pick" hidden><span>Campaign</span><div class="chips" id="campChips" role="group" aria-label="Campaign"></div></div>
+  </div>
 
-function render(D, DS) {
-  const app = document.getElementById('app'), M = D.mail, G = D.gmail, R = D.reach, X = D.next, S = D.status;
-  // "Last updated" for each part: green dot when fresh, amber when older than the limit (re-checked in the browser,
-  // so a page left open also turns amber). Postmaster gets 24 h more because Google reports 1–2 days late.
-  const short = (iso) => new Date(iso).toLocaleString('en-US', {timeZone:'America/New_York', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) + ' ET';
-  const agoS = (iso) => { const h = (Date.now() - new Date(iso)) / 36e5; return h < 1 ? '<1 h ago' : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`; };
-  const NAME = {ghl:'GHL email numbers', gmail:'Google Postmaster', api:'GHL API'};
-  const NOTE = {ghl:'Mac, every 6 h · amber over 8 h', gmail:'one read behind · amber over 14 h', api:'GitHub, every 6 h · amber over 8 h'};
-  const box = (title, time, note, lv) => `<div class="part"><div class="pt"><i class="dot ${lv || ''}" role="img" aria-label="${lv ? 'Out of date' : 'Fresh'}"></i><span>${esc(title)}</span></div><div class="tm">${time}</div><div class="nt">${esc(note)}</div></div>`;
+  <section aria-labelledby="h-call" style="padding-top:16px">
+    <div class="eyebrow">Whole account · last 7 days</div>
+    <h2 id="h-call">Can we send <em>email today?</em></h2>
+    <p class="sub" id="callSub">The whole NBR account. Not affected by the date filter. Worked out by fixed rules in config.json.</p>
+    <div class="vd" id="vd"><div>Loading…</div></div>
+    <div class="vkey"><span><b class="g">Send</b> every number green 3 days in a row and Gmail OK</span><span><b class="a">Send small</b> over a line, or not green 3 days yet</span><span><b class="r">Hold</b> GHL notice, complaints over 0.3%, or yesterday over a red line with 300+ sent</span></div>
+  </section>
 
-  /* ---------- Needs attention. Flag 1 (DATA OUT OF DATE) is worked out here from this browser's clock and the read times
-     in data.json, so it shows even when no update has run at all. The other flags come from data.json (scripts/pull.py). */
-  const CMD = D.commands || {};
-  const ageH = (iso) => iso ? (Date.now() - new Date(iso)) / 36e5 : Infinity;
-  const SECNAME = {email:'section 1', reach:'section 2', gmail:'section 3', next:'section 4'};
-  const lateParts = [...D.parts.map(pt => ({key: pt.key, at: pt.read_at, amber: pt.amber_h ?? limitOld(pt.key), red: pt.red_h ?? 48})),
-    {key: 'page', at: D.updated_at, amber: (D.page_late || {}).amber_h ?? D.stale_hours, red: (D.page_late || {}).red_h ?? 48}]
-    .map(x => ({...x, h: ageH(x.at)})).filter(x => x.h > x.amber);
-  function limitOld(k) { return D.stale_hours + (k === 'gmail' ? 24 : 0); }
-  const STALE = {
-    ghl: {sec: ['email', 'reach'], cmd: 'mac_read', txt: (t, a) => `GHL email numbers were last updated ${t} (${a}), so sections 1 and 2 may not show today's sends. Don't use them for decisions until they update.`},
-    api: {sec: ['next', 'reach'], cmd: 'api_run', txt: (t, a) => `The GHL API read (GitHub Action, every 6 h) was last updated ${t} (${a}), so section 4's scheduled sends, the whole-list counts and failed sends per day may be out of date. Don't use them for decisions until they update.`},
-    gmail: {sec: ['gmail'], cmd: 'mac_read', txt: (t, a) => `Google Postmaster numbers were last updated ${t} (${a}), so section 3 (Gmail checks) may be out of date. Google itself runs 1–2 days late, but this is later than that.`},
-    page: {sec: ['email', 'reach', 'gmail', 'next'], cmd: 'api_run', txt: (t, a) => `The page was last built ${t} (${a}): the GitHub Action hasn't run since, so every section may be out of date.`},
-  };
-  const longT = (iso) => { const o = (x) => new Date(iso).toLocaleString('en-US', {timeZone:'America/New_York', ...x});
-    return `${o({weekday:'short'})} ${o({month:'short', day:'numeric'})}, ${o({hour:'numeric', minute:'2-digit'})} ET`; };
-  const partLevel = {};
-  const staleFlags = lateParts.map(x => {
-    const lv = (x.h > x.red || lateParts.length >= 2) ? 'red' : 'amber';
-    partLevel[x.key] = lv;
-    const t = x.at ? longT(x.at) : 'never', a = x.at ? agoS(x.at) : 'no read yet';
-    return {id: 'stale', key: 'stale:' + x.key, level: lv, label: 'Data out of date', text: STALE[x.key].txt(t, a), sections: STALE[x.key].sec,
-            cmd: STALE[x.key].cmd, read_label: x.at ? longT(x.at) : 'never', stale: true, src: 'browser', vars: {kind: x.key, ago: x.at ? a : 'never'}};
-  });
-  // the GHL block notice: once its end time passes, the page can't confirm sending is back until the next read
-  const built = (D.attention || []).map(f => {
-    const until = M.sending && M.sending.until;
-    if (f.id === 'blocked' && f.level === 'red' && until && Date.now() > new Date(until))
-      return {...f, level: 'amber', label: 'Sending was blocked', text: `The last read showed GHL blocking email until ${M.sending.until_label}. That time has passed, but no read since then has confirmed sending is back. Run the update to check.`,
-              vars: {...(f.vars || {}), kind: 'expired'}};
-    return f;
-  });
-  const ORDER = ['blocked', 'into_block', 'not_delivering', 'sender', 'stale', 'health', 'xcheck', 'changed', 'big_send', 'nothing'];
-  const flags = [...staleFlags, ...built].sort((a, b) => (a.level === 'red' ? 0 : 1) - (b.level === 'red' ? 0 : 1) || ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
-  /* Plain words (config.json → plain): every alert as title / what it means / to do / collapsed Details. Alerts that share
-     a cause (config plain.merge) show once and count once; 'pj' alerts go to the collapsed "For PJ (technical)" section and
-     aren't counted. Wording and layout only: the alerts themselves (data.json → attention) are unchanged. */
-  const PL = D.plain || {}, PT = PL.types || {}, SL = PL.status_line || {};
-  const fill = (t, v) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m);
-  const items = [];
-  const used = new Set();
-  flags.forEach((f, i) => {
-    if (used.has(i)) return;
-    const rule = (PL.merge || []).find(r => r.ids.includes(f.id) && (!r.kind || (f.vars || {}).kind === r.kind));
-    let members = [f];
-    if (rule) {
-      const by = (f.vars || {})[rule.by];
-      const mates = flags.map((g, k) => [g, k]).filter(([g, k]) => k !== i && !used.has(k) && rule.ids.includes(g.id) && g.id !== f.id &&
-        (!rule.kind || (g.vars || {}).kind === rule.kind) && by != null && (g.vars || {})[rule.by] === by);
-      if (mates.length) { mates.forEach(([, k]) => used.add(k)); members = [f, ...mates.map(([g]) => g)]; }
-    }
-    used.add(i);
-    const merged = members.length > 1;
-    const v = Object.assign({}, ...members.map(m => m.vars || {}));
-    const type = merged ? rule.as : f.id;
-    if (type === 'health') v.items = (v.keys || []).map(k => (PL.health_words || {})[k] || k).join(', and ');
-    const base = PT[type + ':' + v.kind] || PT[type] || {audience: 'team', short: f.label, title: f.label, means: f.text, todo: ''};
-    const ov = (PL.overrides || []).find(o => o.type === type && o.name === v.name) || {};
-    const T = {...base, ...ov};
-    items.push({level: members.some(m => m.level === 'red') ? 'red' : 'amber', members, audience: T.audience || 'team',
-      short: fill(T.short, v), title: fill(T.title, v), means: fill(T.means, v), todo: fill(T.todo, v), who: (PL.who || {})[T.who] || '', impact: T.impact ? fill(T.impact, v) : ''});
-  });
-  items.sort((a, b) => (a.level === 'red' ? 0 : 1) - (b.level === 'red' ? 0 : 1));
-  const boxItems = items.filter(x => x.audience !== 'pj'), pjItems = items.filter(x => x.audience === 'pj');
-  // section tags and status dots follow the alerts in the team box only ("For PJ" alerts tag nothing)
-  const RANKC = {grey: 0, green: 0, amber: 1, red: 2};
-  const SKEY = {email: 'mail', reach: 'reach', gmail: 'gmail', next: 'next'};
-  const secTag = {};
-  boxItems.flatMap(x => x.members).forEach(f => f.sections.forEach(s => {
-    const k = SKEY[s]; if (RANKC[f.level] > RANKC[S[k]]) S[k] = f.level;
-    const cur = secTag[s] || {level: 'amber', stale: false, other: false};
-    if (f.level === 'red') cur.level = 'red';
-    if (f.stale) cur.stale = true; else cur.other = true;
-    secTag[s] = cur;
-  }));
-  window.__tag = (s) => { const t = secTag[s]; return t ? `<span class="ntag ${t.level}">${t.other ? 'needs attention' : 'out of date'}</span>` : ''; };
-  const SRC = PL.sources || {};
-  const card = (x, idx) => {
-    const cmds = [...new Set(x.members.map(m => m.cmd).filter(c => CMD[c]))];
-    const det = x.members.map(m => `<p><b>${esc(m.label)}:</b> ${esc(m.text)}</p>`).join('') +
-      `<p>${[...new Set(x.members.map(m => SRC[m.src || m.cmd]).filter(Boolean))].map(s => 'Source: ' + esc(s)).join(' · ')}` +
-      `${x.members[0].read_label ? ` · Last read ${esc(x.members[0].read_label)}` : ''}` +
-      `${(() => { const sc = [...new Set(x.members.flatMap(m => m.sections))]; return sc.length ? ` · Affects ${esc(sc.map(s => SECNAME[s]).join(', '))}` : ''; })()}` +
-      ` · Alert key: ${esc(x.members.map(m => m.key).join(' + '))}</p>` +
-      cmds.map(c => `<p><button type="button" class="fcopy" data-cmd="${esc(c)}" title="${esc(CMD[c].kind)}">⧉ ${esc(CMD[c].button || 'Copy command')}</button> <span>(${esc(CMD[c].kind)})</span></p>`).join('');
-    return `<article class="flag ${x.level}" data-flag="${esc(x.members.map(m => m.key).join(' + '))}">
-      <span class="fk">${esc((PL.labels || {})[x.level] || x.level)}</span>
-      <h3 class="ft">${esc(x.title)}</h3>
-      <p class="fmn">${esc(x.means)}</p>
-      ${x.todo ? `<p class="ftd"><b>To do:</b> ${x.who ? `<b>${esc(x.who)}</b> ` : ''}${esc(x.todo)}</p>` : ''}
-      <details><summary>${esc(PL.details_label || 'Details')}</summary><div class="fdl">${det}</div></details></article>`;
-  };
-  const attn = document.getElementById('attn');
-  if (boxItems.length) {
-    attn.hidden = false;
-    attn.innerHTML = `<p class="ah">${esc(PL.box_title || 'Needs attention')} · ${boxItems.length}</p>` + boxItems.map(card).join('');
-  }
-  const pjx = document.getElementById('pjx');
-  if (pjItems.length) {
-    pjx.hidden = false;
-    pjx.innerHTML = `<summary>${esc(PL.pj_title || 'For PJ (technical)')} · ${pjItems.length}</summary>` +
-      (PL.pj_note ? `<p class="pjn">${esc(PL.pj_note)}</p>` : '') + `<div class="attn">${pjItems.map(card).join('')}</div>`;
-  }
-  document.querySelectorAll('.fcopy').forEach(b => { const lbl = b.textContent; b.onclick = async () => {
-    const c = CMD[b.dataset.cmd]; let ok = false;
-    try { await navigator.clipboard.writeText(c.text); ok = true; }
-    catch (e) { const t = document.createElement('textarea'); t.value = c.text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-      document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); }
-    b.textContent = ok ? `Copied: paste into ${c.kind.startsWith('Claude') ? 'Claude Code' : 'Terminal'}` : 'Copy failed, try again';
-    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = lbl; }, 2500);
-  }; });
+  <section class="nocamp" id="noCamp" hidden aria-label="No campaign running"><div class="one" id="noCampBox"></div></section>
 
-  // One plain, honest status line (rules in config.json → plain.status_line)
-  const RCV = D.recovery || {items: []};
-  // the freshness check follows the browser clock, like the "Last updated" boxes
-  RCV.items.forEach(it => { if (it.key === 'fresh' && it.read_at) { const ok = ageH(it.read_at) < it.limit_h;
-    it.status = ok ? 'pass' : 'notyet'; it.detail = `Last read ${longT(it.read_at)} (${agoS(it.read_at)}${ok ? `, under ${it.limit_h} h old` : `, over ${it.limit_h} h`}).`; } });
-  // Where email stands: one state for the status line AND the executive summary (rules: config.json → plain.status_line)
-  const NUM = SL.numbers || [], word = (k) => NUM[k] || String(k);
-  const standing = (() => {
-    const s = M.sending || {}, over = s.until && Date.now() > new Date(s.until);
-    const chk = Object.fromEntries(RCV.items.map(it => [it.key, it]));
-    const notPassed = RCV.items.filter(it => it.status !== 'pass' && it.status !== 'toofew');
-    const end = RCV.last_end_label ? RCV.last_end_label.replace(/^\w+ /, '') : 'the last pause';
-    const ge = chk.gmail_errors, TW = SL.turned_words || {};
-    const turned = ge ? (ge.rate >= 50 ? TW.most : ge.rate >= 10 ? TW.some : TW.none) : '';
-    if ((s.state === 'blocked' || s.state === 'limited') && !s.expired && !over) return {key: 'paused', v: {until: s.until_label || 'further notice'}, lv: 'red'};
-    if ((s.state === 'blocked' || s.state === 'limited') && s.until_label) return {key: 'pause_over', v: {until: s.until_label}, lv: 'amber'};
-    if (ge && ge.status === 'notyet') return {key: 'gmail_rejecting', v: {how_many: ge.how_many, rate: Math.round(ge.rate), date: ge.date_label, end}, lv: 'red'};
-    if (ge && ge.status === 'toofew') return {key: 'gmail_toofew', v: {since: ge.toofew_since || end, how_many_turned: turned, end}, lv: 'amber'};
-    if (chk.volume && chk.volume.status !== 'pass') return {key: 'untested', v: {end: chk.volume.last_tested || end, since: chk.volume.last_tested || end}, lv: 'amber'};
-    if (RCV.items.length && !notPassed.length) return {key: 'working', v: {}, lv: 'green'};
-    if (chk.letting_out && chk.letting_out.status === 'notyet') {
-      const last = [...(M.fails_by_day || [])].reverse().find(r => r.failed > 0);
-      return {key: 'failing', v: {count: last ? n(last.failed) : 'some', day: last ? last.label : 'a recent day'}, lv: 'amber'};
-    }
-    return {key: 'checks_open', v: {k: word(notPassed.length).toLowerCase(), N: word(RCV.items.length).toLowerCase(), names: notPassed.map(x => x.short).join(', '), end}, lv: 'amber'};
-  })();
-  const reds = boxItems.filter(x => x.level === 'red'), ambers = boxItems.filter(x => x.level !== 'red');
-  {
-    const parts = [];
-    const cap = (t) => t.replace(/^(\w)/, c => c.toUpperCase());
-    parts.push(cap(fill(SL[standing.key], standing.v)));
-    lateParts.forEach(x => parts.push(fill(SL.late, {part: (SL.part_names || {})[x.key] || x.key, is: (SL.part_is || {})[x.key] || 'is', when: x.at ? longT(x.at) : 'never'})));
-    const heads = ambers.length === 1 ? SL.heads_1 : fill(SL.heads_n, {N: word(ambers.length)});
-    if (reds.length) {
-      parts.push(fill(reds.length === 1 ? SL.fix_1 : SL.fix_n, {N: word(reds.length), names: reds.map(x => x.short).join(', ')}));
-      if (ambers.length) parts.push(heads);
-    } else parts.push(!ambers.length ? SL.none : fill(ambers.length === 1 ? SL.none_heads_1 : SL.none_heads_n, {N: word(ambers.length)}));
-    const sl = document.getElementById('sline');
-    sl.textContent = parts.filter(Boolean).join(' ');
-    sl.className = 'sline ' + (reds.length || standing.lv === 'red' ? 'red' : (ambers.length || standing.lv === 'amber' || lateParts.length) ? 'amber' : 'green');
-    sl.hidden = false;
-  }
+  <section aria-labelledby="h-sw">
+    <div class="eyebrow">Executive summary</div>
+    <h2 id="h-sw">The <em>so what.</em></h2>
+    <p class="sub" id="swSub">One headline, one win, one watch for the whole page, by fixed rules. Read this first.</p>
+    <div class="ex-grid" id="sowhat"></div>
+  </section>
 
-  // Executive summary (config.json → plain.summary): lines 1–3 from data, 4–5 hand-written with their edit date
-  const SM = PL.summary || {};
-  const summaryLines = [];
-  if (SM.labels) {
-    const W = SM.where || {};
-    summaryLines.push({k: 'where', t: fill(W[standing.key] || SL[standing.key], standing.v)});
-    const from = SM.happened_from || '0000';
-    const ps = (D.history || {pauses: []}).pauses.filter(r => ['blocked', 'limited'].includes(r.kind) && (r.start || '') >= from);
-    const md = (x) => new Date((x.length === 10 ? x + 'T12:00:00-05:00' : x)).toLocaleDateString('en-US', {timeZone: 'America/New_York', month: 'short', day: 'numeric'});
-    const range = (r) => { const a = md(r.start), b = r.end ? md(r.end) : 'now'; return a.split(' ')[0] === b.split(' ')[0] ? `${a}–${b.split(' ')[1]}` : `${a}–${b}`; };
-    const tot = ps.reduce((a, r) => a + (r.failed || 0), 0);
-    const about = tot >= 1000 ? n(Math.round(tot / 1000) * 1000) : n(tot);
-    summaryLines.push({k: 'happened', t: (ps.length ? fill(SM.happened, {times: (SM.times || {})[ps.length] || `${ps.length} times`, ranges: ps.map(range).join(' and '), failed: about})
-      : fill(SM.happened_none, {from: md(from)})) + (SM.causes ? ' ' + SM.causes : '')});
-    const redImp = reds.map(x => x.impact).filter(Boolean);
-    let imp = redImp.length ? redImp[0] + (redImp.length > 1 ? ' ' + fill(SM.impact_more, {n: redImp.length - 1}) : '') : SM.impact_none;
-    const e1 = (D.reach || {}).email1;
-    if (SM.impact_extra && e1 && e1.meant) imp += ' ' + fill(SM.impact_extra, {delivered: n(e1.delivered), meant: n(e1.meant)});
-    summaryLines.push({k: 'impact', t: imp});
-    ['doing', 'asks'].forEach(k => { const x = SM[k] || {}; const age = x.edited ? (Date.now() - new Date(x.edited + 'T12:00:00-05:00')) / 864e5 : Infinity;
-      summaryLines.push({k, t: x.text || '', edited: x.edited, stale: age > (SM.stale_days ?? 7)}); });
-    const ex = document.getElementById('exec');
-    const edd = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : 'never';
-    ex.innerHTML = `<div class="exh"><h2>${esc(SM.title || 'Executive summary')}</h2><span class="note">${esc(fill(SM.as_of || 'as of {when}', {when: D.updated_label}))}</span></div>
-      <dl>${summaryLines.map(l => `<dt>${esc(SM.labels[l.k])}</dt><dd>${esc(l.t)}${l.k === 'doing' || l.k === 'asks'
-        ? ` <span class="ed${l.stale ? ' stale' : ''}">${esc(fill(l.stale ? SM.stale_note : SM.edited_note, {date: edd(l.edited)}))}</span>` : ''}</dd>`).join('')}</dl>`;
-    ex.hidden = false;
-    window.__summaryText = `${SM.title || 'Executive summary'} (${fill(SM.as_of || 'as of {when}', {when: D.updated_label})})\n` +
-      summaryLines.map((l, i) => `${i + 1}. ${SM.labels[l.k]}: ${l.t}`).join('\n');
-  }
-
-  const partsHtml = D.parts.map(pt => box(NAME[pt.key] || pt.label, esc(pt.read_at ? `${short(pt.read_at)} · ${agoS(pt.read_at)}` : (pt.read_label || 'not read yet')),
-    NOTE[pt.key] || pt.how, partLevel[pt.key])).join('');
-  document.getElementById('parts').innerHTML = partsHtml + box('Page built', esc(short(D.updated_at)), `amber if over ${(D.page_late || {}).amber_h ?? D.stale_hours} h`, partLevel.page);
-  { // "Updates every 6 hours · next update <time ET>" from config.json → schedule (New York time)
-    const SC = D.schedule || {}, times = SC.update_times_et || [];
-    const nyNow = new Date(new Date().toLocaleString('en-US', {timeZone: 'America/New_York'}));
-    const mins = nyNow.getHours() * 60 + nyNow.getMinutes();
-    const tm = times.map(t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; }).sort((a, b) => a - b);
-    const nx = tm.find(t => t > mins), tomorrow = nx === undefined, v = tomorrow ? tm[0] : nx;
-    if (tm.length) { const h = Math.floor(v / 60), m = v % 60, ap = h < 12 ? 'AM' : 'PM', h12 = ((h + 11) % 12) + 1;
-      document.getElementById('nextup').textContent = fill(SC.line || 'Next update {next}', {next: `${tomorrow ? 'tomorrow ' : ''}${h12}:${String(m).padStart(2, '0')} ${ap} ET`}); }
-  }
-
-  app.append($(`<nav class="strip" aria-label="Section status">
-    <a href="#email"><span class="t">1 · Is email working?</span>${rag(S.mail)}${__tag('email')}</a>
-    <a href="#reach"><span class="t">2 · Who is getting our emails</span>${rag(S.reach)}${__tag('reach')}</a>
-    <a href="#gmail"><span class="t">3 · Gmail checks</span>${rag(S.gmail)}${__tag('gmail')}</a>
-    <a href="#next"><span class="t">4 · What's going out next</span>${rag(S.next)}${__tag('next')}</a></nav>`));
-
-  const Rp = D.report;
-  const rep = $(`<section class="panel pad report" aria-label="Daily report"><dl>
-    <dt>Headline</dt><dd>${esc(Rp.headline)}</dd><dt>Win</dt><dd>${esc(Rp.win)}</dd><dt>Watch</dt><dd>${esc(Rp.watch)}</dd></dl>
-    <div class="row"><span class="note">Daily report for ${day(D.report_date || D.today)} · made by the 8:00 AM ET update · rules fixed in config.json</span>
-    <button class="btn" type="button" id="copy">Copy daily report</button></div></section>`);
-  app.append(rep);
-  rep.querySelector('#copy').onclick = async (ev) => {
-    let txt = `${Rp.headline}\n${Rp.win}\n${Rp.watch}`; try { txt = (await (await fetch('report.txt?t=' + Date.now())).text()).trim(); } catch (e) {}
-    if (window.__summaryText) txt = window.__summaryText + '\n\n' + txt;          // executive summary first
-    try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-    ev.target.textContent = 'Copied'; setTimeout(() => ev.target.textContent = 'Copy daily report', 1800);
-  };
-
-  /* ---------- 1. Is email working? */
-  const s = M.sending;
-  const sendBox = s ? `<div class="callout ${s.expired || s.stale ? 'amber' : s.state === 'blocked' ? 'red' : s.state === 'limited' ? 'amber' : 'green'}">
-      <b>GHL sending: ${esc({blocked:'Blocked', limited:'Limited', normal:'Normal'}[s.state] || s.state)}</b>${s.until_label && s.state !== 'normal' ? ` until ${esc(s.until_label)}` : ''}
-      <br>${esc(s.title || 'No notice in GHL.')}
-      <br><span style="opacity:.85">GHL notice as read ${esc(s.read_label)}${s.expired ? '. That time has passed; the next read will confirm whether sending is back.' : ''}${s.stale ? '. This read is out of date.' : ''}</span></div>`
-    : `<div class="callout grey"><b>GHL sending status: not read yet</b></div>`;
-  const RCC = D.recovery_cfg || {}, RW = {pass: 'Pass', notyet: 'Not yet', notread: 'Not read', ...(RCC.status_words || {})};
-  const recoveryHtml = RCV.items.length ? `<div class="panel pad" id="recovery"><h3>${esc(RCC.title || 'Is it really working?')}</h3>
-    ${RCC.intro ? `<p class="note" style="margin-top:2px">${esc(RCC.intro)}</p>` : ''}
-    <ul class="rc">${RCV.items.map(it => `<li><span class="rl">${esc(it.label)}</span><span class="rs ${it.status}">${esc(RW[it.status])}</span><span class="rd">${esc(it.detail)}</span></li>`).join('')}</ul>
-    ${RCV.engagement && RCC.engagement ? `<div class="eng"><h3 style="font-size:13px">${esc(RCC.engagement.title)}</h3>
-      <p style="margin:2px 0 6px">${esc(fill(RCC.engagement.line, {...RCV.engagement, open_pct: RCV.engagement.open_pct ?? '–', delivered: n(RCV.engagement.delivered)}))}</p>
-      <ul class="warn">${RCV.engagement.days.map(x => `<li>${esc(x.label)}: <b>${x.open_pct == null ? '–' : x.open_pct + '%'}</b> opened · <b>${n(x.clicks)}</b> click${x.clicks === 1 ? '' : 's'} <span class="s" style="display:inline">(${n(x.delivered)} delivered)</span></li>`).join('')}</ul>
-      <p class="note" style="margin-top:6px">${esc(RCC.engagement.note)}</p></div>` : ''}</div>` : '';
-  const HI = D.history || {pauses: [], warnings: []}, HC = D.history_cfg || {};
-  const pday = (x) => !x ? '–' : x.length === 7 ? new Date(x + '-15T12:00:00').toLocaleDateString('en-US', {month: 'short', year: 'numeric'})
-    : x.length === 10 ? day(x) : longT(x);
-  const pausesHtml = `<div class="panel" id="pauses"><div class="pad" style="padding-bottom:4px"><h3>${esc(HC.title || 'Sending pauses')}</h3>
-    <p class="note" style="margin-top:2px">${esc(HC.intro || '')}</p></div>
-    <table class="stack ph"><thead><tr><th>Start</th><th>End</th><th>What GHL did</th><th class="r">Emails that failed</th><th>Source</th></tr></thead><tbody>
-    ${[...HI.pauses].reverse().map(r => `<tr><td class="first">${esc(pday(r.start))}</td><td data-l="End">${esc(r.end_label || pday(r.end))}</td>
-      <td data-l="What GHL did" class="full">${esc(r.what)}${(r.ghl_text || r.notes) ? `<details><summary>Details</summary>${r.ghl_text ? `<p>GHL's words: “${esc(r.ghl_text)}”</p>` : ''}${r.notes ? `<p>${esc(r.notes)}</p>` : ''}${r.failed_days ? `<p>Failed sends counted over ${r.failed_days} day${r.failed_days > 1 ? 's' : ''} (GHL API per day when complete, else the Mac read).</p>` : ''}</details>` : ''}</td>
-      <td data-l="Emails that failed" class="r">${r.failed == null ? '<span class="s">not counted</span>' : n(r.failed)}</td>
-      <td data-l="Source" class="full"><span class="s">${esc(r.source || '')}</span></td></tr>`).join('') || '<tr><td colspan="5">No pauses recorded.</td></tr>'}
-    </tbody></table>
-    ${HI.warnings.length ? `<div class="pad" style="border-top:1px solid var(--line)"><h3 style="font-size:13px">${esc(HC.warnings_title || 'GHL warning emails')}</h3>
-      <p class="note" style="margin:2px 0 8px">${esc(fill(HC.warnings_note || '', {healthy: HI.warnings[0].healthy_under_pct}))}</p>
-      <ul class="warn">${HI.warnings.map(w => `<li>${esc(day(w.date))}: block rate <b>${w.rate_pct}%</b> <span class="s" style="display:inline">· ${esc(w.source)}</span></li>`).join('')}</ul></div>` : ''}</div>`;
-  const T1 = M.tiles_day;
-  app.append($(`<section id="email">
-    <div class="shead"><div class="l"><h2>1 · Is email working?</h2>${rag(S.mail)}${__tag('email')}</div>
-      <span class="src">Source: GHL email reporting (the numbers behind Email Analytics and Bounce Classification), read on the Mac every 6 hours</span></div>
-    <div class="dfl" id="dfl"></div>
-    ${recoveryHtml}
-    ${sendBox}
-    ${pausesHtml}
-    <div class="panel" id="totals"></div>
-    ${M.yesterday_read ? '' : `<p class="note">Yesterday hasn't been read yet (the next update reads it). The ratings below use ${esc(M.rate_label || 'no day')}.</p>`}
-    <div><h3 style="margin-bottom:8px">Health numbers · rated on ${esc(M.rate_label || '–')}${M.few ? ` <span class="few">${esc(fewTxt(M.few.sent))}</span>` : ''} · trend for <span class="rgname">the picked days</span> (hover or tap a day)</h3>
-    <div class="grid3" id="cards"></div></div>
-    <div class="grid2">
-      <div class="panel pad"><h3>Failed sends per day (GHL didn’t send)</h3><div class="spark" id="failchart"></div>
-        <div id="freasons"></div></div>
-      <div class="panel"><div class="pad" style="padding-bottom:4px"><h3>Top bounce and block reasons, <span class="rgname">the picked days</span></h3></div>
-        <table class="stack lt"><thead><tr><th>Provider</th><th>Reason</th><th class="r">Count</th></tr></thead><tbody id="btbody"></tbody></table>
-        <p class="note pad" id="bnote" style="padding-top:0" hidden></p></div>
+  <section aria-labelledby="h-rep">
+    <div class="eyebrow">Copy and send</div>
+    <h2 id="h-rep">Daily report <em>for Anna and Danielle.</em></h2>
+    <p class="sub">The only daily report. Campaign lines are made by the first update after 7:00 AM ET and kept for the day (they cover yesterday, midnight to midnight ET); the account line on top follows the call above. Tap the button and paste it into Slack.</p>
+    <div class="report">
+      <div class="rstat"><span class="rtag" id="rTag">…</span><span id="rStat"></span></div>
+      <pre id="rep">Loading…</pre>
+      <div class="row"><span class="hint">Copies the text above, ready to paste.</span><button class="btn" id="copyBtn" type="button">Copy report</button></div>
     </div>
-  </section>`));
-  const cards = document.getElementById('cards'), SPARKS = [];
-  M.metrics.forEach((m, i) => {
-    const unitD = ['complaint_pct', 'gmail_spam_pct', 'unsub_pct'].includes(m.key) ? 3 : 2;
-    const c = $(`<div class="panel card"><div class="top2"><span class="k">${esc(m.label)}</span>${rag(m.level, m.key === 'click_pct' ? 'Trend only' : null)}</div>
-      <div class="v">${p(m.value, unitD)}</div><div class="how">${esc(m.note || '')}${M.few && m.level === 'grey' && !['click_pct', 'gmail_spam_pct'].includes(m.key) ? ` <span class="few">${esc(fewTxt(M.few.sent))}</span>` : ''}</div>
-      <div class="spark" id="sp${i}"></div>
-      <div class="th">${esc(m.how || '')} · ${esc(m.thresholds)}</div><div class="th">Source: ${esc(m.source)}</div></div>`);
-    cards.append(c);
-    SPARKS.push({el: c.querySelector('#sp' + i), key: m.key, dec: unitD, missing: m.key === 'gmail_spam_pct' ? 'No Gmail figure' : 'Not read'});
-  });
-  // the auth card: SPF / DKIM / DMARC as GHL shows them (Gmail compliance)
-  const auth = G.requirements.filter(r => /SPF|DMARC|DNS/.test(r.req));
-  cards.append($(`<div class="panel card"><div class="top2"><span class="k">SPF / DKIM / DMARC · ${esc(G.domain)}</span>${rag(auth.length ? (auth.every(r => r.status === 'COMPLIANT') ? 'green' : 'red') : 'grey', auth.length ? null : 'Not read')}</div>
-    <ul class="req">${auth.map(r => `<li><span>${esc(r.req)}</span><b class="lvl ${r.status === 'COMPLIANT' ? 'green' : 'red'}">${r.status === 'COMPLIANT' ? '✓ Pass' : '✗ ' + esc(r.status)}</b></li>`).join('') || '<li>Not read yet</li>'}</ul>
-    <div class="th">Source: Gmail compliance in GHL’s Postmaster connection${G.refreshed_label ? ', updated ' + esc(G.refreshed_label) : ''}</div></div>`));
+  </section>
 
-  /* ---------- 2. Who is getting our emails */
-  const L = R.list, E1 = R.email1;
-  const whyTxt = (w) => !w ? '' : [
-    w.ghl ? `<span>Blocked by GHL / sending paused <b>${n(w.ghl)}</b>${w.not_sent ? ` <span>(${n(w.not_sent)} never sent: paused)</span>` : ''}</span>` : '',
-    w.sender ? `<span>Sender not allowed <b>${n(w.sender)}</b></span>` : '',
-    w.bounced ? `<span>Bounced <b>${n(w.bounced)}</b></span>` : '',
-    w.provider ? `<span>Rejected by Gmail, Outlook… <b>${n(w.provider)}</b></span>` : '',
-    w.skipped ? `<span>Skipped (unsubscribed, DND, invalid) <b>${n(w.skipped)}</b></span>` : ''].filter(Boolean).join('');
-  const sendRowHtml = (r) => {
-    if (r.scheduled) return `<tr><td class="first">${esc(r.label)}, ${esc(r.time)}<span class="s">scheduled</span></td><td data-l="Send" class="wrapname">${esc(r.name)}</td>
-      <td data-l="Meant for" class="r">${r.meant ? (r.meant_note ? '~' : '') + n(r.meant) : '–'}<span class="s">${esc(r.meant_note || '')}</span></td><td data-l="Reached" class="r">not sent yet</td><td class="full"></td></tr>`;
-    const pc = r.meant ? Math.round(100 * r.reached / r.meant) : 0;
-    return `<tr><td class="first">${esc(r.label)}<span class="s">${esc(r.time)}</span></td>
-      <td data-l="Send" class="wrapname">${esc(r.name)}<span class="s">${r.kind === 'warmup' ? 'warm-up workflow, this day' : 'campaign'}</span></td>
-      <td data-l="Meant for" class="r">${n(r.meant)}</td>
-      <td data-l="Reached" class="r">${n(r.reached)}<span class="s">${pc}% · ${n(r.not_reached)} didn’t</span></td>
-      <td class="full" style="min-width:200px"><div class="bar" role="img" aria-label="${pc}% reached"><i class="ok" style="width:${pc}%"></i><i class="no" style="width:${100 - pc}%"></i></div><div class="why" style="margin-top:6px">${whyTxt(r.why)}</div></td></tr>`;
-  };
-  const rowsHtml = R.rows.map(sendRowHtml).join('');
-  app.append($(`<section id="reach">
-    <div class="shead"><div class="l"><h2>2 · Who is getting our emails</h2>${rag(S.reach)}${__tag('reach')}</div>
-      <span class="src">Per send, <span class="rgname">the picked days</span> (date filter in section 1) · source: GHL campaign stats and email reporting</span></div>
-    <div class="legend"><span><i style="background:var(--c1)"></i>Reached (delivered)</span><span><i style="background:var(--miss)"></i>Didn’t reach</span></div>
-    <div class="panel"><table class="stack lt"><thead><tr><th>When (ET)</th><th>Send</th><th class="r">Meant for</th><th class="r">Reached</th><th>Reached vs didn’t, and why</th></tr></thead>
-      <tbody id="reachRows">${rowsHtml || '<tr><td colspan="5">No sends in this window.</td></tr>'}</tbody></table></div>
-    <p class="note">“Blocked by GHL” = GHL didn’t send the email (its error text says why, see section 1). “Rejected by Gmail, Outlook…” = provider blocks. Warm-up rows are one per day for the WU 5 workflow. GHL’s parts can add up to a few more than “didn’t reach” because GHL counts some retries twice.</p>
-    ${E1 ? `<div class="callout amber"><b>BFCM Email 1 check: ${n(E1.delivered)} emails were actually delivered.</b><br>
-      Meant for ${n(E1.meant)} · GHL processed ${n(E1.processed)} (that’s the “3,900”) · ${n(E1.accepted)} were handed to email providers · <b>${n(E1.delivered)} reached people</b> · ${n(E1.hard)} bounced · ${n(E1.failed)} failed (GHL didn’t send) · ${n(E1.skipped)} skipped · ${n(E1.not_processed)} never processed (paused). The “400 sent” in the Nov 23 audit was GHL’s sent counter part-way through the send.</div>` : ''}
-    ${L ? `<div class="panel pad"><h3>The whole list, today: who we can email</h3>
-      <div class="bar" style="height:14px;margin:10px 0 8px" role="img" aria-label="${Math.round(100 * L.can_email / L.total)}% can be emailed"><i class="ok" style="width:${100 * L.can_email / L.total}%"></i><i class="no" style="width:${100 - 100 * L.can_email / L.total}%"></i></div>
-      <table class="lt" style="font-size:14px"><tbody>
-        <tr><td><b>Can email now</b></td><td class="r"><b>${n(L.can_email)}</b> of ${n(L.total)} contacts (${p(100 * L.can_email / L.total, 0)})</td></tr>
-        <tr><td>Email DND on (includes everyone who unsubscribed)</td><td class="r">${n(L.email_dnd)}</td></tr>
-        <tr><td>Email marked invalid (hard-bounced or failed GHL’s check)</td><td class="r">${n(L.invalid_email)}${L.invalid_and_dnd ? `<span class="s">${n(L.invalid_and_dnd)} also have DND on</span>` : ''}</td></tr>
-        <tr><td>No email address</td><td class="r">${n(L.no_email)}</td></tr>
-        <tr><td>DND on for every channel</td><td class="r">${n(L.dnd_all)}</td></tr>
-      </tbody></table>
-      <p class="note" style="margin-top:8px">Counts only, read ${esc(L.read_label)}. GHL doesn’t mark unsubscribes separately from email DND, so they’re counted together. ${n(L.valid_checked)} emails have passed GHL’s validity check; the rest haven’t been checked.</p></div>` : ''}
-  </section>`));
-
-  /* ---------- 3. Gmail */
-  app.append($(`<section id="gmail">
-    <div class="shead"><div class="l"><h2>3 · Gmail checks (Google Postmaster)</h2>${rag(S.gmail)}${__tag('gmail')}</div>
-      <span class="src">${esc(G.domain)} · through GHL’s Postmaster connection${G.refreshed_label ? ' · Google data updated ' + esc(G.refreshed_label) : ''}</span></div>
-    <div class="grid2">
-      <div class="panel pad" style="display:grid;gap:8px">
-        <div><span class="note">Compliance status</span><br><b class="lvl ${G.compliance === 'COMPLIANT' ? 'green' : 'red'}" style="font-size:20px">${G.compliance === 'COMPLIANT' ? '✓ Compliant' : esc(G.compliance || 'Not read')}</b></div>
-        <div><span class="note">Gmail’s overall verdict on the domain</span><br><b class="lvl ${G.verdict === 'NEEDS_WORK' ? 'amber' : G.verdict ? 'green' : 'grey'}">${esc(G.verdict === 'NEEDS_WORK' ? 'Needs work' : G.verdict || '–')}</b>${G.verdict_reason ? ` <span class="note">(${esc(G.verdict_reason === 'USER_FEEDBACK_NEGATIVE' ? 'negative feedback from Gmail users' : G.verdict_reason)})</span>` : ''}</div>
-        <div><span class="note">Gmail spam rate</span><br><b>${G.spam_pct ? p(G.spam_pct.pct, 3) + ' on ' + day(G.spam_pct.date) : '–'}</b></div>
-        <div><span class="note">Gmail delivery error rate</span><br><b>${G.error_rate_pct != null ? p(G.error_rate_pct, 2) + ' on ' + day(G.error_rate_date) : '–'}</b></div>
-        <div class="callout grey" style="margin-top:4px">Google Postmaster in PJ’s own Google login: <b>Not connected yet</b> (access asked from Greg). These numbers come from GHL’s Postmaster connection instead.</div>
+  <section class="cmp" aria-labelledby="h-gl">
+    <div class="eyebrow">At a glance</div>
+    <h2 id="h-gl"><span id="rangeT">Campaign to date.</span></h2>
+    <p class="sub">Pick a range. Everything down to the gold line follows it. <span class="asof" id="glAsof"></span></p>
+    <div class="filter"><div class="in">
+      <div class="chips" id="chips" role="group" aria-label="Date range">
+        <button type="button" data-r="y" aria-pressed="false">Yesterday</button><button type="button" data-r="7" aria-pressed="false">Last 7 days</button><button type="button" data-r="all" aria-pressed="true">Campaign to date</button><button type="button" data-r="c" aria-pressed="false" id="customBtn">Custom dates</button>
       </div>
-      <div class="panel pad"><h3>Gmail sender requirements (${esc(G.domain)})</h3>
-        <ul class="req" style="margin-top:10px">${G.requirements.map(r => `<li><span>${esc(r.req)}</span><b class="lvl ${r.status === 'COMPLIANT' ? 'green' : 'red'}">${r.status === 'COMPLIANT' ? '✓ Pass' : '✗ ' + esc(r.status)}</b></li>`).join('') || '<li>Not read yet</li>'}
-        ${G.one_click_unsub ? `<li><span>One-click unsubscribe</span><b class="lvl ${G.one_click_unsub === 'COMPLIANT' ? 'green' : 'red'}">${G.one_click_unsub === 'COMPLIANT' ? '✓ Pass' : esc(G.one_click_unsub)}</b></li>` : ''}</ul></div>
+      <div class="dates" id="dates" hidden>
+        <label>From<input type="date" id="from"></label>
+        <label>To<input type="date" id="to"></label>
+        <button class="btn" id="apply" type="button">Apply</button>
+        <span class="err" id="err" role="alert"></span>
+      </div>
+      <span class="rlab" id="rlab"></span>
+    </div></div>
+    <div class="tiles" id="tiles"></div>
+    <p class="note">Opens include Apple Mail auto-opens, so clicks and applications are the stronger signal. Bounced and blocked are out of sent; delivered, opened and clicked are out of delivered or sent as labelled. Colors follow the warm-up plan's lines in config.json: bounced <span id="thB"></span>, blocked <span id="thK"></span> (amber / red).</p>
+  </section>
+
+  <section class="cmp" aria-labelledby="h-by">
+    <div class="eyebrow">By email</div>
+    <h2 id="h-by">Email by email. <em>Batch by batch.</em></h2>
+    <p class="sub">Each email with its drip batches underneath. Emails not sent yet show their plan. Follows the date filter.</p>
+    <div id="tables"></div>
+    <p class="note"><b>Date rule:</b> a batch counts in a range if it was <b>sent</b> inside the range (ET days). Its opens, clicks and unsubscribes are all of that batch's, including ones that came in later. Numbers keep growing for a few days as people open and click.</p>
+  </section>
+
+  <section class="cmp" aria-labelledby="h-day">
+    <div class="eyebrow">Day by day</div>
+    <h2 id="h-day">Sends <em>across the week.</em></h2>
+    <p class="sub">Gold bars are emails sent. Dashed bars are planned. Days outside the range are dimmed.</p>
+    <div class="chart">
+      <div class="legend"><span><i style="background:var(--gold)"></i>Sent</span><span><i style="border:1px dashed var(--muted)"></i>Planned</span></div>
+      <div class="days" id="days"></div><div class="dl" id="dl"></div>
     </div>
-  </section>`));
+  </section>
 
-  /* ---------- 4. Next */
-  const Wm = X.warmup;
-  app.append($(`<section id="next">
-    <div class="shead"><div class="l"><h2>4 · What’s going out next</h2>${rag(S.next)}${__tag('next')}</div><span class="src">Scheduled campaigns, next ${X.window_days} days · GHL Email Marketing</span></div>
-    ${X.flags.length ? `<ul class="flags">${X.flags.map(f => `<li class="${f.level}">${esc(f.text)}</li>`).join('')}</ul>` : ''}
-    <div class="panel"><table class="stack lt"><thead><tr><th>When (ET)</th><th>Campaign</th><th class="r">Meant for</th></tr></thead>
-      <tbody>${X.rows.length ? X.rows.map(r => `<tr><td class="first">${esc(r.label)}, ${esc(r.time)}</td><td data-l="Campaign" class="wrapname">${esc(r.name)}</td>
-        <td data-l="Meant for" class="r">${r.meant ? (r.meant_note ? '~' : '') + n(r.meant) : '–'}<span class="s">${esc(r.meant_note || '')}</span></td></tr>`).join('') : `<tr><td colspan="3">No campaigns scheduled in the next ${X.window_days} days.</td></tr>`}</tbody></table></div>
-    <p class="note">Warm-up: ${esc(Wm.name)} is <b>${esc(Wm.status || 'not read')}</b>${Wm.changed_label ? ` (last changed ${esc(Wm.changed_label)})` : ''}.
-      ${Wm.active != null ? `<b>${n(Wm.active)} contacts are in it now</b> (${n(Wm.total_enrolled)} have been through it; ${esc(Wm.enrolled_how || 'read by hand')}, ${Wm.enrolled_read_label ? `last read ${esc(Wm.enrolled_read_label)}` : esc(day(Wm.enrolled_read))}).` : 'How many contacts are in it now isn’t read.'}
-      ${Wm.last_sent ? `It last sent on <b>${esc(Wm.last_sent_label)}</b> (${n(Wm.last_sent_count)} emails)${Wm.quiet_days > 0 ? `, and nothing in the ${n(Wm.quiet_days)} day${Wm.quiet_days === 1 ? '' : 's'} since` : ''}.` : 'It hasn’t sent this year.'}
-      ${Wm.yesterday && Wm.yesterday.total ? `Yesterday GHL tried ${n(Wm.yesterday.total)}, ${n(Wm.yesterday.delivered)} reached people, ${n(Wm.yesterday.failed)} failed.` : ''}
-      Scheduled SMS can’t be read through GHL’s API.</p>
-  </section>`));
+  <div class="enddiv cmp"><span>End of date-filtered numbers</span><span class="g2">Everything below is the whole campaign</span></div>
 
-  dateFilter(D, DS, {T1, SPARKS, sendRowHtml});
+  <section class="cmp" aria-labelledby="h-look">
+    <div class="eyebrow">New sends</div>
+    <h2 id="h-look">Needs <em>a look.</em></h2>
+    <p class="sub">NBR email sends in GoHighLevel that aren't on this page. Checked every update. <span class="asof" id="lookAsof"></span></p>
+    <div id="planWarn"></div>
+    <div id="looks"></div>
+  </section>
 
-  const C = D.compare;
-  app.append($(`<footer><p>Read-only, totals only, from GHL location “Natural Beaded Rows (NBR)”. No names, emails or contact IDs are stored on this page. Days are Eastern Time (GHL’s own Email Analytics screen uses the browser’s time zone, so its day totals can differ).</p>
-    <p>API check: ${C.state === 'ok' ? `GHL API statuses for ${esc(C.day)}: ${esc(Object.entries(C.api_statuses).map(([k, v]) => k + ' ' + n(v)).join(', '))}.` : esc(C.note)}</p></footer>`));
-}
+  <section class="cmp" aria-labelledby="h-left">
+    <div class="eyebrow">Still to send</div>
+    <h2 id="h-left">What's <em>left.</em></h2>
+    <p class="sub">From the workflow in GoHighLevel. Not affected by the date filter. <span class="asof" id="leftAsof"></span></p>
+    <div class="lgrid" id="left"></div>
+  </section>
 
-/* ---------- date filter (section 1 numbers, charts, reasons, and section 2), from daily.json (kept for good).
-   Same rules as scripts/pull.py: totals from complete days; "failed" per day from the GHL API when it has the day; a day with no row
-   was never read and shows "not read", never 0. The summary, status line, recovery check and pauses table don't use it. */
-const fewTxt = (k) => `(only ${n(k)} email${k === 1 ? '' : 's'}, too few to rate)`;
-const addD = (d, k) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + k); return t.toISOString().slice(0, 10); };
-const md = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
-const pr = (a, b, nd = 2) => b ? Math.round(100 * a / b * 10 ** nd) / 10 ** nd : null;
-const TK = ['total', 'accepted', 'delivered', 'opened', 'clicked', 'complained', 'unsubscribed', 'hard', 'soft', 'blocks', 'failed', 'rejected'];
-function dayRates(x) {
-  const sent = x.accepted || 0, dl = x.delivered || 0, tried = sent + (x.failed || 0);
-  return {...x, sent, delivered: dl, tried, complaint_pct: pr(x.complained || 0, dl, 3), bounce_pct: pr((x.hard || 0) + (x.soft || 0), sent),
-    hard_pct: pr(x.hard || 0, sent), soft_pct: pr(x.soft || 0, sent), block_pct: pr(x.blocks || 0, sent), unsub_pct: pr(x.unsubscribed || 0, dl, 3),
-    click_pct: pr(x.clicked || 0, dl, 2), open_pct: pr(x.opened || 0, dl, 1), failed_pct: pr(x.failed || 0, tried, 1)};
-}
-function plainReason(t, words) {
-  const s = (t || '').toLowerCase();
-  if (s.includes('suspended') || s.includes('violated')) return 'GHL suspended sending (policy)';
-  if (s.includes('blocked')) return 'GHL blocked sending';
-  if ((words || []).some(w => s.includes(w))) return 'Sender not allowed';
-  return t || 'No reason given';
-}
-function dateFilter(D, DS, ctx) {
-  const box = document.getElementById('dfl'), T = D.today, Y = D.yesterday, M = D.mail;
-  const first = (DS && DS.first_day) || addD(T, -14);
-  const PRE = [['yesterday', 'Yesterday', Y, Y], ['7', 'Last 7 days', addD(T, -7), Y], ['14', 'Last 14 days', addD(T, -14), Y],
-    ['30', 'Last 30 days', addD(T, -30), Y], ['month', 'This month', T.slice(0, 8) + '01', T.slice(8) === '01' ? T : Y]];
-  const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(new Date(d + 'T12:00:00'));
-  const q = new URLSearchParams(location.search);
-  let from = q.get('from'), to = q.get('to');
-  if (!(ok(from) && ok(to) && from <= to)) { from = PRE[1][2]; to = PRE[1][3]; }
-  if (from < first) from = first; if (to > T) to = T; if (from > to) from = to;
-  box.innerHTML = `<div class="dfbar"><button type="button" class="dfbtn" id="dfbtn" aria-expanded="false" aria-controls="dfpanel"><span aria-hidden="true">📅</span><span id="dflab"></span><span class="car" aria-hidden="true">▾</span></button>
-      <span class="note">Days are New York time (ET). Changes the email numbers, charts and reasons below and section 2. The summary, status line, “Is it really working?” and “Sending pauses” always show now.</span></div>
-    <div class="dfpanel" id="dfpanel" hidden>
-      <div class="dfpre" role="group" aria-label="Pick days">${PRE.map(p => `<button type="button" data-k="${p[0]}" aria-pressed="false">${esc(p[1])}</button>`).join('')}<button type="button" data-k="custom" aria-pressed="false">Custom</button></div>
-      <form class="dfcus" id="dfcus"><label>From<input type="date" id="dffrom" min="${first}" max="${T}" required></label><label>To<input type="date" id="dfto" min="${first}" max="${T}" required></label><button type="submit">Show these days</button><span class="dferr" id="dferr" role="alert"></span></form>
-      <p class="note">Kept day by day from ${esc(day(first))}, ${esc(first.slice(0, 4))}${DS ? '' : ' (daily totals file not found: only the last 14 days)'}. The link in the address bar opens the same days.</p></div>`;
-  const btn = box.querySelector('#dfbtn'), panel = box.querySelector('#dfpanel'), fIn = box.querySelector('#dffrom'), tIn = box.querySelector('#dfto');
-  btn.onclick = () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
-  box.querySelectorAll('.dfpre button').forEach(b => b.onclick = () => {
-    const p = PRE.find(x => x[0] === b.dataset.k);
-    if (p) { apply(p[2], p[3]); panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
-    else { box.querySelectorAll('.dfpre button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); fIn.focus(); }
-  });
-  box.querySelector('#dfcus').onsubmit = (e) => { e.preventDefault(); const a = fIn.value, b = tIn.value, er = box.querySelector('#dferr');
-    if (!ok(a) || !ok(b)) { er.textContent = 'Pick both days.'; return; }
-    if (a > b) { er.textContent = '“From” must be on or before “To”.'; return; }
-    er.textContent = ''; apply(a < first ? first : a, b > T ? T : b); panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-  function apply(a, b, initial) {
-    from = a; to = b;
-    const p = PRE.find(x => x[2] === a && x[3] === b), name = p ? p[1] : 'Custom';
-    const span = a === b ? day(a) + (a.slice(0, 4) !== T.slice(0, 4) ? ', ' + a.slice(0, 4) : '')
-      : a.slice(0, 4) !== b.slice(0, 4) ? `${md(a)}, ${a.slice(0, 4)} – ${md(b)}, ${b.slice(0, 4)}` : `${md(a)} – ${md(b)}${a.slice(0, 4) !== T.slice(0, 4) ? ', ' + a.slice(0, 4) : ''}`;
-    box.querySelector('#dflab').innerHTML = `<b>${esc(name)}</b> · ${esc(span)}`;
-    box.querySelectorAll('.dfpre button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === (p ? p[0] : 'custom'))));
-    fIn.value = a; tIn.value = b;
-    if (!initial || q.get('from')) { const u = new URL(location.href); u.searchParams.set('from', a); u.searchParams.set('to', b); history.replaceState(null, '', u); }
-    showRange(a, b, span);
+  <section aria-labelledby="h-acc" id="account">
+    <div class="eyebrow">Account</div>
+    <h2 id="h-acc">To do <em>and details.</em></h2>
+    <p class="sub">For the whole NBR account. Not affected by the date filter above.</p>
+    <div class="todo" id="todo"></div>
+    <details class="dt" id="pjDetails"><summary>Details for PJ</summary><div class="in">
+      <div class="lgrid" id="health"></div>
+      <p class="dk">Email numbers, checks and history · own date filter</p>
+      <iframe id="detFrame" title="Details for PJ: email numbers, checks and history" loading="lazy"></iframe>
+    </div></details>
+  </section>
+
+  <section id="pastSec" hidden aria-label="Past campaigns">
+    <details class="past"><summary id="pastSum">Past campaigns</summary><div id="past"></div></details>
+  </section>
+
+  <footer>
+    <span>© NBR® Education · Big Money Stylist® · totals only</span>
+    <span><b>Please don't share this link.</b></span>
+  </footer>
+</div>
+
+<div class="wn" id="wn" hidden role="dialog" aria-modal="true" aria-labelledby="wnT">
+  <div class="wn-back" data-close></div>
+  <div class="wn-panel">
+    <div class="wn-head"><div><div class="eyebrow">What's new</div><h2 id="wnT" style="font-size:32px">Page <em>updates.</em></h2></div><button class="wn-x" type="button" data-close aria-label="Close">✕</button></div>
+    <div id="rels"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const REL = [
+  {v: '3.0', when: 'Dec 15, 2026', items: ['<b>One page</b> instead of two: the Campaigns layout plus the account. Old Campaigns and Email health links still work', '<b>Can we send email today?</b> One call for the whole account (Send / Send small / Hold), worked out by fixed rules in config.json', 'One so what and one daily report, now for Anna and Danielle, with the account call on top', '<b>Account: to do</b> (at most 3) and <b>Details for PJ</b>: everything from the old Email health page, folded', '<b>Light mode</b> by default; switch to dark at the top (remembered)']},
+  {v: '2.1.1', when: 'Dec 15, 2026', items: ['Home Study waitlist goes into Anna’s daily report only when 20+ of its emails went out that day and a red line is crossed', 'Monday’s report adds one line when its last 7 days are over the bounce or block red line (5+ sent)']},
+  {v: '2.1', when: 'Dec 15, 2026', items: ['<b>Home Study 50% off - Waitlist</b> added as an ongoing sequence (pick it at the top; ISLA stays the default)', 'Ongoing sequences: no end date, last 14 days of numbers, only the emails that sent', 'They stay out of Anna’s daily report unless a number crosses a red line']},
+  {v: '2.0', when: 'Dec 15, 2026', items: ['New look, matching the WC6 KPI page, in NBR gold', '<b>Custom dates</b> in the date filter, plus the day-by-day chart', '<b>Needs a look</b>: NBR email sends that aren’t on this page yet; ones that send are added automatically', '<b>Plan out of date</b> warning when a tracked workflow is edited in GHL', '“Update is late” says why, when the Mac knows; each part shows when it was read']},
+  {v: '1.0.2', when: 'Dec 15, 2026', items: ['Next send shows how many contacts are still to get the email']},
+  {v: '1.0', when: 'Dec 15, 2026', items: ['First Campaigns page: ISLA Holiday 2026']}
+];
+const ET = 'America/New_York';
+const $ = id => document.getElementById(id);
+const N = v => v == null ? '–' : Number(v).toLocaleString('en-US');
+const P = (a, b, d = 1) => b ? (100 * a / b).toFixed(d) + '%' : '–';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const ymd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const fmtD = (s, wd = true) => { const d = ymd(s); return (wd ? WD[d.getUTCDay()] + ' ' : '') + MON[d.getUTCMonth()] + ' ' + d.getUTCDate(); };
+const addDays = (s, n) => { const d = ymd(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const parts = (t, tz = ET) => Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date(t)).map(p => [p.type, p.value]));
+const etDay = t => { const p = parts(t); return `${p.year}-${p.month}-${p.day}`; };
+const etOffset = t => { const p = parts(t); return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute) - Math.floor(t / 60000) * 60000; };
+const etInstant = (y, mo, d, hm) => { const [h, m] = hm.split(':').map(Number), g = Date.UTC(y, mo, d, h, m); return g - etOffset(g - etOffset(g)); };
+const short = iso => new Date(iso).toLocaleString('en-US', {timeZone: ET, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' ET';
+const clockET = iso => new Date(iso).toLocaleString('en-US', {timeZone: ET, hour: 'numeric', minute: '2-digit'});
+const span = (a, b) => a.slice(0, 7) === b.slice(0, 7) ? `${fmtD(a, false)}–${ymd(b).getUTCDate()}` : `${fmtD(a, false)} – ${fmtD(b, false)}`;
+const pl = (n, w) => `${N(n)} ${w}${n === 1 ? '' : 's'}`;
+const ageH = iso => iso ? (Date.now() - new Date(iso)) / 36e5 : 1e9;
+const KEYS = ['tried','sent','delivered','opened','clicked','unsub','complaints','hard','soft','blocked','failed'];
+const zero = () => Object.fromEntries(KEYS.map(k => [k, 0]));
+const addT = (a, b) => { for (const k of KEYS) a[k] += (b && b[k]) || 0; return a; };
+const bnc = x => (x.hard || 0) + (x.soft || 0);
+const lv = (v, th) => v == null ? '' : v > th.red ? 'r' : v > th.amber ? 'a' : 'g';
+const pnum = (a, b) => b ? 100 * a / b : null;
+
+let D = null, ST = null, latestGen = 0, CAMP = null, DD = null, CFG = null, VERD = null;
+let range = {r: 'all', f: null, t: null};
+
+// ---------- which campaign ----------
+const camps = () => D.campaigns || [];
+const cur = () => camps().find(c => c.key === CAMP) || newest();
+const newest = () => [...camps()].sort((a, b) => (!!a.ongoing - !!b.ongoing) || ((b.start || '') < (a.start || '') ? -1 : 1))[0] || null;
+const firstDay = c => c.ongoing ? (c.window_start || c.start) : c.start;
+const running = () => camps().filter(c => !c.ongoing && (c.start || '') <= D.today);
+const noCamp = () => !running().length;
+
+// ---------- v3.0: can we send email today? (rules: config.json → one_page.verdict; data: data.json, as it is) ----------
+const pct2 = v => v == null ? '–' : Number(v).toFixed(2) + '%';
+const keyName = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+function verdict() {
+  const V = ((CFG || {}).one_page || {}).verdict, M = (DD || {}).mail;
+  if (!V || !M) return null;
+  const y = M.tiles_day || {}, w = M.tiles_7d || {}, G = DD.gmail || {}, s = M.sending || {}, H = D.health || {};
+  const over = s.until && Date.now() > new Date(s.until);
+  const notice = (V.hold.ghl_notice_states || []).includes(s.state) && !s.expired && !over;
+  const gmOk = G.compliance === V.gmail_ok.compliance && !!G.verdict && !(V.gmail_ok.not_ok_verdicts || []).includes(G.verdict);
+  const gmWord = G.verdict ? G.verdict.toLowerCase().replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase()) : 'not read';
+  // biggest cause: the send with the most bounces + provider blocks in the window (send rows in data.json → reach)
+  const cause = (from, to) => { const agg = {};
+    for (const r of ((DD.reach || {}).rows || [])) if (r.date >= from && r.date <= to) { const x = r.why || {}; agg[r.name] = (agg[r.name] || 0) + (x.bounced || 0) + (x.provider || 0); }
+    const top = Object.entries(agg).sort((a, b) => b[1] - a[1])[0]; if (!top || !top[1]) return '';
+    const k = keyName(top[0]), paused = (/^wu5/.test(k) && H.wu5_state === 'draft') || ((V.paused_words || {}).names || []).some(n => k.startsWith(keyName(n)));
+    return ` Most came from ${top[0]}${paused ? ', which is now paused' : ''}.`; };
+  const gl = notice ? ` GHL is ${s.state === 'blocked' ? 'blocking' : 'limiting'} NBR email${s.until_label ? ' until ' + s.until_label : ''}.` : ' GHL isn’t pausing or limiting sending.';
+  const yb = y.bounce_pct, yk = y.block_pct, H1 = V.hold, S1 = V.send_small;
+  let call, why;
+  const yRed = (y.sent || 0) >= H1.yesterday_min_sent && (yb > H1.yesterday_bounce_pct_over || yk > H1.yesterday_block_pct_over);
+  if (notice || (w.complaint_pct || 0) > H1.complaint_pct_7d_over || yRed) {
+    call = 'hold';
+    if (notice) why = `GHL is ${s.state === 'blocked' ? 'blocking' : 'limiting'} NBR email${s.until_label ? ' until ' + s.until_label : ''}.`;
+    else if ((w.complaint_pct || 0) > H1.complaint_pct_7d_over) why = `Spam complaints are ${pct2(w.complaint_pct)} over the last 7 days, over the ${H1.complaint_pct_7d_over}% red line.` + gl;
+    else why = `Yesterday (${fmtD(DD.yesterday)}) ${[yb > H1.yesterday_bounce_pct_over ? `bounces were ${pct2(yb)}` : '', yk > H1.yesterday_block_pct_over ? `blocks were ${pct2(yk)}` : ''].filter(Boolean).join(' and ')} on ${N(y.sent)} sent, over the red line${yb > H1.yesterday_bounce_pct_over && yk > H1.yesterday_block_pct_over ? 's' : ''}.` + cause(DD.yesterday, DD.yesterday) + gl;
+  } else {
+    const ov = [];
+    if ((w.bounce_pct || 0) >= S1.bounce_pct_7d_at_least) ov.push(`bounces ${pct2(w.bounce_pct)} (line ${S1.bounce_pct_7d_at_least}%)`);
+    if ((w.block_pct || 0) >= S1.block_pct_7d_at_least) ov.push(`blocks ${pct2(w.block_pct)} (line ${S1.block_pct_7d_at_least}%)`);
+    if ((w.complaint_pct || 0) >= S1.complaint_pct_7d_at_least) ov.push(`spam complaints ${pct2(w.complaint_pct)} (line ${S1.complaint_pct_7d_at_least}%)`);
+    const SD = V.send, L = SD.day_lines, days = (M.trend || []).filter(d => d.read && d.date <= DD.yesterday).slice(-SD.green_days);
+    const green = days.length === SD.green_days && days.every(d => !d.sent || ((d.bounce_pct || 0) < L.bounce_pct && (d.block_pct || 0) < L.block_pct && (d.complaint_pct || 0) < L.complaint_pct && (d.unsub_pct || 0) < L.unsub_pct));
+    if (ov.length || (S1.gmail_not_ok && !gmOk)) {
+      call = 'small';
+      why = (ov.length ? `Over the line in the last 7 days: ${ov.join(', ')}.` + cause(w.from, w.to) : '') + (!gmOk ? ` Gmail’s verdict is “${gmWord}”.` : '') + gl;
+    } else if (!green) { call = 'small'; why = `Every 7-day number is under its line, but not green ${SD.green_days} days in a row yet.` + gl; }
+    else { call = 'send'; why = `Every number has been green ${SD.green_days} days in a row and Gmail says OK.` + gl; }
   }
-  function showRange(a, b, span) {
-    document.querySelectorAll('.rgname').forEach(e => e.textContent = span);
-    const days = []; for (let d = a; d <= b; d = addD(d, 1)) days.push(d);
-    const DD = (DS && DS.days) || {};
-    const row = (d) => { const x = DD[d]; return x && (x.complete || d === T) ? x : null; };
-    const read = days.filter(row), notRead = days.filter(d => !row(d)), partial = read.includes(T) && !(DD[T] || {}).complete;
-    const sum = Object.fromEntries(TK.map(k => [k, read.reduce((s, d) => s + ((DD[d].t || {})[k] || 0), 0)]));
-    const TR = read.length ? dayRates(sum) : null;
-    // ---- totals table: Yesterday (as of now) | the picked days
-    const T1 = ctx.T1 ? dayRates(ctx.T1) : null, YF = M.yesterday_few;
-    const rangeFew = TR && TR.sent < (YF ? YF.min : 50) ? fewTxt(TR.sent) : '';
-    const cell = (t, f) => t ? f(t) : '<span class="s nr">not read</span>';
-    const trow = (label, f, sub) => `<tr><td>${label}${sub ? `<span class="s">${sub}</span>` : ''}</td><td>${cell(T1, f)}</td><td>${cell(TR, f)}</td></tr>`;
-    const nrList = notRead.length ? (notRead.length <= 4 ? notRead.map(md).join(', ') : `${notRead.length} days`) : '';
-    document.getElementById('totals').innerHTML = `<table>
-      <thead><tr><th>Emails</th><th>Yesterday<br><span style="text-transform:none;letter-spacing:0;font-weight:500">${M.yesterday_read ? day(D.yesterday) : 'not read yet'}</span>${YF ? `<br><span class="few">${esc(fewTxt(YF.sent))}</span>` : ''}</th>
-        <th>${esc(span)}<br><span style="text-transform:none;letter-spacing:0;font-weight:500">${read.length} of ${days.length} day${days.length === 1 ? '' : 's'} read${partial ? ' (today so far)' : ''}${nrList ? ` · not read: ${esc(nrList)}` : ''}</span>${rangeFew ? `<br><span class="few">${esc(rangeFew)}</span>` : ''}</th></tr></thead>
-      <tbody>
-        ${trow('GHL tried to send', t => n(t.tried))}
-        ${trow('Reached people', t => `${n(t.delivered)}<span class="s">${p(t.tried ? 100 * t.delivered / t.tried : null)} of tried</span>`, 'delivered')}
-        ${trow('Didn’t reach', t => `${n(t.tried - t.delivered)}`)}
-        ${trow('· Not sent by GHL', t => `${n(t.failed)}<span class="s">${p(t.failed_pct)}</span>`, 'failed: blocked or suspended')}
-        ${trow('· Bounced', t => `${n(t.hard + t.soft)}<span class="s">hard ${n(t.hard)} · soft ${n(t.soft)}</span>`)}
-        ${trow('· Blocked by Gmail, Outlook…', t => `${n(t.blocks)}<span class="s">${p(t.block_pct, 2)} of sent</span>`, 'provider blocks (part of bounced)')}
-        ${trow('Spam complaints', t => `${n(t.complained)}<span class="s">${p(t.complaint_pct, 3)}</span>`)}
-        ${trow('Unsubscribes', t => `${n(t.unsubscribed)}<span class="s">${p(t.unsub_pct, 2)}</span>`)}
-        ${trow('Opens', t => t.opened == null ? '<span class="s nr">not read</span>' : `${n(t.opened)}<span class="s">${p(t.open_pct, 1)} of reached</span>`)}
-        ${trow('Clicks', t => `${n(t.clicked)}<span class="s">${p(t.click_pct, 2)} of reached</span>`)}
-      </tbody></table>`;
-    // ---- trends: one point per picked day (complete days only; Gmail's own figure whenever Google reported the day)
-    const trend = days.map(d => { const x = DD[d], g = x && x.gmail;
-      const r0 = {date: d, read: !!(x && x.complete), gmail_spam_pct: g && g.spam != null ? Math.round(100 * g.spam * 1000) / 1000 : null};
-      if (!(x && x.complete)) return r0;
-      const r = dayRates(x.t); if (x.api) { r.failed = x.api.failed; r.tried = x.api.tried; r.failed_pct = pr(x.api.failed, x.api.tried, 1); }
-      return {...r0, ...r}; });
-    ctx.SPARKS.forEach(sp => spark(sp.el, trend, sp.key, sp.dec, sp.missing));
-    // ---- failed sends per day + top reasons (GHL's error text on a sample of failed emails, scaled to the day's total)
-    const fails = days.map(d => { const x = DD[d]; if (!(x && x.complete)) return {date: d, failed: null};
-      const by = x.reasons && x.reasons.by, top = by && Object.keys(by).length ? Object.entries(by).sort((u, v) => v[1] - u[1])[0][0] : null;
-      return {date: d, failed: x.api ? x.api.failed : x.t.failed, top: top ? plainReason(top, M.reason_words) : null}; });
-    bars(document.getElementById('failchart'), fails);
-    const tot = {}; let sampled = 0, total = 0, noReason = 0;
-    days.forEach(d => { const x = DD[d]; if (!(x && x.complete)) return; const rs = x.reasons;
-      if (!rs) { if (x.t.failed) noReason++; return; } if (!rs.sampled) return;
-      const sc = rs.total / rs.sampled; sampled += rs.sampled; total += rs.total;
-      Object.entries(rs.by || {}).forEach(([why, c]) => { const k = plainReason(why, M.reason_words); tot[k] = tot[k] || {reason: k, ghl_text: why, est: 0}; tot[k].est += c * sc; }); });
-    const reasons = Object.values(tot).sort((u, v) => v.est - u.est).slice(0, 5).map(r => ({...r, est: Math.round(r.est), share: pr(Math.round(r.est), total, 1)}));
-    document.getElementById('freasons').innerHTML = `<p class="note" style="margin-top:6px">Top reasons, ${esc(span)} (GHL’s own error text${sampled ? `, from ${n(sampled)} of ${n(total)} failed emails` : ''}):</p>
-      <ul class="flags" style="margin-top:6px">${reasons.length ? reasons.map(r => `<li class="red"><b>${esc(r.reason)}</b> · about ${n(r.est)} (${p(r.share)})<br><span style="opacity:.85">“${esc(r.ghl_text)}”</span></li>`).join('') : `<li class="note" style="padding:0">No failed sends in these days${notRead.length ? ' (among the days read)' : ''}.</li>`}</ul>
-      ${noReason ? `<p class="note">Reasons not read for ${n(noReason)} day${noReason === 1 ? '' : 's'} with failed sends.</p>` : ''}`;
-    // ---- bounce and block reasons, added up over the picked days
-    const bt = {}; let bnr = 0;
-    days.forEach(d => { const x = DD[d]; if (!(x && x.complete)) return;
-      if (x.bounces == null) { if ((x.t.hard || 0) + (x.t.soft || 0)) bnr++; return; }
-      x.bounces.forEach(r => { const k = [r.provider, r.category, r.code, r.enhanced, r.kind].join('|'); bt[k] = bt[k] || {...r, count: 0}; bt[k].count += r.count || 0; }); });
-    let brs = Object.values(bt).sort((u, v) => v.count - u.count), bsum = brs.reduce((s2, r) => s2 + r.count, 0);
-    if (a === addD(T, -7) && b === Y && M.bounces && M.bounces.last7) {     // the build's own 7 days: GHL's 7-day bounce report, exactly as before
-      brs = M.bounces.last7.map(r => ({provider: r.provider, category: r.category, code: r.code, enhanced: '', kind: r.kind === 'provider block' ? 'espblock' : 'bounce', count: r.count, _share: r.share})); bnr = 0;
+  return {call, word: {hold: 'Hold', small: 'Send small', send: 'Send'}[call], cls: {hold: 'r', small: 'a', send: 'g'}[call], why: why.trim(), w, from: w.from, to: w.to};
+}
+function renderVerdict() {
+  const v = VERD = verdict(), T = D.thresholds;
+  if (!v) { $('vd').innerHTML = '<div>Couldn’t load the account numbers (data.json). Refresh to try again.</div>'; return; }
+  const w = v.w, L = ((CFG.one_page || {}).verdict || {}).lines || {};
+  const num = (k, val, cnt, line, th) => `<div><div class="k">${k}</div><div class="v ${th ? lv(val, th) : ''}">${pct2(val)}</div><div class="n">${cnt} · line ${line}%</div></div>`;
+  $('callSub').textContent = `The whole NBR account, last 7 complete days (${span(v.from, v.to)}, ET). Not affected by the date filter. Worked out by fixed rules in config.json, never typed by hand.`;
+  $('vd').innerHTML = `<div><span class="lk">Today’s call</span><div class="call ${v.cls}">${v.word}</div><p class="why">${esc(v.why)}</p></div>
+    <div class="mini">${num('Bounces', w.bounce_pct, `${N((w.hard || 0) + (w.soft || 0))} of ${N(w.sent)} sent`, L.bounce_pct, T.bounce_pct)}${num('Blocked by Gmail, Outlook', w.block_pct, `${N(w.blocks)} of ${N(w.sent)} sent`, L.block_pct, T.block_pct)}${num('Spam complaints', w.complaint_pct, `${N(w.complained)} of ${N(w.delivered)} delivered`, L.complaint_pct, T.complaint_pct)}${num('Unsubscribes', w.unsub_pct, `${N(w.unsubscribed)} of ${N(w.delivered)} delivered`, L.unsub_pct, T.unsub_pct)}</div>`;
+}
+function verdictLine() {
+  const v = VERD; if (!v) return '';
+  const w = v.w;
+  return `NBR email, whole account, last 7 days (${span(v.from, v.to)}): ${v.word.toUpperCase()}. ${v.why} Bounces ${pct2(w.bounce_pct)} · blocks ${pct2(w.block_pct)} · spam complaints ${pct2(w.complaint_pct)} · unsubscribes ${pct2(w.unsub_pct)}.`;
+}
+// ---------- v3.0: no campaign running ----------
+function nextPlanned() {
+  const fut = camps().filter(c => !c.ongoing && (c.start || '') > D.today).sort((a, b) => a.start < b.start ? -1 : 1)[0];
+  if (fut) return `${fut.name}, starts ${fmtD(fut.start)}`;
+  const L = (D.needs_a_look || {}).items || [], f = L.find(x => x.next && x.next !== '–');
+  if (f) return `${f.name} (found in GHL), next send ${f.next}`;
+  return 'None planned yet';
+}
+function renderNoCamp() {
+  const nc = noCamp(); document.body.classList.toggle('nc', nc); $('noCamp').hidden = !nc;
+  if (!nc) return;
+  const og = camps().filter(c => c.ongoing).map(c => { const t7 = zero(); for (const e of c.emails || []) for (const b of batchesOf(e)) if (b.stats && b.day >= addDays(D.today, -6)) addT(t7, b.stats);
+    return `<br><b>${esc(c.short || c.name)}</b> (ongoing): ${N(c.in_it_now)} in it now · ${pl(t7.sent, 'email')} sent in 7 days · ${pl(bnc(t7), 'bounce')} · ${pl(t7.blocked, 'block')}`; }).join('');
+  const P2 = D.past || [];
+  $('noCampBox').innerHTML = `<div><span class="eyebrow" style="margin:0">Campaigns</span><span class="big">No campaign running</span><p>Next planned: ${esc(nextPlanned())}.${P2.length ? ` Last: ${esc(P2[0].name)}, ${fmtD(P2[0].start, false)} – ${fmtD(P2[0].end, false)}.` : ''}${og}</p></div>${P2.length ? '<a href="#pastSec" id="seePast">See past campaigns →</a>' : ''}`;
+  const sp = $('seePast'); if (sp) sp.onclick = e => { e.preventDefault(); $('pastSec').querySelector('details').open = true; $('pastSec').scrollIntoView({behavior: 'smooth'}); };
+}
+// ---------- v3.0: account to do ----------
+function renderTodo() {
+  const TD = ((CFG || {}).one_page || {}).todo || {}, OW = (CFG.one_page || {}).owners || {}, R = TD.rules || {}, out = [];
+  const fill = (t, v) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m);
+  if (VERD && VERD.call === 'hold' && R.hold) out.push({...R.hold, src: 'Rule: today’s call is Hold'});
+  if (VERD && VERD.call === 'small' && R.send_small) out.push({...R.send_small, src: 'Rule: today’s call is Send small'});
+  const T = D.thresholds, yd = (D.frozen || {}).yesterday || D.yesterday;
+  for (const c of camps().filter(c => c.ongoing && (c.report_rules || {}).weekly)) {
+    const W = c.report_rules.weekly, t = zero(); for (let k = 6; k >= 0; k--) for (const e of c.emails || []) addT(t, (e.by_day || {})[addDays(yd, -k)]);
+    const bp = pnum(bnc(t), t.sent), kp = pnum(t.blocked, t.sent);
+    if (t.sent >= (W.min_sent_7d || 0) && ((bp != null && bp > T.bounce_pct.red) || (kp != null && kp > T.block_pct.red)) && R.fix)
+      out.push({title: fill(R.fix.title, {name: W.label || c.short || c.name}), text: fill(R.fix.text, {bounces: pl(bnc(t), 'bounce'), blocks: pl(t.blocked, 'block'), note: W.note || ''}), owner: R.fix.owner, src: `Rule: a watched workflow over the red line (7 days to ${fmtD(yd, false)})`});
+  }
+  for (const h of TD.hand || []) if (!h.until || h.until >= D.today) out.push({...h, src: h.until ? `Added by hand · shows until ${fmtD(h.until, false)}` : 'Added by hand'});
+  $('todo').innerHTML = out.slice(0, 3).map(x => `<div><b>${esc(x.title)}</b><span class="own">${esc(OW[x.owner] || x.owner || 'PJ')}</span><span class="tt">${esc(x.text)}</span><span class="src2">${esc(x.src)}</span></div>`).join('')
+    || '<div><b>Nothing to do</b><span class="tt">No rule is triggered and no hand items are set.</span></div>';
+}
+
+
+// ---------- late-update logic (copied from WC6: an update counts as late if no newer read arrived an hour after its time) ----------
+const READ_LEAD = 45 * 60000, LATE_AFTER = 60 * 60000;
+function newestRead() { const c = cur(); return (c && c.read_at) || (D.health && D.health.as_of) || D.generated_at; }
+function lateState(now = Date.now()) {
+  const slots = D.update_times_et || ['02:00', '08:00', '14:00', '20:00'], p = parts(now), list = [];
+  for (let k = -1; k <= 1; k++) for (const s of slots) list.push(etInstant(+p.year, p.month - 1, +p.day + k, s));
+  list.sort((a, b) => a - b);
+  const read = new Date(newestRead()).getTime(), age = now - read;
+  const due = list.filter(t => t + LATE_AFTER <= now).pop();                    // the latest update that should have landed by now
+  const missed = due && read < due - READ_LEAD;
+  const next = list.find(t => t > now);
+  if (!missed && age < 7 * 3600000) return {state: 'ok', next};
+  let why = null;
+  if (ST && ST.at && new Date(ST.at).getTime() > read && ST.reason) why = 'Last Mac read failed: ' + ST.reason + ' (' + short(ST.at) + ').';
+  else if (D.generated_at && due && new Date(D.generated_at).getTime() < due - READ_LEAD) why = 'The GitHub update didn’t run either.';
+  else why = 'No new read from the Mac (asleep, offline or Chrome closed?).';
+  return {state: age > 24 * 3600000 ? 'verylate' : 'late', next, why};
+}
+function renderStamp() {
+  $('asof').textContent = short(newestRead()).replace(',', ' ·');
+  const st = lateState(), el = $('nxt');
+  el.className = 'nxt';
+  if (st.state === 'ok') {
+    const mins = Math.max(1, Math.ceil((st.next - Date.now()) / 60000)), h = Math.floor(mins / 60), m = mins % 60;
+    el.textContent = 'Next update in about ' + (h ? `${h}h ${m}m` : `${m}m`);
+  } else {
+    el.classList.add(st.state);
+    el.innerHTML = 'Update is late — showing the last numbers' + (st.why ? `<span class="why">${esc(st.why)}</span>` : '');
+  }
+}
+const asofTag = (iso, h = (D && D.stale_hours) || 8, what = 'Read') => iso ? `<span class="asof ${ageH(iso) > h ? 'old' : ''}"><i></i>${what} ${esc(short(iso))}${ageH(iso) > h ? ' · out of date' : ''}</span>` : '<span class="asof old"><i></i>Not read yet</span>';
+
+// ---------- report ----------
+function reportStatus(now = Date.now()) {
+  const F = D.frozen || {}, today = etDay(now);
+  if (F.day === today) return 'ready';
+  const [y, mo, d] = today.split('-').map(Number);
+  return now < etInstant(y, mo - 1, d, '08:00') ? 'wait' : 'old';
+}
+function reportText() {
+  const F = D.frozen || {}, ls = (F.report || '').split('\n').filter(l => !/^Account, last 7 days:/.test(l.trim()));
+  while (ls.length && !ls[ls.length - 1].trim()) ls.pop();
+  const vl = verdictLine(), body = ls.length ? [ls[0], '', vl, ...ls.slice(1)] : [vl];
+  if (noCamp()) body.push('', `No campaign running. Next planned: ${nextPlanned()}.`);
+  return body.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function renderReport() {
+  const F = D.frozen || {}, st = reportStatus(), tag = $('rTag');
+  $('rep').textContent = reportText() || 'No report yet. The first one is made by the next morning update.';
+  tag.className = 'rtag ' + st;
+  if (st === 'ready') { tag.textContent = '✓ Ready to send'; $('rStat').textContent = `Covers ${fmtD(F.yesterday)} · made ${F.as_of}`; }
+  else if (st === 'wait') { tag.textContent = 'Not ready yet'; $('rStat').textContent = (F.yesterday ? `Below is the previous report (covers ${fmtD(F.yesterday)}). ` : '') + 'Today’s report is made by the morning update, live by about 8:00 AM ET.'; }
+  else { tag.textContent = 'Not updated today'; $('rStat').textContent = 'This morning’s update didn’t make today’s report.' + (F.yesterday ? ` Below is the last one (covers ${fmtD(F.yesterday)}, made ${F.as_of}). Check before sending.` : ''); }
+  $('copyBtn').classList.toggle('grey', st !== 'ready');
+  $('copyBtn').textContent = st === 'ready' ? 'Copy report' : 'Copy anyway';
+}
+function renderSoWhat() {
+  // v3.0: ONE headline, win and watch for the whole page. Rules: Headline = the running campaign's (account call if none).
+  // Win = the campaign's win, else the account's. Watch = the account when the call is Hold, else the campaign's when it
+  // names something, else the account's when the call is Send small, else the account report's.
+  const F = D.frozen || {}, st = reportStatus(), c = running()[0], v = VERD, AR = (DD || {}).report || {};
+  const lines = (F.report || '').split('\n');
+  let start = c ? lines.findIndex(l => l.trim() === c.name.trim()) : -1;
+  const pick = k => { if (start < 0) return ''; const l = lines.slice(start).find(x => x.startsWith(k + ':')); return l ? l.slice(k.length + 1).trim() : ''; };
+  const real = t => t && t !== '–' && t !== '-';
+  const split = t => { if (!real(t)) return ['Nothing yet', '']; const m = t.match(/^(.{6,90}?)([:.])\s+(.*)$/); return m ? [m[1], m[3]] : [t.replace(/\.$/, ''), '']; };
+  const acct = v ? [`${v.word}: whole account`, v.why] : ['Account not read', ''];
+  const head = c && real(pick('Headline')) ? split(pick('Headline')) : acct;
+  const win = c && real(pick('Win')) ? split(pick('Win')) : split(AR.win);
+  const cw = pick('Watch'), quiet = !real(cw) || /^nothing over the limits/i.test(cw);
+  let watch = v && v.call === 'hold' ? acct : !quiet ? split(cw) : v && v.call === 'small' ? acct : split(real(cw) ? cw : AR.watch);
+  if (watch[0] === head[0]) watch = real(AR.watch) ? split(AR.watch) : ['Nothing else to watch', ''];   // never the same line twice
+  const card = (cls, k, [big, sub]) => `<div class="ex ${cls}"><div class="ex-k">${k}</div><div class="ex-big">${esc(big)}</div><div class="ex-sub">${esc(sub)}</div></div>`;
+  $('swSub').textContent = (st === 'old' ? `Not updated today: the campaign lines are from the last report (covers ${F.yesterday ? fmtD(F.yesterday) : '–'}). ` : '')
+    + 'One headline, one win, one watch for the whole page, by fixed rules: the running campaign first, the account when it matters more. Read this first.';
+  $('sowhat').innerHTML = card('', 'Headline', head) + card('win', 'Win', win) + card('watch', 'Watch', watch);
+}
+
+// ---------- date filter ----------
+function bounds() {
+  const c = cur(), F = D.frozen || {};
+  if (range.r === 'y') { const y = F.yesterday || D.yesterday; return [y, y]; }
+  if (range.r === '7') return [addDays(D.today, -6), D.today];
+  if (range.r === 'c' && range.f && range.t) return [range.f, range.t];
+  return [null, null];
+}
+const inR = d => { const [f, t] = bounds(); return !f || (d >= f && d <= t); };
+function rangeName() {
+  const [f, t] = bounds();
+  if (range.r === 'y') return `Yesterday, ${fmtD(f, false)}.`;
+  if (range.r === '7') return 'Last 7 days.';
+  if (range.r === 'c' && f) return f === t ? `${fmtD(f, false)}.` : `${fmtD(f, false)} to ${fmtD(t, false)}.`;
+  return cur() && cur().ongoing ? `Last ${cur().window_days || 14} days.` : 'Campaign to date.';
+}
+// batches of one email: real drip batches, or (no batch plan) one row per ET day it sent
+function batchesOf(e) {
+  const bs = (e.batches || []).map(b => ({n: b.n, day: etDay(b.at), at: b.at, label: `Batch ${b.n} · ${clockET(b.at)} ET`, stats: b.stats && b.stats.tried ? b.stats : null, planned: !(b.stats && b.stats.tried) && new Date(b.at) > Date.now()}));
+  if (bs.length) return bs;
+  return Object.entries(e.by_day || {}).filter(([, x]) => x && x.tried).sort().map(([d, x], i) => ({n: i + 1, day: d, label: `${fmtD(d)} (whole day)`, stats: x, planned: false}));
+}
+function emailInRange(e) { const t = zero(); let n = 0; for (const b of batchesOf(e)) if (b.stats && inR(b.day)) { addT(t, b.stats); n++; } return {t, n}; }
+function campTotals(c) { const t = zero(); let n = 0; for (const e of c.emails || []) { const x = emailInRange(e); addT(t, x.t); n += x.n; } return {t, n}; }
+
+function renderTiles() {
+  const c = cur(), T = D.thresholds;
+  if (!c) { $('tiles').innerHTML = ''; return; }
+  const {t, n} = campTotals(c), A = c.apps || {};
+  const apps = range.r === 'all' ? A.total : Object.entries(A.by_day || {}).filter(([d]) => inR(d)).reduce((s, [, v]) => s + v, 0);
+  const bp = pnum(bnc(t), t.sent), kp = pnum(t.blocked, t.sent), dp = pnum(t.delivered, t.sent);
+  const none = !t.sent;
+  const tile = (k, v, s, cls = '') => `<div class="tile"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="n">${s}</div></div>`;
+  $('tiles').innerHTML =
+    tile('Emails sent', N(t.sent), none ? 'No sends in this range' : `${n} batch${n === 1 ? '' : 'es'}`) +
+    tile('Delivered', none ? '–' : P(t.delivered, t.sent), none ? '' : `${N(t.delivered)} of ${N(t.sent)}`, none ? '' : dp >= 100 - T.bounce_pct.amber ? 'g' : '') +
+    tile('Opened', none ? '–' : P(t.opened, t.delivered), none ? '' : `${N(t.opened)} opens · incl. Apple auto-opens`) +
+    tile('Clicked', none ? '–' : P(t.clicked, t.delivered, 2), `${N(t.clicked)} clicks · ${N(apps || 0)} application${apps === 1 ? '' : 's'}${range.r === 'all' && A.total != null ? ` (${N(A.from_campaign)} from campaign contacts)` : ''}`) +
+    tile('Bounced', none ? '–' : P(bnc(t), t.sent, 2), `${N(bnc(t))} · line is ${T.bounce_pct.amber}%`, none ? '' : lv(bp, T.bounce_pct)) +
+    tile('Blocked', none ? '–' : P(t.blocked, t.sent, 2), `${N(t.blocked)} · line is ${T.block_pct.amber}%`, none ? '' : lv(kp, T.block_pct));
+  $('glAsof').innerHTML = asofTag(c.read_at, D.stale_hours, 'GHL email numbers read');
+}
+function cells(x, T) {
+  const c = (v, d, dec, th) => { const p = pnum(v, d); const l = th && d ? lv(p, th) : ''; return `<td class="${l === 'g' ? '' : l}"><b>${N(v)}</b><span class="per">${d ? p.toFixed(dec) + '%' : '–'}</span></td>`; };
+  return `<td><b>${N(x.sent)}</b>${x.failed ? `<span class="per">${N(x.failed)} not sent</span>` : ''}</td>` + c(x.delivered, x.sent, 1) + c(x.opened, x.delivered, 1) + c(x.clicked, x.delivered, 2) +
+    c(x.unsub, x.delivered, 2, T.unsub_pct) + c(bnc(x), x.sent, 2, T.bounce_pct) + c(x.blocked, x.sent, 2, T.block_pct);
+}
+function pillFor(x, T) {
+  const ls = [lv(pnum(bnc(x), x.sent), T.bounce_pct), lv(pnum(x.blocked, x.sent), T.block_pct), lv(pnum(x.unsub, x.delivered), T.unsub_pct), lv(pnum(x.complaints, x.delivered), T.complaint_pct)];
+  const w = ls.includes('r') ? ['r', 'Red'] : ls.includes('a') ? ['a', 'Amber'] : ['g', 'Green'];
+  return `<span class="pill ${w[0]}">${w[1]}</span>`;
+}
+function renderTables() {
+  const T = D.thresholds, list = cur() ? [cur()] : [];
+  $('tables').innerHTML = list.map(c => {
+    let h = '';
+    for (const e of c.emails || []) {
+      const bs = batchesOf(e), x = emailInRange(e);
+      const when = e.date ? `${fmtD(e.date)}, ${esc(e.time)} ET` : '';
+      const name = `<td><b>Email ${e.n}</b>${when ? ' · ' + when : ''}<span class="sj">${esc(e.subject)}</span></td>`;
+      const planned = bs.filter(b => b.planned && inR(b.day));
+      if (c.ongoing && !x.n) continue;   // ongoing sequence: only the steps that sent in this range
+      if (e.status === 'scheduled') {
+        if (!(e.date ? inR(e.date) : range.r === 'all')) continue;
+        h += `<tr class="em plan">${name}<td class="pl" colspan="7">Planned · ${N(e.waiting)} contacts in ${bs.length || 1} batch${bs.length === 1 ? '' : 'es'}${bs.length ? ` (${bs.map(b => clockET(b.at)).join(', ')} ET)` : ''}</td><td><span class="pill plan">Planned</span></td></tr>`;
+        continue;
+      }
+      if (!x.n && !planned.length) continue;
+      h += x.n ? `<tr class="em">${name}${cells(x.t, T)}<td>${pillFor(x.t, T)}</td></tr>` : `<tr class="em plan">${name}<td class="pl" colspan="7">Nothing sent in this range yet</td><td></td></tr>`;
+      for (const b of bs) {
+        if (!inR(b.day)) continue;
+        if (b.stats) h += `<tr class="bat"><td>${esc(b.label)}</td>${cells(b.stats, T)}<td><span class="pill sent">Sent</span></td></tr>`;
+        else if (b.planned) h += `<tr class="bat plan"><td>${esc(b.label)}</td><td class="pl" colspan="7">Planned${e.waiting != null ? ` · ${N(e.waiting)} still to get this email` : ''}</td><td><span class="pill plan">Planned</span></td></tr>`;
+      }
     }
-    document.getElementById('btbody').innerHTML = brs.length ? brs.slice(0, 6).map(r => `<tr><td class="first">${esc(r.provider)}</td><td data-l="Reason">${esc(r.category)}<span class="s">${r.kind === 'espblock' ? 'provider block' : 'bounce'} · code ${esc(`${r.code} ${r.enhanced}`.trim())}</span></td><td data-l="Count" class="r">${n(r.count)}<span class="s">${p(r._share ?? pr(r.count, bsum, 1))}</span></td></tr>`).join('')
-      : `<tr><td colspan="3">${bnr ? 'Not read for these days.' : 'No bounces.'}</td></tr>`;
-    const bn = document.getElementById('bnote'); bn.hidden = !bnr;
-    bn.textContent = bnr ? `Bounce reasons not read for ${n(bnr)} day${bnr === 1 ? '' : 's'} with bounces (GHL keeps them about 3 months).` : '';
-    // ---- section 2: sends in the picked days
-    const srows = ((DS && DS.send_rows) || []).filter(r => r.date >= a && r.date <= b);
-    document.getElementById('reachRows').innerHTML = srows.length ? srows.map(ctx.sendRowHtml).join('')
-      : `<tr><td colspan="5">No sends in these days${notRead.length ? ` (${notRead.length} day${notRead.length === 1 ? '' : 's'} not read)` : ''}.</td></tr>`;
+    const tot = campTotals(c);
+    if (tot.n) h += `<tr class="tot"><td><b>Total</b></td>${cells(tot.t, T)}<td>${pillFor(tot.t, T)}</td></tr>`;
+    if (!h) h = `<tr class="empty"><td colspan="9">${c.status === 'unknown' ? 'Not read yet: the next GHL read fills this in.' : c.ongoing ? 'No emails sent in this date range.' : 'No emails sent or planned in this date range.'}</td></tr>`;
+    const tag = c.auto ? '<span class="autotag">Found automatically · check settings</span>' : '';
+    return `<div class="camp"><header><h3>${esc(c.name)}${tag}</h3><span>${c.ongoing ? `Ongoing sequence · ${N(c.planned)} email steps (only ones that sent are shown)` : `${fmtD(c.start, false)} – ${fmtD(c.end, false)}`} · from ${esc(c.sender)} · ${asofTag(c.read_at)}</span></header><div class="swipe">Swipe the table sideways for every column →</div>
+      <div class="tblw" tabindex="0" role="region" aria-label="Emails and batches"><table class="k"><thead><tr><th scope="col">Email</th><th scope="col">Sent</th><th scope="col">Delivered</th><th scope="col">Opened</th><th scope="col">Clicked</th><th scope="col">Unsub</th><th scope="col">Bounced</th><th scope="col">Blocked</th><th scope="col">Status</th></tr></thead><tbody>${h}</tbody></table></div></div>`;
+  }).join('') || '<div class="calm">No active campaigns.</div>';
+}
+function renderDays() {
+  const c = cur(); if (!c) { $('days').innerHTML = $('dl').innerHTML = ''; return; }
+  const days = []; for (let d = firstDay(c); d <= c.end; d = addDays(d, 1)) days.push(d);
+  const per = Object.fromEntries(days.map(d => [d, {s: 0, p: 0}]));
+  for (const e of c.emails || []) {
+    const bs = batchesOf(e);
+    for (const b of bs) if (b.stats && per[b.day]) per[b.day].s += b.stats.sent || 0;
+    const pend = e.waiting || 0;
+    if (pend) { const first = bs.find(b => b.planned); const d = first ? first.day : e.date; if (d && per[d]) per[d].p += pend; }
   }
-  apply(from, to, true);
+  const max = Math.max(1, ...days.map(d => per[d].s + per[d].p)), cols = `repeat(${days.length},minmax(0,1fr))`;
+  $('days').style.gridTemplateColumns = $('dl').style.gridTemplateColumns = cols;
+  $('days').innerHTML = days.map(d => { const x = per[d];
+    return `<div class="day ${inR(d) ? '' : 'out'}" title="${fmtD(d)}: ${x.s} sent${x.p ? ', ' + x.p + ' planned' : ''}">
+      <span>${x.s ? N(x.s) + ' sent' : x.p ? N(x.p) + ' planned' : '–'}</span>${x.p ? `<div class="bar2 p" style="height:${x.p / max * 80}%"></div>` : ''}${x.s ? `<div class="bar2" style="height:${x.s / max * 80}%"></div>` : ''}</div>`; }).join('');
+  $('dl').innerHTML = days.map(d => `<span>${WD[ymd(d).getUTCDay()]} ${ymd(d).getUTCDate()}</span>`).join('');
+}
+function renderRange() {
+  $('rangeT').textContent = rangeName();
+  const [f, t] = bounds();
+  $('rlab').textContent = range.r === 'all' ? (cur() && cur().ongoing ? `Everything read: ${fmtD(firstDay(cur()), false)} – today (ET)` : 'Every batch since the campaign started') : f === t ? `ET day ${fmtD(f)}` : `ET days ${fmtD(f, false)} – ${fmtD(t, false)}`;
+  document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === range.r)));
+  $('chips').querySelector('[data-r=all]').textContent = cur() && cur().ongoing ? `Last ${cur().window_days || 14} days` : 'Campaign to date';
+  $('dates').hidden = range.r !== 'c';
+  renderTiles(); renderTables(); renderDays();
+}
+function saveRange() { try { localStorage.setItem('nbr-camp-v2', JSON.stringify({...range, camp: CAMP})); } catch (_) {} }
+function setDateLimits() {
+  const c = cur(); if (!c) return;
+  for (const id of ['from', 'to']) { $(id).min = firstDay(c); $(id).max = c.end; }
+  if (!$('from').value) $('from').value = range.f || firstDay(c);
+  if (!$('to').value) $('to').value = range.t || (D.today < c.end ? D.today : c.end);
 }
 
-/* single-series 14-day line with a hover/tap tooltip */
-function spark(box, rows, key, dec, missing) {
-  const W = 300, H = 74, L = 4, Rr = 4, T = 8, B = 16, iw = W - L - Rr, ih = H - T - B;
-  const vals = rows.map(r => r[key]);
-  const have = vals.filter(v => v != null);
-  if (!have.length) { box.innerHTML = `<p class="note">${missing} for these days.</p>`; return; }
-  const max = Math.max(...have) || 1, x = i => rows.length > 1 ? L + i * iw / (rows.length - 1) : L + iw / 2, y = v => T + ih - (v / max) * ih;
-  let d = '', g = `<line x1="${L}" x2="${W - Rr}" y1="${T + ih}" y2="${T + ih}" stroke="var(--line)"/>`;
-  vals.forEach((v, i) => { if (v == null) return; d += `${i && vals[i - 1] != null ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; });
-  g += `<path d="${d}" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  vals.forEach((v, i) => { if (v != null && (i === 0 || vals[i - 1] == null) && (i === vals.length - 1 || vals[i + 1] == null)) g += `<circle cx="${x(i)}" cy="${y(v)}" r="2.5" fill="var(--c1)"/>`; });
-  const li = vals.length - 1 - [...vals].reverse().findIndex(v => v != null);
-  g += `<circle cx="${x(li)}" cy="${y(vals[li])}" r="4" fill="var(--c1)" stroke="var(--panel)" stroke-width="2"/>`;
-  g += `<text x="${L}" y="${H - 3}" font-size="10" fill="var(--muted)">${day(rows[0].date)}</text><text x="${W - Rr}" y="${H - 3}" font-size="10" fill="var(--muted)" text-anchor="end">${day(rows[rows.length - 1].date)}</text>`;
-  g += `<line class="cur" x1="0" x2="0" y1="${T}" y2="${T + ih}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/><circle class="dot" r="4" fill="var(--c1)" stroke="var(--panel)" stroke-width="2" visibility="hidden"/>`;
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Trend for the picked days">${g}<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
-  hover(box, rows.length, W, i => x(i), i => vals[i] == null ? null : y(vals[i]), i => `<b>${day(rows[i].date)}</b><br>${vals[i] == null ? 'not read' : p(vals[i], dec)}${rows[i].sent != null && key !== 'gmail_spam_pct' ? ` · ${n(rows[i].sent)} sent` : ''}`, H);
+// ---------- hero ----------
+function renderHero() {
+  const c = cur();
+  $('heroLab').textContent = noCamp() || !c ? 'NBR® Education · Email KPIs' : c.name;
+  if (!c || noCamp()) { $('heroSub').textContent = 'Email KPIs for NBR Education. No campaign running right now.'; $('facts').innerHTML = ''; return; }
+  const t = c.total || zero(), sentN = (c.emails || []).filter(e => e.status !== 'scheduled').length;
+  if (c.ongoing) {
+    const t7 = zero(); for (const e of c.emails || []) for (const b of batchesOf(e)) if (b.stats && b.day >= addDays(D.today, -6)) addT(t7, b.stats);
+    $('heroSub').textContent = `${c.name}: an ongoing email sequence from ${c.sender}. No end date; numbers cover the last ${c.window_days || 14} days read from GHL.`;
+    const F = D.frozen || {}, yd = F.yesterday || addDays(D.today, -1), y = zero(); for (const e of c.emails || []) addT(y, (e.by_day || {})[yd]);
+    const minDay = (c.report_rules || {}).min_sent_day || 0, inRep = (F.report || '').includes(c.name + ' (ongoing sequence)');
+    $('facts').innerHTML = `<span>${N(c.in_it_now)} in it now · ${N(c.enrolled)} enrolled</span><span>${pl(t7.sent, 'email')} sent in the last 7 days · ${pl(bnc(t7), 'bounce')} · ${pl(t7.blocked, 'block')}</span><span>In the daily report for ${esc(fmtD(yd, false))}: ${inRep ? 'yes' : 'no'} (only with ${minDay ? N(minDay) + '+ sent and ' : ''}a red line crossed)</span>`;
+    return;
+  }
+  const left = Math.round((ymd(c.end) - ymd(D.today)) / 864e5);
+  $('heroSub').textContent = `Email results for ${c.name}, ${span(c.start, c.end)}. Sent by ${c.sender}${c.audience ? ' to the “' + c.audience + '” list' : ''}, in drip batches.`;
+  const bp = pnum(bnc(t), t.sent), kp = pnum(t.blocked, t.sent);
+  $('facts').innerHTML = `<span>${N(c.enrolled ?? c.audience_size)} contacts · ${esc(c.audience || 'list')}</span>`
+    + `<span>${sentN} of ${N(c.planned)} emails sent · <b class="${lv(bp, D.thresholds.bounce_pct) === 'g' ? '' : lv(bp, D.thresholds.bounce_pct)}">${pl(bnc(t), 'bounce')}</b> · <b class="${lv(kp, D.thresholds.block_pct) === 'g' ? '' : lv(kp, D.thresholds.block_pct)}">${pl(t.blocked, 'block')}</b></span>`
+    + `<span>${left > 1 ? left + ' days to go' : left === 1 ? '1 day to go' : left === 0 ? 'Last day' : 'Finished'}</span>`;
 }
 
-/* failed sends per day: bars, 4px rounded tops, 2px gaps */
-function bars(box, rows) {
-  const W = 460, H = 150, L = 34, Rr = 4, T = 10, B = 20, iw = W - L - Rr, ih = H - T - B;
-  const max = Math.max(...rows.map(r => r.failed || 0), 1), step = iw / rows.length, bw = step - 2;
-  const y = v => T + ih - v / max * ih;
-  let g = '';
-  [0, max / 2, max].forEach(v => g += `<line x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 5}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="var(--muted)">${Math.round(v).toLocaleString()}</text>`);
-  rows.forEach((r, i) => { const x0 = L + i * step + 1, v = r.failed || 0, h = ih * v / max;
-    if (v) g += `<path d="M${x0},${T + ih} V${T + ih - h + 4} q0,-4 4,-4 h${bw - 8} q4,0 4,4 V${T + ih} Z" fill="var(--c1)"/>`;
-    const ev = Math.max(1, Math.ceil(rows.length / 14));
-    if (rows.length <= 14 ? i % 2 === 1 : i % ev === 0) g += `<text x="${x0 + bw / 2}" y="${H - 5}" font-size="10" text-anchor="middle" fill="var(--muted)">${new Date(r.date + 'T12:00:00').getDate()}</text>`; });
-  g += `<line class="cur" x1="0" x2="0" y1="${T}" y2="${T + ih}" stroke="none"/><circle class="dot" r="0" visibility="hidden"/>`;
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Failed sends per day, picked days">${g}<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
-  hover(box, rows.length, W, i => L + i * step + step / 2, i => y(rows[i].failed || 0), i => `<b>${day(rows[i].date)}</b><br>${rows[i].failed == null ? 'not read' : n(rows[i].failed) + ' failed'}${rows[i].top ? '<br>' + esc(rows[i].top) : ''}`, H, (sx) => Math.floor((sx - L) / step));
+// ---------- needs a look + plan out of date ----------
+function renderLooks() {
+  const L = D.needs_a_look || {}, items = L.items || [];
+  $('lookAsof').innerHTML = asofTag(L.read_at, D.stale_hours, 'Checked');
+  const plans = camps().flatMap(c => (c.plan_items || []));
+  $('planWarn').innerHTML = plans.length ? `<div class="pwarn"><span class="pk">! Plan out of date</span>${plans.map(t => esc(t) + '.').join(' ')} The planned numbers (batches, “what’s left”) may be off until config.json → campaigns is updated.</div>` : '';
+  const found = (L.found || []).length ? `<div class="pwarn"><span class="pk">Found automatically</span>${L.found.map(n => '<b>' + esc(n) + '</b>').join(', ')} ${L.found.length === 1 ? 'is' : 'are'} sending and now on this page (pick it above). Check its settings, then add it to config.json → campaigns.</div>` : '';
+  if (!items.length) {
+    $('looks').innerHTML = found + `<div class="calm">Nothing new. Every NBR email send in the last 7 and next 14 days is on this page or is one of the ${N(L.ignore_count)} ongoing automations on the ignore list (application alerts, access and receipt emails, abandoned carts, support…).</div>`;
+    return;
+  }
+  const m = (k, v) => v == null || v === '' ? '' : `<span><b>${k}</b>${esc(v)}</span>`;
+  $('looks').innerHTML = found + '<div class="looks">' + items.map(x => `<div class="look"><h3>${esc(x.name)}</h3>
+    <div class="meta">${m('Type', x.kind)}${m('Status', x.status)}${m('First send', x.first || '–')}${m('Next send', x.next || '–')}${m('Audience', x.audience == null ? '–' : N(x.audience) + ' ' + (x.audience_note || ''))}${m('Sender', x.sender || '–')}</div>
+    <div class="why">Why it’s here: ${esc(x.why)}</div>
+    <div class="act"><a href="${esc(x.link)}" target="_blank" rel="noopener">Open in GHL ↗</a><span>Not on this page yet: add it in config.json.</span></div></div>`).join('') + '</div>';
 }
 
-function hover(box, count, W, xf, yf, html, H, pickIdx) {
-  const svg = box.querySelector('svg'), tip = box.querySelector('.tip'), cur = svg.querySelector('.cur'), dot = svg.querySelector('.dot');
-  const show = (ev) => {
-    const r0 = svg.getBoundingClientRect(), sx = (ev.clientX - r0.left) * W / r0.width;
-    let i = count < 2 ? 0 : pickIdx ? pickIdx(sx) : Math.round((sx - xf(0)) / ((xf(count - 1) - xf(0)) / (count - 1)));
-    i = Math.max(0, Math.min(count - 1, i));
-    const cx = xf(i), cy = yf(i);
-    cur.setAttribute('x1', cx); cur.setAttribute('x2', cx); cur.setAttribute('visibility', 'visible');
-    if (cy != null && dot.getAttribute('r') !== '0') { dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('visibility', 'visible'); } else dot.setAttribute('visibility', 'hidden');
-    tip.innerHTML = html(i); tip.style.display = 'block';
-    const bw = box.getBoundingClientRect(), tw = tip.offsetWidth, px = r0.left - bw.left + cx * r0.width / W;
-    tip.style.left = Math.max(tw / 2, Math.min(bw.width - tw / 2, px)) + 'px';
-    tip.style.top = (r0.top - bw.top + (cy ?? 0) * r0.height / H - 8) + 'px';
-  };
-  const hide = () => { tip.style.display = 'none'; cur.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
-  svg.addEventListener('pointermove', show); svg.addEventListener('pointerdown', show); svg.addEventListener('pointerleave', hide);
+// ---------- what's left ----------
+function renderLeft() {
+  const c = cur();
+  if (!c) { $('left').innerHTML = '<div class="lcard">No active campaign.</div>'; return; }
+  $('leftAsof').innerHTML = asofTag(c.read_at, D.stale_hours, 'Workflow read');
+  if (c.ongoing) {
+    $('left').innerHTML = `<div class="lcard"><div class="lk">The sequence</div><div class="lbig"><b>${N(c.planned)}</b><span>email steps</span></div><div class="lnext"><span class="nk">Ongoing</span>No end date. Each contact moves through the steps on their own schedule from when they joined. Last send ${c.last_send ? fmtD(c.last_send) : '\u2013'}.</div></div>`
+      + `<div class="lcard"><div class="lk">The ${N(c.enrolled)} contacts enrolled</div><div class="lbig"><b>${N(c.in_it_now)}</b><span>in it now</span></div><div class="rowl"><span>Finished</span><span>${N(c.finished)}</span></div><div class="rowl"><span>Email DND<small>stay in the workflow; GHL skips their emails</small></span><span>${N((c.left || {}).dnd)}</span></div></div>`;
+    return;
+  }
+  const done = (c.emails || []).filter(e => e.status === 'sent').length, pc = c.planned ? Math.round(100 * done / c.planned) : 0;
+  const up = (c.emails || []).filter(e => e.status !== 'sent').map(e => { const bs = batchesOf(e).filter(b => b.planned);
+    return `<div class="rowl"><span>Email ${e.n} · ${e.date ? fmtD(e.date) + ', ' + esc(e.time) + ' ET' : '–'}<small>${esc(e.subject)}</small></span><span>${N(e.waiting)} contacts${bs.length ? ' · ' + bs.length + ' batch' + (bs.length === 1 ? '' : 'es') : ''}</span></div>`; }).join('');
+  const n = c.next, L = c.left || {}, A = c.apps || {};
+  const nx = n ? `<div class="lnext"><span class="nk">Next send</span><b>Email ${n.n}</b>, “${esc(n.subject)}”<br><b>${esc(n.label)}</b> · ${esc(n.manila)}<br>Next batch ${N(n.contacts)} contacts${(c.emails || []).find(e => e.n === n.n) ? ` · ${N((c.emails.find(e => e.n === n.n) || {}).waiting)} still to get Email ${n.n}` : ''}</div>`
+    : `<div class="lnext"><span class="nk">Next send</span>${c.status === 'finished' ? 'All emails have been sent.' : 'No send queued in GHL right now.'}</div>`;
+  $('left').innerHTML = `<div class="lcard"><div class="lk">The emails</div>
+      <div class="lbig"><b>${N(c.emails_left)}</b><span>of ${N(c.planned)} still to send</span></div>
+      <div class="lbar" role="img" aria-label="${done} of ${c.planned} emails finished sending"><i style="width:${pc}%"></i></div>
+      <div class="lmeta"><span>${done} finished sending</span><span>last send ${c.last_send ? fmtD(c.last_send) : '–'}</span></div>
+      ${nx}${up ? `<div style="margin-top:14px">${up}</div>` : ''}</div>
+    <div class="lcard"><div class="lk">The ${N(c.enrolled)} contacts</div>
+      <div class="lbig"><b>${N(c.in_it_now)}</b><span>still in the campaign</span></div>
+      <div class="rowl"><span>Finished</span><span>${N(c.finished)}</span></div>
+      <div class="rowl"><span>Left early: applied</span><span>${N(L.applied)}</span></div>
+      <div class="rowl"><span>Left early: became a buyer</span><span>${N(L.buyer)}</span></div>
+      <div class="rowl"><span>Left early: bounce blocklist</span><span>${N(L.blocklist)}</span></div>
+      <div class="rowl"><span>Email DND<small>stay in the workflow; GHL skips their emails</small></span><span>${N(L.dnd)}</span></div>
+      ${A.total != null ? `<div class="rowl"><span>ISLA applications since ${fmtD(c.start, false)}<small>${asofTag(c.read_at, D.stale_hours, 'Applications read')}</small></span><span>${N(A.total)} · ${N(A.from_campaign)} from campaign contacts</span></div>` : ''}</div>`;
 }
+
+// ---------- account health ----------
+function renderHealth() {
+  const H = D.health || {}, T = D.thresholds, AC = H.account || {};
+  const row = (k, v, cls, iso, h = D.stale_hours, note = '') => `<div class="rowl"><span>${k}<small>${note ? esc(note) + ' · ' : ''}${iso ? (ageH(iso) > h ? '<span class="a">as of ' + esc(short(iso)) + '</span>' : 'as of ' + esc(short(iso))) : 'not read'}</small></span><span class="${cls || ''}">${esc(v)}</span></div>`;
+  const wu = H.wu5_state === 'published' ? 'a' : H.wu5_state === 'draft' ? 'g' : '';
+  const acc = k => { const x = AC[k] || {}; return row(x.label || k, x.value || '–', x.state === 'good' ? 'g' : x.state === 'amber' ? 'a' : x.state === 'red' ? 'r' : '', x.checked_at, 24 * 7, ('set by hand' + (x.note ? ' · ' + x.note : ''))); };
+  $('health').innerHTML = `<div class="lcard hcard"><div class="lk">Sending</div>
+      ${row('GHL sending notice', H.notice_state === 'normal' ? 'None' : (H.notice || '–'), H.notice_state === 'normal' ? 'g' : H.notice_state ? 'r' : '', H.wu5_read_at)}
+      ${row('GHL Automated Email Warm-Up', H.warmup || '–', /paused/i.test(H.warmup || '') ? 'a' : /warming|on/i.test(H.warmup || '') ? 'g' : '', H.warmup_checked_at, 24, 'set by hand in config.json')}
+      ${row('WU 5 warm-up sequence', H.wu5 || '–', wu, H.wu5_read_at)}</div>
+    <div class="lcard hcard"><div class="lk">Lists and settings</div>
+      ${acc('blocklist')}${acc('microsoft')}${acc('email_verification')}</div>`;
+}
+function renderPast() {
+  const P2 = D.past || [];
+  $('pastSec').hidden = !P2.length;
+  $('pastSum').textContent = `Past campaigns (${P2.length})`;
+  $('past').innerHTML = P2.map(c => { const t = c.total || zero();
+    return `<div class="pc"><b>${esc(c.name)}</b>${c.auto ? ' <span class="autotag">Found automatically</span>' : ''}<br>${fmtD(c.start, false)} – ${fmtD(c.end, false)} · ${N(t.sent)} sent · ${P(t.delivered, t.sent)} delivered · ${P(t.opened, t.delivered)} opened · ${P(t.clicked, t.delivered, 2)} clicked · ${N(bnc(t))} bounced · ${N(t.blocked)} blocked</div>`; }).join('');
+}
+function renderPicker() {
+  const cs = camps();
+  $('pick').hidden = cs.length < 2 || noCamp();
+  $('campChips').innerHTML = cs.map(c => `<button type="button" data-k="${esc(c.key)}" aria-pressed="${String(c.key === (cur() || {}).key)}">${esc(c.short || c.name)}${c.auto ? ' · auto' : ''}</button>`).join('');
+}
+function renderRels() {
+  $('verBtn').firstChild.textContent = 'v' + REL[0].v;   // the page's own version (campaigns.json keeps its build version)
+  $('rels').innerHTML = REL.map((r, i) => `<div class="rel"><h4>v${r.v}${i === 0 ? '<span class="latest">Latest</span>' : ''}</h4><div class="when">${r.when}</div><ul>${r.items.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+  let seenV = null; try { seenV = localStorage.getItem('nbr-camp-seen-ver'); } catch (_) {}
+  $('verDot').classList.toggle('on', seenV !== REL[0].v);
+}
+function renderAll() {
+  const T = D.thresholds; $('thB').textContent = `${T.bounce_pct.amber}% / ${T.bounce_pct.red}%`; $('thK').textContent = `${T.block_pct.amber}% / ${T.block_pct.red}%`;
+  renderRels(); renderStamp(); renderVerdict(); renderNoCamp(); renderPicker(); renderHero(); renderSoWhat(); renderReport(); setDateLimits(); renderRange(); renderLooks(); renderLeft(); renderTodo(); renderHealth(); renderPast();
+}
+
+// ---------- events ----------
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('err').textContent = '';
+  if (b.dataset.r === 'c') { range = {...range, r: 'c'}; if (!range.f) { range.f = $('from').value; range.t = $('to').value; } }
+  else range = {r: b.dataset.r, f: range.f, t: range.t};
+  saveRange(); renderRange();
+});
+['from', 'to'].forEach(id => $(id).addEventListener('input', () => { $('err').textContent = ''; }));
+$('apply').addEventListener('click', () => {
+  const f = $('from').value, t = $('to').value, c = cur();
+  if (!f || !t) { $('err').textContent = 'Pick both dates first.'; return; }
+  if (f > t) { $('err').textContent = 'The From date is after the To date.'; return; }
+  if (c && (f < firstDay(c) || t > c.end)) { $('err').textContent = c.ongoing ? `Pick dates inside the days read, ${fmtD(firstDay(c), false)} – ${fmtD(c.end, false)}.` : `Pick dates inside the campaign, ${fmtD(c.start, false)} – ${fmtD(c.end, false)}.`; return; }
+  range = {r: 'c', f, t}; saveRange(); renderRange();
+});
+$('campChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  CAMP = b.dataset.k; $('from').value = $('to').value = ''; range = {r: range.r === 'c' ? 'all' : range.r, f: null, t: null}; saveRange(); renderAll();
+});
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); }
+$('copyBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('rep').textContent); toast('Report copied'); }
+  catch (_) { const r = document.createRange(); r.selectNodeContents($('rep')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Press ⌘C to copy'); }
+});
+$('verBtn').addEventListener('click', () => { $('wn').hidden = false; try { localStorage.setItem('nbr-camp-seen-ver', REL[0].v); } catch (_) {} $('verDot').classList.remove('on'); $('wn').querySelector('.wn-x').focus(); });
+$('wn').addEventListener('click', e => { if (e.target.closest('[data-close]')) { $('wn').hidden = true; $('verBtn').focus(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('wn').hidden) { $('wn').hidden = true; $('verBtn').focus(); } });
+$('newBtn').addEventListener('click', () => location.reload());
+
+// ---------- v3.0: light / dark (light by default, remembered) ----------
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $('themeBtn').textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+  $('themeBtn').setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  try { localStorage.setItem('nbr-theme', t); } catch (_) {}
+  try { $('detFrame').contentWindow.postMessage({theme: t}, location.origin); } catch (_) {}
+}
+$('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+// ---------- v3.0: Details for PJ = the old Email health page (details.html), folded. Loads when opened. ----------
+const OLD_IDS = ['email', 'reach', 'gmail', 'next', 'recovery', 'pauses', 'totals', 'cards'];
+let detGoto = null;
+function loadDetails() {
+  const f = $('detFrame'); if (f.dataset.on) return;
+  const q = new URLSearchParams(location.search), keep = new URLSearchParams();
+  for (const k of ['from', 'to']) if (q.get(k)) keep.set(k, q.get(k));
+  f.dataset.on = '1'; f.src = 'details.html' + (keep.toString() ? '?' + keep : '');
+}
+$('pjDetails').addEventListener('toggle', () => { if ($('pjDetails').open) loadDetails(); });
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data) return;
+  const f = $('detFrame');
+  if (e.data.h) { f.style.height = e.data.h + 'px'; if (detGoto) { const id = detGoto; detGoto = null; setTimeout(() => f.contentWindow.postMessage({goto: id}, location.origin), 300); } }
+  if (e.data.scrollTo != null) window.scrollTo({top: f.getBoundingClientRect().top + window.scrollY + e.data.scrollTo - 12, behavior: 'smooth'});
+});
+// old Email health links (…/?from=YYYY-MM-DD&to=…, #email, #gmail…) open Details for PJ on the same days
+function openDetailsFromLink() {
+  const q = new URLSearchParams(location.search), h = location.hash.slice(1);
+  if (!(q.get('from') || q.get('to') || OLD_IDS.includes(h) || h === 'details')) return;
+  $('pjDetails').open = true; loadDetails();
+  detGoto = OLD_IDS.includes(h) ? h : null;
+  setTimeout(() => $('pjDetails').scrollIntoView(), 50);
+}
+
+async function load(first) {
+  const d = await (await fetch('campaigns.json?t=' + Date.now(), {cache: 'no-store'})).json();
+  ST = await fetch('status.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
+  const g = new Date(d.generated_at).getTime();
+  if (first) {
+    [DD, CFG] = await Promise.all(['data.json', 'config.json'].map(f => fetch(f + '?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)));
+    D = d; latestGen = g; renderAll(); openDetailsFromLink(); return;
+  }
+  if (g > latestGen) $('newBar').hidden = false;
+  renderStamp();
+}
+try { const s = JSON.parse(localStorage.getItem('nbr-camp-v2') || 'null'); if (s && s.r) { range = {r: s.r, f: s.f || null, t: s.t || null}; CAMP = s.camp || null; if (s.r === 'c') { $('from').value = s.f || ''; $('to').value = s.t || ''; } } } catch (_) {}
+load(true).catch(e => { $('heroSub').textContent = 'Couldn’t load the numbers. Refresh to try again.'; console.error(e); });
+setInterval(() => { if (D) { renderStamp(); renderReport(); } }, 30000);
+setInterval(() => load(false).catch(() => {}), 120000);
 </script>
 </body>
 </html>
