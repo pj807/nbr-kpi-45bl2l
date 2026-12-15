@@ -24,7 +24,9 @@
   const fail = (m) => 'NBR-KPI-READ-STOPPED: ' + m;
   if (location.hostname !== 'app.gohighlevel.com') return fail('not app.gohighlevel.com');
   if (!location.pathname.includes('/location/' + LOC + '/')) return fail('the URL is not the NBR location');
-  if (!document.body.innerText.includes('Natural Beaded Rows (NBR)')) return fail('"Natural Beaded Rows (NBR)" is not on screen');
+  // the sidebar with the sub-account name can take a few seconds to draw: wait up to 20 s before giving up
+  for (let i = 0; i < 40 && !document.body.innerText.includes('Natural Beaded Rows (NBR)'); i++) await new Promise(r => setTimeout(r, 500));
+  if (!document.body.innerText.includes('Natural Beaded Rows (NBR)')) return fail('"Natural Beaded Rows (NBR)" is not on screen (waited 20 s)');
   const http = window.SHELL_STORE && window.SHELL_STORE.$http;
   if (!http) return fail('not logged in to GHL (no session)');
 

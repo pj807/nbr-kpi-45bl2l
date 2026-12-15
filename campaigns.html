@@ -280,7 +280,7 @@ function card(c, past = false) {
   const bl = none ? '' : lvl(+P(bnc(t), t.sent, 2), T.bounce_pct), kl = none ? '' : lvl(+P(t.blocked, t.sent, 2), T.block_pct);
   h += stat('Bounced / blocked', none ? '–' : `${N(bnc(t))} / ${N(t.blocked)}`, none ? '' : `${P(bnc(t), t.sent, 2)}% / ${P(t.blocked, t.sent, 2)}% of sent`, bl === 'red' || kl === 'red' ? 'red' : bl || kl, none ? 'dim' : '');
   const n = c.next;
-  const nx = n ? `<div class="nextbox">Next send: <b>Email ${n.n}</b>, “${esc(n.subject)}”, <b>${esc(n.label)}</b> (${esc(n.manila)}) · next batch ${N(n.contacts)} contacts</div>`
+  const nx = n ? `<div class="nextbox">Next send: <b>Email ${n.n}</b>, “${esc(n.subject)}”, <b>${esc(n.label)}</b> (${esc(n.manila)}) · next batch ${N(n.contacts)} contacts${(() => { const e = (c.emails || []).find(x => x.n === n.n); return e && e.waiting != null ? ` · <b>${N(e.waiting)}</b> still to get Email ${n.n}` : ''; })()}</div>`
                : `<div class="nextbox">${c.status === 'finished' ? 'All emails have been sent.' : 'No send queued in GHL right now.'}</div>`;
   const warn = c.plan_warning ? `<div class="warnbox">${esc(c.plan_warning)}</div>` : '';
   return `<article class="panel ccard"><div class="chead"><h3>${esc(c.name)}</h3><span class="pill ${c.status}">${STATUS[c.status] || esc(c.status)}</span></div>

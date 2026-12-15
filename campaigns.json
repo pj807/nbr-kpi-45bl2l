@@ -1,7 +1,7 @@
 {
- "version": "1.0.1",
- "generated_at": "2026-12-15T15:37:07.001672+00:00",
- "as_of": "Tue Dec 15, 10:37 AM ET",
+ "version": "1.0.2",
+ "generated_at": "2026-12-15T18:36:43.613406+00:00",
+ "as_of": "Tue Dec 15, 1:36 PM ET",
  "today": "2026-12-15",
  "yesterday": "2026-12-14",
  "update_times_et": [
@@ -35,13 +35,13 @@
   "bounce_pct": 4.83,
   "block_pct": 2.81,
   "sent_7d": 1139,
-  "as_of": "2026-12-15T15:28:36.182Z",
-  "as_of_label": "Tue Dec 15, 10:28 AM ET",
+  "as_of": "2026-12-15T18:35:27.018Z",
+  "as_of_label": "Tue Dec 15, 1:35 PM ET",
   "notice": "none",
   "notice_state": "normal",
   "wu5": "paused (draft)",
   "wu5_state": "draft",
-  "wu5_read_at": "2026-12-15T15:28:36.182Z",
+  "wu5_read_at": "2026-12-15T18:35:27.018Z",
   "warmup": "Paused",
   "warmup_checked_at": "2026-12-15T05:47:00-05:00",
   "warmup_note": "Paused between 5:33 and 5:47 AM ET on Dec 15 (not by the dashboard). Daily goal still 25,000; GHL has no control to lower it."
@@ -59,8 +59,8 @@
    "utm_campaign": "isla-holiday-2026",
    "planned": 6,
    "survey_name": "ISLA Hair Application",
-   "read_at": "2026-12-15T15:28:36.182Z",
-   "read_label": "Tue Dec 15, 10:28 AM ET",
+   "read_at": "2026-12-15T18:35:27.018Z",
+   "read_label": "Tue Dec 15, 1:35 PM ET",
    "stale": false,
    "workflow_status": "published",
    "workflow_version": 12,
@@ -74,13 +74,13 @@
      "date": "2026-12-15",
      "time": "9:30 AM",
      "manila": "10:30 PM Manila",
-     "status": "sending",
-     "waiting": 110,
+     "status": "sent",
+     "waiting": 0,
      "total": {
-      "tried": 100,
-      "sent": 100,
-      "delivered": 100,
-      "opened": 19,
+      "tried": 210,
+      "sent": 210,
+      "delivered": 210,
+      "opened": 38,
       "clicked": 0,
       "unsub": 0,
       "complaints": 0,
@@ -91,10 +91,10 @@
      },
      "by_day": {
       "2026-12-15": {
-       "tried": 100,
-       "sent": 100,
-       "delivered": 100,
-       "opened": 19,
+       "tried": 210,
+       "sent": 210,
+       "delivered": 210,
+       "opened": 38,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -115,7 +115,7 @@
         "tried": 100,
         "sent": 100,
         "delivered": 100,
-        "opened": 19,
+        "opened": 26,
         "clicked": 0,
         "unsub": 0,
         "complaints": 0,
@@ -130,16 +130,40 @@
        "at": "2026-12-15T16:30:00.000Z",
        "time": "11:30 AM",
        "manila": "12:30 AM Manila",
-       "status": "scheduled",
-       "stats": null
+       "status": "sent",
+       "stats": {
+        "tried": 100,
+        "sent": 100,
+        "delivered": 100,
+        "opened": 12,
+        "clicked": 0,
+        "unsub": 0,
+        "complaints": 0,
+        "hard": 0,
+        "soft": 0,
+        "blocked": 0,
+        "failed": 0
+       }
       },
       {
        "n": 3,
        "at": "2026-12-15T18:30:00.000Z",
        "time": "1:30 PM",
        "manila": "2:30 AM Manila",
-       "status": "scheduled",
-       "stats": null
+       "status": "sent",
+       "stats": {
+        "tried": 10,
+        "sent": 10,
+        "delivered": 10,
+        "opened": 0,
+        "clicked": 0,
+        "unsub": 0,
+        "complaints": 0,
+        "hard": 0,
+        "soft": 0,
+        "blocked": 0,
+        "failed": 0
+       }
       }
      ],
      "levels": {
@@ -520,22 +544,22 @@
     "dnd": 0
    },
    "next": {
-    "n": 1,
-    "subject": "Dear Santa, just bring me good hair. 🎁",
-    "at": "2026-12-15T16:30:00.000Z",
-    "contacts": 100,
-    "label": "Tue Dec 15, 11:30 AM ET",
-    "manila": "Wed Dec 16, 12:30 AM Manila"
+    "n": 2,
+    "subject": "Christmas math is basically girl math…",
+    "at": "2026-12-16T12:00:00.000Z",
+    "contacts": 210,
+    "label": "Wed Dec 16, 7:00 AM ET",
+    "manila": "Wed Dec 16, 8:00 PM Manila"
    },
    "status": "live",
    "emails_sent": 1,
-   "emails_left": 6,
+   "emails_left": 5,
    "last_send": "2026-12-19",
    "total": {
-    "tried": 100,
-    "sent": 100,
-    "delivered": 100,
-    "opened": 19,
+    "tried": 210,
+    "sent": 210,
+    "delivered": 210,
+    "opened": 38,
     "clicked": 0,
     "unsub": 0,
     "complaints": 0,
@@ -551,10 +575,12 @@
     "complaint": "ok"
    },
    "apps": {
-    "total": 0,
-    "people": 0,
+    "total": 1,
+    "people": 1,
     "from_campaign": 0,
-    "by_day": {}
+    "by_day": {
+     "2026-12-15": 1
+    }
    },
    "apps_error": null
   }
