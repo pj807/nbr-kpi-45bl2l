@@ -1103,10 +1103,10 @@
       },
       "microsoft": {
         "label": "Microsoft addresses (Outlook, Hotmail, Live, MSN)",
-        "value": "Paused",
+        "value": "Paused until at least Dec 22",
         "state": "amber",
-        "checked_at": "2026-12-15T04:00:00-05:00",
-        "note": "left out of the ISLA lists"
+        "checked_at": "2026-12-15T15:00:00-05:00",
+        "note": "GHL support: 7–14 days; review Dec 22. Left out of the ISLA lists"
       },
       "email_verification": {
         "label": "Email Verification",
@@ -1137,15 +1137,13 @@
         "Danielle K. White Coaching Application",
         "Email Deliverability Testing",
         "God is my Ghostwriter - Free Copy Email",
-        "Home Study 50% off - Waitlist",
         "Jenn Johnson Pre-Training Emails",
         "Mastermind Order Submitted",
         "NBR Certification Host Application",
         "NBR Webinar Registration Form Submitted",
-        "Send Mastermind Intake Form to Mastermind Buyers",
-        "WU 5 – Warm-up Sequence"
+        "Send Mastermind Intake Form to Mastermind Buyers"
       ],
-      "ignore_checked_at": "2026-12-15T14:40:00-05:00"
+      "ignore_checked_at": "2026-12-15T15:00:00-05:00"
     }
   }
 }

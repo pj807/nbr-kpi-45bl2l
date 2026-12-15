@@ -1,7 +1,7 @@
 {
  "version": "2.0",
- "generated_at": "2026-12-15T19:49:38.498755+00:00",
- "as_of": "Tue Dec 15, 2:49 PM ET",
+ "generated_at": "2026-12-15T20:01:51.648630+00:00",
+ "as_of": "Tue Dec 15, 3:01 PM ET",
  "today": "2026-12-15",
  "yesterday": "2026-12-14",
  "update_times_et": [
@@ -54,10 +54,10 @@
    },
    "microsoft": {
     "label": "Microsoft addresses (Outlook, Hotmail, Live, MSN)",
-    "value": "Paused",
+    "value": "Paused until at least Dec 22",
     "state": "amber",
-    "checked_at": "2026-12-15T04:00:00-05:00",
-    "note": "left out of the ISLA lists"
+    "checked_at": "2026-12-15T15:00:00-05:00",
+    "note": "GHL support: 7–14 days; review Dec 22. Left out of the ISLA lists"
    },
    "email_verification": {
     "label": "Email Verification",
@@ -607,6 +607,26 @@
    },
    "apps_error": null,
    "plan_items": []
+  },
+  {
+   "key": "auto-869540b7",
+   "name": "Home Study 50% off - Waitlist",
+   "short": "Home Study 50% off - Waitlist",
+   "start": "2026-12-08",
+   "end": "2026-12-15",
+   "sender": "NBR® Education",
+   "audience": "found automatically",
+   "audience_size": 27,
+   "utm_campaign": null,
+   "planned": 0,
+   "auto": true,
+   "workflow_id": "869540b7-22da-49be-9e41-ff4a39ce18cd",
+   "survey_name": null,
+   "status": "unknown",
+   "read_at": null,
+   "emails": [],
+   "why": "No GHL read for this campaign yet.",
+   "plan_items": []
   }
  ],
  "past": [],
@@ -619,9 +639,25 @@
  },
  "needs_a_look": {
   "read_at": "2026-12-15T19:44:53.021Z",
-  "items": [],
-  "ignore_count": 26,
-  "found": []
+  "items": [
+   {
+    "kind": "Workflow",
+    "name": "Home Study 50% off - Waitlist",
+    "status": "published",
+    "why": "sent 10 emails in the last 7 days",
+    "first": null,
+    "next": null,
+    "audience": 2,
+    "audience_note": "in the workflow now",
+    "sender": "NBR® Education",
+    "link": "https://app.gohighlevel.com/v2/location/JResmiMkYCKiyhmQ3Aa3/automation/workflow/869540b7-22da-49be-9e41-ff4a39ce18cd",
+    "id": "869540b7-22da-49be-9e41-ff4a39ce18cd"
+   }
+  ],
+  "ignore_count": 24,
+  "found": [
+   "Home Study 50% off - Waitlist"
+  ]
  },
  "watch_seen": {
   "1b431d3f-0724-4b28-8b00-4370a5ad0097": {
@@ -787,5 +823,21 @@
    "new": false
   }
  },
- "auto": []
+ "auto": [
+  {
+   "key": "auto-869540b7",
+   "workflow_id": "869540b7-22da-49be-9e41-ff4a39ce18cd",
+   "auto": true,
+   "active": true,
+   "start": "2026-12-08",
+   "emails": [],
+   "audience": "found automatically",
+   "utm_campaign": null,
+   "name": "Home Study 50% off - Waitlist",
+   "short": "Home Study 50% off - Waitlist",
+   "sender": "NBR® Education",
+   "audience_size": 27,
+   "end": "2026-12-15"
+  }
+ ]
 }
