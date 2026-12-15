@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-15T05:04:54.644623-05:00",
- "updated_label": "Tue Dec 15, 5:04 AM ET",
+ "updated_at": "2026-12-15T08:54:52.387626-05:00",
+ "updated_label": "Tue Dec 15, 8:54 AM ET",
  "today": "2026-12-15",
  "yesterday": "2026-12-14",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-15T05:04:54.644623-05:00",
-   "read_label": "Tue Dec 15, 5:04 AM ET",
+   "read_at": "2026-12-15T08:54:52.387626-05:00",
+   "read_label": "Tue Dec 15, 8:54 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -124,6 +124,25 @@
   },
   {
    "id": "changed",
+   "key": "changed:3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
+   "level": "amber",
+   "label": "New or changed, not in the plan",
+   "text": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent was changed Tue Dec 15, 5:31 AM ET, after the plan was read. Counts may be off until config.json is updated.",
+   "sections": [
+    "next",
+    "reach"
+   ],
+   "cmd": "plan_update",
+   "read_label": "Tue Dec 15, 8:54 AM ET",
+   "vars": {
+    "kind": "automation",
+    "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
+    "short": "ISLA Application Approved",
+    "when": "Tue Dec 15, 5:31 AM ET"
+   }
+  },
+  {
+   "id": "changed",
    "key": "changed:Danielle K. White Coaching Application",
    "level": "amber",
    "label": "New or changed, not in the plan",
@@ -133,7 +152,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 15, 5:04 AM ET",
+   "read_label": "Tue Dec 15, 8:54 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -152,7 +171,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 15, 5:04 AM ET",
+   "read_label": "Tue Dec 15, 8:54 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -170,7 +189,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Tue Dec 15, 5:04 AM ET",
+   "read_label": "Tue Dec 15, 8:54 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -815,9 +834,9 @@
   "next": "amber"
  },
  "report": {
-  "headline": "Email is not healthy: bounce rate (hard + soft) 7.08%.",
-  "win": "WU 5 – Warm-up Sequence (Thu Dec 10) reached 97% (271 of 278).",
-  "watch": "The GHL numbers are from Fri Dec 11, 1:15 PM ET, over 8 hours old. No campaign scheduled for 7 days."
+  "headline": "Email is not healthy: bounce rate (hard + soft) 4.62%.",
+  "win": "WU 5 – Warm-up Sequence (Mon Dec 14) reached 95% (342 of 361).",
+  "watch": "1 emails failed yesterday (Cannot send message as DND is active for Email.)."
  },
  "mail": {
   "rate_day": "2026-12-14",
@@ -1703,7 +1722,7 @@
    "dnd_all": 7,
    "valid_checked": 18407,
    "cant": 9028,
-   "read_label": "Tue Dec 15, 5:04 AM ET"
+   "read_label": "Tue Dec 15, 8:54 AM ET"
   },
   "level": "green"
  },
@@ -1758,7 +1777,7 @@
   "days": 533
  },
  "_api": {
-  "read_at": "2026-12-15T05:04:54.644623-05:00",
+  "read_at": "2026-12-15T08:54:52.387626-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5278,7 +5297,7 @@
    {
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
     "status": "published",
-    "updated_at": "2026-01-28T18:05:55.574Z"
+    "updated_at": "2026-12-15T10:31:43.666Z"
    },
    {
     "name": "3.0 Certification: Re-Apply - NOV.26",
@@ -5433,7 +5452,7 @@
    {
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
     "status": "draft",
-    "updated_at": "2026-12-15T08:46:55.784Z"
+    "updated_at": "2026-12-15T10:46:34.306Z"
    },
    {
     "name": "Jenn Johnson Pre-Training Emails",
@@ -5716,7 +5735,7 @@
      "sent": 74
     },
     "complete": true,
-    "read_at": "2026-12-15T05:04:54.644623-05:00"
+    "read_at": "2026-12-15T08:54:52.387626-05:00"
    },
    "2026-12-14": {
     "total": 412,
@@ -5727,18 +5746,18 @@
      "failed": 1
     },
     "complete": true,
-    "read_at": "2026-12-15T05:04:54.644623-05:00"
+    "read_at": "2026-12-15T08:54:52.387626-05:00"
    },
    "2026-12-15": {
-    "total": 18,
-    "accepted": 12,
+    "total": 19,
+    "accepted": 13,
     "failed": 0,
     "statuses": {
-     "sent": 12,
+     "sent": 13,
      "failed": 6
     },
     "complete": false,
-    "read_at": "2026-12-15T05:04:54.644623-05:00"
+    "read_at": "2026-12-15T08:54:52.387626-05:00"
    }
   },
   "yesterday": "2026-12-14",
@@ -5747,5 +5766,5 @@
    "failed": 1
   }
  },
- "report_date": "2026-12-14"
+ "report_date": "2026-12-15"
 }
