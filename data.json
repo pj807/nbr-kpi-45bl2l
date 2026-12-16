@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-16T00:57:12.126287-05:00",
- "updated_label": "Wed Dec 16, 12:57 AM ET",
+ "updated_at": "2026-12-16T03:32:35.761642-05:00",
+ "updated_label": "Wed Dec 16, 3:32 AM ET",
  "today": "2026-12-16",
  "yesterday": "2026-12-15",
  "parts": [
@@ -10,7 +10,7 @@
    "label": "GHL email numbers",
    "read_at": "2026-12-16T00:28:46.170Z",
    "read_label": "Tue Dec 15, 7:28 PM ET",
-   "stale": false,
+   "stale": true,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
    "red_h": 48
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-16T00:57:12.126287-05:00",
-   "read_label": "Wed Dec 16, 12:57 AM ET",
+   "read_at": "2026-12-16T03:32:35.761642-05:00",
+   "read_label": "Wed Dec 16, 3:32 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -113,7 +113,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 16, 12:57 AM ET",
+   "read_label": "Wed Dec 16, 3:32 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -132,7 +132,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 16, 12:57 AM ET",
+   "read_label": "Wed Dec 16, 3:32 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -151,7 +151,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 16, 12:57 AM ET",
+   "read_label": "Wed Dec 16, 3:32 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -170,7 +170,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 16, 12:57 AM ET",
+   "read_label": "Wed Dec 16, 3:32 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -188,7 +188,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Wed Dec 16, 12:57 AM ET",
+   "read_label": "Wed Dec 16, 3:32 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -633,10 +633,10 @@
    },
    {
     "key": "fresh",
-    "status": "pass",
+    "status": "notyet",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Tue Dec 15, 7:28 PM ET (under 8 h old).",
+    "detail": "Last read Tue Dec 15, 7:28 PM ET, over 8 h ago.",
     "read_at": "2026-12-16T00:28:46.170Z",
     "limit_h": 8
    },
@@ -834,7 +834,7 @@
    "until_label": null,
    "read_label": "Tue Dec 15, 7:28 PM ET",
    "expired": false,
-   "stale": false
+   "stale": true
   },
   "few": null,
   "reason_words": [
@@ -1682,7 +1682,7 @@
    "dnd_all": 7,
    "valid_checked": 18409,
    "cant": 9028,
-   "read_label": "Wed Dec 16, 12:57 AM ET"
+   "read_label": "Wed Dec 16, 3:32 AM ET"
   },
   "level": "green"
  },
@@ -1712,7 +1712,7 @@
    "enrolled_read_at": "2026-12-16T00:28:46.170Z",
    "enrolled_read_label": "Tue Dec 15, 7:28 PM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
-   "enrolled_stale": false
+   "enrolled_stale": true
   },
   "window_days": 7
  },
@@ -1737,7 +1737,7 @@
   "days": 533
  },
  "_api": {
-  "read_at": "2026-12-16T00:57:12.126287-05:00",
+  "read_at": "2026-12-16T03:32:35.761642-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5695,7 +5695,7 @@
      "failed": 1
     },
     "complete": true,
-    "read_at": "2026-12-16T00:57:12.126287-05:00"
+    "read_at": "2026-12-16T03:32:35.761642-05:00"
    },
    "2026-12-15": {
     "total": 265,
@@ -5706,7 +5706,7 @@
      "failed": 6
     },
     "complete": true,
-    "read_at": "2026-12-16T00:57:12.126287-05:00"
+    "read_at": "2026-12-16T03:32:35.761642-05:00"
    },
    "2026-12-16": {
     "total": 0,
@@ -5714,7 +5714,7 @@
     "failed": 0,
     "statuses": {},
     "complete": false,
-    "read_at": "2026-12-16T00:57:12.126287-05:00"
+    "read_at": "2026-12-16T03:32:35.761642-05:00"
    }
   },
   "yesterday": "2026-12-15",
