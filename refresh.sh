@@ -40,5 +40,7 @@ git add -A
 python3 -I scripts/privacy_scan.py            # scans exactly what is staged
 if git diff --cached --quiet; then echo "No changes."; exit 0; fi
 git -c user.name="nbr-kpi-mac" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Update from Mac $(date '+%Y-%m-%d %H:%M')"
-git push -q
+# retry the push: a brief network drop (Dec 16, 8:30 AM ET: "Connection reset by peer") shouldn't lose the publish
+ok=0; for i in 1 2 3; do git push -q && { ok=1; break; }; [ $i -lt 3 ] && { echo "Push failed (try $i of 3); retrying in 30 s…"; sleep 30; }; done
+[ $ok = 1 ] || { echo "Push failed 3 times: not published."; exit 1; }
 echo "Done. The live page updates within about a minute."

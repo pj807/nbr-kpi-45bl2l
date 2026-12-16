@@ -19,4 +19,6 @@ cd "$TMP/site"
 git add status.json
 python3 -I scripts/privacy_scan.py status.json || exit 0
 git diff --cached --quiet && exit 0
-git -c user.name="nbr-kpi-mac" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Mac read failed: $SLOT" && git push -q || true
+git -c user.name="nbr-kpi-mac" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Mac read failed: $SLOT" || exit 0
+for i in 1 2 3; do git push -q && exit 0; [ $i -lt 3 ] && sleep 30; done   # retry: brief network drops (Dec 16)
+exit 0

@@ -81,6 +81,21 @@ fi
 echo $$ > "$LOCK/pid"
 trap 'rm -rf "$LOCK"' EXIT
 log "start (ET $HM, update $SLOT)"
+RUN_T0=$(date +%s)
+# Keep the Mac awake while this read runs (Dec 16: the Mac slept partway through reads, so Chrome lost its connection).
+# -i stops idle sleep, -s stops system sleep on power; -w ends it when this script ends. It can't stop sleep when the lid
+# is closed on battery: that needs the Mac on power with the lid open.
+caffeinate -i -s -w $$ >/dev/null 2>&1 &
+# did the Mac sleep since this run started? (pmset's log, local clock; read-only)
+slept_since() { pmset -g log 2>/dev/null | python3 -I -c 'import sys, datetime
+t0 = int(sys.argv[1])
+for l in sys.stdin:
+    p = l.split()
+    if len(p) > 3 and p[3] in ("Sleep", "DarkWake"):
+        try: t = datetime.datetime.strptime(" ".join(p[:3]), "%Y-%m-%d %H:%M:%S %z").timestamp()
+        except ValueError: continue
+        if t >= t0: sys.exit(0)
+sys.exit(1)' "$1"; }
 
 # Claude login. Normally claude -p uses the login saved in the Keychain ("Claude Code-credentials"), which an interactive
 # claude session refreshes. If that login expires while no session runs, headless runs fail with "OAuth session expired".
@@ -126,6 +141,9 @@ if [ ! -s "$OUT" ]; then
   echo "$T" | grep -q "not logged in to GHL" && WHY="GHL was logged out in Chrome"
   echo "$T" | grep -q "timed out\|still running" && WHY="the GHL read timed out"
   echo "$T" | grep -q "Failed to authenticate\|LOGIN EXPIRED" && WHY="Claude's login on the Mac expired"
+  if [ "$WHY" != "Claude's login on the Mac expired" ] && slept_since "$RUN_T0"; then
+    WHY="the Mac was asleep (plug it in and keep the lid open during read times)"; log "the Mac slept during this run (pmset log)"
+  fi
   log "reason for the page: $WHY"
   scripts/publish_status.sh "$SLOT" "$WHY" >> "$LOG" 2>&1 || true
   exit 1

@@ -283,3 +283,8 @@ token: its publish keeps the Action's last API read (stored in data.json as `_ap
 the daily Mac run · `scripts/ui_update.py` merge a read · `scripts/pull.py` build (+ API) · `scripts/plan_update.py` record the plan · `scripts/api_probe.py` API test · `scripts/privacy_scan.py` publish check ·
 `.github/workflows/daily-refresh.yml` schedule · `refresh.sh` publish from the Mac.
 `data/raw/` is a private cache on the Mac only (blocked by `.gitignore` and by the scan). The launchd plist stays local (it has the Mac's home path).
+
+### Dec 16, 2026: reads survive sleep and network drops
+- `scripts/mac_daily.sh` keeps the Mac awake (`caffeinate -i -s`) for the length of each read run. A closed lid on battery still sleeps: keep the Mac on power with the lid open at read times.
+- If the Mac slept during a failed run (pmset log), the page's "Update is late" line says "the Mac was asleep".
+- `refresh.sh` and `scripts/publish_status.sh` retry `git push` 3 times, 30 s apart.
