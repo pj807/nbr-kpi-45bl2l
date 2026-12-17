@@ -1,7 +1,7 @@
 {
  "version": "2.1.1",
- "generated_at": "2026-12-17T18:49:32.623869+00:00",
- "as_of": "Thu Dec 17, 1:49 PM ET",
+ "generated_at": "2026-12-17T22:03:38.895612+00:00",
+ "as_of": "Thu Dec 17, 5:03 PM ET",
  "today": "2026-12-17",
  "yesterday": "2026-12-16",
  "update_times_et": [
@@ -977,10 +977,10 @@
    "finished": 11,
    "in_it_now": 321,
    "left": {
+    "blocklist": 0,
     "buyer": 0,
-    "applied": 0,
     "dnd": 0,
-    "blocklist": 0
+    "applied": 0
    },
    "next": {
     "n": 4,
@@ -4379,10 +4379,10 @@
    "next": {
     "n": 21,
     "subject": "Email 7",
-    "at": "2026-12-17T21:36:00.000Z",
+    "at": "2026-12-18T15:24:00.000Z",
     "contacts": 1,
-    "label": "Thu Dec 17, 4:36 PM ET",
-    "manila": "Fri Dec 18, 5:36 AM Manila"
+    "label": "Fri Dec 18, 10:24 AM ET",
+    "manila": "Fri Dec 18, 11:24 PM Manila"
    },
    "status": "live",
    "emails_sent": 13,
