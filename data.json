@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-17T12:55:33.690608-05:00",
- "updated_label": "Thu Dec 17, 12:55 PM ET",
+ "updated_at": "2026-12-17T13:17:24.065357-05:00",
+ "updated_label": "Thu Dec 17, 1:17 PM ET",
  "today": "2026-12-17",
  "yesterday": "2026-12-16",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-17T16:46:01.541Z",
-   "read_label": "Thu Dec 17, 11:46 AM ET",
+   "read_at": "2026-12-17T18:15:33.822Z",
+   "read_label": "Thu Dec 17, 1:15 PM ET",
    "stale": false,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -18,7 +18,7 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-17T16:46:12.138Z",
+   "read_at": "2026-12-17T16:46:18.133Z",
    "read_label": "Thu Dec 17, 11:46 AM ET",
    "stale": false,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 17, 11:46 AM ET",
+   "read_label": "Thu Dec 17, 1:15 PM ET",
    "vars": {
     "what": "failed sends",
     "day": "Dec 3",
@@ -601,8 +601,8 @@
     "status": "pass",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Thu Dec 17, 11:46 AM ET (under 8 h old).",
-    "read_at": "2026-12-17T16:46:01.541Z",
+    "detail": "Last read Thu Dec 17, 1:15 PM ET (under 8 h old).",
+    "read_at": "2026-12-17T18:15:33.822Z",
     "limit_h": 8
    },
    {
@@ -619,7 +619,7 @@
    "from": "Dec 10",
    "to": "Dec 16",
    "open_pct": 27.7,
-   "clicks": 5,
+   "clicks": 6,
    "delivered": 1557,
    "days": [
     {
@@ -661,7 +661,7 @@
     {
      "label": "Dec 16",
      "open_pct": 67.4,
-     "clicks": 0,
+     "clicks": 1,
      "delivered": 218
     }
    ]
@@ -797,7 +797,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Thu Dec 17, 11:46 AM ET",
+   "read_label": "Thu Dec 17, 1:15 PM ET",
    "expired": false,
    "stale": false
   },
@@ -821,14 +821,14 @@
    "soft_pct": 0.0,
    "block_pct": 0.0,
    "unsub_pct": 0.0,
-   "click_pct": 0.0,
+   "click_pct": 0.46,
    "failed_pct": 0.0,
    "complained": 0,
    "unsubscribed": 0,
    "blocks": 0,
    "hard": 0,
    "soft": 0,
-   "clicked": 0,
+   "clicked": 1,
    "opened": 147,
    "accepted": 218
   },
@@ -843,14 +843,14 @@
    "soft_pct": 0.0,
    "block_pct": 1.99,
    "unsub_pct": 0.0,
-   "click_pct": 0.32,
+   "click_pct": 0.39,
    "failed_pct": 0.4,
    "complained": 0,
    "unsubscribed": 0,
    "blocks": 32,
    "hard": 54,
    "soft": 0,
-   "clicked": 5,
+   "clicked": 6,
    "opened": 431,
    "accepted": 1611,
    "days": 7,
@@ -928,11 +928,11 @@
     "key": "click_pct",
     "label": "Click rate",
     "how": "clicks ÷ delivered. Trend only: opens are inflated by Apple Mail Privacy, so clicks are the better signal.",
-    "value": 0.0,
+    "value": 0.46,
     "level": "grey",
     "day_label": "Wed Dec 16",
     "thresholds": "trend only",
-    "note": "0 clicks · trend only",
+    "note": "1 clicks · trend only",
     "source": "GHL email reporting (daily Mac read)"
    }
   ],
@@ -1199,7 +1199,7 @@
     "soft_pct": 0.0,
     "block_pct": 0.0,
     "unsub_pct": 0.0,
-    "click_pct": 0.0,
+    "click_pct": 0.46,
     "failed_pct": 0.0,
     "failed_src": "api"
    }
@@ -1677,7 +1677,7 @@
    "dnd_all": 7,
    "valid_checked": 18410,
    "cant": 9028,
-   "read_label": "Thu Dec 17, 12:55 PM ET"
+   "read_label": "Thu Dec 17, 1:15 PM ET"
   },
   "level": "green"
  },
@@ -1704,8 +1704,8 @@
    "quiet_days": 1,
    "active": 0,
    "total_enrolled": 6668,
-   "enrolled_read_at": "2026-12-17T16:46:01.541Z",
-   "enrolled_read_label": "Thu Dec 17, 11:46 AM ET",
+   "enrolled_read_at": "2026-12-17T18:15:33.822Z",
+   "enrolled_read_label": "Thu Dec 17, 1:15 PM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
    "enrolled_stale": false
   },
