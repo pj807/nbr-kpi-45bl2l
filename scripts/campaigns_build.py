@@ -164,6 +164,55 @@ def build_campaign(c, R, now, TH, stale_h):
     return out
 
 
+def merge_extra(card, c, x, XR, now, TH, stale_h):
+    """Add a second workflow (config 'extra_workflows', e.g. Daily adds) into the campaign card: every total is the sum,
+    and each email keeps one line per workflow ('lines') with its own batches."""
+    X = build_campaign({**{k: c.get(k) for k in ("sender", "survey", "utm_campaign")}, **x,
+                        "emails": [{"subject": e.get("group"), "send_at": e["send_at"]} for e in x["emails"]]}, XR, now, TH, stale_h)
+    main_line = c.get("line") or "Main list"
+    for e in card["emails"]:
+        if "lines" not in e:
+            e["lines"] = [{"label": main_line, "total": e["total"], "waiting": e["waiting"]}]
+            for b in e["batches"]:
+                b["line"] = main_line
+        L = {"label": x["line"], "total": zero(), "waiting": 0}
+        for cf, xe in zip(x["emails"], X["emails"]):
+            if cf["n"] != e["n"] or not (xe["total"].get("tried") or xe["waiting"]):   # a group nobody is in yet stays off the page
+                continue
+            if xe["waiting"]:
+                L["from"] = min(L.get("from") or cf["send_at"], cf["send_at"])   # first batch, ET
+            L["total"], L["waiting"] = add(L["total"], xe["total"]), L["waiting"] + (xe["waiting"] or 0)
+            e["batches"] += [{**b, "line": x["line"], "group": cf.get("group")} for b in xe["batches"]]
+            for d, v in (xe["by_day"] or {}).items():
+                e["by_day"][d] = add(e["by_day"].get(d) or zero(), v)
+        if not (L["total"]["tried"] or L["waiting"]):
+            continue
+        e["lines"].append(L)
+        e["total"], e["waiting"] = add(e["total"], L["total"]), (e["waiting"] or 0) + L["waiting"]
+        e["status"] = "scheduled" if not e["total"]["tried"] else ("sending" if e["waiting"] else "sent")
+        e["levels"] = checks(e["total"], TH)
+    card.setdefault("extra", []).append({"line": x["line"], "name": x["name"], "status": X.get("workflow_status") or "not read", "enrolled": X.get("enrolled")})
+    if X["status"] == "unknown" or card["status"] == "unknown":
+        return X
+    for k in ("enrolled", "finished", "in_it_now"):
+        card[k] = (card.get(k) or 0) + (X.get(k) or 0)
+    card["left"] = {k: (card["left"].get(k) or 0) + (X["left"].get(k) or 0) for k in {*card["left"], *X["left"]}}
+    if X.get("next") and X["next"].get("n"):
+        nx = {**X["next"], "n": x["emails"][X["next"]["n"] - 1]["n"], "line": x["line"]}
+        nx["subject"] = next((e["subject"] for e in card["emails"] if e["n"] == nx["n"]), None)
+        if not card.get("next") or ts(nx["at"]) < ts(card["next"]["at"]):
+            card["next"] = nx
+    card["emails_sent"] = len([e for e in card["emails"] if e["status"] != "scheduled"])
+    card["emails_left"] = len([e for e in card["emails"] if e["status"] != "sent"])
+    card["total"] = {k: sum((e["total"] or {}).get(k) or 0 for e in card["emails"]) for k in KEYS}
+    card["levels"] = checks(card["total"], TH)
+    if card["status"] == "finished" and X["status"] == "live":
+        card["status"] = "live"
+    if card.get("apps") and X.get("apps"):
+        card["apps"] = {**card["apps"], "from_campaign": (card["apps"].get("from_campaign") or 0) + (X["apps"].get("from_campaign") or 0)}
+    return X
+
+
 def plan_check(c, card, R):
     """'Plan out of date': the workflow in GHL is newer than the version config.json's emails/send_at were set from."""
     P, W = c.get("plan") or {}, (R or {}).get("workflow") or {}
@@ -340,7 +389,7 @@ def main():
     yday = (now_et.date() - timedelta(days=1)).isoformat()
     reads = (ui or {}).get("campaigns") or {}
     prev_by_key = {c["key"]: c for c in (prev.get("campaigns") or []) + (prev.get("past") or [])}
-    tracked = {c.get("workflow_id") for c in cfg["list"] if c.get("workflow_id")}
+    tracked = {w.get("workflow_id") for c in cfg["list"] for w in [c, *(c.get("extra_workflows") or [])] if w.get("workflow_id")}
     looks, seen, found = needs_a_look(ui, cfg, prev, now, tracked)
     # campaigns found automatically: kept in campaigns.json ("auto") until added to config.json; the Mac read serves them too
     autos = {a["workflow_id"]: a for a in prev.get("auto") or [] if a.get("workflow_id") not in tracked}
@@ -360,6 +409,10 @@ def main():
         else:
             card = prev_by_key.get(c["key"]) or build_campaign(c, None, now, cfg["thresholds"], cfg["stale_hours"])
         card["plan_items"] = plan_check(c, card, R)
+        if R or is_active:
+            for x in c.get("extra_workflows") or []:
+                X = merge_extra(card, c, x, reads.get(x["key"]), now, cfg["thresholds"], cfg["stale_hours"])
+                card["plan_items"] += plan_check(x, X, reads.get(x["key"]))
         (active if is_active else past).append(card)
     for a in autos.values():   # found automatically: same card, marked; ends 2 days after its last send like the others
         if not a.get("active") or today > (datetime.fromisoformat(a["end"]) + timedelta(days=2)).date().isoformat():

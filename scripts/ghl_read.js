@@ -287,7 +287,8 @@
         R.workflow = { status: det.status || null, version: det.version ?? null, updated_at: det.updatedAt || null, name: clean(det.name) };
         const order = tpl.map(t => t.id);
         const steps = tpl.filter(t => t.type === 'email').map(t => {
-          const i = order.indexOf(t.id), prev = tpl[i - 1], drip = prev && prev.type === 'drip' ? prev.attributes || {} : null;
+          const i = order.indexOf(t.id); let pi = i - 1; while (pi > 0 && tpl[pi].type === 'if_else') pi--;   // an If/Else may sit between the drip and the email
+          const prev = tpl[pi], drip = prev && prev.type === 'drip' ? prev.attributes || {} : null;
           return { step_id: t.id, idx: i, name: clean(t.name), drip: drip ? { size: drip.batchSize || null, every_h: drip.interval ? (drip.interval.timeUnit === 'minutes' ? drip.interval.value / 60 : drip.interval.timeUnit === 'days' ? drip.interval.value * 24 : drip.interval.value) : null } : null };
         });
         // contacts in it now (same numbers as GHL's workflow list) and where each one is (same read as the builder's step counts)
@@ -301,13 +302,17 @@
         const active = rows.filter(s => s.status !== 'finished');
         R.where = {};
         for (const s of active) { const k = s.currentStepId || 'none'; R.where[k] = (R.where[k] || 0) + 1; }
+        // a workflow that splits by tag (c.branches): a contact waits only for the emails its own branch leads to
+        const nextOf = Object.fromEntries(tpl.map(t => [t.id, [].concat(t.next || [])])), leads = {};
+        const reach = (from) => { if (leads[from]) return leads[from]; const seen = new Set(), q = [from]; while (q.length) { const x = q.pop(); if (!x || seen.has(x)) continue; seen.add(x); q.push(...(nextOf[x] || [])); } return leads[from] = seen; };
+        const ahead = (cur, e) => order.indexOf(cur) > -1 && (c.branches ? reach(cur).has(e.step_id) : order.indexOf(cur) <= e.idx);
         // waiting for email k = active and not yet past that email's step
-        R.waiting = Object.fromEntries(steps.map(e => [e.step_id, active.filter(s => order.indexOf(s.currentStepId) > -1 && order.indexOf(s.currentStepId) <= e.idx).length]));
+        R.waiting = Object.fromEntries(steps.map(e => [e.step_id, active.filter(s => ahead(s.currentStepId, e)).length]));
         // next sends: the queued times of contacts who are at (or waiting for) the next email
         const fut = {};
         for (const s of active) {
           const t = s.executeOn && new Date(s.executeOn); if (!t || t < now) continue;
-          const nx = steps.find(e => order.indexOf(s.currentStepId) <= e.idx); if (!nx) continue;
+          const nx = steps.find(e => c.branches ? ahead(s.currentStepId, e) : order.indexOf(s.currentStepId) <= e.idx); if (!nx) continue;
           const k = nx.step_id + '|' + t.toISOString().slice(0, 16); fut[k] = (fut[k] || 0) + 1;
         }
         R.queued = Object.entries(fut).map(([k, n]) => ({ step_id: k.split('|')[0], at: k.split('|')[1] + ':00.000Z', contacts: n })).sort((a, b) => a.at < b.at ? -1 : 1).slice(0, 30);

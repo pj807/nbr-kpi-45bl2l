@@ -678,7 +678,7 @@ function rangeName() {
 }
 // batches of one email: real drip batches, or (no batch plan) one row per ET day it sent
 function batchesOf(e) {
-  const bs = (e.batches || []).map(b => ({n: b.n, day: etDay(b.at), at: b.at, label: `Batch ${b.n} · ${clockET(b.at)} ET`, stats: b.stats && b.stats.tried ? b.stats : null, planned: !(b.stats && b.stats.tried) && new Date(b.at) > Date.now()}));
+  const bs = (e.batches || []).map(b => ({n: b.n, day: etDay(b.at), at: b.at, line: b.line, label: `${b.group ? b.group + ' · ' : ''}Batch ${b.n} · ${clockET(b.at)} ET`, stats: b.stats && b.stats.tried ? b.stats : null, planned: !(b.stats && b.stats.tried) && new Date(b.at) > Date.now()}));
   if (bs.length) return bs;
   return Object.entries(e.by_day || {}).filter(([, x]) => x && x.tried).sort().map(([d, x], i) => ({n: i + 1, day: d, label: `${fmtD(d)} (whole day)`, stats: x, planned: false}));
 }
@@ -712,6 +712,7 @@ function pillFor(x, T) {
   const w = ls.includes('r') ? ['r', 'Red'] : ls.includes('a') ? ['a', 'Amber'] : ['g', 'Green'];
   return `<span class="pill ${w[0]}">${w[1]}</span>`;
 }
+const fromT = s => { const [h, m] = s.slice(11, 16).split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };   // '2026-12-18T15:30' (already ET) -> '3:30 PM'
 function renderTables() {
   const T = D.thresholds, list = cur() ? [cur()] : [];
   $('tables').innerHTML = list.map(c => {
@@ -724,15 +725,22 @@ function renderTables() {
       if (c.ongoing && !x.n) continue;   // ongoing sequence: only the steps that sent in this range
       if (e.status === 'scheduled') {
         if (!(e.date ? inR(e.date) : range.r === 'all')) continue;
-        h += `<tr class="em plan">${name}<td class="pl" colspan="7">Planned · ${N(e.waiting)} contacts in ${bs.length || 1} batch${bs.length === 1 ? '' : 'es'}${bs.length ? ` (${bs.map(b => clockET(b.at)).join(', ')} ET)` : ''}</td><td><span class="pill plan">Planned</span></td></tr>`;
+        h += `<tr class="em plan">${name}<td class="pl" colspan="7">Planned · ${N((e.lines || []).length > 1 ? e.lines[0].waiting : e.waiting)} ${(e.lines || []).length > 1 ? esc(e.lines[0].label) + ' ' : ''}contacts in ${bs.length || 1} batch${bs.length === 1 ? '' : 'es'}${bs.length ? ` (${bs.map(b => clockET(b.at)).join(', ')} ET)` : ''}${(e.lines || []).slice(1).map(L => ` · ${N(L.waiting)} ${esc(L.label)}${L.from ? ` from ${fromT(L.from)} ET` : ''}`).join('')}</td><td><span class="pill plan">Planned</span></td></tr>`;
         continue;
       }
       if (!x.n && !planned.length) continue;
       h += x.n ? `<tr class="em">${name}${cells(x.t, T)}<td>${pillFor(x.t, T)}</td></tr>` : `<tr class="em plan">${name}<td class="pl" colspan="7">Nothing sent in this range yet</td><td></td></tr>`;
-      for (const b of bs) {
+      const multi = (e.lines || []).length > 1, order = multi ? e.lines.flatMap(L => [{head: L}, ...bs.filter(b => b.line === L.label)]) : bs;
+      for (const b of order) {
+        if (b.head) {   // one line per workflow: AOL, Daily adds
+          const lt = zero(); let ln = 0; for (const z of bs) if (z.line === b.head.label && z.stats && inR(z.day)) { addT(lt, z.stats); ln++; }
+          h += ln ? `<tr class="bat"><td><b>${esc(b.head.label)}</b></td>${cells(lt, T)}<td>${pillFor(lt, T)}</td></tr>`
+            : `<tr class="bat plan"><td><b>${esc(b.head.label)}</b></td><td class="pl" colspan="7">${b.head.waiting ? `${N(b.head.waiting)} contacts waiting` : 'Nothing sent in this range'}</td><td></td></tr>`;
+          continue;
+        }
         if (!inR(b.day)) continue;
         if (b.stats) h += `<tr class="bat"><td>${esc(b.label)}</td>${cells(b.stats, T)}<td><span class="pill sent">Sent</span></td></tr>`;
-        else if (b.planned) h += `<tr class="bat plan"><td>${esc(b.label)}</td><td class="pl" colspan="7">Planned${e.waiting != null ? ` · ${N(e.waiting)} still to get this email` : ''}</td><td><span class="pill plan">Planned</span></td></tr>`;
+        else if (b.planned) h += `<tr class="bat plan"><td>${esc(b.label)}</td><td class="pl" colspan="7">Planned${(multi ? (e.lines.find(L => L.label === b.line) || {}).waiting : e.waiting) != null ? ` · ${N(multi ? e.lines.find(L => L.label === b.line).waiting : e.waiting)} still to get this email` : ''}</td><td><span class="pill plan">Planned</span></td></tr>`;
       }
     }
     const tot = campTotals(c);
@@ -794,7 +802,7 @@ function renderHero() {
   const left = Math.round((ymd(c.end) - ymd(D.today)) / 864e5);
   $('heroSub').textContent = `Email results for ${c.name}, ${span(c.start, c.end)}. Sent by ${c.sender}${c.audience ? ' to the “' + c.audience + '” list' : ''}, in drip batches.`;
   const bp = pnum(bnc(t), t.sent), kp = pnum(t.blocked, t.sent);
-  $('facts').innerHTML = `<span>${N(c.enrolled ?? c.audience_size)} contacts · ${esc(c.audience || 'list')}</span>`
+  $('facts').innerHTML = `<span>${N(c.enrolled ?? c.audience_size)} contacts · ${esc(c.audience || 'list')}${(c.extra || []).filter(x => x.enrolled).map(x => ' + ' + esc(x.line) + ' (' + N(x.enrolled) + ')').join('')}</span>`
     + `<span>${sentN} of ${N(c.planned)} emails sent · <b class="${lv(bp, D.thresholds.bounce_pct) === 'g' ? '' : lv(bp, D.thresholds.bounce_pct)}">${pl(bnc(t), 'bounce')}</b> · <b class="${lv(kp, D.thresholds.block_pct) === 'g' ? '' : lv(kp, D.thresholds.block_pct)}">${pl(t.blocked, 'block')}</b></span>`
     + `<span>${left > 1 ? left + ' days to go' : left === 1 ? '1 day to go' : left === 0 ? 'Last day' : 'Finished'}</span>`;
 }

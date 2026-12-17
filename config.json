@@ -1090,7 +1090,70 @@
           "_how": "The workflow version the page's plan (emails, send times, drips) was set from. A higher version in GHL shows 'Plan out of date' until you update emails/send_at here and this version.",
           "version": 12,
           "read_at": "2026-12-15T08:59:39-05:00"
-        }
+        },
+        "line": "AOL",
+        "extra_workflows": [
+          {
+            "_how": "A second workflow that sends the same emails to other contacts. Its sends are added into this campaign and shown as their own line under each email. emails = one entry per email step in the workflow, in builder order: n = which campaign email it is, group = the tag, send_at = first batch (ET). branches: true = the workflow splits by tag.",
+            "key": "isla-holiday-2026-daily-adds",
+            "line": "Daily adds",
+            "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
+            "workflow_id": "1b9382e7-9c0c-432d-91ec-dddcd8e7fc8a",
+            "branches": true,
+            "start": "2026-12-17",
+            "end": "2026-12-19",
+            "exit_tags": {
+              "buyer": "isla_hair:buyer",
+              "blocklist": "email-blocklist:bounced"
+            },
+            "emails": [
+              {
+                "n": 3,
+                "group": "ah1",
+                "send_at": "2026-12-17T11:30"
+              },
+              {
+                "n": 4,
+                "group": "ah1",
+                "send_at": "2026-12-18T11:30"
+              },
+              {
+                "n": 5,
+                "group": "ah1",
+                "send_at": "2026-12-18T15:30"
+              },
+              {
+                "n": 6,
+                "group": "ah1",
+                "send_at": "2026-12-19T11:30"
+              },
+              {
+                "n": 4,
+                "group": "ah2",
+                "send_at": "2026-12-18T11:30"
+              },
+              {
+                "n": 5,
+                "group": "ah2",
+                "send_at": "2026-12-18T15:30"
+              },
+              {
+                "n": 6,
+                "group": "ah2",
+                "send_at": "2026-12-19T11:30"
+              },
+              {
+                "n": 6,
+                "group": "ah3",
+                "send_at": "2026-12-19T11:30"
+              }
+            ],
+            "plan": {
+              "version": 7,
+              "read_at": "2026-12-17T11:45:00-05:00"
+            }
+          }
+        ]
       },
       {
         "key": "home-study-waitlist",
