@@ -725,7 +725,8 @@ function renderTables() {
       if (c.ongoing && !x.n) continue;   // ongoing sequence: only the steps that sent in this range
       if (e.status === 'scheduled') {
         if (!(e.date ? inR(e.date) : range.r === 'all')) continue;
-        h += `<tr class="em plan">${name}<td class="pl" colspan="7">Planned · ${N((e.lines || []).length > 1 ? e.lines[0].waiting : e.waiting)} ${(e.lines || []).length > 1 ? esc(e.lines[0].label) + ' ' : ''}contacts in ${bs.length || 1} batch${bs.length === 1 ? '' : 'es'}${bs.length ? ` (${bs.map(b => clockET(b.at)).join(', ')} ET)` : ''}${(e.lines || []).slice(1).map(L => ` · ${N(L.waiting)} ${esc(L.label)}${L.from ? ` from ${fromT(L.from)} ET` : ''}`).join('')}</td><td><span class="pill plan">Planned</span></td></tr>`;
+        const mb = (e.lines || []).length > 1 ? bs.filter(b => b.line === e.lines[0].label) : bs;   // main workflow's batches only
+        h += `<tr class="em plan">${name}<td class="pl" colspan="7">Planned · ${N((e.lines || []).length > 1 ? e.lines[0].waiting : e.waiting)} ${(e.lines || []).length > 1 ? esc(e.lines[0].label) + ' ' : ''}contacts in ${mb.length || 1} batch${mb.length === 1 ? '' : 'es'}${mb.length ? ` (${mb.map(b => clockET(b.at)).join(', ')} ET)` : ''}${(e.lines || []).slice(1).map(L => ` · ${N(L.waiting)} ${esc(L.label)}${L.from ? ` from ${fromT(L.from)} ET` : ''}`).join('')}</td><td><span class="pill plan">Planned</span></td></tr>`;
         continue;
       }
       if (!x.n && !planned.length) continue;
