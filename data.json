@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-17T13:17:24.065357-05:00",
- "updated_label": "Thu Dec 17, 1:17 PM ET",
+ "updated_at": "2026-12-17T13:49:32.498529-05:00",
+ "updated_label": "Thu Dec 17, 1:49 PM ET",
  "today": "2026-12-17",
  "yesterday": "2026-12-16",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-17T18:15:33.822Z",
-   "read_label": "Thu Dec 17, 1:15 PM ET",
+   "read_at": "2026-12-17T18:48:00.966Z",
+   "read_label": "Thu Dec 17, 1:48 PM ET",
    "stale": false,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-17T16:46:18.133Z",
-   "read_label": "Thu Dec 17, 11:46 AM ET",
+   "read_at": "2026-12-17T18:15:49.253Z",
+   "read_label": "Thu Dec 17, 1:15 PM ET",
    "stale": false,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "mac_read",
-   "read_label": "Thu Dec 17, 1:15 PM ET",
+   "read_label": "Thu Dec 17, 1:48 PM ET",
    "vars": {
     "what": "failed sends",
     "day": "Dec 3",
@@ -601,8 +601,8 @@
     "status": "pass",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Thu Dec 17, 1:15 PM ET (under 8 h old).",
-    "read_at": "2026-12-17T18:15:33.822Z",
+    "detail": "Last read Thu Dec 17, 1:48 PM ET (under 8 h old).",
+    "read_at": "2026-12-17T18:48:00.966Z",
     "limit_h": 8
    },
    {
@@ -797,7 +797,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Thu Dec 17, 1:15 PM ET",
+   "read_label": "Thu Dec 17, 1:48 PM ET",
    "expired": false,
    "stale": false
   },
@@ -1423,7 +1423,7 @@
   "error_rate_pct": 0,
   "error_rate_date": "2026-12-16",
   "level": "amber",
-  "refreshed_label": "Thu Dec 17, 11:46 AM ET"
+  "refreshed_label": "Thu Dec 17, 1:15 PM ET"
  },
  "reach": {
   "rows": [
@@ -1677,7 +1677,7 @@
    "dnd_all": 7,
    "valid_checked": 18410,
    "cant": 9028,
-   "read_label": "Thu Dec 17, 1:15 PM ET"
+   "read_label": "Thu Dec 17, 1:48 PM ET"
   },
   "level": "green"
  },
@@ -1704,8 +1704,8 @@
    "quiet_days": 1,
    "active": 0,
    "total_enrolled": 6668,
-   "enrolled_read_at": "2026-12-17T18:15:33.822Z",
-   "enrolled_read_label": "Thu Dec 17, 1:15 PM ET",
+   "enrolled_read_at": "2026-12-17T18:48:00.966Z",
+   "enrolled_read_label": "Thu Dec 17, 1:48 PM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
    "enrolled_stale": false
   },

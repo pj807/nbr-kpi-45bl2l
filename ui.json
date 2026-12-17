@@ -272,7 +272,7 @@
    "failed": 73,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-04": {
    "total": 1742,
@@ -288,7 +288,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-05": {
    "total": 1320,
@@ -304,7 +304,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-06": {
    "total": 835,
@@ -320,7 +320,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-07": {
    "total": 422,
@@ -336,7 +336,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-08": {
    "total": 3,
@@ -352,7 +352,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-09": {
    "total": 2,
@@ -368,7 +368,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-10": {
    "total": 452,
@@ -384,7 +384,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-11": {
    "total": 155,
@@ -400,7 +400,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-12": {
    "total": 42,
@@ -416,7 +416,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-13": {
    "total": 74,
@@ -432,7 +432,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-14": {
    "total": 412,
@@ -448,7 +448,7 @@
    "failed": 1,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-15": {
    "total": 265,
@@ -464,7 +464,7 @@
    "failed": 6,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-16": {
    "total": 218,
@@ -480,12 +480,12 @@
    "failed": 0,
    "rejected": 0,
    "complete": true,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   },
   "2026-12-17": {
-   "total": 311,
-   "accepted": 311,
-   "delivered": 311,
+   "total": 324,
+   "accepted": 324,
+   "delivered": 324,
    "opened": 77,
    "clicked": 0,
    "complained": 0,
@@ -496,7 +496,7 @@
    "failed": 0,
    "rejected": 0,
    "complete": false,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   }
  },
  "warmup_days": {
@@ -1094,7 +1094,7 @@
    "complete": false
   }
  },
- "read_at": "2026-12-17T18:15:33.822Z",
+ "read_at": "2026-12-17T18:48:00.966Z",
  "read_today": "2026-12-17",
  "warmup": {
   "name": "WU 5 – Warm-up Sequence",
@@ -1104,7 +1104,7 @@
    "total": 6668,
    "finished": 6668,
    "active": 0,
-   "read_at": "2026-12-17T18:15:33.822Z"
+   "read_at": "2026-12-17T18:48:00.966Z"
   }
  },
  "sends": [
@@ -1278,7 +1278,7 @@
   "connected": true,
   "domain": "mail.nbrtribe.com",
   "compliance": "COMPLIANT",
-  "refreshed_at": "2026-12-17T16:46:18.133Z",
+  "refreshed_at": "2026-12-17T18:15:49.253Z",
   "days": [
    {
     "date": "2026-12-02",
@@ -1474,9 +1474,7 @@
   "title": "",
   "until": null
  },
- "read_errors": [
-  "Network Error"
- ],
+ "read_errors": [],
  "email1_check": {
   "name": "[ISLA] BFCM Email 1 - Sale Launch - 11.23.26",
   "status": "paused",
@@ -1725,8 +1723,27 @@
    "name": "1.1: BMS Access, Tags Welcome",
    "status": "published",
    "updated_at": "2026-11-06T23:44:33.846Z",
-   "email_steps": null,
-   "senders": []
+   "email_steps": 2,
+   "senders": [
+    {
+     "step": "[BMS] Immediate Confirmation",
+     "from_domain": "mail.nbrtribe.com"
+    },
+    {
+     "step": "[BMS] Login Credentials",
+     "from_domain": "mail.nbrtribe.com"
+    }
+   ],
+   "d7": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   },
+   "yday": {
+    "total": 0,
+    "delivered": 0,
+    "failed": 0
+   }
   },
   {
    "name": "1.2 HSC: Abandoned Cart",
@@ -2627,7 +2644,7 @@
  "campaigns": {
   "isla-holiday-2026": {
    "key": "isla-holiday-2026",
-   "read_at": "2026-12-17T18:15:33.822Z",
+   "read_at": "2026-12-17T18:48:00.966Z",
    "ok": true,
    "workflow": {
     "status": "published",
@@ -2702,11 +2719,11 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
-       "tried": 210,
-       "sent": 210,
-       "delivered": 210,
-       "opened": 144,
+      "2026-12-16": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -2715,11 +2732,11 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-16": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
+      "2026-12-15": {
+       "tried": 210,
+       "sent": 210,
+       "delivered": 210,
+       "opened": 144,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -2806,19 +2823,6 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-15": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-16": {
        "tried": 210,
        "sent": 210,
@@ -2833,6 +2837,19 @@
        "failed": 0
       },
       "2026-12-17": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-15": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2923,6 +2940,19 @@
       "failed": 0
      },
      "by_day": {
+      "2026-12-17": {
+       "tried": 210,
+       "sent": 210,
+       "delivered": 210,
+       "opened": 75,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-16": {
        "tried": 0,
        "sent": 0,
@@ -2941,19 +2971,6 @@
        "sent": 0,
        "delivered": 0,
        "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-17": {
-       "tried": 210,
-       "sent": 210,
-       "delivered": 210,
-       "opened": 75,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -3153,7 +3170,7 @@
   },
   "home-study-waitlist": {
    "key": "home-study-waitlist",
-   "read_at": "2026-12-17T18:15:33.822Z",
+   "read_at": "2026-12-17T18:48:00.966Z",
    "ok": true,
    "workflow": {
     "status": "published",
@@ -3543,19 +3560,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-05": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-07": {
        "tried": 0,
        "sent": 0,
@@ -3569,7 +3573,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-06": {
+      "2026-12-05": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3582,7 +3586,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-08": {
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3621,6 +3625,19 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-08": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-11": {
        "tried": 1,
        "sent": 1,
@@ -3630,32 +3647,6 @@
        "unsub": 0,
        "complaints": 0,
        "hard": 1,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-12": {
-       "tried": 1,
-       "sent": 1,
-       "delivered": 1,
-       "opened": 1,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-13": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
        "soft": 0,
        "blocked": 0,
        "failed": 0
@@ -3674,6 +3665,32 @@
        "failed": 0
       },
       "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-12": {
+       "tried": 1,
+       "sent": 1,
+       "delivered": 1,
+       "opened": 1,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-13": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3734,7 +3751,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-07": {
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3773,20 +3790,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-06": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-09": {
+      "2026-12-07": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3812,6 +3816,32 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-11": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-09": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-10": {
        "tried": 0,
        "sent": 0,
@@ -3825,7 +3855,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-11": {
+      "2026-12-14": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3862,19 +3892,6 @@
        "hard": 1,
        "soft": 0,
        "blocked": 1,
-       "failed": 0
-      },
-      "2026-12-14": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
        "failed": 0
       },
       "2026-12-15": {
@@ -3938,7 +3955,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-07": {
+      "2026-12-04": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3964,6 +3981,19 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-07": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-05": {
        "tried": 0,
        "sent": 0,
@@ -3977,20 +4007,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-04": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-09": {
+      "2026-12-08": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4016,7 +4033,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-08": {
+      "2026-12-09": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4055,11 +4072,11 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-13": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
+      "2026-12-14": {
+       "tried": 1,
+       "sent": 1,
+       "delivered": 1,
+       "opened": 1,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -4068,11 +4085,11 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
-       "tried": 1,
-       "sent": 1,
-       "delivered": 1,
-       "opened": 1,
+      "2026-12-13": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -4142,7 +4159,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-07": {
+      "2026-12-04": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4168,6 +4185,19 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-07": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-05": {
        "tried": 0,
        "sent": 0,
@@ -4181,33 +4211,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-04": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-08": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-11": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4246,7 +4250,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-13": {
+      "2026-12-11": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4259,11 +4263,11 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
-       "tried": 1,
-       "sent": 1,
-       "delivered": 1,
-       "opened": 1,
+      "2026-12-13": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -4290,6 +4294,19 @@
        "sent": 0,
        "delivered": 0,
        "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-15": {
+       "tried": 1,
+       "sent": 1,
+       "delivered": 1,
+       "opened": 1,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -4346,6 +4363,19 @@
       "failed": 0
      },
      "by_day": {
+      "2026-12-06": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-05": {
        "tried": 0,
        "sent": 0,
@@ -4359,7 +4389,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-06": {
+      "2026-12-04": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4385,7 +4415,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-04": {
+      "2026-12-09": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4437,19 +4467,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-09": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-12": {
        "tried": 0,
        "sent": 0,
@@ -4463,7 +4480,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
+      "2026-12-13": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4489,7 +4506,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-13": {
+      "2026-12-15": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4550,7 +4567,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-04": {
+      "2026-12-07": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4563,7 +4580,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-06": {
+      "2026-12-04": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4589,20 +4606,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-07": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-10": {
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4628,19 +4632,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-11": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-09": {
        "tried": 0,
        "sent": 0,
@@ -4654,7 +4645,46 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-11": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-10": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-12": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-15": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4693,7 +4723,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
+      "2026-12-16": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4711,19 +4741,6 @@
        "sent": 1,
        "delivered": 1,
        "opened": 1,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-16": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -4788,7 +4805,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-06": {
+      "2026-12-05": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4801,7 +4818,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-05": {
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4825,19 +4842,6 @@
        "hard": 1,
        "soft": 0,
        "blocked": 1,
-       "failed": 0
-      },
-      "2026-12-09": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
        "failed": 0
       },
       "2026-12-08": {
@@ -4879,6 +4883,19 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-09": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-12": {
        "tried": 0,
        "sent": 0,
@@ -4905,7 +4922,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
+      "2026-12-15": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4918,7 +4935,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
+      "2026-12-14": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4979,6 +4996,19 @@
       "failed": 0
      },
      "by_day": {
+      "2026-12-07": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-04": {
        "tried": 0,
        "sent": 0,
@@ -4996,19 +5026,6 @@
        "tried": 1,
        "sent": 1,
        "delivered": 1,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-07": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
        "opened": 0,
        "clicked": 0,
        "unsub": 0,
@@ -5044,7 +5061,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-10": {
+      "2026-12-08": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5057,7 +5074,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-08": {
+      "2026-12-10": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5083,7 +5100,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
+      "2026-12-13": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5122,7 +5139,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-13": {
+      "2026-12-14": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5183,7 +5200,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-07": {
+      "2026-12-04": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5196,7 +5213,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-04": {
+      "2026-12-07": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5235,32 +5252,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-08": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-09": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-10": {
        "tried": 0,
        "sent": 0,
@@ -5287,7 +5278,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
+      "2026-12-09": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5300,7 +5291,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
+      "2026-12-08": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5339,7 +5330,20 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-16": {
+      "2026-12-14": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-15": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5353,6 +5357,19 @@
        "failed": 0
       },
       "2026-12-17": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-16": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5400,19 +5417,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-04": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-06": {
        "tried": 0,
        "sent": 0,
@@ -5439,20 +5443,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-09": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-08": {
+      "2026-12-04": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5478,6 +5469,19 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-08": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-11": {
        "tried": 0,
        "sent": 0,
@@ -5491,7 +5495,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-12": {
+      "2026-12-09": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5518,6 +5522,19 @@
        "failed": 0
       },
       "2026-12-14": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-12": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5643,10 +5660,10 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-09": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
+      "2026-12-08": {
+       "tried": 1,
+       "sent": 1,
+       "delivered": 1,
        "opened": 0,
        "clicked": 0,
        "unsub": 0,
@@ -5669,10 +5686,10 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-08": {
-       "tried": 1,
-       "sent": 1,
-       "delivered": 1,
+      "2026-12-09": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
        "opened": 0,
        "clicked": 0,
        "unsub": 0,
@@ -5795,19 +5812,6 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-07": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-05": {
        "tried": 0,
        "sent": 0,
@@ -5834,7 +5838,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-04": {
+      "2026-12-07": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5847,7 +5851,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-08": {
+      "2026-12-04": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5873,10 +5877,10 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-09": {
-       "tried": 1,
-       "sent": 1,
-       "delivered": 1,
+      "2026-12-08": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
        "opened": 0,
        "clicked": 0,
        "unsub": 0,
@@ -5899,10 +5903,10 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
+      "2026-12-09": {
+       "tried": 1,
+       "sent": 1,
+       "delivered": 1,
        "opened": 0,
        "clicked": 0,
        "unsub": 0,
@@ -5912,7 +5916,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-13": {
+      "2026-12-14": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5938,7 +5942,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
+      "2026-12-13": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5976,6 +5980,19 @@
        "soft": 0,
        "blocked": 0,
        "failed": 0
+      },
+      "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
       }
      }
     },
@@ -5999,19 +6016,6 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-07": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-04": {
        "tried": 0,
        "sent": 0,
@@ -6025,7 +6029,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-06": {
+      "2026-12-07": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -6039,6 +6043,19 @@
        "failed": 0
       },
       "2026-12-05": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -6116,7 +6133,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
+      "2026-12-13": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -6142,7 +6159,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-13": {
+      "2026-12-15": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -6187,7 +6204,7 @@
   },
   "isla-holiday-2026-daily-adds": {
    "key": "isla-holiday-2026-daily-adds",
-   "read_at": "2026-12-17T18:15:33.822Z",
+   "read_at": "2026-12-17T18:48:00.966Z",
    "ok": true,
    "workflow": {
     "status": "published",
@@ -6196,19 +6213,19 @@
     "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)"
    },
    "enrolled": {
-    "total": 103,
-    "finished": 5
+    "total": 122,
+    "finished": 11
    },
-   "status_rows": 103,
-   "status_count": 103,
+   "status_rows": 122,
+   "status_count": 122,
    "where": {
-    "5ee15dea-5a14-47c0-83d2-9ad5c755c74d": 98
+    "5ee15dea-5a14-47c0-83d2-9ad5c755c74d": 111
    },
    "waiting": {
     "85a33641-f279-4fc2-b71f-40b852a4cf6b": 0,
-    "36c80194-35de-490d-9fe2-c42c03cf8697": 98,
-    "504270ae-9dbe-4e4d-9169-6f03d7818023": 98,
-    "5044c6fc-19de-4a1c-9b77-c354e96000a7": 98,
+    "36c80194-35de-490d-9fe2-c42c03cf8697": 111,
+    "504270ae-9dbe-4e4d-9169-6f03d7818023": 111,
+    "5044c6fc-19de-4a1c-9b77-c354e96000a7": 111,
     "5b6cd1bf-c3fa-4a13-9aa4-d63641a4c904": 0,
     "3b61f58f-1bec-4999-9737-b160a3e9a393": 0,
     "da99b2eb-d21e-4d37-a53a-6fa053f396d3": 0,
@@ -6218,7 +6235,7 @@
     {
      "step_id": "36c80194-35de-490d-9fe2-c42c03cf8697",
      "at": "2026-12-18T16:30:00.000Z",
-     "contacts": 98
+     "contacts": 111
     }
    ],
    "left": {
@@ -6237,9 +6254,9 @@
      },
      "send_at": "2026-12-17T11:30",
      "total": {
-      "tried": 98,
-      "sent": 98,
-      "delivered": 98,
+      "tried": 111,
+      "sent": 111,
+      "delivered": 111,
       "opened": 1,
       "clicked": 0,
       "unsub": 0,
@@ -6251,9 +6268,9 @@
      },
      "by_day": {
       "2026-12-17": {
-       "tried": 98,
-       "sent": 98,
-       "delivered": 98,
+       "tried": 111,
+       "sent": 111,
+       "delivered": 111,
        "opened": 1,
        "clicked": 0,
        "unsub": 0,
@@ -6273,6 +6290,23 @@
         "sent": 98,
         "delivered": 98,
         "opened": 1,
+        "clicked": 0,
+        "unsub": 0,
+        "complaints": 0,
+        "hard": 0,
+        "soft": 0,
+        "blocked": 0,
+        "failed": 0
+       }
+      },
+      {
+       "n": 2,
+       "at": "2026-12-17T18:30:00.000Z",
+       "stats": {
+        "tried": 13,
+        "sent": 13,
+        "delivered": 13,
+        "opened": 0,
         "clicked": 0,
         "unsub": 0,
         "complaints": 0,
@@ -6312,6 +6346,11 @@
        "n": 1,
        "at": "2026-12-18T16:30:00.000Z",
        "stats": null
+      },
+      {
+       "n": 2,
+       "at": "2026-12-18T18:30:00.000Z",
+       "stats": null
       }
      ]
     },
@@ -6343,6 +6382,11 @@
        "n": 1,
        "at": "2026-12-18T20:30:00.000Z",
        "stats": null
+      },
+      {
+       "n": 2,
+       "at": "2026-12-18T22:30:00.000Z",
+       "stats": null
       }
      ]
     },
@@ -6373,6 +6417,11 @@
       {
        "n": 1,
        "at": "2026-12-19T16:30:00.000Z",
+       "stats": null
+      },
+      {
+       "n": 2,
+       "at": "2026-12-19T18:30:00.000Z",
        "stats": null
       }
      ]
@@ -6514,7 +6563,7 @@
   }
  },
  "watch": {
-  "read_at": "2026-12-17T18:15:33.822Z",
+  "read_at": "2026-12-17T18:48:00.966Z",
   "bulk": [],
   "workflows": [
    {
@@ -6602,6 +6651,20 @@
     "enrolled": 21
    },
    {
+    "id": "3c764ce3-bbdf-4151-8b3b-05a2dcde487c",
+    "name": "1.2 HSC: Access, Tags Welcome",
+    "version": 24,
+    "created_at": "2026-01-28T05:21:58.960Z",
+    "updated_at": "2026-11-19T03:06:24.674Z",
+    "email_steps": 6,
+    "drips": 0,
+    "dates": [],
+    "from_name": "The Academy | NBR® Education",
+    "sent_7d": 2,
+    "in_now": 0,
+    "enrolled": 44
+   },
+   {
     "id": "7042a295-e701-4d5e-8871-d4cfe9eaea06",
     "name": "1.1 Support Request Received",
     "version": 9,
@@ -6614,6 +6677,20 @@
     "sent_7d": 0,
     "in_now": 0,
     "enrolled": 23
+   },
+   {
+    "id": "fbdb4f61-441f-4327-8fb4-91f869c153e3",
+    "name": "1.1: BMS Access, Tags Welcome",
+    "version": 9,
+    "created_at": "2026-02-27T19:53:56.670Z",
+    "updated_at": "2026-11-06T23:44:33.846Z",
+    "email_steps": 2,
+    "drips": 0,
+    "dates": [],
+    "from_name": "The Academy | NBR® Education",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 8
    },
    {
     "id": "91e20a1c-a028-41af-a591-f8bfe81e5c14",
@@ -6630,32 +6707,18 @@
     "enrolled": 0
    },
    {
-    "id": "3c764ce3-bbdf-4151-8b3b-05a2dcde487c",
-    "name": "1.2 HSC: Access, Tags Welcome",
-    "version": 24,
-    "created_at": "2026-01-28T05:21:58.960Z",
-    "updated_at": "2026-11-19T03:06:24.674Z",
-    "email_steps": 6,
+    "id": "7ee40dd9-d6f2-4f87-95aa-e5f0e4d08c3c",
+    "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
+    "version": 9,
+    "created_at": "2026-01-27T17:00:55.626Z",
+    "updated_at": "2026-12-15T10:31:43.666Z",
+    "email_steps": 4,
     "drips": 0,
     "dates": [],
-    "from_name": "The Academy | NBR® Education",
-    "sent_7d": 2,
-    "in_now": 0,
-    "enrolled": 44
-   },
-   {
-    "id": "012935c8-d8eb-4942-8131-8147ce2b5e64",
-    "name": "BMS Academy: Abandoned Cart",
-    "version": 6,
-    "created_at": "2026-04-13T17:34:46.233Z",
-    "updated_at": "2026-11-06T23:59:57.841Z",
-    "email_steps": 5,
-    "drips": 0,
-    "dates": [],
-    "from_name": "The Academy | NBR® Education",
-    "sent_7d": 0,
-    "in_now": 0,
-    "enrolled": 4
+    "from_name": "Danielle K. White | ISLA",
+    "sent_7d": 1,
+    "in_now": 2,
+    "enrolled": 197
    },
    {
     "id": "787fb620-cd3c-406c-a9ab-f829f4166656",
@@ -6672,18 +6735,18 @@
     "enrolled": 62
    },
    {
-    "id": "7ee40dd9-d6f2-4f87-95aa-e5f0e4d08c3c",
-    "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
-    "version": 9,
-    "created_at": "2026-01-27T17:00:55.626Z",
-    "updated_at": "2026-12-15T10:31:43.666Z",
-    "email_steps": 4,
+    "id": "012935c8-d8eb-4942-8131-8147ce2b5e64",
+    "name": "BMS Academy: Abandoned Cart",
+    "version": 6,
+    "created_at": "2026-04-13T17:34:46.233Z",
+    "updated_at": "2026-11-06T23:59:57.841Z",
+    "email_steps": 5,
     "drips": 0,
     "dates": [],
-    "from_name": "Danielle K. White | ISLA",
-    "sent_7d": 1,
-    "in_now": 2,
-    "enrolled": 197
+    "from_name": "The Academy | NBR® Education",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 4
    },
    {
     "id": "a3fe52a7-6673-4f3b-98e1-bfa614f520f0",
@@ -6700,20 +6763,6 @@
     "enrolled": 0
    },
    {
-    "id": "e9321ea8-b4de-4d2c-acc3-1d4f2d3dc58f",
-    "name": "Danielle (PME, Discovery) | Roundrobin Discovery Call Reminder",
-    "version": 10,
-    "created_at": "2026-02-02T16:08:00.387Z",
-    "updated_at": "2026-11-07T00:07:30.846Z",
-    "email_steps": 2,
-    "drips": 0,
-    "dates": [],
-    "from_name": "NBR® Education Team",
-    "sent_7d": 2,
-    "in_now": 0,
-    "enrolled": 16
-   },
-   {
     "id": "43cdba3c-a882-43c4-b6b4-e52dfcd6ce63",
     "name": "BMS Audiobook: Access, Tags Welcome",
     "version": 18,
@@ -6728,18 +6777,18 @@
     "enrolled": 54
    },
    {
-    "id": "aa04c5e5-bc4e-4239-bdae-e94a2d86614c",
-    "name": "Email Deliverability Testing",
-    "version": 6,
-    "created_at": "2026-03-04T13:40:43.108Z",
-    "updated_at": "2026-11-07T00:12:54.881Z",
-    "email_steps": 1,
+    "id": "e9321ea8-b4de-4d2c-acc3-1d4f2d3dc58f",
+    "name": "Danielle (PME, Discovery) | Roundrobin Discovery Call Reminder",
+    "version": 10,
+    "created_at": "2026-02-02T16:08:00.387Z",
+    "updated_at": "2026-11-07T00:07:30.846Z",
+    "email_steps": 2,
     "drips": 0,
     "dates": [],
-    "from_name": "ISLA Hair",
-    "sent_7d": 0,
+    "from_name": "NBR® Education Team",
+    "sent_7d": 2,
     "in_now": 0,
-    "enrolled": 167
+    "enrolled": 16
    },
    {
     "id": "8db6fb85-058a-4eb5-8869-4882360edf50",
@@ -6756,6 +6805,20 @@
     "enrolled": 26646
    },
    {
+    "id": "aa04c5e5-bc4e-4239-bdae-e94a2d86614c",
+    "name": "Email Deliverability Testing",
+    "version": 6,
+    "created_at": "2026-03-04T13:40:43.108Z",
+    "updated_at": "2026-11-07T00:12:54.881Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "ISLA Hair",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 167
+   },
+   {
     "id": "86a69b98-1939-4123-a7c0-721dda490281",
     "name": "Danielle K. White Coaching Application",
     "version": 11,
@@ -6768,38 +6831,6 @@
     "sent_7d": 0,
     "in_now": 0,
     "enrolled": 5
-   },
-   {
-    "id": "869540b7-22da-49be-9e41-ff4a39ce18cd",
-    "name": "Home Study 50% off - Waitlist",
-    "version": 21,
-    "created_at": "2026-03-20T22:11:28.823Z",
-    "updated_at": "2026-11-07T03:49:22.923Z",
-    "email_steps": 28,
-    "drips": 0,
-    "dates": [],
-    "from_name": "NBR® Education",
-    "sent_7d": 7,
-    "in_now": 2,
-    "enrolled": 27
-   },
-   {
-    "id": "1b9382e7-9c0c-432d-91ec-dddcd8e7fc8a",
-    "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
-    "version": 7,
-    "created_at": "2026-12-17T15:24:51.470Z",
-    "updated_at": "2026-12-17T15:54:44.330Z",
-    "email_steps": 8,
-    "drips": 8,
-    "dates": [
-     "2026-12-17",
-     "2026-12-18",
-     "2026-12-19"
-    ],
-    "from_name": "Danielle K. White | ISLA",
-    "sent_7d": 98,
-    "in_now": 98,
-    "enrolled": 103
    },
    {
     "id": "9a85d2a0-a158-444a-89d4-717f82c035c6",
@@ -6822,18 +6853,36 @@
     "enrolled": 210
    },
    {
-    "id": "e0bc5fdd-30d9-4f34-9f06-17493fea8baa",
-    "name": "NBR Certification Host Application",
-    "version": 10,
-    "created_at": "2026-06-19T21:39:35.212Z",
-    "updated_at": "2026-12-14T23:23:13.645Z",
-    "email_steps": 1,
+    "id": "1b9382e7-9c0c-432d-91ec-dddcd8e7fc8a",
+    "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
+    "version": 7,
+    "created_at": "2026-12-17T15:24:51.470Z",
+    "updated_at": "2026-12-17T15:54:44.330Z",
+    "email_steps": 8,
+    "drips": 8,
+    "dates": [
+     "2026-12-17",
+     "2026-12-18",
+     "2026-12-19"
+    ],
+    "from_name": "Danielle K. White | ISLA",
+    "sent_7d": 111,
+    "in_now": 111,
+    "enrolled": 122
+   },
+   {
+    "id": "869540b7-22da-49be-9e41-ff4a39ce18cd",
+    "name": "Home Study 50% off - Waitlist",
+    "version": 21,
+    "created_at": "2026-03-20T22:11:28.823Z",
+    "updated_at": "2026-11-07T03:49:22.923Z",
+    "email_steps": 28,
     "drips": 0,
     "dates": [],
-    "from_name": "Danielle K. White",
-    "sent_7d": 0,
-    "in_now": 0,
-    "enrolled": 2
+    "from_name": "NBR® Education",
+    "sent_7d": 7,
+    "in_now": 2,
+    "enrolled": 27
    },
    {
     "id": "b1fe7cb2-f598-4d94-98d9-29b15e431143",
@@ -6862,6 +6911,20 @@
     "sent_7d": 0,
     "in_now": 0,
     "enrolled": 1
+   },
+   {
+    "id": "e0bc5fdd-30d9-4f34-9f06-17493fea8baa",
+    "name": "NBR Certification Host Application",
+    "version": 10,
+    "created_at": "2026-06-19T21:39:35.212Z",
+    "updated_at": "2026-12-14T23:23:13.645Z",
+    "email_steps": 1,
+    "drips": 0,
+    "dates": [],
+    "from_name": "Danielle K. White",
+    "sent_7d": 0,
+    "in_now": 0,
+    "enrolled": 2
    },
    {
     "id": "de3bdf29-f020-491b-9963-6cbc845b0457",
