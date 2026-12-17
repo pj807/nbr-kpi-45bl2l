@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-17T00:44:28.840327-05:00",
- "updated_label": "Thu Dec 17, 12:44 AM ET",
+ "updated_at": "2026-12-17T07:54:17.776101-05:00",
+ "updated_label": "Thu Dec 17, 7:54 AM ET",
  "today": "2026-12-17",
  "yesterday": "2026-12-16",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-17T00:44:28.840327-05:00",
-   "read_label": "Thu Dec 17, 12:44 AM ET",
+   "read_at": "2026-12-17T07:54:17.776101-05:00",
+   "read_label": "Thu Dec 17, 7:54 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -73,7 +73,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Thu Dec 17, 12:44 AM ET",
+   "read_label": "Thu Dec 17, 7:54 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -92,7 +92,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Thu Dec 17, 12:44 AM ET",
+   "read_label": "Thu Dec 17, 7:54 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -111,7 +111,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Thu Dec 17, 12:44 AM ET",
+   "read_label": "Thu Dec 17, 7:54 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -130,7 +130,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Thu Dec 17, 12:44 AM ET",
+   "read_label": "Thu Dec 17, 7:54 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -148,7 +148,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Thu Dec 17, 12:44 AM ET",
+   "read_label": "Thu Dec 17, 7:54 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -765,9 +765,9 @@
   "next": "amber"
  },
  "report": {
-  "headline": "259 of 265 emails reached people yesterday.",
+  "headline": "No complete day read yet.",
   "win": "WU 5 – Warm-up Sequence (Tue Dec 15) reached 100% (31 of 31).",
-  "watch": "6 emails failed yesterday (Cannot send message as DND is active for Email.)."
+  "watch": "The GHL numbers are from Wed Dec 16, 9:22 AM ET, over 8 hours old. No campaign scheduled for 7 days."
  },
  "mail": {
   "rate_day": "2026-12-15",
@@ -1628,7 +1628,7 @@
    "dnd_all": 7,
    "valid_checked": 18410,
    "cant": 9028,
-   "read_label": "Thu Dec 17, 12:44 AM ET"
+   "read_label": "Thu Dec 17, 7:54 AM ET"
   },
   "level": "green"
  },
@@ -1682,7 +1682,7 @@
   "days": 534
  },
  "_api": {
-  "read_at": "2026-12-17T00:44:28.840327-05:00",
+  "read_at": "2026-12-17T07:54:17.776101-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5639,7 +5639,7 @@
      "failed": 6
     },
     "complete": true,
-    "read_at": "2026-12-17T00:44:28.840327-05:00"
+    "read_at": "2026-12-17T07:54:17.776101-05:00"
    },
    "2026-12-16": {
     "total": 218,
@@ -5649,15 +5649,17 @@
      "sent": 218
     },
     "complete": true,
-    "read_at": "2026-12-17T00:44:28.840327-05:00"
+    "read_at": "2026-12-17T07:54:17.776101-05:00"
    },
    "2026-12-17": {
-    "total": 0,
-    "accepted": 0,
+    "total": 99,
+    "accepted": 99,
     "failed": 0,
-    "statuses": {},
+    "statuses": {
+     "sent": 99
+    },
     "complete": false,
-    "read_at": "2026-12-17T00:44:28.840327-05:00"
+    "read_at": "2026-12-17T07:54:17.776101-05:00"
    }
   },
   "yesterday": "2026-12-16",
@@ -5665,5 +5667,5 @@
    "sent": 218
   }
  },
- "report_date": "2026-12-16"
+ "report_date": "2026-12-17"
 }

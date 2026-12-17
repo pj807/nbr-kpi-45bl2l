@@ -1,7 +1,7 @@
 {
  "version": "2.1.1",
- "generated_at": "2026-12-17T05:44:37.073659+00:00",
- "as_of": "Thu Dec 17, 12:44 AM ET",
+ "generated_at": "2026-12-17T12:54:35.814467+00:00",
+ "as_of": "Thu Dec 17, 7:54 AM ET",
  "today": "2026-12-17",
  "yesterday": "2026-12-16",
  "update_times_et": [
@@ -350,7 +350,7 @@
        "at": "2026-12-17T12:00:00.000Z",
        "time": "7:00 AM",
        "manila": "8:00 PM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null
       },
       {
@@ -561,14 +561,7 @@
     "blocklist": 0,
     "dnd": 0
    },
-   "next": {
-    "n": 3,
-    "subject": "I’ll take a hair cocktail, please. 🍸",
-    "at": "2026-12-17T12:00:00.000Z",
-    "contacts": 100,
-    "label": "Thu Dec 17, 7:00 AM ET",
-    "manila": "Thu Dec 17, 8:00 PM Manila"
-   },
+   "next": null,
    "status": "live",
    "emails_sent": 2,
    "emails_left": 5,
