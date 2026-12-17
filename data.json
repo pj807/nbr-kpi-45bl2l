@@ -1,9 +1,9 @@
 {
  "version": 2,
- "updated_at": "2026-12-16T19:03:42.740043-05:00",
- "updated_label": "Wed Dec 16, 7:03 PM ET",
- "today": "2026-12-16",
- "yesterday": "2026-12-15",
+ "updated_at": "2026-12-17T00:44:28.840327-05:00",
+ "updated_label": "Thu Dec 17, 12:44 AM ET",
+ "today": "2026-12-17",
+ "yesterday": "2026-12-16",
  "parts": [
   {
    "key": "ghl",
@@ -20,7 +20,7 @@
    "label": "Google Postmaster",
    "read_at": "2026-12-16T14:08:36.161Z",
    "read_label": "Wed Dec 16, 9:08 AM ET",
-   "stale": false,
+   "stale": true,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
    "red_h": 120
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-16T19:03:42.740043-05:00",
-   "read_label": "Wed Dec 16, 7:03 PM ET",
+   "read_at": "2026-12-17T00:44:28.840327-05:00",
+   "read_label": "Thu Dec 17, 12:44 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -43,32 +43,11 @@
  },
  "attention": [
   {
-   "id": "warmup",
-   "key": "warmup:WU 5 – Warm-up Sequence",
-   "level": "red",
-   "label": "The warm-up is sending again",
-   "text": "WU 5 – Warm-up Sequence: It has sent 932 emails since Dec 10.",
-   "sections": [
-    "next",
-    "email"
-   ],
-   "cmd": "mac_read",
-   "read_label": "Wed Dec 16, 9:22 AM ET",
-   "vars": {
-    "name": "WU 5 – Warm-up Sequence",
-    "short": "WU 5 – Warm-up Sequence",
-    "what": "It has sent 932 emails since Dec 10.",
-    "active": "0",
-    "sent": "932",
-    "since": "Dec 10"
-   }
-  },
-  {
    "id": "xcheck",
    "key": "xcheck",
    "level": "amber",
    "label": "Sources disagree",
-   "text": "The Mac read and the GHL API differ by more than 5%: emails GHL tried (2026-12-02): Mac 2,427, API 2,661 (8.8%); failed sends (2026-12-02): Mac 828, API 992 (16.5%); failed sends (2026-12-03): Mac 73, API 111 (34.2%). The page shows the API number; check before using it.",
+   "text": "The Mac read and the GHL API differ by more than 5%: failed sends (2026-12-03): Mac 73, API 111 (34.2%). The page shows the API number; check before using it.",
    "sections": [
     "email",
     "reach"
@@ -76,11 +55,11 @@
    "cmd": "mac_read",
    "read_label": "Wed Dec 16, 9:22 AM ET",
    "vars": {
-    "what": "emails GHL tried",
-    "day": "Dec 2",
-    "mac": "2,427",
-    "api": "2,661",
-    "more": 2
+    "what": "failed sends",
+    "day": "Dec 3",
+    "mac": "73",
+    "api": "111",
+    "more": 0
    }
   },
   {
@@ -94,7 +73,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 16, 7:03 PM ET",
+   "read_label": "Thu Dec 17, 12:44 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -113,7 +92,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 16, 7:03 PM ET",
+   "read_label": "Thu Dec 17, 12:44 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -132,7 +111,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 16, 7:03 PM ET",
+   "read_label": "Thu Dec 17, 12:44 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -151,7 +130,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 16, 7:03 PM ET",
+   "read_label": "Thu Dec 17, 12:44 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -169,7 +148,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Wed Dec 16, 7:03 PM ET",
+   "read_label": "Thu Dec 17, 12:44 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -196,20 +175,6 @@
   }
  },
  "xcheck": [
-  {
-   "date": "2026-12-02",
-   "what": "emails GHL tried",
-   "mac": 2427,
-   "api": 2661,
-   "diff_pct": 8.8
-  },
-  {
-   "date": "2026-12-02",
-   "what": "failed sends",
-   "mac": 828,
-   "api": 992,
-   "diff_pct": 16.5
-  },
   {
    "date": "2026-12-03",
    "what": "failed sends",
@@ -577,7 +542,7 @@
     "status": "pass",
     "label": "GHL is letting emails out",
     "short": "GHL letting emails out",
-    "detail": "No pause notice, and GHL hasn't held back any email for 4 days in a row."
+    "detail": "No pause notice, and GHL hasn't held back any email for 5 days in a row."
    },
    {
     "key": "volume",
@@ -806,8 +771,8 @@
  },
  "mail": {
   "rate_day": "2026-12-15",
-  "rate_label": "Yesterday",
-  "yesterday_read": true,
+  "rate_label": "Tue Dec 15 (latest full day read)",
+  "yesterday_read": false,
   "sending": {
    "state": "normal",
    "title": "",
@@ -826,52 +791,31 @@
    "unverified domain"
   ],
   "yesterday_few": null,
-  "tiles_day": {
-   "sent": 259,
-   "delivered": 259,
-   "failed": 6,
-   "tried": 265,
-   "complaint_pct": 0.0,
-   "bounce_pct": 0.0,
-   "hard_pct": 0.0,
-   "soft_pct": 0.0,
-   "block_pct": 0.0,
-   "unsub_pct": 0.0,
-   "click_pct": 0.77,
-   "failed_pct": 2.3,
-   "complained": 0,
-   "unsubscribed": 0,
-   "blocks": 0,
-   "hard": 0,
-   "soft": 0,
-   "clicked": 2,
-   "opened": 145,
-   "accepted": 259
-  },
+  "tiles_day": null,
   "tiles_7d": {
-   "sent": 1395,
-   "delivered": 1340,
+   "sent": 1393,
+   "delivered": 1339,
    "failed": 7,
-   "tried": 1402,
+   "tried": 1400,
    "complaint_pct": 0.0,
-   "bounce_pct": 3.94,
-   "hard_pct": 3.94,
+   "bounce_pct": 3.88,
+   "hard_pct": 3.88,
    "soft_pct": 0.0,
-   "block_pct": 2.29,
+   "block_pct": 2.3,
    "unsub_pct": 0.0,
    "click_pct": 0.37,
    "failed_pct": 0.5,
    "complained": 0,
    "unsubscribed": 0,
    "blocks": 32,
-   "hard": 55,
+   "hard": 54,
    "soft": 0,
    "clicked": 5,
    "opened": 268,
-   "accepted": 1395,
-   "days": 7,
-   "from": "2026-12-09",
-   "to": "2026-12-15"
+   "accepted": 1393,
+   "days": 6,
+   "from": "2026-12-10",
+   "to": "2026-12-16"
   },
   "metrics": [
    {
@@ -935,9 +879,9 @@
     "how": "emails GHL did not send ÷ emails GHL tried",
     "value": 0.0,
     "level": "green",
-    "day_label": "Tue Dec 15",
+    "day_label": "Wed Dec 16",
     "thresholds": "green under 1% · amber 1–5% · red over 5%",
-    "note": "0 of 265 emails GHL tried were not sent (yesterday)",
+    "note": "0 of 218 emails GHL tried were not sent (yesterday)",
     "source": "GHL API (GitHub, every 6 h)"
    },
    {
@@ -953,25 +897,6 @@
    }
   ],
   "trend": [
-   {
-    "date": "2026-12-02",
-    "label": "Wed Dec 2",
-    "read": true,
-    "gmail_spam_pct": 0,
-    "sent": 1649,
-    "delivered": 1515,
-    "failed": 992,
-    "tried": 2661,
-    "complaint_pct": 0.0,
-    "bounce_pct": 7.76,
-    "hard_pct": 7.76,
-    "soft_pct": 0.0,
-    "block_pct": 5.4,
-    "unsub_pct": 0.0,
-    "click_pct": 0.0,
-    "failed_pct": 37.3,
-    "failed_src": "api"
-   },
    {
     "date": "2026-12-03",
     "label": "Thu Dec 3",
@@ -1218,6 +1143,16 @@
     "click_pct": 0.77,
     "failed_pct": 0.0,
     "failed_src": "api"
+   },
+   {
+    "date": "2026-12-16",
+    "label": "Wed Dec 16",
+    "read": false,
+    "gmail_spam_pct": null,
+    "failed": 0,
+    "tried": 218,
+    "failed_pct": 0.0,
+    "failed_src": "api"
    }
   ],
   "reasons": [
@@ -1233,12 +1168,6 @@
    "total": 7
   },
   "fails_by_day": [
-   {
-    "date": "2026-12-02",
-    "label": "Wed Dec 2",
-    "failed": 992,
-    "top": "GHL suspended sending (policy)"
-   },
    {
     "date": "2026-12-03",
     "label": "Thu Dec 3",
@@ -1316,6 +1245,12 @@
     "label": "Tue Dec 15",
     "failed": 0,
     "top": "Cannot send message as DND is active for Email."
+   },
+   {
+    "date": "2026-12-16",
+    "label": "Wed Dec 16",
+    "failed": 0,
+    "top": null
    }
   ],
   "bounces": {
@@ -1693,7 +1628,7 @@
    "dnd_all": 7,
    "valid_checked": 18410,
    "cant": 9028,
-   "read_label": "Wed Dec 16, 7:03 PM ET"
+   "read_label": "Thu Dec 17, 12:44 AM ET"
   },
   "level": "green"
  },
@@ -1710,14 +1645,14 @@
    "status": "draft",
    "changed_label": "Tue Dec 15, 8:58 AM ET",
    "yesterday": {
-    "total": 31,
-    "delivered": 31,
+    "total": 0,
+    "delivered": 0,
     "failed": 0
    },
    "last_sent": "2026-12-15",
    "last_sent_label": "Tue Dec 15",
    "last_sent_count": 31,
-   "quiet_days": 0,
+   "quiet_days": 1,
    "active": 0,
    "total_enrolled": 6668,
    "enrolled_read_at": "2026-12-16T14:22:16.008Z",
@@ -1729,15 +1664,14 @@
  },
  "compare": {
   "state": "ok",
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "api_statuses": {
-   "sent": 259,
-   "failed": 6
+   "sent": 218
   },
   "screen": {
-   "accepted": 259,
-   "delivered": 259,
-   "failed": 6,
+   "accepted": 200,
+   "delivered": 200,
+   "failed": 0,
    "hard": 0,
    "soft": 0
   }
@@ -1748,7 +1682,7 @@
   "days": 534
  },
  "_api": {
-  "read_at": "2026-12-16T19:03:42.740043-05:00",
+  "read_at": "2026-12-17T00:44:28.840327-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5570,18 +5504,6 @@
    "dnd_all": 7
   },
   "days": {
-   "2026-12-02": {
-    "total": 2661,
-    "accepted": 1669,
-    "failed": 992,
-    "statuses": {
-     "none": 992,
-     "sent": 1668,
-     "delivered": 1
-    },
-    "complete": true,
-    "read_at": "2026-12-04T17:59:21.239772-05:00"
-   },
    "2026-12-03": {
     "total": 2194,
     "accepted": 2083,
@@ -5717,7 +5639,7 @@
      "failed": 6
     },
     "complete": true,
-    "read_at": "2026-12-16T19:03:42.740043-05:00"
+    "read_at": "2026-12-17T00:44:28.840327-05:00"
    },
    "2026-12-16": {
     "total": 218,
@@ -5726,14 +5648,21 @@
     "statuses": {
      "sent": 218
     },
+    "complete": true,
+    "read_at": "2026-12-17T00:44:28.840327-05:00"
+   },
+   "2026-12-17": {
+    "total": 0,
+    "accepted": 0,
+    "failed": 0,
+    "statuses": {},
     "complete": false,
-    "read_at": "2026-12-16T19:03:42.740043-05:00"
+    "read_at": "2026-12-17T00:44:28.840327-05:00"
    }
   },
-  "yesterday": "2026-12-15",
+  "yesterday": "2026-12-16",
   "yesterday_statuses": {
-   "sent": 259,
-   "failed": 6
+   "sent": 218
   }
  },
  "report_date": "2026-12-16"
