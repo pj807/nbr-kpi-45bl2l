@@ -1,7 +1,7 @@
 {
  "version": "2.1.1",
- "generated_at": "2026-12-18T21:46:48.498953+00:00",
- "as_of": "Fri Dec 18, 4:46 PM ET",
+ "generated_at": "2026-12-18T21:58:08.230069+00:00",
+ "as_of": "Fri Dec 18, 4:58 PM ET",
  "today": "2026-12-18",
  "yesterday": "2026-12-17",
  "update_times_et": [
@@ -1217,10 +1217,10 @@
    "finished": 11,
    "in_it_now": 543,
    "left": {
-    "dnd": 0,
-    "buyer": 0,
+    "applied": 0,
     "blocklist": 0,
-    "applied": 0
+    "dnd": 0,
+    "buyer": 0
    },
    "next": {
     "n": 5,
