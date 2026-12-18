@@ -26134,7 +26134,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":1741,
@@ -26263,7 +26263,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":1326,
@@ -26392,7 +26392,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":836,
@@ -26513,7 +26513,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":421,
@@ -26634,7 +26634,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -26691,7 +26691,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -26748,7 +26748,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":278,
@@ -26845,7 +26845,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":152,
@@ -26902,7 +26902,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":37,
@@ -26959,7 +26959,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":73,
@@ -27016,7 +27016,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":361,
@@ -27076,7 +27076,7 @@
 "total":265,
 "accepted":259,
 "delivered":259,
-"opened":158,
+"opened":163,
 "clicked":2,
 "complained":0,
 "unsubscribed":0,
@@ -27087,7 +27087,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":31,
@@ -27130,7 +27130,7 @@
 "total":218,
 "accepted":218,
 "delivered":218,
-"opened":147,
+"opened":159,
 "clicked":1,
 "complained":0,
 "unsubscribed":0,
@@ -27141,7 +27141,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27175,10 +27175,10 @@
 },
 "2026-12-17":{
 "t":{
-"total":324,
-"accepted":324,
-"delivered":324,
-"opened":77,
+"total":329,
+"accepted":329,
+"delivered":329,
+"opened":156,
 "clicked":0,
 "complained":0,
 "unsubscribed":0,
@@ -27188,8 +27188,56 @@
 "failed":0,
 "rejected":0
 },
+"complete":true,
+"read_at":"2026-12-18T21:43:58.169Z",
+"src":"daily",
+"warm":{
+"total":0,
+"accepted":0,
+"delivered":0,
+"opened":0,
+"clicked":0,
+"complained":0,
+"unsubscribed":0,
+"hard":0,
+"soft":0,
+"blocks":0,
+"failed":0,
+"rejected":0
+},
+"reasons":{
+"sampled":0,
+"total":0,
+"by":{}
+},
+"by_source":{},
+"bounces":[],
+"gmail":{
+"spam":0,
+"error_rate":0
+},
+"api":{
+"failed":0,
+"tried":329
+}
+},
+"2026-12-18":{
+"t":{
+"total":732,
+"accepted":732,
+"delivered":731,
+"opened":113,
+"clicked":0,
+"complained":0,
+"unsubscribed":0,
+"hard":1,
+"soft":0,
+"blocks":0,
+"failed":0,
+"rejected":0
+},
 "complete":false,
-"read_at":"2026-12-17T18:48:00.966Z",
+"read_at":"2026-12-18T21:43:58.169Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27212,11 +27260,7 @@
 },
 "by_source":{},
 "bounces":null,
-"gmail":null,
-"api":{
-"failed":0,
-"tried":329
-}
+"gmail":null
 }
 },
 "sends":{
@@ -28460,7 +28504,7 @@
 "updated_at":"2026-12-14T23:32:24.571Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-17T18:48:00.966Z"
+"_read_at":"2026-12-18T21:43:58.169Z"
 },
 "ISLA Holiday 2026 – Email 2 – The Psychology of Holiday Spending|2026-12-14T23:34":{
 "name":"ISLA Holiday 2026 – Email 2 – The Psychology of Holiday Spending",
@@ -28487,7 +28531,7 @@
 "updated_at":"2026-12-14T23:34:49.474Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-17T18:48:00.966Z"
+"_read_at":"2026-12-18T21:43:58.169Z"
 },
 "ISLA Holiday 2026 – Email 3 – Let’s Talk Hair Cocktails|2026-12-14T23:36":{
 "name":"ISLA Holiday 2026 – Email 3 – Let’s Talk Hair Cocktails",
@@ -28514,7 +28558,7 @@
 "updated_at":"2026-12-14T23:36:29.740Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-17T18:48:00.966Z"
+"_read_at":"2026-12-18T21:43:58.169Z"
 },
 "ISLA Holiday 2026 – Email 4 – Don’t Let January Sneak Up on You|2026-12-14T23:38":{
 "name":"ISLA Holiday 2026 – Email 4 – Don’t Let January Sneak Up on You",
@@ -28541,7 +28585,7 @@
 "updated_at":"2026-12-14T23:38:03.059Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-17T18:48:00.966Z"
+"_read_at":"2026-12-18T21:43:58.169Z"
 },
 "Isla Email #1 06.11.26|2026-06-11T21:00":{
 "name":"Isla Email #1 06.11.26",
