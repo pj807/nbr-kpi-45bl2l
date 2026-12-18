@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-18T00:13:05.884723-05:00",
- "updated_label": "Fri Dec 18, 12:13 AM ET",
+ "updated_at": "2026-12-18T07:35:12.484469-05:00",
+ "updated_label": "Fri Dec 18, 7:35 AM ET",
  "today": "2026-12-18",
  "yesterday": "2026-12-17",
  "parts": [
@@ -20,7 +20,7 @@
    "label": "Google Postmaster",
    "read_at": "2026-12-17T18:15:49.253Z",
    "read_label": "Thu Dec 17, 1:15 PM ET",
-   "stale": false,
+   "stale": true,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
    "red_h": 120
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-18T00:13:05.884723-05:00",
-   "read_label": "Fri Dec 18, 12:13 AM ET",
+   "read_at": "2026-12-18T07:35:12.484469-05:00",
+   "read_label": "Fri Dec 18, 7:35 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Fri Dec 18, 12:13 AM ET",
+   "read_label": "Fri Dec 18, 7:35 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -72,7 +72,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Fri Dec 18, 12:13 AM ET",
+   "read_label": "Fri Dec 18, 7:35 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -91,7 +91,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Fri Dec 18, 12:13 AM ET",
+   "read_label": "Fri Dec 18, 7:35 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
@@ -110,7 +110,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Fri Dec 18, 12:13 AM ET",
+   "read_label": "Fri Dec 18, 7:35 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -129,7 +129,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Fri Dec 18, 12:13 AM ET",
+   "read_label": "Fri Dec 18, 7:35 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -147,7 +147,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Fri Dec 18, 12:13 AM ET",
+   "read_label": "Fri Dec 18, 7:35 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -758,7 +758,7 @@
  "report": {
   "headline": "No complete day read yet.",
   "win": "WU 5 – Warm-up Sequence (Tue Dec 15) reached 100% (31 of 31).",
-  "watch": "The GHL numbers are from Wed Dec 16, 9:22 AM ET, over 8 hours old. No campaign scheduled for 7 days."
+  "watch": "The GHL numbers are from Thu Dec 17, 1:48 PM ET, over 8 hours old. No campaign scheduled for 7 days."
  },
  "mail": {
   "rate_day": "2026-12-16",
@@ -1597,7 +1597,7 @@
    "dnd_all": 7,
    "valid_checked": 18410,
    "cant": 9028,
-   "read_label": "Fri Dec 18, 12:13 AM ET"
+   "read_label": "Fri Dec 18, 7:35 AM ET"
   },
   "level": "green"
  },
@@ -1651,7 +1651,7 @@
   "days": 535
  },
  "_api": {
-  "read_at": "2026-12-18T00:13:05.884723-05:00",
+  "read_at": "2026-12-18T07:35:12.484469-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5611,7 +5611,7 @@
      "sent": 218
     },
     "complete": true,
-    "read_at": "2026-12-18T00:13:05.884723-05:00"
+    "read_at": "2026-12-18T07:35:12.484469-05:00"
    },
    "2026-12-17": {
     "total": 329,
@@ -5621,15 +5621,17 @@
      "sent": 329
     },
     "complete": true,
-    "read_at": "2026-12-18T00:13:05.884723-05:00"
+    "read_at": "2026-12-18T07:35:12.484469-05:00"
    },
    "2026-12-18": {
-    "total": 0,
-    "accepted": 0,
+    "total": 104,
+    "accepted": 104,
     "failed": 0,
-    "statuses": {},
+    "statuses": {
+     "sent": 104
+    },
     "complete": false,
-    "read_at": "2026-12-18T00:13:05.884723-05:00"
+    "read_at": "2026-12-18T07:35:12.484469-05:00"
    }
   },
   "yesterday": "2026-12-17",
@@ -5637,5 +5639,5 @@
    "sent": 329
   }
  },
- "report_date": "2026-12-17"
+ "report_date": "2026-12-18"
 }
