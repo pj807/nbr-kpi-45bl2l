@@ -1,7 +1,7 @@
 {
  "version": "2.1.1",
- "generated_at": "2026-12-18T12:35:28.083663+00:00",
- "as_of": "Fri Dec 18, 7:35 AM ET",
+ "generated_at": "2026-12-18T17:43:43.560050+00:00",
+ "as_of": "Fri Dec 18, 12:43 PM ET",
  "today": "2026-12-18",
  "yesterday": "2026-12-17",
  "update_times_et": [
@@ -658,7 +658,7 @@
        "at": "2026-12-18T14:00:00.000Z",
        "time": "9:00 AM",
        "manila": "10:00 PM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null,
        "line": "AOL"
       },
@@ -667,7 +667,7 @@
        "at": "2026-12-18T16:00:00.000Z",
        "time": "11:00 AM",
        "manila": "12:00 AM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null,
        "line": "AOL"
       },
@@ -676,7 +676,7 @@
        "at": "2026-12-18T16:30:00.000Z",
        "time": "11:30 AM",
        "manila": "12:30 AM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null,
        "line": "Daily adds",
        "group": "ah1"
@@ -977,20 +977,12 @@
    "finished": 11,
    "in_it_now": 321,
    "left": {
-    "buyer": 0,
+    "applied": 0,
     "dnd": 0,
-    "blocklist": 0,
-    "applied": 0
+    "buyer": 0,
+    "blocklist": 0
    },
-   "next": {
-    "n": 4,
-    "subject": "January called… she wants you to have a plan.",
-    "at": "2026-12-18T16:30:00.000Z",
-    "contacts": 100,
-    "label": "Fri Dec 18, 11:30 AM ET",
-    "manila": "Sat Dec 19, 12:30 AM Manila",
-    "line": "Daily adds"
-   },
+   "next": null,
    "status": "live",
    "emails_sent": 3,
    "emails_left": 3,
@@ -4377,14 +4369,7 @@
    "left": {
     "dnd": 1
    },
-   "next": {
-    "n": 21,
-    "subject": "Email 7",
-    "at": "2026-12-18T15:24:00.000Z",
-    "contacts": 1,
-    "label": "Fri Dec 18, 10:24 AM ET",
-    "manila": "Fri Dec 18, 11:24 PM Manila"
-   },
+   "next": null,
    "status": "live",
    "emails_sent": 13,
    "emails_left": 22,
