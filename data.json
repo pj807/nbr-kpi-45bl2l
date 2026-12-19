@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-19T00:02:10.232624-05:00",
- "updated_label": "Sat Dec 19, 12:02 AM ET",
+ "updated_at": "2026-12-19T06:55:53.283202-05:00",
+ "updated_label": "Sat Dec 19, 6:55 AM ET",
  "today": "2026-12-19",
  "yesterday": "2026-12-18",
  "parts": [
@@ -10,7 +10,7 @@
    "label": "GHL email numbers",
    "read_at": "2026-12-19T00:15:32.937Z",
    "read_label": "Fri Dec 18, 7:15 PM ET",
-   "stale": false,
+   "stale": true,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
    "red_h": 48
@@ -20,7 +20,7 @@
    "label": "Google Postmaster",
    "read_at": "2026-12-18T21:44:15.644Z",
    "read_label": "Fri Dec 18, 4:44 PM ET",
-   "stale": false,
+   "stale": true,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
    "red_h": 120
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-19T00:02:10.232624-05:00",
-   "read_label": "Sat Dec 19, 12:02 AM ET",
+   "read_at": "2026-12-19T06:55:53.283202-05:00",
+   "read_label": "Sat Dec 19, 6:55 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Sat Dec 19, 12:02 AM ET",
+   "read_label": "Sat Dec 19, 6:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -72,7 +72,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Sat Dec 19, 12:02 AM ET",
+   "read_label": "Sat Dec 19, 6:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -91,7 +91,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Sat Dec 19, 12:02 AM ET",
+   "read_label": "Sat Dec 19, 6:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -110,7 +110,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Sat Dec 19, 12:02 AM ET",
+   "read_label": "Sat Dec 19, 6:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -128,7 +128,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Sat Dec 19, 12:02 AM ET",
+   "read_label": "Sat Dec 19, 6:55 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -551,10 +551,10 @@
    },
    {
     "key": "fresh",
-    "status": "pass",
+    "status": "notyet",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Fri Dec 18, 7:15 PM ET (under 8 h old).",
+    "detail": "Last read Fri Dec 18, 7:15 PM ET, over 8 h ago.",
     "read_at": "2026-12-19T00:15:32.937Z",
     "limit_h": 8
    },
@@ -752,7 +752,7 @@
    "until_label": null,
    "read_label": "Fri Dec 18, 7:15 PM ET",
    "expired": false,
-   "stale": false
+   "stale": true
   },
   "few": null,
   "reason_words": [
@@ -1532,7 +1532,7 @@
    "dnd_all": 7,
    "valid_checked": 18411,
    "cant": 9028,
-   "read_label": "Sat Dec 19, 12:02 AM ET"
+   "read_label": "Sat Dec 19, 6:55 AM ET"
   },
   "level": "green"
  },
@@ -1562,7 +1562,7 @@
    "enrolled_read_at": "2026-12-19T00:15:32.937Z",
    "enrolled_read_label": "Fri Dec 18, 7:15 PM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
-   "enrolled_stale": false
+   "enrolled_stale": true
   },
   "window_days": 7
  },
@@ -1586,7 +1586,7 @@
   "days": 536
  },
  "_api": {
-  "read_at": "2026-12-19T00:02:10.232624-05:00",
+  "read_at": "2026-12-19T06:55:53.283202-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5545,7 +5545,7 @@
      "sent": 329
     },
     "complete": true,
-    "read_at": "2026-12-19T00:02:10.232624-05:00"
+    "read_at": "2026-12-19T06:55:53.283202-05:00"
    },
    "2026-12-18": {
     "total": 861,
@@ -5555,7 +5555,7 @@
      "sent": 861
     },
     "complete": true,
-    "read_at": "2026-12-19T00:02:10.232624-05:00"
+    "read_at": "2026-12-19T06:55:53.283202-05:00"
    },
    "2026-12-19": {
     "total": 0,
@@ -5563,7 +5563,7 @@
     "failed": 0,
     "statuses": {},
     "complete": false,
-    "read_at": "2026-12-19T00:02:10.232624-05:00"
+    "read_at": "2026-12-19T06:55:53.283202-05:00"
    }
   },
   "yesterday": "2026-12-18",

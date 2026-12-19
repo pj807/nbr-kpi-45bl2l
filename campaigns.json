@@ -1,7 +1,7 @@
 {
  "version": "2.1.1",
- "generated_at": "2026-12-19T05:02:18.269781+00:00",
- "as_of": "Sat Dec 19, 12:02 AM ET",
+ "generated_at": "2026-12-19T11:56:14.823590+00:00",
+ "as_of": "Sat Dec 19, 6:56 AM ET",
  "today": "2026-12-19",
  "yesterday": "2026-12-18",
  "update_times_et": [
@@ -85,7 +85,7 @@
    "survey_name": "ISLA Hair Application",
    "read_at": "2026-12-19T00:15:32.937Z",
    "read_label": "Fri Dec 18, 7:15 PM ET",
-   "stale": false,
+   "stale": true,
    "workflow_status": "published",
    "workflow_version": 12,
    "emails": [
@@ -1347,10 +1347,10 @@
    "finished": 11,
    "in_it_now": 543,
    "left": {
-    "blocklist": 0,
+    "applied": 0,
     "buyer": 0,
-    "dnd": 0,
-    "applied": 0
+    "blocklist": 0,
+    "dnd": 0
    },
    "next": {
     "n": 6,
@@ -1436,7 +1436,7 @@
    "survey_name": null,
    "read_at": "2026-12-19T00:15:32.937Z",
    "read_label": "Fri Dec 18, 7:15 PM ET",
-   "stale": false,
+   "stale": true,
    "workflow_status": "published",
    "workflow_version": 21,
    "emails": [
