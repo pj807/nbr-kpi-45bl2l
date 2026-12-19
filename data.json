@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-19T08:09:41.770486-05:00",
+ "updated_at": "2026-12-19T08:09:59.424036-05:00",
  "updated_label": "Sat Dec 19, 8:09 AM ET",
  "today": "2026-12-19",
  "yesterday": "2026-12-18",
@@ -8,8 +8,8 @@
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-19T12:45:31.716Z",
-   "read_label": "Sat Dec 19, 7:45 AM ET",
+   "read_at": "2026-12-19T13:07:23.979Z",
+   "read_label": "Sat Dec 19, 8:07 AM ET",
    "stale": false,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-19T12:35:46.183Z",
-   "read_label": "Sat Dec 19, 7:35 AM ET",
+   "read_at": "2026-12-19T12:45:46.630Z",
+   "read_label": "Sat Dec 19, 7:45 AM ET",
    "stale": false,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
@@ -78,6 +78,25 @@
     "name": "Danielle K. White Coaching Application",
     "short": "Danielle K. White Coaching Application",
     "when": "Mon Dec 14, 6:24 PM ET"
+   }
+  },
+  {
+   "id": "changed",
+   "key": "changed:ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
+   "level": "amber",
+   "label": "New or changed, not in the plan",
+   "text": "New automation ISLA Holiday 2026 – Daily adds (Gmail/Yahoo) is published (last changed Sat Dec 19, 7:51 AM ET). Counts may be off until config.json is updated.",
+   "sections": [
+    "next",
+    "reach"
+   ],
+   "cmd": "plan_update",
+   "read_label": "Sat Dec 19, 6:55 AM ET",
+   "vars": {
+    "kind": "automation",
+    "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
+    "short": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
+    "when": "Sat Dec 19, 7:51 AM ET"
    }
   },
   {
@@ -554,8 +573,8 @@
     "status": "pass",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Sat Dec 19, 7:45 AM ET (under 8 h old).",
-    "read_at": "2026-12-19T12:45:31.716Z",
+    "detail": "Last read Sat Dec 19, 8:07 AM ET (under 8 h old).",
+    "read_at": "2026-12-19T13:07:23.979Z",
     "limit_h": 8
    },
    {
@@ -613,7 +632,7 @@
     },
     {
      "label": "Dec 18",
-     "open_pct": 33.1,
+     "open_pct": 33.3,
      "clicks": 0,
      "delivered": 857
     }
@@ -750,7 +769,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Sat Dec 19, 7:45 AM ET",
+   "read_label": "Sat Dec 19, 8:07 AM ET",
    "expired": false,
    "stale": false
   },
@@ -782,7 +801,7 @@
    "hard": 4,
    "soft": 0,
    "clicked": 0,
-   "opened": 284,
+   "opened": 285,
    "accepted": 861
   },
   "tiles_7d": {
@@ -804,7 +823,7 @@
    "hard": 25,
    "soft": 0,
    "clicked": 6,
-   "opened": 837,
+   "opened": 838,
    "accepted": 2194,
    "days": 7,
    "from": "2026-12-12",
@@ -1393,7 +1412,7 @@
   "error_rate_pct": 0.13,
   "error_rate_date": "2026-12-18",
   "level": "amber",
-  "refreshed_label": "Sat Dec 19, 7:35 AM ET"
+  "refreshed_label": "Sat Dec 19, 7:45 AM ET"
  },
  "reach": {
   "rows": [
@@ -1603,7 +1622,7 @@
    "dnd_all": 7,
    "valid_checked": 18412,
    "cant": 9028,
-   "read_label": "Sat Dec 19, 7:45 AM ET"
+   "read_label": "Sat Dec 19, 8:07 AM ET"
   },
   "level": "green"
  },
@@ -1630,8 +1649,8 @@
    "quiet_days": 3,
    "active": 0,
    "total_enrolled": 6668,
-   "enrolled_read_at": "2026-12-19T12:45:31.716Z",
-   "enrolled_read_label": "Sat Dec 19, 7:45 AM ET",
+   "enrolled_read_at": "2026-12-19T13:07:23.979Z",
+   "enrolled_read_label": "Sat Dec 19, 8:07 AM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
    "enrolled_stale": false
   },
