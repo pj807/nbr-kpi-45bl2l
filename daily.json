@@ -26263,7 +26263,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":1326,
@@ -26392,7 +26392,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":836,
@@ -26513,7 +26513,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":421,
@@ -26634,7 +26634,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -26691,7 +26691,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -26748,7 +26748,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":278,
@@ -26845,7 +26845,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":152,
@@ -26902,7 +26902,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":37,
@@ -26959,7 +26959,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":73,
@@ -27016,7 +27016,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":361,
@@ -27087,7 +27087,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":31,
@@ -27141,7 +27141,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27189,7 +27189,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27226,7 +27226,7 @@
 "total":861,
 "accepted":861,
 "delivered":857,
-"opened":285,
+"opened":298,
 "clicked":0,
 "complained":0,
 "unsubscribed":0,
@@ -27237,7 +27237,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27296,21 +27296,21 @@
 },
 "2026-12-19":{
 "t":{
-"total":220,
-"accepted":220,
-"delivered":219,
-"opened":43,
+"total":788,
+"accepted":788,
+"delivered":786,
+"opened":90,
 "clicked":0,
 "complained":0,
 "unsubscribed":0,
-"hard":1,
+"hard":2,
 "soft":0,
 "blocks":0,
 "failed":0,
 "rejected":0
 },
 "complete":false,
-"read_at":"2026-12-19T13:07:23.979Z",
+"read_at":"2026-12-19T18:15:35.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -28577,7 +28577,7 @@
 "updated_at":"2026-12-14T23:32:24.571Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-19T13:07:23.979Z"
+"_read_at":"2026-12-19T18:15:35.069Z"
 },
 "ISLA Holiday 2026 – Email 2 – The Psychology of Holiday Spending|2026-12-14T23:34":{
 "name":"ISLA Holiday 2026 – Email 2 – The Psychology of Holiday Spending",
@@ -28604,7 +28604,7 @@
 "updated_at":"2026-12-14T23:34:49.474Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-19T13:07:23.979Z"
+"_read_at":"2026-12-19T18:15:35.069Z"
 },
 "ISLA Holiday 2026 – Email 3 – Let’s Talk Hair Cocktails|2026-12-14T23:36":{
 "name":"ISLA Holiday 2026 – Email 3 – Let’s Talk Hair Cocktails",
@@ -28631,7 +28631,7 @@
 "updated_at":"2026-12-14T23:36:29.740Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-19T13:07:23.979Z"
+"_read_at":"2026-12-19T18:15:35.069Z"
 },
 "ISLA Holiday 2026 – Email 4 – Don’t Let January Sneak Up on You|2026-12-14T23:38":{
 "name":"ISLA Holiday 2026 – Email 4 – Don’t Let January Sneak Up on You",
@@ -28658,7 +28658,7 @@
 "updated_at":"2026-12-14T23:38:03.059Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-19T13:07:23.979Z"
+"_read_at":"2026-12-19T18:15:35.069Z"
 },
 "Isla Email #1 06.11.26|2026-06-11T21:00":{
 "name":"Isla Email #1 06.11.26",
