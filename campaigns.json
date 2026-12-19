@@ -1,7 +1,7 @@
 {
  "version": "2.1.1",
- "generated_at": "2026-12-19T12:47:24.037182+00:00",
- "as_of": "Sat Dec 19, 7:47 AM ET",
+ "generated_at": "2026-12-19T13:06:58.838539+00:00",
+ "as_of": "Sat Dec 19, 8:06 AM ET",
  "today": "2026-12-19",
  "yesterday": "2026-12-18",
  "update_times_et": [
@@ -1491,9 +1491,9 @@
    "in_it_now": 443,
    "left": {
     "dnd": 0,
-    "buyer": 0,
     "applied": 0,
-    "blocklist": 0
+    "blocklist": 0,
+    "buyer": 0
    },
    "next": {
     "n": 6,
@@ -1539,7 +1539,8 @@
    },
    "apps_error": null,
    "plan_items": [
-    "“ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)” was edited in GHL Fri Dec 18, 5:44 PM ET (workflow v9; the plan here is from v7, Thu Dec 17, 11:45 AM ET)"
+    "“ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)” was edited in GHL Fri Dec 18, 5:44 PM ET (workflow v9; the plan here is from v7, Thu Dec 17, 11:45 AM ET)",
+    "GHL shows 11 email steps in the workflow; config.json lists 12. Steps are matched in builder order: check config.json → campaigns."
    ],
    "extra": [
     {
