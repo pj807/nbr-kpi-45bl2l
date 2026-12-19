@@ -1,7 +1,7 @@
 {
  "version": "2.1.1",
- "generated_at": "2026-12-19T18:18:44.281719+00:00",
- "as_of": "Sat Dec 19, 1:18 PM ET",
+ "generated_at": "2026-12-19T18:47:26.583836+00:00",
+ "as_of": "Sat Dec 19, 1:47 PM ET",
  "today": "2026-12-19",
  "yesterday": "2026-12-18",
  "update_times_et": [
@@ -35,13 +35,13 @@
   "bounce_pct": 1.14,
   "block_pct": 0.96,
   "sent_7d": 2194,
-  "as_of": "2026-12-19T18:15:35.069Z",
-  "as_of_label": "Sat Dec 19, 1:15 PM ET",
+  "as_of": "2026-12-19T18:45:37.234Z",
+  "as_of_label": "Sat Dec 19, 1:45 PM ET",
   "notice": "none",
   "notice_state": "normal",
   "wu5": "paused (draft)",
   "wu5_state": "draft",
-  "wu5_read_at": "2026-12-19T18:15:35.069Z",
+  "wu5_read_at": "2026-12-19T18:45:37.234Z",
   "warmup": "Paused",
   "warmup_checked_at": "2026-12-15T05:47:00-05:00",
   "warmup_note": "Paused between 5:33 and 5:47 AM ET on Dec 15 (not by the dashboard). Daily goal still 25,000; GHL has no control to lower it.",
@@ -83,8 +83,8 @@
    "ongoing": false,
    "workflow_id": "9a85d2a0-a158-444a-89d4-717f82c035c6",
    "survey_name": "ISLA Hair Application",
-   "read_at": "2026-12-19T18:15:35.069Z",
-   "read_label": "Sat Dec 19, 1:15 PM ET",
+   "read_at": "2026-12-19T18:45:37.234Z",
+   "read_label": "Sat Dec 19, 1:45 PM ET",
    "stale": false,
    "workflow_status": "published",
    "workflow_version": 12,
@@ -114,33 +114,33 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-16": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-19": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-18": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-15": {
+       "tried": 210,
+       "sent": 210,
+       "delivered": 210,
+       "opened": 149,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-16": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -166,11 +166,11 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
-       "tried": 210,
-       "sent": 210,
-       "delivered": 210,
-       "opened": 149,
+      "2026-12-19": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -322,11 +322,11 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-16": {
-       "tried": 210,
-       "sent": 210,
-       "delivered": 210,
-       "opened": 154,
+      "2026-12-17": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -335,11 +335,11 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-17": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
+      "2026-12-16": {
+       "tried": 210,
+       "sent": 210,
+       "delivered": 210,
+       "opened": 154,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -491,11 +491,11 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-17": {
-       "tried": 321,
-       "sent": 321,
-       "delivered": 321,
-       "opened": 160,
+      "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -517,11 +517,11 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
+      "2026-12-17": {
+       "tried": 321,
+       "sent": 321,
+       "delivered": 321,
+       "opened": 160,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -721,7 +721,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-17": {
+      "2026-12-15": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -734,7 +734,20 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
+      "2026-12-16": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-17": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -752,19 +765,6 @@
        "sent": 321,
        "delivered": 321,
        "opened": 152,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-16": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -964,19 +964,6 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-18": {
-       "tried": 521,
-       "sent": 521,
-       "delivered": 517,
-       "opened": 142,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 4,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-15": {
        "tried": 0,
        "sent": 0,
@@ -999,6 +986,19 @@
        "unsub": 0,
        "complaints": 0,
        "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-18": {
+       "tried": 521,
+       "sent": 521,
+       "delivered": 517,
+       "opened": 142,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 4,
        "soft": 0,
        "blocked": 0,
        "failed": 0
@@ -1235,13 +1235,13 @@
      "date": "2026-12-19",
      "time": "7:00 AM",
      "manila": "8:00 PM Manila",
-     "status": "sending",
-     "waiting": 111,
+     "status": "sent",
+     "waiting": 0,
      "total": {
-      "tried": 779,
-      "sent": 779,
-      "delivered": 777,
-      "opened": 88,
+      "tried": 888,
+      "sent": 888,
+      "delivered": 886,
+      "opened": 91,
       "clicked": 0,
       "unsub": 0,
       "complaints": 0,
@@ -1277,19 +1277,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-17": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-18": {
        "tried": 0,
        "sent": 0,
@@ -1303,11 +1290,24 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-17": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-19": {
-       "tried": 779,
-       "sent": 779,
-       "delivered": 777,
-       "opened": 88,
+       "tried": 888,
+       "sent": 888,
+       "delivered": 886,
+       "opened": 91,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -1328,7 +1328,7 @@
         "tried": 100,
         "sent": 100,
         "delivered": 100,
-        "opened": 48,
+        "opened": 51,
         "clicked": 0,
         "unsub": 0,
         "complaints": 0,
@@ -1408,8 +1408,20 @@
        "at": "2026-12-19T18:30:00.000Z",
        "time": "1:30 PM",
        "manila": "2:30 AM Manila",
-       "status": "scheduled",
-       "stats": null,
+       "status": "sent",
+       "stats": {
+        "tried": 11,
+        "sent": 11,
+        "delivered": 11,
+        "opened": 0,
+        "clicked": 0,
+        "unsub": 0,
+        "complaints": 0,
+        "hard": 0,
+        "soft": 0,
+        "blocked": 0,
+        "failed": 0
+       },
        "line": "Daily adds",
        "group": "ah1"
       },
@@ -1440,8 +1452,20 @@
        "at": "2026-12-19T18:30:00.000Z",
        "time": "1:30 PM",
        "manila": "2:30 AM Manila",
-       "status": "scheduled",
-       "stats": null,
+       "status": "sent",
+       "stats": {
+        "tried": 98,
+        "sent": 98,
+        "delivered": 98,
+        "opened": 0,
+        "clicked": 0,
+        "unsub": 0,
+        "complaints": 0,
+        "hard": 0,
+        "soft": 0,
+        "blocked": 0,
+        "failed": 0
+       },
        "line": "Daily adds",
        "group": "aa2"
       },
@@ -1547,7 +1571,7 @@
         "tried": 210,
         "sent": 210,
         "delivered": 210,
-        "opened": 73,
+        "opened": 76,
         "clicked": 0,
         "unsub": 0,
         "complaints": 0,
@@ -1561,9 +1585,9 @@
       {
        "label": "Daily adds",
        "total": {
-        "tried": 569,
-        "sent": 569,
-        "delivered": 567,
+        "tried": 678,
+        "sent": 678,
+        "delivered": 676,
         "opened": 15,
         "clicked": 0,
         "unsub": 0,
@@ -1573,39 +1597,30 @@
         "blocked": 0,
         "failed": 0
        },
-       "waiting": 111,
-       "from": "2026-12-19T11:30"
+       "waiting": 0
       }
      ]
     }
    ],
    "enrolled": 903,
-   "finished": 792,
-   "in_it_now": 111,
+   "finished": 903,
+   "in_it_now": 0,
    "left": {
-    "applied": 0,
     "buyer": 0,
+    "blocklist": 4,
     "dnd": 0,
-    "blocklist": 4
+    "applied": 0
    },
-   "next": {
-    "n": 6,
-    "subject": "That’s a wrap, babe! Our final sale of 2026.",
-    "at": "2026-12-19T18:30:00.000Z",
-    "contacts": 100,
-    "label": "Sat Dec 19, 1:30 PM ET",
-    "manila": "Sun Dec 20, 2:30 AM Manila",
-    "line": "Daily adds"
-   },
+   "next": null,
    "status": "live",
    "emails_sent": 6,
-   "emails_left": 1,
+   "emails_left": 0,
    "last_send": "2026-12-19",
    "total": {
-    "tried": 2362,
-    "sent": 2362,
-    "delivered": 2356,
-    "opened": 845,
+    "tried": 2471,
+    "sent": 2471,
+    "delivered": 2465,
+    "opened": 848,
     "clicked": 0,
     "unsub": 0,
     "complaints": 0,
@@ -1671,8 +1686,8 @@
    },
    "workflow_id": "869540b7-22da-49be-9e41-ff4a39ce18cd",
    "survey_name": null,
-   "read_at": "2026-12-19T18:15:35.069Z",
-   "read_label": "Sat Dec 19, 1:15 PM ET",
+   "read_at": "2026-12-19T18:45:37.234Z",
+   "read_label": "Sat Dec 19, 1:45 PM ET",
    "stale": false,
    "workflow_status": "published",
    "workflow_version": 21,
@@ -2177,6 +2192,19 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-08": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-09": {
        "tried": 0,
        "sent": 0,
@@ -2203,19 +2231,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-08": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-12": {
        "tried": 1,
        "sent": 1,
@@ -2229,7 +2244,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
+      "2026-12-10": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2242,7 +2257,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-10": {
+      "2026-12-13": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2268,7 +2283,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-13": {
+      "2026-12-14": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2307,19 +2322,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-18": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-17": {
        "tried": 0,
        "sent": 0,
@@ -2334,6 +2336,19 @@
        "failed": 0
       },
       "2026-12-19": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-18": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2380,20 +2395,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-09": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-08": {
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2419,7 +2421,46 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-06": {
+      "2026-12-08": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-09": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-12": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-10": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2445,33 +2486,7 @@
        "blocked": 1,
        "failed": 0
       },
-      "2026-12-12": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-11": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-10": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2510,7 +2525,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-17": {
+      "2026-12-16": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2523,7 +2538,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-16": {
+      "2026-12-17": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2596,19 +2611,6 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-09": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-08": {
        "tried": 0,
        "sent": 0,
@@ -2622,7 +2624,33 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-09": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-06": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-07": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2674,19 +2702,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-07": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-13": {
        "tried": 0,
        "sent": 0,
@@ -2713,7 +2728,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
+      "2026-12-16": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2726,7 +2741,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-16": {
+      "2026-12-15": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2752,7 +2767,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-19": {
+      "2026-12-18": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2765,7 +2780,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-18": {
+      "2026-12-19": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2812,20 +2827,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-06": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-09": {
+      "2026-12-07": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2851,7 +2853,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-07": {
+      "2026-12-09": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2864,7 +2866,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-13": {
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2877,7 +2879,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-10": {
+      "2026-12-12": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -2903,7 +2905,20 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-12": {
+      "2026-12-10": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-13": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3028,7 +3043,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-07": {
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3054,33 +3069,20 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-11": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-06": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-08": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-07": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3106,7 +3108,46 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-12": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-11": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-10": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-14": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3132,19 +3173,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-12": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-16": {
        "tried": 1,
        "sent": 1,
@@ -3158,7 +3186,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
+      "2026-12-17": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3172,19 +3200,6 @@
        "failed": 0
       },
       "2026-12-18": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-17": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3257,6 +3272,19 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-09": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-08": {
        "tried": 0,
        "sent": 0,
@@ -3271,32 +3299,6 @@
        "failed": 0
       },
       "2026-12-07": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-09": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-13": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3335,7 +3337,33 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-13": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-11": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-14": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3361,7 +3389,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
+      "2026-12-16": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3401,19 +3429,6 @@
        "failed": 0
       },
       "2026-12-19": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-16": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3460,20 +3475,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-09": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-08": {
+      "2026-12-07": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3499,7 +3501,20 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-07": {
+      "2026-12-08": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-09": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3525,33 +3540,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-11": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-13": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3577,7 +3566,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
+      "2026-12-13": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3590,7 +3579,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-16": {
+      "2026-12-15": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3616,11 +3605,24 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-18": {
-       "tried": 1,
-       "sent": 1,
-       "delivered": 1,
-       "opened": 1,
+      "2026-12-14": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-16": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -3634,6 +3636,19 @@
        "sent": 0,
        "delivered": 0,
        "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-18": {
+       "tried": 1,
+       "sent": 1,
+       "delivered": 1,
+       "opened": 1,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -3676,33 +3691,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-06": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-10": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-09": {
+      "2026-12-07": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3728,7 +3717,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-07": {
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3741,7 +3730,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-12": {
+      "2026-12-09": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3755,6 +3744,32 @@
        "failed": 0
       },
       "2026-12-11": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-10": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-12": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3806,19 +3821,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-19": {
-       "tried": 1,
-       "sent": 1,
-       "delivered": 1,
-       "opened": 1,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-16": {
        "tried": 0,
        "sent": 0,
@@ -3850,6 +3852,19 @@
        "sent": 0,
        "delivered": 0,
        "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-19": {
+       "tried": 1,
+       "sent": 1,
+       "delivered": 1,
+       "opened": 1,
        "clicked": 0,
        "unsub": 0,
        "complaints": 0,
@@ -3925,7 +3940,33 @@
       "failed": 0
      },
      "by_day": {
+      "2026-12-07": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-09": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-08": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3951,20 +3992,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-08": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-11": {
+      "2026-12-10": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -3990,19 +4018,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-07": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-13": {
        "tried": 0,
        "sent": 0,
@@ -4016,33 +4031,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-10": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-16": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-17": {
+      "2026-12-11": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4069,6 +4058,32 @@
        "failed": 0
       },
       "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-16": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-17": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4141,46 +4156,7 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-07": {
-       "tried": 1,
-       "sent": 1,
-       "delivered": 1,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-06": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-11": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-09": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4206,7 +4182,59 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-09": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-07": {
+       "tried": 1,
+       "sent": 1,
+       "delivered": 1,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-10": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-12": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-11": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4232,32 +4260,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-10": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-15": {
        "tried": 0,
        "sent": 0,
@@ -4271,20 +4273,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-17": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-18": {
+      "2026-12-14": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4310,7 +4299,33 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-17": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-19": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-18": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4357,19 +4372,6 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-08": {
-       "tried": 1,
-       "sent": 1,
-       "delivered": 1,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-09": {
        "tried": 0,
        "sent": 0,
@@ -4383,7 +4385,20 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-10": {
+      "2026-12-08": {
+       "tried": 1,
+       "sent": 1,
+       "delivered": 1,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4409,20 +4424,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-06": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-12": {
+      "2026-12-10": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4448,33 +4450,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-16": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-14": {
+      "2026-12-12": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4500,6 +4476,45 @@
        "blocked": 0,
        "failed": 0
       },
+      "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-14": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-16": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
       "2026-12-17": {
        "tried": 0,
        "sent": 0,
@@ -4513,7 +4528,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-18": {
+      "2026-12-19": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4526,7 +4541,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-19": {
+      "2026-12-18": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4573,7 +4588,20 @@
       "failed": 0
      },
      "by_day": {
-      "2026-12-08": {
+      "2026-12-07": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-06": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4599,20 +4627,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-07": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-06": {
+      "2026-12-08": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4664,33 +4679,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-14": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-13": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-17": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4717,6 +4706,32 @@
        "failed": 0
       },
       "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-17": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-14": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4802,10 +4817,10 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-10": {
-       "tried": 1,
-       "sent": 1,
-       "delivered": 1,
+      "2026-12-06": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
        "opened": 0,
        "clicked": 0,
        "unsub": 0,
@@ -4815,7 +4830,7 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-06": {
+      "2026-12-09": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4841,7 +4856,20 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-09": {
+      "2026-12-10": {
+       "tried": 1,
+       "sent": 1,
+       "delivered": 1,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-11": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4880,19 +4908,6 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-15": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
       "2026-12-14": {
        "tried": 0,
        "sent": 0,
@@ -4906,7 +4921,20 @@
        "blocked": 0,
        "failed": 0
       },
-      "2026-12-11": {
+      "2026-12-15": {
+       "tried": 0,
+       "sent": 0,
+       "delivered": 0,
+       "opened": 0,
+       "clicked": 0,
+       "unsub": 0,
+       "complaints": 0,
+       "hard": 0,
+       "soft": 0,
+       "blocked": 0,
+       "failed": 0
+      },
+      "2026-12-16": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -4946,19 +4974,6 @@
        "failed": 0
       },
       "2026-12-19": {
-       "tried": 0,
-       "sent": 0,
-       "delivered": 0,
-       "opened": 0,
-       "clicked": 0,
-       "unsub": 0,
-       "complaints": 0,
-       "hard": 0,
-       "soft": 0,
-       "blocked": 0,
-       "failed": 0
-      },
-      "2026-12-16": {
        "tried": 0,
        "sent": 0,
        "delivered": 0,
@@ -5032,7 +5047,7 @@
   "report": "NBR campaigns · daily report · Sat Dec 19 (covers Fri Dec 18, ET)\n\nISLA Holiday 2026 – Final Hurrah\nHeadline: Email 4 + Email 5 went to 842 people: 838 delivered (99.5%), 280 opened (33.4%), 0 clicked (0.0%).\nWin: 3 ISLA applications came in.\nWatch: nothing over the limits. Next: Email 6 Sat Dec 19, 9:00 AM ET (Sat Dec 19, 10:00 PM Manila), next batch 100 contacts.\nApplications: 3 yesterday · 6 since Dec 15 (0 from campaign contacts).\n\nAccount, last 7 days: bounces 1.14% · blocks 0.96% · sending notice: none · WU 5: paused (draft) · GHL warm-up: Paused.\n"
  },
  "needs_a_look": {
-  "read_at": "2026-12-19T18:15:35.069Z",
+  "read_at": "2026-12-19T18:45:37.234Z",
   "items": [],
   "ignore_count": 24,
   "found": []

@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-19T13:18:44.159686-05:00",
- "updated_label": "Sat Dec 19, 1:18 PM ET",
+ "updated_at": "2026-12-19T13:47:26.469621-05:00",
+ "updated_label": "Sat Dec 19, 1:47 PM ET",
  "today": "2026-12-19",
  "yesterday": "2026-12-18",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-19T18:15:35.069Z",
-   "read_label": "Sat Dec 19, 1:15 PM ET",
+   "read_at": "2026-12-19T18:45:37.234Z",
+   "read_label": "Sat Dec 19, 1:45 PM ET",
    "stale": false,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -18,8 +18,8 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-19T13:07:38.214Z",
-   "read_label": "Sat Dec 19, 8:07 AM ET",
+   "read_at": "2026-12-19T18:15:50.902Z",
+   "read_label": "Sat Dec 19, 1:15 PM ET",
    "stale": false,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
@@ -573,8 +573,8 @@
     "status": "pass",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Sat Dec 19, 1:15 PM ET (under 8 h old).",
-    "read_at": "2026-12-19T18:15:35.069Z",
+    "detail": "Last read Sat Dec 19, 1:45 PM ET (under 8 h old).",
+    "read_at": "2026-12-19T18:45:37.234Z",
     "limit_h": 8
    },
    {
@@ -769,7 +769,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Sat Dec 19, 1:15 PM ET",
+   "read_label": "Sat Dec 19, 1:45 PM ET",
    "expired": false,
    "stale": false
   },
@@ -1412,7 +1412,7 @@
   "error_rate_pct": 0.13,
   "error_rate_date": "2026-12-18",
   "level": "amber",
-  "refreshed_label": "Sat Dec 19, 8:07 AM ET"
+  "refreshed_label": "Sat Dec 19, 1:15 PM ET"
  },
  "reach": {
   "rows": [
@@ -1622,7 +1622,7 @@
    "dnd_all": 7,
    "valid_checked": 18412,
    "cant": 9028,
-   "read_label": "Sat Dec 19, 1:15 PM ET"
+   "read_label": "Sat Dec 19, 1:45 PM ET"
   },
   "level": "green"
  },
@@ -1649,8 +1649,8 @@
    "quiet_days": 3,
    "active": 0,
    "total_enrolled": 6668,
-   "enrolled_read_at": "2026-12-19T18:15:35.069Z",
-   "enrolled_read_label": "Sat Dec 19, 1:15 PM ET",
+   "enrolled_read_at": "2026-12-19T18:45:37.234Z",
+   "enrolled_read_label": "Sat Dec 19, 1:45 PM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
    "enrolled_stale": false
   },
