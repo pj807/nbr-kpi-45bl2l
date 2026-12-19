@@ -1,7 +1,7 @@
 {
  "version": "2.1.1",
- "generated_at": "2026-12-19T13:09:59.539785+00:00",
- "as_of": "Sat Dec 19, 8:09 AM ET",
+ "generated_at": "2026-12-19T17:05:51.814014+00:00",
+ "as_of": "Sat Dec 19, 12:05 PM ET",
  "today": "2026-12-19",
  "yesterday": "2026-12-18",
  "update_times_et": [
@@ -1344,7 +1344,7 @@
        "at": "2026-12-19T14:00:00.000Z",
        "time": "9:00 AM",
        "manila": "10:00 PM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null,
        "line": "AOL"
       },
@@ -1353,7 +1353,7 @@
        "at": "2026-12-19T16:00:00.000Z",
        "time": "11:00 AM",
        "manila": "12:00 AM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null,
        "line": "AOL"
       },
@@ -1362,7 +1362,7 @@
        "at": "2026-12-19T16:30:00.000Z",
        "time": "11:30 AM",
        "manila": "12:30 AM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null,
        "line": "Daily adds",
        "group": "ah1"
@@ -1382,7 +1382,7 @@
        "at": "2026-12-19T16:30:00.000Z",
        "time": "11:30 AM",
        "manila": "12:30 AM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null,
        "line": "Daily adds",
        "group": "aa2"
@@ -1402,7 +1402,7 @@
        "at": "2026-12-19T16:30:00.000Z",
        "time": "11:30 AM",
        "manila": "12:30 AM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null,
        "line": "Daily adds",
        "group": "aa2 (no Email 5)"
@@ -1434,7 +1434,7 @@
        "at": "2026-12-19T13:52:00.000Z",
        "time": "8:52 AM",
        "manila": "9:52 PM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null,
        "line": "Daily adds",
        "group": "aa1"
@@ -1444,7 +1444,7 @@
        "at": "2026-12-19T14:52:00.000Z",
        "time": "9:52 AM",
        "manila": "10:52 PM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null,
        "line": "Daily adds",
        "group": "aa1"
@@ -1499,20 +1499,12 @@
    "finished": 231,
    "in_it_now": 672,
    "left": {
-    "dnd": 0,
     "buyer": 0,
     "blocklist": 4,
-    "applied": 0
+    "applied": 0,
+    "dnd": 0
    },
-   "next": {
-    "n": 6,
-    "subject": "That’s a wrap, babe! Our final sale of 2026.",
-    "at": "2026-12-19T13:52:00.000Z",
-    "contacts": 120,
-    "label": "Sat Dec 19, 8:52 AM ET",
-    "manila": "Sat Dec 19, 9:52 PM Manila",
-    "line": "Daily adds"
-   },
+   "next": null,
    "status": "live",
    "emails_sent": 6,
    "emails_left": 1,
@@ -4721,12 +4713,12 @@
     "dnd": 1
    },
    "next": {
-    "n": 22,
-    "subject": "Email 8",
-    "at": "2026-12-19T15:24:00.000Z",
+    "n": 23,
+    "subject": "Email 9",
+    "at": "2026-12-19T21:36:00.000Z",
     "contacts": 1,
-    "label": "Sat Dec 19, 10:24 AM ET",
-    "manila": "Sat Dec 19, 11:24 PM Manila"
+    "label": "Sat Dec 19, 4:36 PM ET",
+    "manila": "Sun Dec 20, 5:36 AM Manila"
    },
    "status": "live",
    "emails_sent": 12,
