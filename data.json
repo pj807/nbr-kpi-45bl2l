@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-19T16:16:44.246740-05:00",
- "updated_label": "Sat Dec 19, 4:16 PM ET",
+ "updated_at": "2026-12-19T23:52:31.859722-05:00",
+ "updated_label": "Sat Dec 19, 11:52 PM ET",
  "today": "2026-12-19",
  "yesterday": "2026-12-18",
  "parts": [
@@ -10,7 +10,7 @@
    "label": "GHL email numbers",
    "read_at": "2026-12-19T18:45:37.234Z",
    "read_label": "Sat Dec 19, 1:45 PM ET",
-   "stale": false,
+   "stale": true,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
    "red_h": 48
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-19T16:16:44.246740-05:00",
-   "read_label": "Sat Dec 19, 4:16 PM ET",
+   "read_at": "2026-12-19T23:52:31.859722-05:00",
+   "read_label": "Sat Dec 19, 11:52 PM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Sat Dec 19, 4:16 PM ET",
+   "read_label": "Sat Dec 19, 11:52 PM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -72,7 +72,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Sat Dec 19, 4:16 PM ET",
+   "read_label": "Sat Dec 19, 11:52 PM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -91,7 +91,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Sat Dec 19, 4:16 PM ET",
+   "read_label": "Sat Dec 19, 11:52 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
@@ -110,7 +110,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Sat Dec 19, 4:16 PM ET",
+   "read_label": "Sat Dec 19, 11:52 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -129,7 +129,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Sat Dec 19, 4:16 PM ET",
+   "read_label": "Sat Dec 19, 11:52 PM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -147,7 +147,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Sat Dec 19, 4:16 PM ET",
+   "read_label": "Sat Dec 19, 11:52 PM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -570,10 +570,10 @@
    },
    {
     "key": "fresh",
-    "status": "pass",
+    "status": "notyet",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Sat Dec 19, 1:45 PM ET (under 8 h old).",
+    "detail": "Last read Sat Dec 19, 1:45 PM ET, over 8 h ago.",
     "read_at": "2026-12-19T18:45:37.234Z",
     "limit_h": 8
    },
@@ -771,7 +771,7 @@
    "until_label": null,
    "read_label": "Sat Dec 19, 1:45 PM ET",
    "expired": false,
-   "stale": false
+   "stale": true
   },
   "few": null,
   "reason_words": [
@@ -1614,15 +1614,15 @@
   },
   "list": {
    "total": 26945,
-   "can_email": 17917,
-   "email_dnd": 8550,
+   "can_email": 17914,
+   "email_dnd": 8553,
    "invalid_email": 474,
    "invalid_and_dnd": 20,
    "no_email": 17,
    "dnd_all": 7,
    "valid_checked": 18412,
-   "cant": 9028,
-   "read_label": "Sat Dec 19, 4:16 PM ET"
+   "cant": 9031,
+   "read_label": "Sat Dec 19, 11:52 PM ET"
   },
   "level": "green"
  },
@@ -1652,7 +1652,7 @@
    "enrolled_read_at": "2026-12-19T18:45:37.234Z",
    "enrolled_read_label": "Sat Dec 19, 1:45 PM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
-   "enrolled_stale": false
+   "enrolled_stale": true
   },
   "window_days": 7
  },
@@ -1676,7 +1676,7 @@
   "days": 537
  },
  "_api": {
-  "read_at": "2026-12-19T16:16:44.246740-05:00",
+  "read_at": "2026-12-19T23:52:31.859722-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5496,8 +5496,8 @@
   ],
   "list": {
    "total": 26945,
-   "can_email": 17917,
-   "email_dnd": 8550,
+   "can_email": 17914,
+   "email_dnd": 8553,
    "invalid_email": 474,
    "no_email": 17,
    "dnd_all": 7
@@ -5635,7 +5635,7 @@
      "sent": 329
     },
     "complete": true,
-    "read_at": "2026-12-19T16:16:44.246740-05:00"
+    "read_at": "2026-12-19T23:52:31.859722-05:00"
    },
    "2026-12-18": {
     "total": 861,
@@ -5645,17 +5645,17 @@
      "sent": 861
     },
     "complete": true,
-    "read_at": "2026-12-19T16:16:44.246740-05:00"
+    "read_at": "2026-12-19T23:52:31.859722-05:00"
    },
    "2026-12-19": {
-    "total": 898,
-    "accepted": 898,
+    "total": 899,
+    "accepted": 899,
     "failed": 0,
     "statuses": {
-     "sent": 898
+     "sent": 899
     },
     "complete": false,
-    "read_at": "2026-12-19T16:16:44.246740-05:00"
+    "read_at": "2026-12-19T23:52:31.859722-05:00"
    }
   },
   "yesterday": "2026-12-18",
