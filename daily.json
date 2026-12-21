@@ -26513,7 +26513,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":421,
@@ -26634,7 +26634,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -26691,7 +26691,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -26748,7 +26748,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":278,
@@ -26845,7 +26845,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":152,
@@ -26902,7 +26902,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":37,
@@ -26959,7 +26959,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":73,
@@ -27016,7 +27016,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":361,
@@ -27087,7 +27087,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":31,
@@ -27130,7 +27130,7 @@
 "total":218,
 "accepted":218,
 "delivered":218,
-"opened":159,
+"opened":161,
 "clicked":1,
 "complained":0,
 "unsubscribed":0,
@@ -27141,7 +27141,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27178,7 +27178,7 @@
 "total":329,
 "accepted":329,
 "delivered":329,
-"opened":162,
+"opened":167,
 "clicked":0,
 "complained":0,
 "unsubscribed":0,
@@ -27189,7 +27189,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27226,8 +27226,8 @@
 "total":861,
 "accepted":861,
 "delivered":857,
-"opened":298,
-"clicked":0,
+"opened":345,
+"clicked":1,
 "complained":0,
 "unsubscribed":0,
 "hard":4,
@@ -27237,7 +27237,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27296,11 +27296,11 @@
 },
 "2026-12-19":{
 "t":{
-"total":897,
-"accepted":897,
-"delivered":895,
-"opened":93,
-"clicked":0,
+"total":899,
+"accepted":899,
+"delivered":897,
+"opened":188,
+"clicked":1,
 "complained":0,
 "unsubscribed":0,
 "hard":2,
@@ -27309,8 +27309,113 @@
 "failed":0,
 "rejected":0
 },
+"complete":true,
+"read_at":"2026-12-21T18:15:37.069Z",
+"src":"daily",
+"warm":{
+"total":0,
+"accepted":0,
+"delivered":0,
+"opened":0,
+"clicked":0,
+"complained":0,
+"unsubscribed":0,
+"hard":0,
+"soft":0,
+"blocks":0,
+"failed":0,
+"rejected":0
+},
+"reasons":{
+"sampled":0,
+"total":0,
+"by":{}
+},
+"by_source":{},
+"bounces":[
+{
+"provider":"Yahoo US",
+"category":"Uncategorized",
+"code":"552",
+"enhanced":"5.2.2",
+"kind":"overquota",
+"count":2
+}
+],
+"gmail":{
+"spam":0,
+"error_rate":0
+},
+"api":{
+"failed":0,
+"tried":899
+}
+},
+"2026-12-20":{
+"t":{
+"total":9,
+"accepted":9,
+"delivered":9,
+"opened":3,
+"clicked":0,
+"complained":0,
+"unsubscribed":0,
+"hard":0,
+"soft":0,
+"blocks":0,
+"failed":0,
+"rejected":0
+},
+"complete":true,
+"read_at":"2026-12-21T18:15:37.069Z",
+"src":"daily",
+"warm":{
+"total":0,
+"accepted":0,
+"delivered":0,
+"opened":0,
+"clicked":0,
+"complained":0,
+"unsubscribed":0,
+"hard":0,
+"soft":0,
+"blocks":0,
+"failed":0,
+"rejected":0
+},
+"reasons":{
+"sampled":0,
+"total":0,
+"by":{}
+},
+"by_source":{},
+"bounces":[],
+"gmail":{
+"spam":0,
+"error_rate":0
+},
+"api":{
+"failed":0,
+"tried":9
+}
+},
+"2026-12-21":{
+"t":{
+"total":210,
+"accepted":210,
+"delivered":210,
+"opened":7,
+"clicked":2,
+"complained":0,
+"unsubscribed":0,
+"hard":0,
+"soft":0,
+"blocks":0,
+"failed":0,
+"rejected":0
+},
 "complete":false,
-"read_at":"2026-12-19T18:45:37.234Z",
+"read_at":"2026-12-21T18:15:37.069Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27333,11 +27438,7 @@
 },
 "by_source":{},
 "bounces":null,
-"gmail":null,
-"api":{
-"failed":0,
-"tried":899
-}
+"gmail":null
 }
 },
 "sends":{
@@ -28581,7 +28682,7 @@
 "updated_at":"2026-12-14T23:32:24.571Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-19T18:45:37.234Z"
+"_read_at":"2026-12-21T18:15:37.069Z"
 },
 "ISLA Holiday 2026 – Email 2 – The Psychology of Holiday Spending|2026-12-14T23:34":{
 "name":"ISLA Holiday 2026 – Email 2 – The Psychology of Holiday Spending",
@@ -28608,7 +28709,7 @@
 "updated_at":"2026-12-14T23:34:49.474Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-19T18:45:37.234Z"
+"_read_at":"2026-12-21T18:15:37.069Z"
 },
 "ISLA Holiday 2026 – Email 3 – Let’s Talk Hair Cocktails|2026-12-14T23:36":{
 "name":"ISLA Holiday 2026 – Email 3 – Let’s Talk Hair Cocktails",
@@ -28635,7 +28736,7 @@
 "updated_at":"2026-12-14T23:36:29.740Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-19T18:45:37.234Z"
+"_read_at":"2026-12-21T18:15:37.069Z"
 },
 "ISLA Holiday 2026 – Email 4 – Don’t Let January Sneak Up on You|2026-12-14T23:38":{
 "name":"ISLA Holiday 2026 – Email 4 – Don’t Let January Sneak Up on You",
@@ -28662,7 +28763,7 @@
 "updated_at":"2026-12-14T23:38:03.059Z",
 "selected_domain":"mail.nbrtribe.com",
 "from_domain":"",
-"_read_at":"2026-12-19T18:45:37.234Z"
+"_read_at":"2026-12-21T18:15:37.069Z"
 },
 "Isla Email #1 06.11.26|2026-06-11T21:00":{
 "name":"Isla Email #1 06.11.26",
