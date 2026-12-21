@@ -593,6 +593,9 @@ def update_history(now, sending, ui, fday, d14):
     # 3. emails that failed in each row (sum of failed_days in its days)
     for r in P:
         a, b = _day(r.get("start")), _day(r.get("end"))
+        if r.get("failed_fixed") is not None:      # seeded with its own count (days older than the read's daily counts)
+            r["failed"], r["failed_days"] = r["failed_fixed"], ((Date.fromisoformat(b) - Date.fromisoformat(a)).days + 1) if a and b else 0
+            continue
         if not (a and b):
             r["failed"], r["failed_days"] = None, 0
             continue

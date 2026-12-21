@@ -24,7 +24,8 @@ PATTERNS = {
 ALLOW = {"JResmiMkYCKiyhmQ3Aa3",                                   # the NBR location ID (in GHL links)
          "41898282+github-actions[bot]@users.noreply.github.com",
          "support@mail.nbrtribe.com",                               # NBR's own shared support sender (the ISLA fix text), not a person
-         "Q37kWpGrHZ2kPLklDOrz"}                                    # the "ISLA Hair Application" survey (a form, not a person): campaigns page
+         "Q37kWpGrHZ2kPLklDOrz",                                    # the "ISLA Hair Application" survey (a form, not a person): campaigns page
+         "qtNA1n8OSVO2CDeEmV7y"}                                    # the "Isla x Shaq Wig Collection Application Form" (a form, not a person): ISLA Wigs campaign
 
 
 def staged():

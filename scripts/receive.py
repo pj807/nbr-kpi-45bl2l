@@ -26,7 +26,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if self.path == "/nbr-kpi/" + SECRET + "/campaigns.json":   # the active campaigns from config.json (Campaigns page)
             import json
             cfg = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config.json"), encoding="utf-8"))
-            keep = ("key", "workflow_id", "start", "end", "emails", "survey", "exit_tags")
+            keep = ("key", "workflow_id", "start", "end", "emails", "survey", "exit_tags", "rows", "groups", "workflow_prefix")
             camps = [{k: c.get(k) for k in keep} for c in (cfg.get("campaigns") or {}).get("list", []) if c.get("active")]
             for c in (cfg.get("campaigns") or {}).get("list", []):   # second workflows of a campaign ("Daily adds"): read like their own campaign
                 for x in (c.get("extra_workflows") or []) if c.get("active") else []:

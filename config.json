@@ -934,7 +934,7 @@
     "gmail_min_sent": 50
   },
   "history": {
-    "_how": "Sending pauses (history.json in the repo, kept for good, totals only). scripts/pull.py adds a row when a read sees a new GHL notice (blocked / limited) and extends it if GHL moves the end; days with GHL-failed sends that no row covers get a 'failed_only' row. Rows with seeded: true were added by hand with their own source. 'Emails that failed' = GHL-failed sends on the row's days (GHL API per day when complete, else the Mac read). Hand-written rows are in history.seeded and warning emails in history.warnings (edit them here, not in history.json): every run copies them into history.json by id.",
+    "_how": "Sending pauses (history.json in the repo, kept for good, totals only). scripts/pull.py adds a row when a read sees a new GHL notice (blocked / limited) and extends it if GHL moves the end; days with GHL-failed sends that no row covers get a 'failed_only' row. Rows with seeded: true were added by hand with their own source. 'Emails that failed' = GHL-failed sends on the row's days (GHL API per day when complete, else the Mac read). Hand-written rows are in history.seeded and warning emails in history.warnings (edit them here, not in history.json): every run copies them into history.json by id. A seeded row may carry failed_fixed (its own count, e.g. from a one-off report) when its days are older than the read's daily counts.",
     "what": {
       "blocked": "GHL paused all NBR email {reason}.",
       "limited": "GHL limited how much NBR email can go out {reason}.",
@@ -984,6 +984,42 @@
         "ghl_text": "Email sending is blocked due to a high number of spam blocks from email providers. The services will resume at 03/12/2026 01:07 PM UTC. Failed emails: error 101, \"You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.\"",
         "notes": "PJ's list said it ended Dec 2, 8:05 AM ET; the Mac read at 9:21 AM ET on Dec 2 shows GHL moved it to Dec 3, 8:07 AM ET (01:07 PM UTC). Notice gone at the Dec 3, 8:33 AM ET read.",
         "source": "Dec 1 task report + Mac reads Dec 1–3 + GHL warning email Nov 30 (5.01%)"
+      },
+      {
+        "id": "2026-10-14",
+        "kind": "blocked",
+        "start": "2026-10-14",
+        "end": "2026-10-14",
+        "end_label": "by Oct 17 (next big send delivered)",
+        "failed_fixed": 17392,
+        "what": "GHL suspended all NBR email sending (policy suspension) while the Mane Monday email (Victoria Secret Bombshell Hair Tutorial) was going to the whole list.",
+        "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
+        "notes": "Found Dec 21 in GHL's per-email records: 17,392 of 17,893 emails that day failed with the suspension message. The day before (Oct 13) Gmail blocked 962. GHL doesn't show start or end times.",
+        "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)"
+      },
+      {
+        "id": "2026-10-18",
+        "kind": "blocked",
+        "start": "2026-10-18",
+        "end": "2026-10-19",
+        "end_label": "by Oct 20 (small sends delivered)",
+        "failed_fixed": 20024,
+        "what": "GHL suspended all NBR email sending again partway through the Oct 18 send (YOUR OUR NEXT NBR TRAINER); the Oct 19 trainer email (NBR TRAINER AUDITIONS OPEN) failed almost entirely.",
+        "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
+        "notes": "Oct 18: 2,143 failed (suspended) after 14,205 delivered, plus 1,375 Gmail blocks (low domain reputation). Oct 19: 17,881 failed. GHL doesn't show start or end times.",
+        "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)"
+      },
+      {
+        "id": "2026-10-23",
+        "kind": "blocked",
+        "start": "2026-10-23",
+        "end": "2026-10-23",
+        "end_label": "by Oct 24 (small sends delivered)",
+        "failed_fixed": 17386,
+        "what": "GHL suspended NBR email sending during the Oct 23 trainer email (NBR IS LOOKING FOR NEW TRAINERS).",
+        "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
+        "notes": "17,386 of 17,888 emails that day failed with the suspension message; 66 more were Gmail blocks. GHL doesn't show start or end times.",
+        "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)"
       }
     ],
     "warnings": [
@@ -1008,7 +1044,7 @@
     ]
   },
   "campaigns": {
-    "_how": "The Campaigns page (campaigns.html). One entry per campaign in 'list'. To add a campaign, copy an entry and change it: key (short, unique, letters/dashes), name, workflow_id (from the GHL workflow link), start/end (ET dates), sender, audience + audience_size, emails (one per email step, in builder order: subject + send_at = the first batch, ET 'YYYY-MM-DDTHH:MM'), survey (optional), exit_tags (optional). The Mac read finds the email steps in the workflow by itself and matches them by step ID, in order. 'active': true shows it on the page; set false (or let the end date pass) and it moves to 'Past campaigns'. No code changes needed. 'plan' = the workflow version the emails/send_at were set from (the page warns when GHL has a newer one).",
+    "_how": "The Campaigns page (campaigns.html). One entry per campaign in 'list'. To add a campaign, copy an entry and change it: key (short, unique, letters/dashes), name, workflow_id (from the GHL workflow link), start/end (ET dates), sender, audience + audience_size, emails (one per email step, in builder order: subject + send_at = the first batch, ET 'YYYY-MM-DDTHH:MM'), survey (optional), exit_tags (optional). The Mac read finds the email steps in the workflow by itself and matches them by step ID, in order. 'active': true shows it on the page; set false (or let the end date pass) and it moves to 'Past campaigns'. No code changes needed. 'plan' = the workflow version the emails/send_at were set from (the page warns when GHL has a newer one). 'hidden': true keeps a retired campaign off the page entirely (not even in Past campaigns); its workflows still count as tracked.",
     "thresholds": {
       "_how": "Colours on the Emails table and campaign card. Percent. Bounced and blocked are out of sent; unsub and complaints out of delivered.",
       "bounce_pct": {
@@ -1039,8 +1075,106 @@
     },
     "list": [
       {
-        "key": "isla-holiday-2026",
+        "key": "isla-wigs-2026",
         "active": true,
+        "name": "ISLA® Wigs 2026 – Warm-up",
+        "short": "ISLA Wigs",
+        "workflow_id": "26fcd71d-285d-44e9-b2e8-ccd1cdf2b048",
+        "workflow_prefix": "ISLA Wigs 2026",
+        "_workflow_prefix": "Every PUBLISHED workflow whose name starts with this is read as part of the campaign (rows: true only). Its k-th email step counts as campaign Email k.",
+        "start": "2026-12-21",
+        "end": "2026-12-31",
+        "sender": "Danielle K. White | ISLA",
+        "audience": "ISLA Wigs Saturday",
+        "audience_size": 886,
+        "goal_contacts": 6000,
+        "goal_label": "6,000+",
+        "utm_campaign": null,
+        "rows": true,
+        "_rows": "rows: true = the Mac read also reads every email record of the campaign's workflows (GHL's per-recipient report, read-only) and keeps only counts: per email, per group (tag), per provider, per drip batch, unique contacts per day, Gmail block reasons. Contact IDs never leave the GHL tab.",
+        "groups": {
+          "_how": "Group = the contact's group tag. tags = known groups, in this order; pattern = any other tag on campaign contacts that matches it becomes a group automatically (new groups from Dec 22). Contacts with none of these tags = none_label (the original AOL list). A contact with two group tags counts in the first (overlap is shown).",
+          "tags": [
+            "aa1",
+            "aa2",
+            "ah1"
+          ],
+          "pattern": "^(aa|ah)\\d+$",
+          "none_label": "AOL",
+          "first": [
+            "AOL"
+          ]
+        },
+        "providers": [
+          "Gmail",
+          "Yahoo",
+          "AOL",
+          "Other"
+        ],
+        "click_label": "the wig application",
+        "survey": {
+          "form_id": "qtNA1n8OSVO2CDeEmV7y",
+          "name": "Isla x Shaq Wig Collection Application Form",
+          "workflow": "0.1 - ISLA Wig Application Submitted",
+          "since": "2026-12-21",
+          "campaign_tag": "isla_wigs:email1",
+          "_how": "A GHL form (not a survey): forms/submissions since 'since'. 'From campaign contacts' = submitters who are in a campaign workflow or have campaign_tag."
+        },
+        "exit_tags": {
+          "applied": "lead:isla_app_wig",
+          "buyer": "purchase_wig",
+          "blocklist": "email-blocklist:bounced"
+        },
+        "pause_rule": {
+          "_how": "Batch check (this campaign). HOLD if ANY, counting only while the campaign is still sending (a workflow published AND an email sent in the last 24 h, or contacts still queued): a drip batch in the last 24 h with batch_min_bad+ bounces + blocks; any Gmail block whose GHL reason says low domain reputation in the last 24 h; or a GHL sending notice (always counts).",
+          "batch_min_bad": 3,
+          "window_hours": 24,
+          "gmail_low_reputation": true,
+          "ghl_notice": true
+        },
+        "gmail_open_flag": {
+          "_how": "Gmail opens are marked when Gmail delivered is at least min_delivered and opens are under below_pct.",
+          "min_delivered": 50,
+          "below_pct": 2
+        },
+        "emails": [
+          {
+            "subject": "Why aren’t more women wearing wigs?",
+            "send_at": "2026-12-21T13:12"
+          },
+          {
+            "subject": "Email 2 (subject not set yet)",
+            "send_at": "2026-12-23T07:00"
+          },
+          {
+            "subject": "Email 3 (subject not set yet)",
+            "send_at": "2026-12-25T07:00",
+            "confirm": "Fri Dec 25 or Sat Dec 26 [CONFIRM]"
+          },
+          {
+            "subject": "Email 4 (subject not set yet)",
+            "send_at": "2026-12-27T07:00"
+          },
+          {
+            "subject": "Email 5 (subject not set yet)",
+            "send_at": "2026-12-29T07:00"
+          },
+          {
+            "subject": "Email 6 (subject not set yet)",
+            "send_at": "2026-12-31T07:00"
+          }
+        ],
+        "new_groups": "New tag groups join from Tue Dec 22 and start Email 1 at about 11:00 AM ET.",
+        "plan": {
+          "_how": "Workflow version the emails/send_at were set from. Emails not built in GHL yet show as planned; a newer version shows 'Plan out of date'.",
+          "version": 5,
+          "read_at": "2026-12-21T13:40:00-05:00"
+        },
+        "_audience": "Saturday list = tag isla_wigs:email1; new tag groups join from Dec 22."
+      },
+      {
+        "key": "isla-holiday-2026",
+        "active": false,
         "name": "ISLA Holiday 2026 – Final Hurrah",
         "short": "ISLA Holiday",
         "workflow_id": "9a85d2a0-a158-444a-89d4-717f82c035c6",
@@ -1173,7 +1307,9 @@
               "read_at": "2026-12-17T11:45:00-05:00"
             }
           }
-        ]
+        ],
+        "hidden": true,
+        "_retired": "Retired Dec 21, 2026: off the page (hidden: true). Final numbers: assets/docs/reports/2026-12_isla-holiday-final.md and data/archive/isla-holiday-2026.json."
       },
       {
         "key": "home-study-waitlist",
@@ -1258,9 +1394,11 @@
         "Mastermind Order Submitted",
         "NBR Certification Host Application",
         "NBR Webinar Registration Form Submitted",
-        "Send Mastermind Intake Form to Mastermind Buyers"
+        "Send Mastermind Intake Form to Mastermind Buyers",
+        "ISLA Holiday 2026 – Final Hurrah",
+        "ISLA Holiday 2026 – Daily adds"
       ],
-      "ignore_checked_at": "2026-12-15T15:00:00-05:00"
+      "ignore_checked_at": "2026-12-21T13:45:00-05:00"
     }
   },
   "one_page": {

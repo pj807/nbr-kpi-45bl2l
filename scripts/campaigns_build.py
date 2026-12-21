@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET, MNL = ZoneInfo("America/New_York"), ZoneInfo("Asia/Manila")
-PAGE_VERSION = "2.1.1"
+PAGE_VERSION = "2.2.0"
 LOC = "JResmiMkYCKiyhmQ3Aa3"
 GHL = f"https://app.gohighlevel.com/v2/location/{LOC}"
 
@@ -107,7 +107,7 @@ def build_campaign(c, R, now, TH, stale_h):
     out["workflow_status"], out["workflow_version"] = W.get("status"), W.get("version")
     if out["auto"] or out["ongoing"]:
         out["planned"] = len(R.get("emails") or [])
-    if len(R.get("emails") or []) != out["planned"]:
+    if len(R.get("emails") or []) != out["planned"] and not (c.get("rows") and len(R.get("emails") or []) < out["planned"]):
         out["plan_warning"] = (f"GHL shows {len(R.get('emails') or [])} email steps in the workflow; config.json lists {out['planned']}. "
                                "Steps are matched in builder order: check config.json → campaigns.")
     emails, conf = [], c.get("emails") or []
@@ -128,6 +128,20 @@ def build_campaign(c, R, now, TH, stale_h):
                        "time": clock(et_at(send_at)) if send_at else None, "manila": (clock(et_at(send_at), MNL) + " Manila") if send_at else None,
                        "status": st, "waiting": waiting, "total": tot, "by_day": e.get("by_day") or {}, "batches": b_out,
                        "levels": checks(tot, TH)})
+    for i in range(len(emails), len(conf) if c.get("rows") else 0):   # planned in config.json, not built in GHL yet
+        cf = conf[i]
+        emails.append({"n": i + 1, "step_id": None, "step": None, "subject": cf.get("subject"), "send_at": cf.get("send_at"), "date": cf["send_at"][:10],
+                       "time": clock(et_at(cf["send_at"])), "manila": clock(et_at(cf["send_at"]), MNL) + " Manila", "status": "scheduled", "waiting": None,
+                       "total": zero(), "by_day": {}, "batches": [], "levels": checks(zero(), TH), "not_built": True, "confirm": cf.get("confirm")})
+    if c.get("rows") and (R.get("rows") or {}).get("ok"):   # every campaign workflow's records: these totals include later ISLA Wigs workflows
+        RW = R["rows"]
+        for e in emails:
+            x = (RW.get("emails") or {}).get(str(e["n"]))
+            if x:
+                e["total_ghl"] = e["total"]; e["total"] = {k: x["total"].get(k) or 0 for k in KEYS}; e["by_day"] = x.get("by_day") or {}
+                e["levels"] = checks(e["total"], TH)
+                if e["status"] == "scheduled" and e["total"].get("tried"):
+                    e["status"] = "sending"
     out["emails"] = emails
     EN = R.get("enrolled") or {}
     out["enrolled"] = EN.get("total")
@@ -161,7 +175,76 @@ def build_campaign(c, R, now, TH, stale_h):
     out["levels"] = checks(out["total"], TH)
     out["apps"] = R.get("apps")
     out["apps_error"] = R.get("apps_error")
+    if c.get("rows"):
+        out["rows"] = build_rows(c, R, out, now, TH)
     return out
+
+
+def build_rows(c, R, card, now, TH):
+    """rows: true campaigns (ISLA Wigs): groups, providers, warm-up progress, batch check (HOLD rule). Counts only."""
+    RW = R.get("rows") or {}
+    if not RW.get("ok"):
+        return {"ok": False, "why": "The email records weren't read this time; groups, providers and the batch check fill in at the next read."}
+    G, PR = c.get("groups") or {}, c.get("rule") or {}
+    rule, gof = c.get("pause_rule") or {}, c.get("gmail_open_flag") or {}
+    since = now - timedelta(hours=rule.get("window_hours") or 24)
+    none = G.get("none_label") or "No group tag"
+    sizes = RW.get("group_sizes") or {}
+    order = [g for g in (G.get("first") or [])] + [t for t in (G.get("tags") or [])]
+    order += sorted(k for k in sizes if k not in order)
+    def gsum(src):   # {name: {day: stats}} -> {name: {"total": stats, "by_day": {...}}}
+        return {k: {"total": reduce_days(v), "by_day": v} for k, v in (src or {}).items()}
+    def reduce_days(v):
+        t = zero()
+        for x in v.values():
+            t = add(t, x)
+        return t
+    emails, gtot, ptot = [], {}, {}
+    for n, x in sorted((RW.get("emails") or {}).items(), key=lambda kv: int(kv[0])):
+        if n == "0":
+            continue
+        gs, ps = gsum(x.get("groups")), gsum(x.get("providers"))
+        for k, v in gs.items():
+            gtot[k] = add(gtot.get(k) or zero(), v["total"])
+        for k, v in ps.items():
+            ptot[k] = add(ptot.get(k) or zero(), v["total"])
+        bs = []
+        for i, b in enumerate(x.get("batches") or []):
+            st = b.get("stats") or zero()
+            at = ts(b["at"])
+            bad = bounced(st) + (st.get("blocked") or 0)
+            bs.append({"n": i + 1, "at": b["at"], "time": clock(at), "day": at.astimezone(ET).date().isoformat(), "stats": st, "bad": bad,
+                       "groups": b.get("groups") or {}, "providers": b.get("providers") or {},
+                       "over": bad >= (rule.get("batch_min_bad") or 3), "recent": at >= since})
+        emails.append({"n": int(n), "groups": gs, "providers": ps, "batches": bs})
+    groups = [{"name": k, "contacts": sizes.get(k), "total": gtot.get(k) or zero(), "auto": k not in (G.get("tags") or []) and k != none} for k in order if k in sizes or k in gtot]
+    provs = [{"name": k, "total": ptot.get(k) or zero()} for k in (c.get("providers") or ["Gmail", "Yahoo", "AOL", "Other"])]
+    gm = ptot.get("Gmail") or zero()
+    gm_open = pct(gm["opened"], gm["delivered"], 1) if gm["delivered"] else None
+    gmail_flag = bool(gm["delivered"] >= (gof.get("min_delivered") or 50) and gm_open is not None and gm_open < (gof.get("below_pct") or 2))
+    U = RW.get("unique") or {}
+    days = [{"day": d, "label": day_label(d), "sent": v.get("sent", 0), "new": v.get("new", 0)} for d, v in sorted((U.get("by_day") or {}).items())]
+    GM = RW.get("gmail") or {}
+    # still sending = a campaign workflow published AND (an email in the last 24 h OR contacts still in it)
+    pub = any(w.get("status") == "published" for w in RW.get("workflows") or [])
+    recent = any(b["recent"] for e in emails for b in e["batches"])
+    still = pub and (recent or (card.get("in_it_now") or 0) > 0)
+    reasons = []
+    for e in emails:
+        for b in e["batches"]:
+            if b["over"] and b["recent"]:
+                reasons.append(f"Email {e['n']} batch {b['n']} ({day_label(b['day'])}, {b['time']} ET): {bounced(b['stats'])} bounce{'s' if bounced(b['stats']) != 1 else ''} + {b['stats'].get('blocked', 0)} block{'s' if b['stats'].get('blocked', 0) != 1 else ''} out of {b['stats'].get('tried', 0)}")
+    lowrep = [t for t in GM.get("low_rep_at") or [] if ts(t) >= since]
+    if rule.get("gmail_low_reputation", True) and lowrep:
+        reasons.append(f"{len(lowrep)} Gmail block{'s' if len(lowrep) != 1 else ''} for low domain reputation in the last 24 h")
+    hold = {"call": "hold" if reasons and still else "ok", "reasons": reasons, "still_sending": still,
+            "rule": f"HOLD if a batch has {rule.get('batch_min_bad') or 3}+ bounces + blocks, any Gmail low domain reputation block, or a GHL notice (only while the campaign is still sending)."}
+    return {"ok": True, "read_at": RW.get("read_at"), "records": RW.get("records"), "workflows": RW.get("workflows"),
+            "groups": groups, "group_overlap": RW.get("group_overlap") or 0, "none_label": none, "providers": provs, "emails": emails,
+            "progress": {"unique": U.get("total") or 0, "goal": c.get("goal_contacts"), "goal_label": c.get("goal_label"), "days": days},
+            "gmail": {"blocks": GM.get("blocks", 0), "checked": GM.get("checked", 0), "low_rep": GM.get("low_rep", 0), "open_pct": gm_open, "flag": gmail_flag,
+                      "delivered": gm["delivered"], "opened": gm["opened"]},
+            "hold": hold, "new_groups": c.get("new_groups")}
 
 
 def merge_extra(card, c, x, XR, now, TH, stale_h):
@@ -317,7 +400,7 @@ def report_text(camps, day, health, cfg):
                          f"{y['opened']:,} opened ({pct(y['opened'], y['delivered'])}%), {y['clicked']:,} clicked ({pct(y['clicked'], y['delivered'], 2)}%).")
             lv = checks(y, TH)
             if y["clicked"]:
-                win = f"{y['clicked']:,} clicked through to the ISLA application page (clicks are the real interest signal; opens include Apple auto-opens)."
+                win = f"{y['clicked']:,} clicked through to {c.get('click_label') or 'the ISLA application page'} (clicks are the real interest signal; opens include Apple auto-opens)."
             elif ay:
                 win = f"{ay} ISLA application{'s' if ay != 1 else ''} came in."
             elif not bounced(y) and not y["blocked"] and not y["complaints"]:
@@ -337,6 +420,14 @@ def report_text(camps, day, health, cfg):
         n = c.get("next")
         nxt = f"Next: Email {n['n']} {n['label']} ({n['manila']}), next batch {n['contacts']:,} contacts." if n else "Next: all emails have been sent."
         lines.append("Watch: " + ("; ".join(watch) + ". " if watch else "nothing over the limits. ") + nxt)
+        RWc = c.get("rows") or {}
+        if RWc.get("ok"):
+            Pg = RWc["progress"]; yd = next((d for d in Pg["days"] if d["day"] == day), None)
+            lines.append(f"Warm-up: {Pg['unique']:,} contacts emailed so far (goal {Pg.get('goal_label') or Pg.get('goal')}); {(yd or {}).get('new', 0):,} new yesterday.")
+            if RWc["gmail"].get("flag"):
+                lines.append(f"Gmail opens: {RWc['gmail']['open_pct']}% of {RWc['gmail']['delivered']:,} delivered (near 0%: likely landing in spam).")
+            if RWc["hold"]["call"] == "hold":
+                lines.append("HOLD: " + "; ".join(RWc["hold"]["reasons"]) + ".")
         if A:
             lines.append(f"Applications: {ay} yesterday · {A.get('total', 0)} since {day_label(c['start'], False)} ({A.get('from_campaign', 0)} from campaign contacts).")
         lines.append("")
@@ -390,6 +481,12 @@ def main():
     reads = (ui or {}).get("campaigns") or {}
     prev_by_key = {c["key"]: c for c in (prev.get("campaigns") or []) + (prev.get("past") or [])}
     tracked = {w.get("workflow_id") for c in cfg["list"] for w in [c, *(c.get("extra_workflows") or [])] if w.get("workflow_id")}
+    # workflows a rows campaign reads by name prefix (later ISLA Wigs workflows) are tracked too
+    for c in cfg["list"]:
+        if c.get("active") and c.get("workflow_prefix"):
+            pre = _key(c["workflow_prefix"])
+            tracked |= {w["id"] for w in ((ui or {}).get("watch") or {}).get("workflows") or [] if _key(w.get("name")).startswith(pre)}
+            tracked |= {w["id"] for w in (((reads.get(c["key"]) or {}).get("rows") or {}).get("workflows") or [])}
     looks, seen, found = needs_a_look(ui, cfg, prev, now, tracked)
     # campaigns found automatically: kept in campaigns.json ("auto") until added to config.json; the Mac read serves them too
     autos = {a["workflow_id"]: a for a in prev.get("auto") or [] if a.get("workflow_id") not in tracked}
@@ -402,6 +499,8 @@ def main():
         autos[w["id"]] = a
     active, past = [], []
     for c in cfg["list"]:
+        if c.get("hidden"):   # retired: off the page entirely (final numbers in data/archive/)
+            continue
         is_active = c.get("active") and (c.get("ongoing") or today <= (datetime.fromisoformat(c["end"]) + timedelta(days=2)).date().isoformat())
         R = reads.get(c["key"])
         if R or is_active:
@@ -430,6 +529,20 @@ def main():
     fresh = all(c.get("read_at") and ts(c["read_at"]).astimezone(ET).date().isoformat() == today for c in active)
     if F.get("day") != today and cfg["report_hour_et"] <= hm < cfg["report_until_et"] and fresh:
         F = {"day": today, "yesterday": yday, "at": now.isoformat(), "as_of": stamp(now), "report": report_text(active, yday, health, cfg)}
+    # a retired (hidden) campaign's block comes out of the kept report too (its lines run from its name to the next blank line)
+    hidden_names = {c["name"].strip() for c in cfg["list"] if c.get("hidden")}
+    if F.get("report") and hidden_names:
+        keep, skip = [], False
+        for ln in F["report"].split("\n"):
+            if ln.strip() in hidden_names:
+                skip = True
+                continue
+            if skip and not ln.strip():
+                skip = False
+                continue
+            if not skip:
+                keep.append(ln)
+        F = {**F, "report": "\n".join(keep)}
     head = active[0] if active else None
     out = {"version": PAGE_VERSION, "generated_at": now.isoformat(), "as_of": stamp(now), "today": today, "yesterday": yday,
            "update_times_et": cfg_all["schedule"]["update_times_et"], "thresholds": cfg["thresholds"], "stale_hours": cfg["stale_hours"],

@@ -19,7 +19,7 @@
   const TZ = 'America/New_York';
   const B = 'https://backend.leadconnectorhq.com/';
   const S = 'https://services.leadconnectorhq.com/';
-  const POST_OK = [B + 'email-isv/feature/bounce-classification/get-data-v2', S + 'contacts/search/count'];
+  const POST_OK = [B + 'email-isv/feature/bounce-classification/get-data-v2', S + 'contacts/search/count', S + 'contacts/search'];   // contacts/search: read-only search (campaign group tags; IDs stay in this tab)
 
   const fail = (m) => 'NBR-KPI-READ-STOPPED: ' + m;
   if (location.hostname !== 'app.gohighlevel.com') return fail('not app.gohighlevel.com');
@@ -38,6 +38,7 @@
     if (locs.some(x => !x.endsWith(LOC))) throw new Error('refused: another location');
   }
   async function get(url, params) { await guard(url, params); return (await http.get(url, { params })).data; }
+  async function getV(url, params, version) { await guard(url, params); return (await http.get(url, { params, headers: { Version: version } })).data; }   // services endpoints that want GHL's API version header
   async function post(url, body) {
     if (!POST_OK.some(p => url.startsWith(p))) throw new Error('refused: not a read-only search');
     await guard(url, body); return (await http.post(url, body)).data;
@@ -361,6 +362,109 @@
             const people = new Set(mine.map(x => x.contactId).filter(Boolean));
             R.apps = { total: mine.length, people: people.size, from_campaign: [...people].filter(p => ids.has(p)).length, by_day };
           }
+        }
+        // ---- rows: true (ISLA Wigs): every email record of the campaign's workflows -> counts per email, group (tag), provider,
+        // drip batch and day, unique contacts emailed, Gmail block reasons, form applications. Contact IDs never leave this tab.
+        if (c.rows) {
+          const pre = c.workflow_prefix ? clean(c.workflow_prefix).toLowerCase() : null;
+          const extra = pre ? (wfs || []).filter(w => w.id !== c.workflow_id && w.status === 'published' && clean(w.name).toLowerCase().startsWith(pre)) : [];
+          const WL = [{ id: c.workflow_id, name: R.workflow.name, status: R.workflow.status, steps: steps.map(e => e.step_id) }];
+          for (const w of extra) {
+            const d2 = await safe(() => get(B + 'workflow/' + LOC + '/' + w.id));
+            WL.push({ id: w.id, name: clean(w.name), status: w.status, version: d2 ? d2.version : null, steps: ((d2 && d2.workflowData && d2.workflowData.templates) || []).filter(t => t.type === 'email').map(t => t.id) });
+          }
+          const stepN = {}; for (const w of WL) w.steps.forEach((id, i) => { stepN[id] = i + 1; });
+          const allIds = new Set(ids);
+          for (const w of WL.slice(1)) {
+            const es2 = await safe(() => get(B + 'workflows/status/search/enroll-stats-cache', { workflowIds: [w.id], locationId: LOC }));
+            const e2 = Array.isArray(es2) ? es2.find(x => x.workflowId === w.id) : null; w.enrolled = e2 ? { total: e2.total || 0, finished: e2.finished || 0 } : null;
+            const st2 = await safe(() => get(B + 'workflows/status/search/workflow-with-filter', { workflowId: w.id, locationId: LOC }));
+            for (const x of (st2 && st2.statuses) || []) { if (x.contactId) allIds.add(x.contactId); if (x.status !== 'finished') w.active = (w.active || 0) + 1; }
+          }
+          // every email record (GHL pages stop at 10,000: split the time window until each part fits)
+          const recs = [];
+          const win = async (wid, a, b) => {
+            const p = { locationId: LOC, source: 'workflow', sourceId: wid, startDate: new Date(a).toISOString(), endDate: new Date(b - 1).toISOString() };
+            const r0 = await get(B + 'conversations-reporting/emails', { ...p, limit: 1, skip: 0 });
+            if ((r0.total || 0) > 9000 && b - a > 60000) { const m = a + Math.floor((b - a) / 2); await win(wid, a, m); await win(wid, m, b); return; }
+            for (let k = 0; k < (r0.total || 0); k += 1000) { const r = await get(B + 'conversations-reporting/emails', { ...p, limit: 1000, skip: k }); const xs = r.results || []; recs.push(...xs); if (xs.length < 1000) break; }
+          };
+          let rowsOk = true;
+          for (const w of WL) { try { await win(w.id, start.getTime(), now.getTime() + 60000); } catch (e) { rowsOk = false; errors.push('rows ' + String(e && e.message || e).slice(0, 60)); } }
+          for (const x of recs) if (x.contactId) allIds.add(x.contactId);
+          // groups: known tags + any tag matching the pattern that campaign contacts carry
+          const G = c.groups || {}, re = G.pattern ? new RegExp(G.pattern) : null;
+          let tagNames = [...(G.tags || [])];
+          if (re) { const lt = await safe(() => getV(S + 'locations/' + LOC + '/tags', {}, '2021-07-28').then(r => (r.tags || []).map(t => t.name)), []);
+            for (const t of lt || []) if (re.test(t) && !tagNames.includes(t)) tagNames.push(t); }
+          const groupOf = {}, gsize = {}; let overlap = 0;
+          for (const tag of tagNames) {
+            let got = 0;
+            for (let page = 1; page <= 40; page++) {
+              const r = await safe(() => post(S + 'contacts/search', { locationId: LOC, page, pageLimit: 500, filters: [{ field: 'tags', operator: 'eq', value: tag }] }));
+              const cs = (r && r.contacts) || [];
+              for (const x of cs) if (allIds.has(x.id)) { if (groupOf[x.id]) overlap++; else { groupOf[x.id] = tag; got++; } }
+              if (cs.length < 500) break;
+            }
+            if (got) gsize[tag] = got;
+          }
+          const none = G.none_label || 'No group tag';
+          for (const id of allIds) if (!groupOf[id]) { gsize[none] = (gsize[none] || 0) + 1; }
+          const provOf = (x) => { const d = String(x.metaRecipientDomainName || String(x.email || '').split('@')[1] || '').toLowerCase();
+            return /^(gmail|googlemail)\./.test(d) ? 'Gmail' : /^(yahoo|ymail|rocketmail)\./.test(d) ? 'Yahoo' : /^(aol|aim|verizon)\./.test(d) ? 'AOL' : 'Other'; };
+          const z = () => ({ tried: 0, sent: 0, delivered: 0, opened: 0, clicked: 0, unsub: 0, complaints: 0, hard: 0, soft: 0, blocked: 0, failed: 0 });
+          const put = (t, x) => { const bl = x.eventsEspIspBlocked > 0, hd = !bl && x.eventsPermanentFail > 0;
+            t.tried++; if (x.eventsAccepted > 0) t.sent++; if (x.eventsDelivered > 0) t.delivered++; if (x.eventsOpened > 0) t.opened++; if (x.eventsClicked > 0) t.clicked++;
+            if (x.eventsUnsubscribed > 0) t.unsub++; if (x.eventsComplained > 0) t.complaints++; if (bl) t.blocked++; if (hd) t.hard++; if (!bl && !hd && x.eventsTemporaryFail > 0) t.soft++;
+            if (x.eventsFailed > 0 && !(x.eventsAccepted > 0)) t.failed++; };
+          const RW = { ok: rowsOk, read_at: now.toISOString(), records: recs.length, workflows: WL.map(w => ({ id: w.id, name: w.name, status: w.status, emails: w.steps.length, enrolled: w.enrolled || null, active: w.active || 0 })),
+            group_sizes: gsize, group_overlap: overlap, emails: {}, unique: { total: 0, by_day: {} }, gmail: { blocks: 0, checked: 0, low_rep: 0, low_rep_at: [] } };
+          const seen = new Set(), byEmail = {};
+          recs.sort((a, b) => (a.createdAt || '') < (b.createdAt || '') ? -1 : 1);
+          for (const x of recs) {
+            if (x.messageDirection && x.messageDirection !== 'outbound') continue;
+            const sid = String(x.campaignStepId || '').replace(/^workflow_/, ''), n = stepN[sid] || 0, d = etDate(new Date(x.createdAt));
+            const E = RW.emails[n] || (RW.emails[n] = { total: z(), by_day: {}, groups: {}, providers: {}, batches: [] });
+            const g = groupOf[x.contactId] || none, pv = provOf(x);
+            put(E.total, x); put(E.by_day[d] || (E.by_day[d] = z()), x);
+            const gg = E.groups[g] || (E.groups[g] = {}); put(gg[d] || (gg[d] = z()), x);
+            const pp = E.providers[pv] || (E.providers[pv] = {}); put(pp[d] || (pp[d] = z()), x);
+            // drip batches: records more than 20 minutes apart start a new batch
+            const t = new Date(x.createdAt).getTime(), L = byEmail[n];
+            if (!L || t - L.last > 20 * 60000) { const b = { at: new Date(t).toISOString(), stats: z(), groups: {}, providers: {} }; E.batches.push(b); byEmail[n] = { b, last: t }; }
+            const B1 = byEmail[n].b; byEmail[n].last = t; put(B1.stats, x); B1.groups[g] = (B1.groups[g] || 0) + 1; B1.providers[pv] = (B1.providers[pv] || 0) + 1;
+            const U = RW.unique.by_day[d] || (RW.unique.by_day[d] = { sent: 0, new: 0 }); U.sent++;
+            if (x.contactId && !seen.has(x.contactId)) { seen.add(x.contactId); U.new++; }
+            if (x.eventsEspIspBlocked > 0 && pv === 'Gmail') { RW.gmail.blocks++; (RW._gb = RW._gb || []).push(x); }
+          }
+          RW.unique.total = seen.size;
+          // Gmail blocks: GHL's own reason text (low domain reputation?), newest 20
+          for (const x of (RW._gb || []).slice(-20)) {
+            const m = await safe(() => getV(S + 'conversations/messages/email/' + x.id, {}, '2021-04-15'));
+            const why = String((m && m.emailMessage && (typeof m.emailMessage.error === 'string' ? m.emailMessage.error : JSON.stringify(m.emailMessage.error || ''))) || '');
+            RW.gmail.checked++; if (/reputation/i.test(why)) { RW.gmail.low_rep++; RW.gmail.low_rep_at.push(x.createdAt); }
+          }
+          delete RW._gb;
+          // applications: a GHL form, since c.survey.since; from campaign contacts = in a campaign workflow or tagged campaign_tag
+          if (c.survey && c.survey.form_id) {
+            const subs = []; let bad = false;
+            for (let page = 1; page <= 20; page++) {
+              const r = await safe(() => getV(S + 'forms/submissions', { locationId: LOC, formId: c.survey.form_id, limit: 100, page, startAt: c.survey.since || c.start, endAt: addDays(today, 1) }, '2021-07-28'));
+              if (!r) { bad = true; break; }
+              const xs = r.submissions || []; subs.push(...xs.filter(x => x.formId === c.survey.form_id)); if (xs.length < 100) break;
+            }
+            if (bad) R.apps_error = 'form not readable';
+            else {
+              const since = etMidnight(c.survey.since || c.start), mine = subs.filter(x => x.createdAt && new Date(x.createdAt) >= since);
+              const by_day = {}; for (const x of mine) { const d = etDate(new Date(x.createdAt)); by_day[d] = (by_day[d] || 0) + 1; }
+              const people = [...new Set(mine.map(x => x.contactId).filter(Boolean))];
+              const inWf = people.filter(p => allIds.has(p)), rest = people.filter(p => !allIds.has(p));
+              let tagged = 0;
+              if (c.survey.campaign_tag && rest.length) for (let i = 0; i < rest.length; i += 100) tagged += (await safe(() => cnt([{ field: 'id', operator: 'eq', value: rest.slice(i, i + 100) }, { field: 'tags', operator: 'eq', value: c.survey.campaign_tag }]))) || 0;
+              R.apps = { total: mine.length, people: people.length, from_campaign: inWf.length + tagged, by_day };
+            }
+          }
+          R.rows = RW;
         }
         R.ok = true;
       }

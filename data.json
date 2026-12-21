@@ -1,15 +1,15 @@
 {
  "version": 2,
- "updated_at": "2026-12-21T13:18:04.174828-05:00",
- "updated_label": "Mon Dec 21, 1:18 PM ET",
+ "updated_at": "2026-12-21T13:39:12.337820-05:00",
+ "updated_label": "Mon Dec 21, 1:39 PM ET",
  "today": "2026-12-21",
  "yesterday": "2026-12-20",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-21T18:15:37.069Z",
-   "read_label": "Mon Dec 21, 1:15 PM ET",
+   "read_at": "2026-12-21T18:32:05.970Z",
+   "read_label": "Mon Dec 21, 1:32 PM ET",
    "stale": false,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -18,7 +18,7 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-21T18:15:46.479Z",
+   "read_at": "2026-12-21T18:15:52.580Z",
    "read_label": "Mon Dec 21, 1:15 PM ET",
    "stale": false,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
@@ -593,8 +593,8 @@
     "status": "pass",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Mon Dec 21, 1:15 PM ET (under 8 h old).",
-    "read_at": "2026-12-21T18:15:37.069Z",
+    "detail": "Last read Mon Dec 21, 1:32 PM ET (under 8 h old).",
+    "read_at": "2026-12-21T18:32:05.970Z",
     "limit_h": 8
    },
    {
@@ -697,6 +697,51 @@
     "seeded": true
    },
    {
+    "id": "2026-10-14",
+    "kind": "blocked",
+    "start": "2026-10-14",
+    "end": "2026-10-14",
+    "end_label": "by Oct 17 (next big send delivered)",
+    "failed_fixed": 17392,
+    "what": "GHL suspended all NBR email sending (policy suspension) while the Mane Monday email (Victoria Secret Bombshell Hair Tutorial) was going to the whole list.",
+    "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
+    "notes": "Found Dec 21 in GHL's per-email records: 17,392 of 17,893 emails that day failed with the suspension message. The day before (Oct 13) Gmail blocked 962. GHL doesn't show start or end times.",
+    "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)",
+    "seeded": true,
+    "failed": 17392,
+    "failed_days": 1
+   },
+   {
+    "id": "2026-10-18",
+    "kind": "blocked",
+    "start": "2026-10-18",
+    "end": "2026-10-19",
+    "end_label": "by Oct 20 (small sends delivered)",
+    "failed_fixed": 20024,
+    "what": "GHL suspended all NBR email sending again partway through the Oct 18 send (YOUR OUR NEXT NBR TRAINER); the Oct 19 trainer email (NBR TRAINER AUDITIONS OPEN) failed almost entirely.",
+    "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
+    "notes": "Oct 18: 2,143 failed (suspended) after 14,205 delivered, plus 1,375 Gmail blocks (low domain reputation). Oct 19: 17,881 failed. GHL doesn't show start or end times.",
+    "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)",
+    "seeded": true,
+    "failed": 20024,
+    "failed_days": 2
+   },
+   {
+    "id": "2026-10-23",
+    "kind": "blocked",
+    "start": "2026-10-23",
+    "end": "2026-10-23",
+    "end_label": "by Oct 24 (small sends delivered)",
+    "failed_fixed": 17386,
+    "what": "GHL suspended NBR email sending during the Oct 23 trainer email (NBR IS LOOKING FOR NEW TRAINERS).",
+    "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
+    "notes": "17,386 of 17,888 emails that day failed with the suspension message; 66 more were Gmail blocks. GHL doesn't show start or end times.",
+    "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)",
+    "seeded": true,
+    "failed": 17386,
+    "failed_days": 1
+   },
+   {
     "id": "2026-11-21",
     "kind": "blocked",
     "start": "2026-11-21",
@@ -767,7 +812,7 @@
     "source": "GHL warning email"
    }
   ],
-  "_how": "Sending pauses (history.json in the repo, kept for good, totals only). scripts/pull.py adds a row when a read sees a new GHL notice (blocked / limited) and extends it if GHL moves the end; days with GHL-failed sends that no row covers get a 'failed_only' row. Rows with seeded: true were added by hand with their own source. 'Emails that failed' = GHL-failed sends on the row's days (GHL API per day when complete, else the Mac read). Hand-written rows are in history.seeded and warning emails in history.warnings (edit them here, not in history.json): every run copies them into history.json by id."
+  "_how": "Sending pauses (history.json in the repo, kept for good, totals only). scripts/pull.py adds a row when a read sees a new GHL notice (blocked / limited) and extends it if GHL moves the end; days with GHL-failed sends that no row covers get a 'failed_only' row. Rows with seeded: true were added by hand with their own source. 'Emails that failed' = GHL-failed sends on the row's days (GHL API per day when complete, else the Mac read). Hand-written rows are in history.seeded and warning emails in history.warnings (edit them here, not in history.json): every run copies them into history.json by id. A seeded row may carry failed_fixed (its own count, e.g. from a one-off report) when its days are older than the read's daily counts."
  },
  "status": {
   "mail": "amber",
@@ -789,7 +834,7 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Mon Dec 21, 1:15 PM ET",
+   "read_label": "Mon Dec 21, 1:32 PM ET",
    "expired": false,
    "stale": false
   },
@@ -1579,7 +1624,7 @@
    "dnd_all": 7,
    "valid_checked": 18413,
    "cant": 9031,
-   "read_label": "Mon Dec 21, 1:15 PM ET"
+   "read_label": "Mon Dec 21, 1:32 PM ET"
   },
   "level": "green"
  },
@@ -1606,8 +1651,8 @@
    "quiet_days": 5,
    "active": 0,
    "total_enrolled": 6668,
-   "enrolled_read_at": "2026-12-21T18:15:37.069Z",
-   "enrolled_read_label": "Mon Dec 21, 1:15 PM ET",
+   "enrolled_read_at": "2026-12-21T18:32:05.970Z",
+   "enrolled_read_label": "Mon Dec 21, 1:32 PM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
    "enrolled_stale": false
   },

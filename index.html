@@ -153,6 +153,17 @@ table.k tr.tot td{border-top:1px solid var(--line)}
 .day.out{opacity:.3}
 .bar2{background:var(--gold);min-height:2px}
 .bar2.p{background:transparent;border:1px dashed var(--muted)}
+/* v3.1: warm-up progress, groups, providers */
+.wup{border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--panel);padding:18px 22px;margin-bottom:22px}
+.wup .lk{font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.wup .big{font:700 34px/1 var(--head);color:var(--fg)} .wup .big span{font:500 15px var(--body);color:var(--soft);margin-left:8px}
+.wup .lbar{margin:14px 0 10px} .wup .dd{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft)} .wup .dd b{color:var(--fg)}
+.gpgrid{display:grid;grid-template-columns:1fr;gap:22px}
+.gflag{border:1px solid var(--amber);color:var(--ambertx);padding:12px 16px;margin:0 0 18px;font-size:14px;line-height:1.5}
+.gflag b{color:var(--ambertx)}
+.holdbox{border:1px solid var(--red);color:var(--red);padding:12px 16px;margin:0 0 18px;font-size:14px;line-height:1.5}
+.rulebox{font-size:13px;color:var(--soft);margin:0 0 18px;line-height:1.5}
+table.k.g{min-width:760px}
 .dl{display:grid;gap:12px;text-align:center;font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:8px}
 /* end of date-filtered part */
 .enddiv{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;margin-top:64px;padding:14px 0;border-top:2px solid var(--gold);border-bottom:1px solid var(--line);
@@ -275,7 +286,10 @@ body.nc .cmp{display:none!important}
   .camp header{padding:16px 18px}
   .swipe{display:block}
   .chart{padding:16px}
-  .days,.dl{gap:6px}
+  .days,.dl{gap:3px}
+  .dl{font-size:9px;letter-spacing:0}
+  .dl span{overflow-wrap:anywhere}
+  .day span{font-size:10px}
 }
 </style>
 </head>
@@ -304,7 +318,7 @@ body.nc .cmp{display:none!important}
     <h2 id="h-call">Can we send <em>email today?</em></h2>
     <p class="sub" id="callSub">The whole NBR account. Not affected by the date filter. Worked out by fixed rules in config.json.</p>
     <div class="vd" id="vd"><div>Loading…</div></div>
-    <div class="vkey"><span><b class="g">Send</b> every number green 3 days in a row and Gmail OK</span><span><b class="a">Send small</b> over a line, or not green 3 days yet</span><span><b class="r">Hold</b> GHL notice, complaints over 0.3%, or yesterday over a red line with 300+ sent while its cause is still sending</span></div>
+    <div class="vkey"><span><b class="g">Send</b> every number green 3 days in a row and Gmail OK</span><span><b class="a">Send small</b> over a line, or not green 3 days yet</span><span><b class="r">Hold</b> GHL notice, complaints over 0.3%, yesterday over a red line with 300+ sent while its cause is still sending, or a campaign batch with 3+ bounces + blocks or a Gmail low reputation block while it’s still sending</span></div>
   </section>
 
   <section class="nocamp" id="noCamp" hidden aria-label="No campaign running"><div class="one" id="noCampBox"></div></section>
@@ -353,6 +367,13 @@ body.nc .cmp{display:none!important}
     <p class="sub">Each email with its drip batches underneath. Emails not sent yet show their plan. Follows the date filter.</p>
     <div id="tables"></div>
     <p class="note"><b>Date rule:</b> a batch counts in a range if it was <b>sent</b> inside the range (ET days). Its opens, clicks and unsubscribes are all of that batch's, including ones that came in later. Numbers keep growing for a few days as people open and click.</p>
+  </section>
+
+  <section class="cmp" id="gpSec" aria-labelledby="h-gp" hidden>
+    <div class="eyebrow">Warm-up</div>
+    <h2 id="h-gp">By group. <em>By provider.</em></h2>
+    <p class="sub">Every email of the campaign split by group tag and by inbox provider, from GHL's per-email records (counts only). Follows the date filter. <span class="asof" id="gpAsof"></span></p>
+    <div id="gp"></div>
   </section>
 
   <section class="cmp" aria-labelledby="h-day">
@@ -415,6 +436,7 @@ body.nc .cmp{display:none!important}
 
 <script>
 const REL = [
+  {v: '3.1.0', when: 'Dec 21, 2026', items: ['<b>ISLA® Wigs 2026 warm-up</b> is the main campaign; ISLA Holiday 2026 is retired (final numbers kept in the reports folder)', '<b>Warm-up progress</b>: unique contacts emailed so far against the 6,000+ goal, and each day’s sends', '<b>By group</b> (AOL, aa1, aa2, ah1, plus new tags as they’re added) and <b>by provider</b> (Gmail, Yahoo, AOL, other), with clicks', '<b>Batch check</b>: a batch with 3+ bounces + blocks or any Gmail low domain reputation block makes today’s call Hold while the campaign is still sending', 'Gmail opens are marked when they stay near 0%', 'October suspensions added to Sending pauses (Details for PJ)']},
   {v: '3.0.1', when: 'Dec 15, 2026', items: ['Hold: yesterday over a red line counts only while the send that caused it is still sending (published and sent in the last 24 h). If it’s paused, finished or a draft, the call is Send small and says why']},
   {v: '3.0', when: 'Dec 15, 2026', items: ['<b>One page</b> instead of two: the Campaigns layout plus the account. Old Campaigns and Email health links still work', '<b>Can we send email today?</b> One call for the whole account (Send / Send small / Hold), worked out by fixed rules in config.json', 'One so what and one daily report, now for Anna and Danielle, with the account call on top', '<b>Account: to do</b> (at most 3) and <b>Details for PJ</b>: everything from the old Email health page, folded', '<b>Light mode</b> by default; switch to dark at the top (remembered)']},
   {v: '2.1.1', when: 'Dec 15, 2026', items: ['Home Study waitlist goes into Anna’s daily report only when 20+ of its emails went out that day and a red line is crossed', 'Monday’s report adds one line when its last 7 days are over the bounce or block red line (5+ sent)']},
@@ -507,9 +529,11 @@ function verdict() {
   const yCause = yOver ? topCause(DD.yesterday, DD.yesterday) : null, yState = yOver ? causeState(yCause) : null;
   const yRed = yOver && yState.sending;                                                     // counts toward HOLD only while its cause is still sending
   const yWhat = `${[yb > H1.yesterday_bounce_pct_over ? `bounces ${pct2(yb)}` : '', yk > H1.yesterday_block_pct_over ? `blocks ${pct2(yk)}` : ''].filter(Boolean).join(', ')} on ${N(y.sent)} sent`;
-  if (notice || (w.complaint_pct || 0) > H1.complaint_pct_7d_over || yRed) {
+  const cHold = running().filter(c => c.rows && c.rows.hold && c.rows.hold.call === 'hold');   // campaign batch check (only while still sending)
+  if (notice || (w.complaint_pct || 0) > H1.complaint_pct_7d_over || yRed || cHold.length) {
     call = 'hold';
-    if (notice) why = `GHL is ${s.state === 'blocked' ? 'blocking' : 'limiting'} NBR email${s.until_label ? ' until ' + s.until_label : ''}.`;
+    if (cHold.length && !notice) why = cHold.map(c => `${c.short || c.name} batch check: ${c.rows.hold.reasons.join('; ')}, and it is still sending.`).join(' ') + gl;
+    else if (notice) why = `GHL is ${s.state === 'blocked' ? 'blocking' : 'limiting'} NBR email${s.until_label ? ' until ' + s.until_label : ''}.`;
     else if ((w.complaint_pct || 0) > H1.complaint_pct_7d_over) why = `Spam complaints are ${pct2(w.complaint_pct)} over the last 7 days, over the ${H1.complaint_pct_7d_over}% red line.` + gl;
     else why = `Yesterday (${fmtD(DD.yesterday)}) was over the red line (${yWhat}), and the cause${yCause ? ` (${yCause.name})` : ''} is ${yCause ? 'still sending' : 'not identified'}.` + campLine() + gl;
   } else {
@@ -723,6 +747,11 @@ function renderTables() {
       const name = `<td><b>Email ${e.n}</b>${when ? ' · ' + when : ''}<span class="sj">${esc(e.subject)}</span></td>`;
       const planned = bs.filter(b => b.planned && inR(b.day));
       if (c.ongoing && !x.n) continue;   // ongoing sequence: only the steps that sent in this range
+      if (e.status === 'scheduled' && e.not_built) {
+        if (!(e.date ? inR(e.date) : range.r === 'all')) continue;
+        h += `<tr class="em plan">${name}<td class="pl" colspan="7">Planned · not built in GHL yet${e.confirm ? ' · date: ' + esc(e.confirm) : ''}</td><td><span class="pill plan">Planned</span></td></tr>`;
+        continue;
+      }
       if (e.status === 'scheduled') {
         if (!(e.date ? inR(e.date) : range.r === 'all')) continue;
         const mb = (e.lines || []).length > 1 ? bs.filter(b => b.line === e.lines[0].label) : bs;   // main workflow's batches only
@@ -752,6 +781,35 @@ function renderTables() {
       <div class="tblw" tabindex="0" role="region" aria-label="Emails and batches"><table class="k"><thead><tr><th scope="col">Email</th><th scope="col">Sent</th><th scope="col">Delivered</th><th scope="col">Opened</th><th scope="col">Clicked</th><th scope="col">Unsub</th><th scope="col">Bounced</th><th scope="col">Blocked</th><th scope="col">Status</th></tr></thead><tbody>${h}</tbody></table></div></div>`;
   }).join('') || '<div class="calm">No active campaigns.</div>';
 }
+function sumDays(m) { const t = zero(); for (const [d, x] of Object.entries(m || {})) if (inR(d)) addT(t, x); return t; }
+function renderGP() {
+  const c = cur(), RW = c && c.rows;
+  $('gpSec').hidden = !RW;
+  if (!RW) return;
+  if (!RW.ok) { $('gp').innerHTML = `<div class="calm">${esc(RW.why || 'Not read yet.')}</div>`; return; }
+  const T = D.thresholds, Pg = RW.progress || {}, goal = Pg.goal || 0, pc = goal ? Math.min(100, Math.round(100 * Pg.unique / goal)) : 0;
+  $('gpAsof').innerHTML = asofTag(RW.read_at, D.stale_hours, 'Email records read');
+  let h = `<div class="wup"><div class="lk">Warm-up progress · whole campaign</div><div class="big">${N(Pg.unique)}<span>of ${esc(Pg.goal_label || N(goal))} contacts emailed so far (unique)</span></div>
+    <div class="lbar" role="img" aria-label="${N(Pg.unique)} of ${esc(Pg.goal_label || N(goal))} contacts emailed"><i style="width:${pc}%"></i></div>
+    <div class="dd">${(Pg.days || []).map(d => `<span>${esc(d.label)}: <b>${N(d.sent)}</b> sent · ${N(d.new)} new</span>`).join('') || '<span>No sends yet.</span>'}</div></div>`;
+  const Hd = RW.hold || {};
+  if (Hd.call === 'hold') h += `<div class="holdbox"><b>Hold:</b> ${Hd.reasons.map(esc).join('; ')}. The campaign is still sending.</div>`;
+  else if ((Hd.reasons || []).length) h += `<div class="rulebox">Batch check hit (${Hd.reasons.map(esc).join('; ')}), but the campaign isn’t sending now, so it doesn’t count toward Hold.</div>`;
+  const G = RW.gmail || {};
+  if (G.flag) h += `<div class="gflag"><b>Gmail opens are near 0%:</b> ${N(G.opened)} of ${N(G.delivered)} Gmail deliveries opened (${G.open_pct}%, campaign to date). Gmail is likely putting these in spam or Promotions; watch before sending more to Gmail.</div>`;
+  h += `<p class="rulebox">${esc(Hd.rule || '')} Gmail blocks so far: ${N(G.blocks)}${G.checked ? `, ${N(G.low_rep)} for low domain reputation (of ${N(G.checked)} checked)` : ''}.${RW.new_groups ? ' ' + esc(RW.new_groups) : ''}</p>`;
+  const sumOf = (pick) => { const out = {}; for (const e of RW.emails || []) for (const [k, v] of Object.entries(pick(e) || {})) { out[k] = out[k] || zero(); addT(out[k], sumDays(v.by_day)); } return out; };
+  const gT = sumOf(e => e.groups), pT = sumOf(e => e.providers);
+  const tbl = (label, rows, tot) => `<div class="camp"><div class="swipe">Swipe the table sideways for every column →</div><div class="tblw" tabindex="0" role="region" aria-label="${label}"><table class="k g"><thead><tr><th scope="col">${label}</th><th scope="col">Sent</th><th scope="col">Delivered</th><th scope="col">Opened</th><th scope="col">Clicked</th><th scope="col">Unsub</th><th scope="col">Bounced</th><th scope="col">Blocked</th><th scope="col">Complaints</th></tr></thead><tbody>${rows}${tot}</tbody></table></div></div>`;
+  const row = (name, sub, x) => `<tr class="em"><td><b>${esc(name)}</b>${sub ? `<span class="sj">${sub}</span>` : ''}</td>${x && x.tried ? cells(x, T) + `<td><b>${N(x.complaints)}</b></td>` : '<td class="pl" colspan="8">Nothing sent in this range</td>'}</tr>`;
+  const allT = zero(); for (const x of Object.values(gT)) addT(allT, x);
+  const gRows = (RW.groups || []).map(g => row(g.name, `${g.contacts != null ? N(g.contacts) + ' contacts' : ''}${g.name === RW.none_label ? ' · no group tag' : ''}${g.auto ? ' · new tag, added automatically' : ''}`, gT[g.name])).join('');
+  const pRows = (RW.providers || []).map(pv => row(pv.name, pv.name === 'Gmail' && G.flag ? '<span class="a">opens near 0%</span>' : '', pT[pv.name])).join('');
+  const tot = allT.tried ? `<tr class="tot"><td><b>Total</b></td>${cells(allT, T)}<td><b>${N(allT.complaints)}</b></td></tr>` : '';
+  h += `<div class="gpgrid">${tbl('Group', gRows, tot)}${tbl('Provider', pRows, tot)}</div>`;
+  if (RW.group_overlap) h += `<p class="note">${N(RW.group_overlap)} contacts have two group tags; each counts once, in the first group listed.</p>`;
+  $('gp').innerHTML = h;
+}
 function renderDays() {
   const c = cur(); if (!c) { $('days').innerHTML = $('dl').innerHTML = ''; return; }
   const days = []; for (let d = firstDay(c); d <= c.end; d = addDays(d, 1)) days.push(d);
@@ -776,7 +834,7 @@ function renderRange() {
   document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === range.r)));
   $('chips').querySelector('[data-r=all]').textContent = cur() && cur().ongoing ? `Last ${cur().window_days || 14} days` : 'Campaign to date';
   $('dates').hidden = range.r !== 'c';
-  renderTiles(); renderTables(); renderDays();
+  renderTiles(); renderTables(); renderGP(); renderDays();
 }
 function saveRange() { try { localStorage.setItem('nbr-camp-v2', JSON.stringify({...range, camp: CAMP})); } catch (_) {} }
 function setDateLimits() {
@@ -805,6 +863,7 @@ function renderHero() {
   const bp = pnum(bnc(t), t.sent), kp = pnum(t.blocked, t.sent);
   $('facts').innerHTML = `<span>${N(c.enrolled ?? c.audience_size)} contacts · ${esc(c.audience || 'list')}${(c.extra || []).filter(x => x.enrolled).map(x => ' + ' + esc(x.line) + ' (' + N(x.enrolled) + ')').join('')}</span>`
     + `<span>${sentN} of ${N(c.planned)} emails sent · <b class="${lv(bp, D.thresholds.bounce_pct) === 'g' ? '' : lv(bp, D.thresholds.bounce_pct)}">${pl(bnc(t), 'bounce')}</b> · <b class="${lv(kp, D.thresholds.block_pct) === 'g' ? '' : lv(kp, D.thresholds.block_pct)}">${pl(t.blocked, 'block')}</b></span>`
+    + (c.rows && c.rows.ok ? `<span>Warm-up: ${N(c.rows.progress.unique)} of ${esc(c.rows.progress.goal_label || '')} contacts emailed</span>` : '')
     + `<span>${left > 1 ? left + ' days to go' : left === 1 ? '1 day to go' : left === 0 ? 'Last day' : 'Finished'}</span>`;
 }
 
@@ -854,7 +913,7 @@ function renderLeft() {
       <div class="rowl"><span>Left early: became a buyer</span><span>${N(L.buyer)}</span></div>
       <div class="rowl"><span>Left early: bounce blocklist</span><span>${N(L.blocklist)}</span></div>
       <div class="rowl"><span>Email DND<small>stay in the workflow; GHL skips their emails</small></span><span>${N(L.dnd)}</span></div>
-      ${A.total != null ? `<div class="rowl"><span>ISLA applications since ${fmtD(c.start, false)}<small>${asofTag(c.read_at, D.stale_hours, 'Applications read')}</small></span><span>${N(A.total)} · ${N(A.from_campaign)} from campaign contacts</span></div>` : ''}</div>`;
+      ${A.total != null ? `<div class="rowl"><span>${esc(c.survey_name || 'ISLA applications')} since ${fmtD(c.start, false)}<small>${asofTag(c.read_at, D.stale_hours, 'Applications read')}</small></span><span>${N(A.total)} · ${N(A.from_campaign)} from campaign contacts</span></div>` : ''}</div>`;
 }
 
 // ---------- account health ----------
