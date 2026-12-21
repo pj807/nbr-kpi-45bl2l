@@ -1,7 +1,7 @@
 {
  "version": "2.2.0",
- "generated_at": "2026-12-21T18:39:12.450672+00:00",
- "as_of": "Mon Dec 21, 1:39 PM ET",
+ "generated_at": "2026-12-21T21:03:48.505367+00:00",
+ "as_of": "Mon Dec 21, 4:03 PM ET",
  "today": "2026-12-21",
  "yesterday": "2026-12-20",
  "update_times_et": [
@@ -154,7 +154,7 @@
        "at": "2026-12-21T19:12:00.000Z",
        "time": "2:12 PM",
        "manila": "3:12 AM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null
       },
       {
@@ -162,7 +162,7 @@
        "at": "2026-12-21T20:12:00.000Z",
        "time": "3:12 PM",
        "manila": "4:12 AM Manila",
-       "status": "scheduled",
+       "status": "none",
        "stats": null
       },
       {
@@ -390,10 +390,10 @@
    "next": {
     "n": 1,
     "subject": "Why aren’t more women wearing wigs?",
-    "at": "2026-12-21T19:12:00.000Z",
+    "at": "2026-12-21T21:12:00.000Z",
     "contacts": 200,
-    "label": "Mon Dec 21, 2:12 PM ET",
-    "manila": "Tue Dec 22, 3:12 AM Manila"
+    "label": "Mon Dec 21, 4:12 PM ET",
+    "manila": "Tue Dec 22, 5:12 AM Manila"
    },
    "status": "live",
    "emails_sent": 1,

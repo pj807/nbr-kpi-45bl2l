@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-21T13:39:12.337820-05:00",
- "updated_label": "Mon Dec 21, 1:39 PM ET",
+ "updated_at": "2026-12-21T16:03:32.252351-05:00",
+ "updated_label": "Mon Dec 21, 4:03 PM ET",
  "today": "2026-12-21",
  "yesterday": "2026-12-20",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-21T10:00:05.256699-05:00",
-   "read_label": "Mon Dec 21, 10:00 AM ET",
+   "read_at": "2026-12-21T16:03:32.252351-05:00",
+   "read_label": "Mon Dec 21, 4:03 PM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Mon Dec 21, 10:00 AM ET",
+   "read_label": "Mon Dec 21, 4:03 PM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -72,7 +72,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Mon Dec 21, 10:00 AM ET",
+   "read_label": "Mon Dec 21, 4:03 PM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -91,7 +91,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Mon Dec 21, 10:00 AM ET",
+   "read_label": "Mon Dec 21, 4:03 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
@@ -110,7 +110,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Mon Dec 21, 10:00 AM ET",
+   "read_label": "Mon Dec 21, 4:03 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -129,7 +129,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Mon Dec 21, 10:00 AM ET",
+   "read_label": "Mon Dec 21, 4:03 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (Saturday list)",
@@ -148,7 +148,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Mon Dec 21, 10:00 AM ET",
+   "read_label": "Mon Dec 21, 4:03 PM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -166,7 +166,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Mon Dec 21, 10:00 AM ET",
+   "read_label": "Mon Dec 21, 4:03 PM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -707,9 +707,9 @@
     "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
     "notes": "Found Dec 21 in GHL's per-email records: 17,392 of 17,893 emails that day failed with the suspension message. The day before (Oct 13) Gmail blocked 962. GHL doesn't show start or end times.",
     "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)",
-    "seeded": true,
     "failed": 17392,
-    "failed_days": 1
+    "failed_days": 1,
+    "seeded": true
    },
    {
     "id": "2026-10-18",
@@ -722,9 +722,9 @@
     "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
     "notes": "Oct 18: 2,143 failed (suspended) after 14,205 delivered, plus 1,375 Gmail blocks (low domain reputation). Oct 19: 17,881 failed. GHL doesn't show start or end times.",
     "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)",
-    "seeded": true,
     "failed": 20024,
-    "failed_days": 2
+    "failed_days": 2,
+    "seeded": true
    },
    {
     "id": "2026-10-23",
@@ -737,9 +737,9 @@
     "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
     "notes": "17,386 of 17,888 emails that day failed with the suspension message; 66 more were Gmail blocks. GHL doesn't show start or end times.",
     "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)",
-    "seeded": true,
     "failed": 17386,
-    "failed_days": 1
+    "failed_days": 1,
+    "seeded": true
    },
    {
     "id": "2026-11-21",
@@ -1624,7 +1624,7 @@
    "dnd_all": 7,
    "valid_checked": 18413,
    "cant": 9031,
-   "read_label": "Mon Dec 21, 1:32 PM ET"
+   "read_label": "Mon Dec 21, 4:03 PM ET"
   },
   "level": "green"
  },
@@ -1678,7 +1678,7 @@
   "days": 539
  },
  "_api": {
-  "read_at": "2026-12-21T10:00:05.256699-05:00",
+  "read_at": "2026-12-21T16:03:32.252351-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5361,6 +5361,11 @@
     "updated_at": "2026-12-15T13:59:39.992Z"
    },
    {
+    "name": "ISLA Wigs 2026 – Warm-up (Saturday list)",
+    "status": "published",
+    "updated_at": "2026-12-21T18:11:45.579Z"
+   },
+   {
     "name": "Jenn Johnson Pre-Training Emails",
     "status": "published",
     "updated_at": "2026-11-07T01:09:48.824Z"
@@ -5497,8 +5502,8 @@
    }
   ],
   "list": {
-   "total": 26946,
-   "can_email": 17915,
+   "total": 26947,
+   "can_email": 17916,
    "email_dnd": 8553,
    "invalid_email": 474,
    "no_email": 17,
@@ -5636,7 +5641,7 @@
      "sent": 899
     },
     "complete": true,
-    "read_at": "2026-12-21T10:00:05.256699-05:00"
+    "read_at": "2026-12-21T16:03:32.252351-05:00"
    },
    "2026-12-20": {
     "total": 9,
@@ -5646,15 +5651,17 @@
      "sent": 9
     },
     "complete": true,
-    "read_at": "2026-12-21T10:00:05.256699-05:00"
+    "read_at": "2026-12-21T16:03:32.252351-05:00"
    },
    "2026-12-21": {
-    "total": 0,
-    "accepted": 0,
+    "total": 610,
+    "accepted": 610,
     "failed": 0,
-    "statuses": {},
+    "statuses": {
+     "sent": 610
+    },
     "complete": false,
-    "read_at": "2026-12-21T10:00:05.256699-05:00"
+    "read_at": "2026-12-21T16:03:32.252351-05:00"
    }
   },
   "yesterday": "2026-12-20",

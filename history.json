@@ -26,9 +26,9 @@
    "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
    "notes": "Found Dec 21 in GHL's per-email records: 17,392 of 17,893 emails that day failed with the suspension message. The day before (Oct 13) Gmail blocked 962. GHL doesn't show start or end times.",
    "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)",
-   "seeded": true,
    "failed": 17392,
-   "failed_days": 1
+   "failed_days": 1,
+   "seeded": true
   },
   {
    "id": "2026-10-18",
@@ -41,9 +41,9 @@
    "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
    "notes": "Oct 18: 2,143 failed (suspended) after 14,205 delivered, plus 1,375 Gmail blocks (low domain reputation). Oct 19: 17,881 failed. GHL doesn't show start or end times.",
    "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)",
-   "seeded": true,
    "failed": 20024,
-   "failed_days": 2
+   "failed_days": 2,
+   "seeded": true
   },
   {
    "id": "2026-10-23",
@@ -56,9 +56,9 @@
    "ghl_text": "You have violated our email sending policy. Your account has been suspended for sending further emails. Please contact support.",
    "notes": "17,386 of 17,888 emails that day failed with the suspension message; 66 more were Gmail blocks. GHL doesn't show start or end times.",
    "source": "NBR sent-vs-failed report v2 (Dec 21, 2026): GHL email records per ET day, read-only (assets/docs/reports/2026-12-21_1318_nbr-sent-vs-failed_v2.md)",
-   "seeded": true,
    "failed": 17386,
-   "failed_days": 1
+   "failed_days": 1,
+   "seeded": true
   },
   {
    "id": "2026-11-21",
