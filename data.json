@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-22T01:39:10.700257-05:00",
- "updated_label": "Tue Dec 22, 1:39 AM ET",
+ "updated_at": "2026-12-22T08:53:32.078358-05:00",
+ "updated_label": "Tue Dec 22, 8:53 AM ET",
  "today": "2026-12-22",
  "yesterday": "2026-12-21",
  "parts": [
@@ -20,7 +20,7 @@
    "label": "Google Postmaster",
    "read_at": "2026-12-21T18:15:52.580Z",
    "read_label": "Mon Dec 21, 1:15 PM ET",
-   "stale": false,
+   "stale": true,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
    "amber_h": 14,
    "red_h": 120
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-22T01:39:10.700257-05:00",
-   "read_label": "Tue Dec 22, 1:39 AM ET",
+   "read_at": "2026-12-22T08:53:32.078358-05:00",
+   "read_label": "Tue Dec 22, 8:53 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 22, 1:39 AM ET",
+   "read_label": "Tue Dec 22, 8:53 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -72,7 +72,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 22, 1:39 AM ET",
+   "read_label": "Tue Dec 22, 8:53 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -91,7 +91,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 22, 1:39 AM ET",
+   "read_label": "Tue Dec 22, 8:53 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
@@ -110,7 +110,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 22, 1:39 AM ET",
+   "read_label": "Tue Dec 22, 8:53 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -123,18 +123,37 @@
    "key": "changed:ISLA Wigs 2026 – Warm-up (Saturday list)",
    "level": "amber",
    "label": "New or changed, not in the plan",
-   "text": "New automation ISLA Wigs 2026 – Warm-up (Saturday list) is published (last changed Mon Dec 21, 1:11 PM ET). Counts may be off until config.json is updated.",
+   "text": "New automation ISLA Wigs 2026 – Warm-up (Saturday list) is published (last changed Tue Dec 22, 7:18 AM ET). Counts may be off until config.json is updated.",
    "sections": [
     "next",
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 22, 1:39 AM ET",
+   "read_label": "Tue Dec 22, 8:53 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (Saturday list)",
     "short": "ISLA Wigs 2026 – Warm-up (Saturday list)",
-    "when": "Mon Dec 21, 1:11 PM ET"
+    "when": "Tue Dec 22, 7:18 AM ET"
+   }
+  },
+  {
+   "id": "changed",
+   "key": "changed:ISLA Wigs 2026 – Warm-up (b groups)",
+   "level": "amber",
+   "label": "New or changed, not in the plan",
+   "text": "New automation ISLA Wigs 2026 – Warm-up (b groups) is published (last changed Tue Dec 22, 7:20 AM ET) and may send email. Counts may be off until config.json is updated.",
+   "sections": [
+    "next",
+    "reach"
+   ],
+   "cmd": "plan_update",
+   "read_label": "Tue Dec 22, 8:53 AM ET",
+   "vars": {
+    "kind": "automation",
+    "name": "ISLA Wigs 2026 – Warm-up (b groups)",
+    "short": "ISLA Wigs 2026 – Warm-up (b groups)",
+    "when": "Tue Dec 22, 7:20 AM ET"
    }
   },
   {
@@ -148,7 +167,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 22, 1:39 AM ET",
+   "read_label": "Tue Dec 22, 8:53 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -166,7 +185,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Tue Dec 22, 1:39 AM ET",
+   "read_label": "Tue Dec 22, 8:53 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -823,7 +842,7 @@
  "report": {
   "headline": "No complete day read yet.",
   "win": "WU 5 – Warm-up Sequence (Tue Dec 15) reached 100% (31 of 31).",
-  "watch": "The GHL numbers are from Sat Dec 19, 1:45 PM ET, over 8 hours old. No campaign scheduled for 7 days."
+  "watch": "The GHL numbers are from Mon Dec 21, 1:32 PM ET, over 8 hours old. No campaign scheduled for 7 days."
  },
  "mail": {
   "rate_day": "2026-12-20",
@@ -1464,8 +1483,8 @@
    "not_processed": 527
   },
   "list": {
-   "total": 26947,
-   "can_email": 17914,
+   "total": 26948,
+   "can_email": 17915,
    "email_dnd": 8555,
    "invalid_email": 474,
    "invalid_and_dnd": 20,
@@ -1473,7 +1492,7 @@
    "dnd_all": 7,
    "valid_checked": 18413,
    "cant": 9033,
-   "read_label": "Tue Dec 22, 1:39 AM ET"
+   "read_label": "Tue Dec 22, 8:53 AM ET"
   },
   "level": "green"
  },
@@ -1527,7 +1546,7 @@
   "days": 539
  },
  "_api": {
-  "read_at": "2026-12-22T01:39:10.700257-05:00",
+  "read_at": "2026-12-22T08:53:32.078358-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5212,7 +5231,12 @@
    {
     "name": "ISLA Wigs 2026 – Warm-up (Saturday list)",
     "status": "published",
-    "updated_at": "2026-12-21T18:11:45.579Z"
+    "updated_at": "2026-12-22T12:18:20.502Z"
+   },
+   {
+    "name": "ISLA Wigs 2026 – Warm-up (b groups)",
+    "status": "published",
+    "updated_at": "2026-12-22T12:20:06.821Z"
    },
    {
     "name": "Jenn Johnson Pre-Training Emails",
@@ -5351,8 +5375,8 @@
    }
   ],
   "list": {
-   "total": 26947,
-   "can_email": 17914,
+   "total": 26948,
+   "can_email": 17915,
    "email_dnd": 8555,
    "invalid_email": 474,
    "no_email": 17,
@@ -5490,7 +5514,7 @@
      "sent": 9
     },
     "complete": true,
-    "read_at": "2026-12-22T01:39:10.700257-05:00"
+    "read_at": "2026-12-22T08:53:32.078358-05:00"
    },
    "2026-12-21": {
     "total": 897,
@@ -5500,15 +5524,17 @@
      "sent": 897
     },
     "complete": true,
-    "read_at": "2026-12-22T01:39:10.700257-05:00"
+    "read_at": "2026-12-22T08:53:32.078358-05:00"
    },
    "2026-12-22": {
-    "total": 0,
-    "accepted": 0,
+    "total": 405,
+    "accepted": 405,
     "failed": 0,
-    "statuses": {},
+    "statuses": {
+     "sent": 405
+    },
     "complete": false,
-    "read_at": "2026-12-22T01:39:10.700257-05:00"
+    "read_at": "2026-12-22T08:53:32.078358-05:00"
    }
   },
   "yesterday": "2026-12-21",
@@ -5516,5 +5542,5 @@
    "sent": 897
   }
  },
- "report_date": "2026-12-21"
+ "report_date": "2026-12-22"
 }
