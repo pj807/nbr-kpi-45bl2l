@@ -1,7 +1,7 @@
 {
  "version": "2.2.0",
- "generated_at": "2026-12-23T19:00:00.204415+00:00",
- "as_of": "Wed Dec 23, 2:00 PM ET",
+ "generated_at": "2026-12-23T22:55:39.890393+00:00",
+ "as_of": "Wed Dec 23, 5:55 PM ET",
  "today": "2026-12-23",
  "yesterday": "2026-12-22",
  "update_times_et": [
@@ -85,7 +85,7 @@
    "survey_name": "Isla x Shaq Wig Collection Application Form",
    "read_at": "2026-12-23T14:18:29.260Z",
    "read_label": "Wed Dec 23, 9:18 AM ET",
-   "stale": false,
+   "stale": true,
    "workflow_status": "published",
    "workflow_version": 6,
    "emails": [
@@ -1349,7 +1349,7 @@
          "AOL": 1
         },
         "over": false,
-        "recent": true
+        "recent": false
        },
        {
         "n": 14,
@@ -1379,7 +1379,7 @@
          "AOL": 1
         },
         "over": true,
-        "recent": true
+        "recent": false
        },
        {
         "n": 15,
@@ -1409,7 +1409,7 @@
          "AOL": 2
         },
         "over": true,
-        "recent": true
+        "recent": false
        },
        {
         "n": 16,
@@ -1438,7 +1438,7 @@
          "Yahoo": 59
         },
         "over": false,
-        "recent": true
+        "recent": false
        }
       ]
      }
@@ -1472,11 +1472,8 @@
      "opened": 0
     },
     "hold": {
-     "call": "hold",
-     "reasons": [
-      "Email 1 batch 14 (Tue Dec 22, 3:21 PM ET): 5 bounces + 0 blocks out of 200",
-      "Email 1 batch 15 (Tue Dec 22, 4:21 PM ET): 4 bounces + 0 blocks out of 200"
-     ],
+     "call": "ok",
+     "reasons": [],
      "still_sending": true,
      "rule": "HOLD if a batch has 3+ bounces + blocks, any Gmail low domain reputation block, or a GHL notice (only while the campaign is still sending)."
     },
@@ -1515,7 +1512,7 @@
    "survey_name": null,
    "read_at": "2026-12-23T14:18:29.260Z",
    "read_label": "Wed Dec 23, 9:18 AM ET",
-   "stale": false,
+   "stale": true,
    "workflow_status": "published",
    "workflow_version": 21,
    "emails": [
