@@ -1,7 +1,7 @@
 {
  "version": "2.2.0",
- "generated_at": "2026-12-23T14:20:37.501830+00:00",
- "as_of": "Wed Dec 23, 9:20 AM ET",
+ "generated_at": "2026-12-23T19:00:00.204415+00:00",
+ "as_of": "Wed Dec 23, 2:00 PM ET",
  "today": "2026-12-23",
  "yesterday": "2026-12-22",
  "update_times_et": [
@@ -1202,7 +1202,7 @@
          "Other": 45
         },
         "over": false,
-        "recent": true
+        "recent": false
        },
        {
         "n": 9,
@@ -1232,7 +1232,7 @@
          "AOL": 1
         },
         "over": false,
-        "recent": true
+        "recent": false
        },
        {
         "n": 10,
@@ -1261,7 +1261,7 @@
          "Yahoo": 142
         },
         "over": true,
-        "recent": true
+        "recent": false
        },
        {
         "n": 11,
@@ -1290,7 +1290,7 @@
          "Other": 54
         },
         "over": false,
-        "recent": true
+        "recent": false
        },
        {
         "n": 12,
@@ -1319,7 +1319,7 @@
          "Other": 44
         },
         "over": true,
-        "recent": true
+        "recent": false
        },
        {
         "n": 13,
@@ -1474,8 +1474,6 @@
     "hold": {
      "call": "hold",
      "reasons": [
-      "Email 1 batch 10 (Tue Dec 22, 11:21 AM ET): 3 bounces + 0 blocks out of 200",
-      "Email 1 batch 12 (Tue Dec 22, 1:21 PM ET): 3 bounces + 0 blocks out of 200",
       "Email 1 batch 14 (Tue Dec 22, 3:21 PM ET): 5 bounces + 0 blocks out of 200",
       "Email 1 batch 15 (Tue Dec 22, 4:21 PM ET): 4 bounces + 0 blocks out of 200"
      ],
