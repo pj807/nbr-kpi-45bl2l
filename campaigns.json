@@ -1,7 +1,7 @@
 {
  "version": "2.2.0",
- "generated_at": "2026-12-24T13:44:37.202297+00:00",
- "as_of": "Thu Dec 24, 8:44 AM ET",
+ "generated_at": "2026-12-24T18:45:39.295611+00:00",
+ "as_of": "Thu Dec 24, 1:45 PM ET",
  "today": "2026-12-24",
  "yesterday": "2026-12-23",
  "update_times_et": [
@@ -85,7 +85,7 @@
    "survey_name": "Isla x Shaq Wig Collection Application Form",
    "read_at": "2026-12-24T06:15:37.547Z",
    "read_label": "Thu Dec 24, 1:15 AM ET",
-   "stale": false,
+   "stale": true,
    "workflow_status": "published",
    "workflow_version": 6,
    "emails": [
@@ -1586,7 +1586,7 @@
          "AOL": 46
         },
         "over": false,
-        "recent": true
+        "recent": false
        },
        {
         "n": 18,
@@ -1619,7 +1619,7 @@
          "Other": 19
         },
         "over": false,
-        "recent": true
+        "recent": false
        },
        {
         "n": 19,
@@ -1882,7 +1882,7 @@
    "survey_name": null,
    "read_at": "2026-12-24T06:15:37.547Z",
    "read_label": "Thu Dec 24, 1:15 AM ET",
-   "stale": false,
+   "stale": true,
    "workflow_status": "published",
    "workflow_version": 21,
    "emails": [
