@@ -26691,7 +26691,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -26748,7 +26748,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":278,
@@ -26845,7 +26845,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":152,
@@ -26902,7 +26902,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":37,
@@ -26959,7 +26959,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":73,
@@ -27016,7 +27016,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":361,
@@ -27076,7 +27076,7 @@
 "total":265,
 "accepted":259,
 "delivered":259,
-"opened":164,
+"opened":165,
 "clicked":2,
 "complained":0,
 "unsubscribed":0,
@@ -27087,7 +27087,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":31,
@@ -27141,7 +27141,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27189,7 +27189,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27237,7 +27237,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27310,7 +27310,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27367,7 +27367,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27404,7 +27404,7 @@
 "total":897,
 "accepted":897,
 "delivered":896,
-"opened":180,
+"opened":182,
 "clicked":3,
 "complained":0,
 "unsubscribed":0,
@@ -27415,7 +27415,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27461,7 +27461,7 @@
 "total":2082,
 "accepted":2082,
 "delivered":2062,
-"opened":923,
+"opened":985,
 "clicked":7,
 "complained":0,
 "unsubscribed":0,
@@ -27472,7 +27472,7 @@
 "rejected":0
 },
 "complete":true,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":0,
@@ -27523,21 +27523,21 @@
 },
 "2026-12-23":{
 "t":{
-"total":1,
-"accepted":1,
-"delivered":1,
-"opened":0,
+"total":1607,
+"accepted":1607,
+"delivered":1606,
+"opened":127,
 "clicked":0,
 "complained":0,
-"unsubscribed":0,
-"hard":0,
+"unsubscribed":1,
+"hard":1,
 "soft":0,
 "blocks":0,
 "failed":0,
 "rejected":0
 },
 "complete":false,
-"read_at":"2026-12-23T14:18:29.260Z",
+"read_at":"2026-12-24T00:25:29.391Z",
 "src":"daily",
 "warm":{
 "total":0,

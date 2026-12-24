@@ -1,16 +1,16 @@
 {
  "version": 2,
- "updated_at": "2026-12-23T17:55:12.639521-05:00",
- "updated_label": "Wed Dec 23, 5:55 PM ET",
+ "updated_at": "2026-12-23T19:27:48.737024-05:00",
+ "updated_label": "Wed Dec 23, 7:27 PM ET",
  "today": "2026-12-23",
  "yesterday": "2026-12-22",
  "parts": [
   {
    "key": "ghl",
    "label": "GHL email numbers",
-   "read_at": "2026-12-23T14:18:29.260Z",
-   "read_label": "Wed Dec 23, 9:18 AM ET",
-   "stale": true,
+   "read_at": "2026-12-24T00:25:29.391Z",
+   "read_label": "Wed Dec 23, 7:25 PM ET",
+   "stale": false,
    "how": "Read on the Mac every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
    "red_h": 48
@@ -18,7 +18,7 @@
   {
    "key": "gmail",
    "label": "Google Postmaster",
-   "read_at": "2026-12-23T14:18:42.116Z",
+   "read_at": "2026-12-23T14:18:47.868Z",
    "read_label": "Wed Dec 23, 9:18 AM ET",
    "stale": false,
    "how": "GHL's Postmaster snapshot, one read behind; Google runs 1–2 days late",
@@ -123,7 +123,7 @@
    "key": "changed:ISLA Wigs 2026 – Email 2",
    "level": "amber",
    "label": "New or changed, not in the plan",
-   "text": "New automation ISLA Wigs 2026 – Email 2 is published (last changed Wed Dec 23, 12:17 PM ET) and may send email. Counts may be off until config.json is updated.",
+   "text": "New automation ISLA Wigs 2026 – Email 2 is published (last changed Wed Dec 23, 12:17 PM ET). Counts may be off until config.json is updated.",
    "sections": [
     "next",
     "reach"
@@ -627,11 +627,11 @@
    },
    {
     "key": "fresh",
-    "status": "notyet",
+    "status": "pass",
     "label": "Email numbers are fresh",
     "short": "fresh numbers",
-    "detail": "Last read Wed Dec 23, 9:18 AM ET, over 8 h ago.",
-    "read_at": "2026-12-23T14:18:29.260Z",
+    "detail": "Last read Wed Dec 23, 7:25 PM ET (under 8 h old).",
+    "read_at": "2026-12-24T00:25:29.391Z",
     "limit_h": 8
    },
    {
@@ -647,7 +647,7 @@
   "engagement": {
    "from": "Dec 16",
    "to": "Dec 22",
-   "open_pct": 38.0,
+   "open_pct": 39.2,
    "clicks": 15,
    "delivered": 5268,
    "days": [
@@ -683,13 +683,13 @@
     },
     {
      "label": "Dec 21",
-     "open_pct": 20.1,
+     "open_pct": 20.3,
      "clicks": 3,
      "delivered": 896
     },
     {
      "label": "Dec 22",
-     "open_pct": 44.8,
+     "open_pct": 47.8,
      "clicks": 7,
      "delivered": 2062
     }
@@ -883,9 +883,9 @@
    "title": "",
    "until": null,
    "until_label": null,
-   "read_label": "Wed Dec 23, 9:18 AM ET",
+   "read_label": "Wed Dec 23, 7:25 PM ET",
    "expired": false,
-   "stale": true
+   "stale": false
   },
   "few": null,
   "reason_words": [
@@ -915,7 +915,7 @@
    "hard": 19,
    "soft": 0,
    "clicked": 7,
-   "opened": 923,
+   "opened": 985,
    "accepted": 2082
   },
   "tiles_7d": {
@@ -937,7 +937,7 @@
    "hard": 26,
    "soft": 0,
    "clicked": 15,
-   "opened": 2001,
+   "opened": 2065,
    "accepted": 5295,
    "days": 7,
    "from": "2026-12-16",
@@ -1523,12 +1523,12 @@
    "can_email": 17919,
    "email_dnd": 8557,
    "invalid_email": 474,
-   "invalid_and_dnd": 20,
+   "invalid_and_dnd": 26,
    "no_email": 17,
    "dnd_all": 7,
-   "valid_checked": 18415,
+   "valid_checked": 18431,
    "cant": 9029,
-   "read_label": "Wed Dec 23, 5:55 PM ET"
+   "read_label": "Wed Dec 23, 7:25 PM ET"
   },
   "level": "grey"
  },
@@ -1555,10 +1555,10 @@
    "quiet_days": 7,
    "active": 0,
    "total_enrolled": 6668,
-   "enrolled_read_at": "2026-12-23T14:18:29.260Z",
-   "enrolled_read_label": "Wed Dec 23, 9:18 AM ET",
+   "enrolled_read_at": "2026-12-24T00:25:29.391Z",
+   "enrolled_read_label": "Wed Dec 23, 7:25 PM ET",
    "enrolled_how": "read from GHL's workflow list numbers",
-   "enrolled_stale": true
+   "enrolled_stale": false
   },
   "window_days": 7
  },
