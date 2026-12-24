@@ -1,6 +1,6 @@
-NBR daily email report — Sat Dec 19
-Headline: 857 of 861 emails reached people yesterday.
-Win: WU 5 – Warm-up Sequence (Tue Dec 15) reached 100% (31 of 31).
+NBR daily email report — Thu Dec 24
+Headline: 1,611 of 1,612 emails reached people yesterday.
+Win: No spam complaints yesterday.
 Watch: No campaign scheduled for 7 days.
-Status: email amber · reach green · Gmail amber · next sends amber
-GHL numbers read Sat Dec 19, 7:45 AM ET. Page: https://pj807.github.io/nbr-kpi-45bl2l/
+Status: email amber · reach grey · Gmail amber · next sends amber
+GHL numbers read Thu Dec 24, 1:15 AM ET. Page: https://pj807.github.io/nbr-kpi-45bl2l/

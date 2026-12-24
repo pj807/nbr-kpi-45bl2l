@@ -1,7 +1,7 @@
 {
  "version": "2.2.0",
- "generated_at": "2026-12-24T06:17:54.316389+00:00",
- "as_of": "Thu Dec 24, 1:17 AM ET",
+ "generated_at": "2026-12-24T13:44:37.202297+00:00",
+ "as_of": "Thu Dec 24, 8:44 AM ET",
  "today": "2026-12-24",
  "yesterday": "2026-12-23",
  "update_times_et": [
@@ -5044,11 +5044,11 @@
  ],
  "past": [],
  "frozen": {
-  "day": "2026-12-23",
-  "yesterday": "2026-12-22",
-  "at": "2026-12-23T14:20:37.501830+00:00",
-  "as_of": "Wed Dec 23, 9:20 AM ET",
-  "report": "NBR campaigns · daily report · Wed Dec 23 (covers Tue Dec 22, ET)\n\nISLA® Wigs 2026 – Warm-up\nHeadline: Email 1 went to 2,072 people: 2,052 delivered (99.0%), 921 opened (44.9%), 7 clicked (0.34%).\nWin: 7 clicked through to the ISLA application page (clicks are the real interest signal; opens include Apple auto-opens).\nWatch: nothing over the limits. Next: all emails have been sent.\nWarm-up: 2,959 contacts emailed so far (goal 6,000+); 2,073 new yesterday.\nGmail opens: 0.0% of 139 delivered (near 0%: likely landing in spam).\nHOLD: Email 1 batch 10 (Tue Dec 22, 11:21 AM ET): 3 bounces + 0 blocks out of 200; Email 1 batch 12 (Tue Dec 22, 1:21 PM ET): 3 bounces + 0 blocks out of 200; Email 1 batch 14 (Tue Dec 22, 3:21 PM ET): 5 bounces + 0 blocks out of 200; Email 1 batch 15 (Tue Dec 22, 4:21 PM ET): 4 bounces + 0 blocks out of 200.\nApplications: 0 yesterday · 0 since Dec 21 (0 from campaign contacts).\n\nAccount, last 7 days: bounces 0.49% · blocks 0.0% · sending notice: none · WU 5: paused (draft) · GHL warm-up: Paused.\n"
+  "day": "2026-12-24",
+  "yesterday": "2026-12-23",
+  "at": "2026-12-24T13:44:37.202297+00:00",
+  "as_of": "Thu Dec 24, 8:44 AM ET",
+  "report": "NBR campaigns · daily report · Thu Dec 24 (covers Wed Dec 23, ET)\n\nISLA® Wigs 2026 – Warm-up\nHeadline: Email 1 went to 1,600 people: 1,599 delivered (99.9%), 359 opened (22.5%), 0 clicked (0.0%).\nWin: 99.9% delivered.\nWatch: nothing over the limits. Next: all emails have been sent.\nWarm-up: 2,959 contacts emailed so far (goal 6,000+); 0 new yesterday.\nGmail opens: 0.0% of 139 delivered (near 0%: likely landing in spam).\nApplications: 0 yesterday · 0 since Dec 21 (0 from campaign contacts).\n\nAccount, last 7 days: bounces 0.4% · blocks 0.0% · sending notice: none · WU 5: paused (draft) · GHL warm-up: Paused.\n"
  },
  "needs_a_look": {
   "read_at": "2026-12-24T06:15:37.547Z",
