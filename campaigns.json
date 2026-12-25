@@ -1,9 +1,9 @@
 {
  "version": "2.2.0",
- "generated_at": "2026-12-24T22:53:41.322689+00:00",
- "as_of": "Thu Dec 24, 5:53 PM ET",
- "today": "2026-12-24",
- "yesterday": "2026-12-23",
+ "generated_at": "2026-12-25T05:53:13.521305+00:00",
+ "as_of": "Fri Dec 25, 12:53 AM ET",
+ "today": "2026-12-25",
+ "yesterday": "2026-12-24",
  "update_times_et": [
   "02:00",
   "08:00",
@@ -32,9 +32,9 @@
  "stale_hours": 8,
  "dates_label": "Dec 21–31",
  "health": {
-  "bounce_pct": 0.4,
+  "bounce_pct": 0.42,
   "block_pct": 0.0,
-  "sent_7d": 6689,
+  "sent_7d": 6360,
   "as_of": "2026-12-24T06:15:37.547Z",
   "as_of_label": "Thu Dec 24, 1:15 AM ET",
   "notice": "none",
@@ -1773,7 +1773,7 @@
          "AOL": 2
         },
         "over": false,
-        "recent": true
+        "recent": false
        },
        {
         "n": 24,
@@ -1802,7 +1802,7 @@
          "Yahoo": 151
         },
         "over": false,
-        "recent": true
+        "recent": false
        }
       ]
      }
@@ -1858,7 +1858,7 @@
    "name": "Home Study 50% off - Waitlist",
    "short": "Home Study waitlist",
    "start": "2026-03-20",
-   "end": "2026-12-24",
+   "end": "2026-12-25",
    "sender": "NBR® Education",
    "audience": null,
    "audience_size": null,
@@ -1866,7 +1866,7 @@
    "planned": 28,
    "auto": false,
    "ongoing": true,
-   "window_start": "2026-12-11",
+   "window_start": "2026-12-12",
    "window_days": 14,
    "report_rules": {
     "_how": "Anna's daily report. Daily: this sequence is added only when at least min_sent_day of its emails went out yesterday AND one of yesterday's numbers crossed a red line. Weekly (Monday's report, covering the 7 days to Sunday): one line when bounces or blocks over those 7 days are over the red line with at least min_sent_7d sent; the note is PJ's wording.",
