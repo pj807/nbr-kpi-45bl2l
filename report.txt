@@ -1,6 +1,6 @@
-NBR daily email report — Thu Dec 24
-Headline: 1,611 of 1,612 emails reached people yesterday.
-Win: No spam complaints yesterday.
-Watch: No campaign scheduled for 7 days.
+NBR daily email report — Fri Dec 25
+Headline: No complete day read yet.
+Win: mail.nbrtribe.com passes all Gmail sender checks.
+Watch: The GHL numbers are from Thu Dec 24, 1:15 AM ET, over 8 hours old. No campaign scheduled for 7 days.
 Status: email amber · reach grey · Gmail amber · next sends amber
 GHL numbers read Thu Dec 24, 1:15 AM ET. Page: https://pj807.github.io/nbr-kpi-45bl2l/
