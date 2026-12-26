@@ -1,6 +1,6 @@
 {
  "_note": "Why the last Mac read failed (scripts/mac_daily.sh). Older than the latest read = already fixed.",
- "at": "2026-12-25T15:10:57.212398+00:00",
- "slot": "2026-12-25_0800",
+ "at": "2026-12-26T06:59:46.410691+00:00",
+ "slot": "2026-12-25_2000",
  "reason": "no GHL read arrived"
 }
