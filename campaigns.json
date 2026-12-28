@@ -1,7 +1,7 @@
 {
  "version": "2.2.0",
- "generated_at": "2026-12-28T10:13:08.549011+00:00",
- "as_of": "Mon Dec 28, 5:13 AM ET",
+ "generated_at": "2026-12-28T16:29:01.474786+00:00",
+ "as_of": "Mon Dec 28, 11:29 AM ET",
  "today": "2026-12-28",
  "yesterday": "2026-12-27",
  "update_times_et": [
@@ -5630,12 +5630,12 @@
     "dnd": 1
    },
    "next": {
-    "n": 21,
-    "subject": "Email 7",
-    "at": "2026-12-28T15:40:00.000Z",
+    "n": 24,
+    "subject": "Email 10",
+    "at": "2026-12-29T02:26:00.000Z",
     "contacts": 1,
-    "label": "Mon Dec 28, 10:40 AM ET",
-    "manila": "Mon Dec 28, 11:40 PM Manila"
+    "label": "Mon Dec 28, 9:26 PM ET",
+    "manila": "Tue Dec 29, 10:26 AM Manila"
    },
    "status": "live",
    "emails_sent": 14,
@@ -5667,11 +5667,11 @@
  ],
  "past": [],
  "frozen": {
-  "day": "2026-12-24",
-  "yesterday": "2026-12-23",
-  "at": "2026-12-24T13:44:37.202297+00:00",
-  "as_of": "Thu Dec 24, 8:44 AM ET",
-  "report": "NBR campaigns · daily report · Thu Dec 24 (covers Wed Dec 23, ET)\n\nISLA® Wigs 2026 – Warm-up\nHeadline: Email 1 went to 1,600 people: 1,599 delivered (99.9%), 359 opened (22.5%), 0 clicked (0.0%).\nWin: 99.9% delivered.\nWatch: nothing over the limits. Next: all emails have been sent.\nWarm-up: 2,959 contacts emailed so far (goal 6,000+); 0 new yesterday.\nGmail opens: 0.0% of 139 delivered (near 0%: likely landing in spam).\nApplications: 0 yesterday · 0 since Dec 21 (0 from campaign contacts).\n\nAccount, last 7 days: bounces 0.4% · blocks 0.0% · sending notice: none · WU 5: paused (draft) · GHL warm-up: Paused.\n"
+  "day": "2026-12-28",
+  "yesterday": "2026-12-27",
+  "at": "2026-12-28T16:29:01.474786+00:00",
+  "as_of": "Mon Dec 28, 11:29 AM ET",
+  "report": "NBR campaigns · daily report · Mon Dec 28 (covers Sun Dec 27, ET)\n\nISLA® Wigs 2026 – Warm-up\nHeadline: no campaign email went out yesterday.\nWin: –\nWatch: nothing over the limits. Next: all emails have been sent.\nWarm-up: 2,959 contacts emailed so far (goal 6,000+); 0 new yesterday.\nGmail opens: 0.0% of 139 delivered (near 0%: likely landing in spam).\nApplications: 1 yesterday · 1 since Dec 21 (1 from campaign contacts).\n\nAccount, last 7 days: bounces 0.39% · blocks 0.0% · sending notice: none · WU 5: paused (draft) · GHL warm-up: Paused.\n"
  },
  "needs_a_look": {
   "read_at": "2026-12-28T10:10:54.470Z",
