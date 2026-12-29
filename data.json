@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-29T01:59:14.186922-05:00",
- "updated_label": "Tue Dec 29, 1:59 AM ET",
+ "updated_at": "2026-12-29T09:55:51.237209-05:00",
+ "updated_label": "Tue Dec 29, 9:55 AM ET",
  "today": "2026-12-29",
  "yesterday": "2026-12-28",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-29T01:59:14.186922-05:00",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_at": "2026-12-29T09:55:51.237209-05:00",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -72,7 +72,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -91,7 +91,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
@@ -110,7 +110,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -129,7 +129,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Email 2",
@@ -148,7 +148,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Email 3",
@@ -167,7 +167,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (Saturday list)",
@@ -186,7 +186,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (b groups)",
@@ -205,7 +205,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (c groups)",
@@ -224,7 +224,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -242,7 +242,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Tue Dec 29, 1:59 AM ET",
+   "read_label": "Tue Dec 29, 9:55 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -909,9 +909,9 @@
   "next": "amber"
  },
  "report": {
-  "headline": "17 of 17 emails reached people yesterday.",
-  "win": "No spam complaints yesterday.",
-  "watch": "No campaign scheduled for 7 days."
+  "headline": "No complete day read yet.",
+  "win": "mail.nbrtribe.com passes all Gmail sender checks.",
+  "watch": "The GHL numbers are from Mon Dec 28, 5:10 AM ET, over 8 hours old. No campaign scheduled for 7 days."
  },
  "mail": {
   "rate_day": "2026-12-27",
@@ -1515,15 +1515,15 @@
   },
   "list": {
    "total": 26960,
-   "can_email": 17918,
+   "can_email": 17916,
    "email_dnd": 8564,
-   "invalid_email": 481,
+   "invalid_email": 483,
    "invalid_and_dnd": 27,
    "no_email": 17,
    "dnd_all": 7,
    "valid_checked": 18437,
-   "cant": 9042,
-   "read_label": "Tue Dec 29, 1:59 AM ET"
+   "cant": 9044,
+   "read_label": "Tue Dec 29, 9:55 AM ET"
   },
   "level": "grey"
  },
@@ -1577,7 +1577,7 @@
   "days": 546
  },
  "_api": {
-  "read_at": "2026-12-29T01:59:14.186922-05:00",
+  "read_at": "2026-12-29T09:55:51.237209-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5427,9 +5427,9 @@
   ],
   "list": {
    "total": 26960,
-   "can_email": 17918,
+   "can_email": 17916,
    "email_dnd": 8564,
-   "invalid_email": 481,
+   "invalid_email": 483,
    "no_email": 17,
    "dnd_all": 7
   },
@@ -5564,7 +5564,7 @@
      "sent": 17
     },
     "complete": true,
-    "read_at": "2026-12-29T01:59:14.186922-05:00"
+    "read_at": "2026-12-29T09:55:51.237209-05:00"
    },
    "2026-12-28": {
     "total": 3902,
@@ -5574,17 +5574,17 @@
      "sent": 3902
     },
     "complete": true,
-    "read_at": "2026-12-29T01:59:14.186922-05:00"
+    "read_at": "2026-12-29T09:55:51.237209-05:00"
    },
    "2026-12-29": {
-    "total": 1,
-    "accepted": 1,
+    "total": 303,
+    "accepted": 303,
     "failed": 0,
     "statuses": {
-     "sent": 1
+     "sent": 303
     },
     "complete": false,
-    "read_at": "2026-12-29T01:59:14.186922-05:00"
+    "read_at": "2026-12-29T09:55:51.237209-05:00"
    }
   },
   "yesterday": "2026-12-28",
@@ -5592,5 +5592,5 @@
    "sent": 3902
   }
  },
- "report_date": "2026-12-28"
+ "report_date": "2026-12-29"
 }
