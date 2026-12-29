@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-29T09:55:51.237209-05:00",
- "updated_label": "Tue Dec 29, 9:55 AM ET",
+ "updated_at": "2026-12-29T14:58:15.712734-05:00",
+ "updated_label": "Tue Dec 29, 2:58 PM ET",
  "today": "2026-12-29",
  "yesterday": "2026-12-28",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-29T09:55:51.237209-05:00",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_at": "2026-12-29T14:58:15.712734-05:00",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -72,7 +72,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -91,7 +91,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
@@ -110,7 +110,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -129,7 +129,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Email 2",
@@ -148,7 +148,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Email 3",
@@ -167,7 +167,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (Saturday list)",
@@ -186,31 +186,12 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (b groups)",
     "short": "ISLA Wigs 2026 – Warm-up (b groups)",
     "when": "Tue Dec 22, 7:20 AM ET"
-   }
-  },
-  {
-   "id": "changed",
-   "key": "changed:ISLA Wigs 2026 – Warm-up (c groups)",
-   "level": "amber",
-   "label": "New or changed, not in the plan",
-   "text": "New automation ISLA Wigs 2026 – Warm-up (c groups) is published (last changed Mon Dec 28, 9:18 AM ET) and may send email. Counts may be off until config.json is updated.",
-   "sections": [
-    "next",
-    "reach"
-   ],
-   "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
-   "vars": {
-    "kind": "automation",
-    "name": "ISLA Wigs 2026 – Warm-up (c groups)",
-    "short": "ISLA Wigs 2026 – Warm-up (c groups)",
-    "when": "Mon Dec 28, 9:18 AM ET"
    }
   },
   {
@@ -224,7 +205,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -242,7 +223,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Tue Dec 29, 9:55 AM ET",
+   "read_label": "Tue Dec 29, 2:58 PM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -1514,16 +1495,16 @@
    "not_processed": 527
   },
   "list": {
-   "total": 26960,
+   "total": 26961,
    "can_email": 17916,
    "email_dnd": 8564,
-   "invalid_email": 483,
+   "invalid_email": 484,
    "invalid_and_dnd": 27,
    "no_email": 17,
    "dnd_all": 7,
    "valid_checked": 18437,
-   "cant": 9044,
-   "read_label": "Tue Dec 29, 9:55 AM ET"
+   "cant": 9045,
+   "read_label": "Tue Dec 29, 2:58 PM ET"
   },
   "level": "grey"
  },
@@ -1577,7 +1558,7 @@
   "days": 546
  },
  "_api": {
-  "read_at": "2026-12-29T09:55:51.237209-05:00",
+  "read_at": "2026-12-29T14:58:15.712734-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5286,8 +5267,8 @@
    },
    {
     "name": "ISLA Wigs 2026 – Warm-up (c groups)",
-    "status": "published",
-    "updated_at": "2026-12-28T14:18:33.986Z"
+    "status": "draft",
+    "updated_at": "2026-12-29T15:20:14.013Z"
    },
    {
     "name": "Jenn Johnson Pre-Training Emails",
@@ -5426,10 +5407,10 @@
    }
   ],
   "list": {
-   "total": 26960,
+   "total": 26961,
    "can_email": 17916,
    "email_dnd": 8564,
-   "invalid_email": 483,
+   "invalid_email": 484,
    "no_email": 17,
    "dnd_all": 7
   },
@@ -5564,7 +5545,7 @@
      "sent": 17
     },
     "complete": true,
-    "read_at": "2026-12-29T09:55:51.237209-05:00"
+    "read_at": "2026-12-29T14:58:15.712734-05:00"
    },
    "2026-12-28": {
     "total": 3902,
@@ -5574,17 +5555,17 @@
      "sent": 3902
     },
     "complete": true,
-    "read_at": "2026-12-29T09:55:51.237209-05:00"
+    "read_at": "2026-12-29T14:58:15.712734-05:00"
    },
    "2026-12-29": {
-    "total": 303,
-    "accepted": 303,
+    "total": 411,
+    "accepted": 411,
     "failed": 0,
     "statuses": {
-     "sent": 303
+     "sent": 411
     },
     "complete": false,
-    "read_at": "2026-12-29T09:55:51.237209-05:00"
+    "read_at": "2026-12-29T14:58:15.712734-05:00"
    }
   },
   "yesterday": "2026-12-28",
