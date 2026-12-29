@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-29T14:58:15.712734-05:00",
- "updated_label": "Tue Dec 29, 2:58 PM ET",
+ "updated_at": "2026-12-29T18:35:56.885792-05:00",
+ "updated_label": "Tue Dec 29, 6:35 PM ET",
  "today": "2026-12-29",
  "yesterday": "2026-12-28",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-29T14:58:15.712734-05:00",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_at": "2026-12-29T18:35:56.885792-05:00",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -72,7 +72,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -91,7 +91,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
@@ -110,7 +110,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -129,7 +129,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Email 2",
@@ -148,7 +148,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Email 3",
@@ -167,7 +167,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (Saturday list)",
@@ -186,7 +186,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (b groups)",
@@ -205,7 +205,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -223,7 +223,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Tue Dec 29, 2:58 PM ET",
+   "read_label": "Tue Dec 29, 6:35 PM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -1504,7 +1504,7 @@
    "dnd_all": 7,
    "valid_checked": 18437,
    "cant": 9045,
-   "read_label": "Tue Dec 29, 2:58 PM ET"
+   "read_label": "Tue Dec 29, 6:35 PM ET"
   },
   "level": "grey"
  },
@@ -1558,7 +1558,7 @@
   "days": 546
  },
  "_api": {
-  "read_at": "2026-12-29T14:58:15.712734-05:00",
+  "read_at": "2026-12-29T18:35:56.885792-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5545,7 +5545,7 @@
      "sent": 17
     },
     "complete": true,
-    "read_at": "2026-12-29T14:58:15.712734-05:00"
+    "read_at": "2026-12-29T18:35:56.885792-05:00"
    },
    "2026-12-28": {
     "total": 3902,
@@ -5555,7 +5555,7 @@
      "sent": 3902
     },
     "complete": true,
-    "read_at": "2026-12-29T14:58:15.712734-05:00"
+    "read_at": "2026-12-29T18:35:56.885792-05:00"
    },
    "2026-12-29": {
     "total": 411,
@@ -5565,7 +5565,7 @@
      "sent": 411
     },
     "complete": false,
-    "read_at": "2026-12-29T14:58:15.712734-05:00"
+    "read_at": "2026-12-29T18:35:56.885792-05:00"
    }
   },
   "yesterday": "2026-12-28",
