@@ -702,7 +702,7 @@ function rangeName() {
 }
 // batches of one email: real drip batches, or (no batch plan) one row per ET day it sent
 function batchesOf(e) {
-  const bs = (e.batches || []).map(b => ({n: b.n, day: etDay(b.at), at: b.at, line: b.line, label: `${b.group ? b.group + ' · ' : ''}Batch ${b.n} · ${clockET(b.at)} ET`, stats: b.stats && b.stats.tried ? b.stats : null, planned: !(b.stats && b.stats.tried) && new Date(b.at) > Date.now()}));
+  const bs = (e.batches || []).map(b => ({n: b.n, day: etDay(b.at), at: b.at, line: b.line, label: `${b.group ? b.group + ' · ' : ''}Batch ${b.n} · ${(e.sent_days || []).length > 1 ? fmtD(etDay(b.at), false) + ', ' : ''}${clockET(b.at)} ET`, stats: b.stats && b.stats.tried ? b.stats : null, planned: !(b.stats && b.stats.tried) && new Date(b.at) > Date.now(), contacts: b.contacts}));
   if (bs.length) return bs;
   return Object.entries(e.by_day || {}).filter(([, x]) => x && x.tried).sort().map(([d, x], i) => ({n: i + 1, day: d, label: `${fmtD(d)} (whole day)`, stats: x, planned: false}));
 }
@@ -744,12 +744,12 @@ function renderTables() {
     for (const e of c.emails || []) {
       const bs = batchesOf(e), x = emailInRange(e);
       const when = e.date ? `${fmtD(e.date)}, ${esc(e.time)} ET` : '';
-      const name = `<td><b>Email ${e.n}</b>${when ? ' · ' + when : ''}<span class="sj">${esc(e.subject)}</span></td>`;
+      const name = `<td><b>Email ${e.n}</b>${when ? ' · ' + when : ''}<span class="sj">${esc(e.subject)}</span>${(e.sent_days || []).length > 1 ? `<span class="sj">Sent ${e.sent_days.map(d => fmtD(d, false)).join(', ')}</span>` : ''}${e.status === 'sending' && e.ghl_status ? `<span class="sj">Sending now: ${N(e.waiting)} still to go</span>` : ''}${e.paused ? `<span class="sj">${N(e.paused)} not sent: paused in GHL (Draft)</span>` : ''}</td>`;
       const planned = bs.filter(b => b.planned && inR(b.day));
       if (c.ongoing && !x.n) continue;   // ongoing sequence: only the steps that sent in this range
       if (e.status === 'scheduled' && e.not_built) {
         if (!(e.date ? inR(e.date) : range.r === 'all')) continue;
-        h += `<tr class="em plan">${name}<td class="pl" colspan="7">Planned · not built in GHL yet${e.confirm ? ' · date: ' + esc(e.confirm) : ''}</td><td><span class="pill plan">Planned</span></td></tr>`;
+        h += `<tr class="em plan">${name}<td class="pl" colspan="7">${e.date ? `Planned · not built in GHL yet${e.confirm ? ' · date: ' + esc(e.confirm) : ''}` : 'Planned, date to be confirmed'}</td><td><span class="pill plan">Planned</span></td></tr>`;
         continue;
       }
       if (e.status === 'scheduled') {
@@ -818,7 +818,8 @@ function renderDays() {
     const bs = batchesOf(e);
     for (const b of bs) if (b.stats && per[b.day]) per[b.day].s += b.stats.sent || 0;
     const pend = e.waiting || 0;
-    if (pend) { const first = bs.find(b => b.planned); const d = first ? first.day : e.date; if (d && per[d]) per[d].p += pend; }
+    if (pend && bs.some(b => b.planned && b.contacts)) { for (const b of bs) if (b.planned && per[b.day]) per[b.day].p += b.contacts || 0; }
+    else if (pend) { const first = bs.find(b => b.planned); const d = first ? first.day : e.date; if (d && per[d]) per[d].p += pend; }
   }
   const max = Math.max(1, ...days.map(d => per[d].s + per[d].p)), cols = `repeat(${days.length},minmax(0,1fr))`;
   $('days').style.gridTemplateColumns = $('dl').style.gridTemplateColumns = cols;
@@ -897,18 +898,18 @@ function renderLeft() {
   }
   const done = (c.emails || []).filter(e => e.status === 'sent').length, pc = c.planned ? Math.round(100 * done / c.planned) : 0;
   const up = (c.emails || []).filter(e => e.status !== 'sent').map(e => { const bs = batchesOf(e).filter(b => b.planned);
-    return `<div class="rowl"><span>Email ${e.n} · ${e.date ? fmtD(e.date) + ', ' + esc(e.time) + ' ET' : '–'}<small>${esc(e.subject)}</small></span><span>${N(e.waiting)} contacts${bs.length ? ' · ' + bs.length + ' batch' + (bs.length === 1 ? '' : 'es') : ''}</span></div>`; }).join('');
+    return `<div class="rowl"><span>Email ${e.n} · ${e.date ? fmtD(e.date) + ', ' + esc(e.time) + ' ET' : e.not_built ? 'date to be confirmed' : '–'}<small>${esc(e.subject)}</small></span><span>${e.not_built ? 'Planned' : N(e.waiting) + ' contacts'}${bs.length ? ' · ' + bs.length + ' batch' + (bs.length === 1 ? '' : 'es') : ''}</span></div>`; }).join('');
   const n = c.next, L = c.left || {}, A = c.apps || {};
   const nx = n ? `<div class="lnext"><span class="nk">Next send</span><b>Email ${n.n}</b>, “${esc(n.subject)}”<br><b>${esc(n.label)}</b> · ${esc(n.manila)}<br>Next batch ${N(n.contacts)} contacts${(c.emails || []).find(e => e.n === n.n) ? ` · ${N((c.emails.find(e => e.n === n.n) || {}).waiting)} still to get Email ${n.n}` : ''}</div>`
-    : `<div class="lnext"><span class="nk">Next send</span>${c.status === 'finished' ? 'All emails have been sent.' : 'No send queued in GHL right now.'}</div>`;
+    : `<div class="lnext"><span class="nk">Next send</span>${(c.all_sent ?? c.status === 'finished') ? 'All emails have been sent.' : 'No send queued in GHL right now.'}</div>`;
   $('left').innerHTML = `<div class="lcard"><div class="lk">The emails</div>
       <div class="lbig"><b>${N(c.emails_left)}</b><span>of ${N(c.planned)} still to send</span></div>
       <div class="lbar" role="img" aria-label="${done} of ${c.planned} emails finished sending"><i style="width:${pc}%"></i></div>
       <div class="lmeta"><span>${done} finished sending</span><span>last send ${c.last_send ? fmtD(c.last_send) : '–'}</span></div>
       ${nx}${up ? `<div style="margin-top:14px">${up}</div>` : ''}</div>
-    <div class="lcard"><div class="lk">The ${N(c.enrolled)} contacts</div>
-      <div class="lbig"><b>${N(c.in_it_now)}</b><span>still in the campaign</span></div>
-      <div class="rowl"><span>Finished</span><span>${N(c.finished)}</span></div>
+    <div class="lcard"><div class="lk">The ${N(c.enrolled)} contacts${c.rows ? ' emailed' : ''}</div>
+      <div class="lbig"><b>${N(c.in_it_now)}</b><span>${c.rows ? 'still have an email coming' : 'still in the campaign'}</span></div>
+      ${c.rows ? `<div class="rowl"><span>Paused before their email<small>workflow is Draft in GHL</small></span><span>${N(c.paused_contacts)}</span></div>` : `<div class="rowl"><span>Finished</span><span>${N(c.finished)}</span></div>`}
       <div class="rowl"><span>Left early: applied</span><span>${N(L.applied)}</span></div>
       <div class="rowl"><span>Left early: became a buyer</span><span>${N(L.buyer)}</span></div>
       <div class="rowl"><span>Left early: bounce blocklist</span><span>${N(L.blocklist)}</span></div>

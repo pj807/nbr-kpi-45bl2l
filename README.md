@@ -288,3 +288,13 @@ the daily Mac run · `scripts/ui_update.py` merge a read · `scripts/pull.py` bu
 - `scripts/mac_daily.sh` keeps the Mac awake (`caffeinate -i -s`) for the length of each read run. A closed lid on battery still sleeps: keep the Mac on power with the lid open at read times.
 - If the Mac slept during a failed run (pmset log), the page's "Update is late" line says "the Mac was asleep".
 - `refresh.sh` and `scripts/publish_status.sh` retry `git push` 3 times, 30 s apart.
+
+### Email numbers for the ISLA Wigs campaign (v2.3.0, Dec 30, 2026)
+- Each email has its own workflow. `config.json → campaigns.list[].email_workflows` says which workflow IDs send which email; anything not listed is
+  matched by "Email N" (or "Emails N–M", in step order) in the workflow's name. No number found: the page shows a warning and nothing is guessed.
+- Draft (paused) workflows are read too, so their past sends count. Contacts still waiting in a Draft workflow show as `paused`, not as planned sends.
+- Dates come from GHL: the first real send, else the workflow's fixed-date wait. No workflow: "Planned, date to be confirmed" (`send_at`/`date`/`time` are null).
+- Contacts waiting come from `workflows/status/search/count-per-step` (the status list stops at 20 to 100 rows).
+- `campaigns.json` kept every field name. New: `emails[].sent_days`, `paused`, `ghl_status`, `batches[].contacts`; campaign `all_sent`, `paused_contacts`.
+- The report says "all emails have been sent" only when `all_sent` is true. To make today's report again after a fix (7:00 AM to 12:15 PM ET):
+  `NBR_REMAKE_REPORT=YYYY-MM-DD ./refresh.sh`.

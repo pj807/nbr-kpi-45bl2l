@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET, MNL = ZoneInfo("America/New_York"), ZoneInfo("Asia/Manila")
-PAGE_VERSION = "2.2.0"
+PAGE_VERSION = "2.3.0"
 LOC = "JResmiMkYCKiyhmQ3Aa3"
 GHL = f"https://app.gohighlevel.com/v2/location/{LOC}"
 
@@ -97,7 +97,7 @@ def build_campaign(c, R, now, TH, stale_h):
     out["survey_name"] = (c.get("survey") or {}).get("name")
     if not R or not R.get("ok"):
         out.update(status="unknown", read_at=(R or {}).get("read_at"), emails=[
-            {"n": i + 1, "subject": e["subject"], "send_at": e["send_at"], "status": "scheduled", "total": zero(), "by_day": {}, "batches": [], "waiting": None}
+            {"n": i + 1, "subject": e["subject"], "send_at": e.get("send_at"), "status": "scheduled", "total": zero(), "by_day": {}, "batches": [], "waiting": None}
             for i, e in enumerate(c.get("emails") or [])], why="No GHL read for this campaign yet.")
         return out
     out["read_at"] = R["read_at"]
@@ -130,8 +130,8 @@ def build_campaign(c, R, now, TH, stale_h):
                        "levels": checks(tot, TH)})
     for i in range(len(emails), len(conf) if c.get("rows") else 0):   # planned in config.json, not built in GHL yet
         cf = conf[i]
-        emails.append({"n": i + 1, "step_id": None, "step": None, "subject": cf.get("subject"), "send_at": cf.get("send_at"), "date": cf["send_at"][:10],
-                       "time": clock(et_at(cf["send_at"])), "manila": clock(et_at(cf["send_at"]), MNL) + " Manila", "status": "scheduled", "waiting": None,
+        emails.append({"n": i + 1, "step_id": None, "step": None, "subject": cf.get("subject"), "send_at": cf.get("send_at"), "date": cf["send_at"][:10] if cf.get("send_at") else None,
+                       "time": clock(et_at(cf["send_at"])) if cf.get("send_at") else None, "manila": clock(et_at(cf["send_at"]), MNL) + " Manila" if cf.get("send_at") else None, "status": "scheduled", "waiting": None,
                        "total": zero(), "by_day": {}, "batches": [], "levels": checks(zero(), TH), "not_built": True, "confirm": cf.get("confirm")})
     if c.get("rows") and (R.get("rows") or {}).get("ok"):   # every campaign workflow's records: these totals include later ISLA Wigs workflows
         RW = R["rows"]
@@ -142,6 +142,14 @@ def build_campaign(c, R, now, TH, stale_h):
                 e["levels"] = checks(e["total"], TH)
                 if e["status"] == "scheduled" and e["total"].get("tried"):
                     e["status"] = "sending"
+    RW = R.get("rows") or {}
+    by_number = bool(c.get("rows") and RW.get("ok") and "queue" in RW)   # reads from Dec 30 on: every workflow matched to its email number
+    if by_number:
+        emails = emails_by_number(conf, RW, now, TH)
+        if RW.get("unmatched"):
+            out["plan_warning"] = "No email number found for: " + ", ".join(RW["unmatched"]) + ". Add its ID to config.json → email_workflows"
+        elif RW.get("missing"):
+            out["plan_warning"] = f"{len(RW['missing'])} workflow(s) in config.json → email_workflows weren't found in GHL"
     out["emails"] = emails
     EN = R.get("enrolled") or {}
     out["enrolled"] = EN.get("total")
@@ -162,9 +170,21 @@ def build_campaign(c, R, now, TH, stale_h):
                        "label": f"{day_label(at.astimezone(ET))}, {clock(at)} ET", "manila": f"{day_label(at.astimezone(MNL))}, {clock(at, MNL)} Manila"}
     else:
         out["next"] = None
+    if by_number:
+        out["next"] = next_of(emails, now)
+        out["enrolled"] = (RW.get("unique") or {}).get("total")     # unique people emailed
+        active = max([e["waiting"] or 0 for e in emails], default=0)  # the same people wait for each later email: never add them up
+        out["in_it_now"], out["finished"] = active, None
+        out["paused_contacts"] = sum(e.get("paused") or 0 for e in emails)
     last_e = emails[-1] if emails else None
     all_done = bool(emails) and all(e["status"] == "sent" for e in emails) and not active
-    out["status"] = ("paused" if W.get("status") != "published" and not all_done else
+    if by_number:
+        all_done = all_done and RW.get("steps_ok") and not out["paused_contacts"]
+        pub = any(w.get("status") == "published" for w in RW.get("workflows") or [])
+    else:
+        pub = W.get("status") == "published"
+    out["all_sent"] = all_done = bool(all_done)
+    out["status"] = ("paused" if not pub and not all_done else
                      "live" if out["ongoing"] else
                      "finished" if all_done or (today > c["end"] and not out["next"]) else "live")
     out["emails_sent"] = len(sent_emails)
@@ -178,6 +198,86 @@ def build_campaign(c, R, now, TH, stale_h):
     if c.get("rows"):
         out["rows"] = build_rows(c, R, out, now, TH)
     return out
+
+
+def emails_by_number(conf, RW, now, TH):
+    """rows campaigns: one row per campaign email. Each workflow's sends are already under its email number (ghl_read.js: config.json
+    email_workflows, then "Email N" in the name). Dates are GHL's: the first real send, else the workflow's fixed-date wait."""
+    Q = RW.get("queue") or []
+    X = RW.get("emails") or {}
+    nums = sorted({*range(1, len(conf) + 1), *(q["n"] for q in Q if q.get("n")), *(int(k) for k in X if k != "0")})
+    out = []
+    for n in nums:
+        cf = conf[n - 1] if n <= len(conf) else {}
+        qs = [q for q in Q if q.get("n") == n]
+        x = X.get(str(n)) or {}
+        tot = {k: (x.get("total") or {}).get(k) or 0 for k in KEYS}
+        live = [q for q in qs if q.get("status") == "published"]
+        waiting = sum(q.get("waiting") or 0 for q in live)
+        paused = sum(q.get("waiting") or 0 for q in qs if q.get("status") != "published")
+        bs = [{"at": b["at"], "stats": b.get("stats")} for b in x.get("batches") or []]
+        ahead = []
+        for q in live:   # batches still to come: from the fixed-date wait, or one drip interval after the last batch
+            if not q.get("waiting"):
+                continue
+            D = q.get("drip") or {}
+            size, every = D.get("size") or q["waiting"], timedelta(hours=D.get("every_h") or 1)
+            at = et_at(q["wait_until"]) if q.get("wait_until") else None
+            if (at is None or at <= now) and bs:
+                at = ts(bs[-1]["at"]) + every
+            if at is None or at < now - every:   # GHL holds contacts but nothing says when: no made-up time
+                continue
+            left = q["waiting"]
+            while left > 0 and len(ahead) < 60:
+                ahead.append({"at": at.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"), "stats": None, "contacts": min(size, left)})
+                left -= size; at += every
+        rows = []
+        for i, b in enumerate(bs + ahead):
+            at = ts(b["at"])
+            rows.append({"n": i + 1, "at": b["at"], "time": clock(at), "manila": clock(at, MNL) + " Manila",
+                         "status": "sent" if b["stats"] else "scheduled", "stats": b["stats"], **({"contacts": b["contacts"]} if "contacts" in b else {})})
+        first = ts(rows[0]["at"]) if rows else None
+        if first is None and qs and qs[0].get("wait_until"):
+            first = et_at(qs[0]["wait_until"])
+        loc = first.astimezone(ET) if first else None
+        by_day = x.get("by_day") or {}
+        e = {"n": n, "step_id": None, "step": None, "subject": cf.get("subject") or next((q["subject"] for q in qs if q.get("subject")), None) or f"Email {n}",
+             "send_at": loc.strftime("%Y-%m-%dT%H:%M") if loc else None, "date": loc.date().isoformat() if loc else None,
+             "time": clock(first) if first else None, "manila": (clock(first, MNL) + " Manila") if first else None,
+             "status": "scheduled" if not tot["tried"] else ("sending" if waiting else "sent"), "waiting": waiting if qs else None,
+             "total": tot, "total_ghl": tot, "by_day": by_day, "batches": rows, "levels": checks(tot, TH),
+             "paused": paused, "sent_days": sorted(d for d, v in by_day.items() if v and v.get("tried")),
+             "ghl_status": "published" if live else ("draft" if qs else None)}
+        if not qs and not tot["tried"]:
+            e.update(not_built=True, confirm=None)
+        out.append(e)
+    return out
+
+
+def next_of(emails, now):
+    """The next batch GHL will send, over every email of the campaign."""
+    ups = [(ts(b["at"]), b["contacts"], e) for e in emails for b in e["batches"] if b["status"] == "scheduled" and ts(b["at"]) > now]
+    if not ups:
+        return None
+    at, contacts, e = min(ups, key=lambda u: u[0])
+    return {"n": e["n"], "subject": e["subject"], "at": at.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"), "contacts": contacts,
+            "label": f"{day_label(at.astimezone(ET))}, {clock(at)} ET", "manila": f"{day_label(at.astimezone(MNL))}, {clock(at, MNL)} Manila"}
+
+
+def next_line(c):
+    """The report's 'Next:' sentence. 'All emails have been sent' only when every email went out and nobody is waiting or paused."""
+    n = c.get("next")
+    if n:
+        return f"Next: Email {n['n']} {n['label']} ({n['manila']}), next batch {n['contacts']:,} contacts."
+    if c.get("all_sent"):
+        return "Next: all emails have been sent."
+    left = [f"Email {e['n']}" for e in c.get("emails") or [] if e["status"] != "sent"]
+    bits = []
+    if left:
+        bits.append(f"still to send: {', '.join(left)}")
+    if c.get("paused_contacts"):
+        bits.append(f"{c['paused_contacts']:,} contacts paused in GHL")
+    return "Next: no send time set in GHL right now" + ("; " + "; ".join(bits) if bits else "") + "."
 
 
 def build_rows(c, R, card, now, TH):
@@ -417,8 +517,7 @@ def report_text(camps, day, health, cfg):
             lines.append("Headline: no campaign email went out yesterday.")
             lines.append("Win: –")
             watch = []
-        n = c.get("next")
-        nxt = f"Next: Email {n['n']} {n['label']} ({n['manila']}), next batch {n['contacts']:,} contacts." if n else "Next: all emails have been sent."
+        nxt = next_line(c)
         lines.append("Watch: " + ("; ".join(watch) + ". " if watch else "nothing over the limits. ") + nxt)
         RWc = c.get("rows") or {}
         if RWc.get("ok"):
@@ -527,7 +626,8 @@ def main():
     F = prev.get("frozen") or {}
     hm = now_et.strftime("%H:%M")
     fresh = all(c.get("read_at") and ts(c["read_at"]).astimezone(ET).date().isoformat() == today for c in active)
-    if F.get("day") != today and cfg["report_hour_et"] <= hm < cfg["report_until_et"] and fresh:
+    remake = os.environ.get("NBR_REMAKE_REPORT") == today   # by hand, after a fix: make today's report again (same hours and fresh-read rules)
+    if (F.get("day") != today or remake) and cfg["report_hour_et"] <= hm < cfg["report_until_et"] and fresh:
         F = {"day": today, "yesterday": yday, "at": now.isoformat(), "as_of": stamp(now), "report": report_text(active, yday, health, cfg)}
     # a retired (hidden) campaign's block comes out of the kept report too (its lines run from its name to the next blank line)
     hidden_names = {c["name"].strip() for c in cfg["list"] if c.get("hidden")}
@@ -546,7 +646,7 @@ def main():
     head = active[0] if active else None
     out = {"version": PAGE_VERSION, "generated_at": now.isoformat(), "as_of": stamp(now), "today": today, "yesterday": yday,
            "update_times_et": cfg_all["schedule"]["update_times_et"], "thresholds": cfg["thresholds"], "stale_hours": cfg["stale_hours"],
-           "dates_label": f"{day_label(head['start'], False)}–{datetime.fromisoformat(head['end']).day}" if head else None,
+           "dates_label": f"{day_label(head['start'], False)}–{datetime.fromisoformat(head['end']).day if head['start'][:7] == head['end'][:7] else day_label(head['end'], False)}" if head else None,
            "health": health, "campaigns": active, "past": past, "frozen": F,
            "needs_a_look": {"read_at": W.get("read_at"), "items": looks,
                             "ignore_count": len((cfg.get("watch") or {}).get("ignore") or []), "found": [c["name"] for c in active if c.get("auto")]},

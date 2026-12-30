@@ -367,19 +367,46 @@
         // drip batch and day, unique contacts emailed, Gmail block reasons, form applications. Contact IDs never leave this tab.
         if (c.rows) {
           const pre = c.workflow_prefix ? clean(c.workflow_prefix).toLowerCase() : null;
-          const extra = pre ? (wfs || []).filter(w => w.id !== c.workflow_id && w.status === 'published' && clean(w.name).toLowerCase().startsWith(pre)) : [];
-          const WL = [{ id: c.workflow_id, name: R.workflow.name, status: R.workflow.status, steps: steps.map(e => e.step_id) }];
+          // which campaign email each workflow sends: config.json email_workflows (by workflow ID) first, then "Email N" / "Emails N–M"
+          // in the workflow's name. Every status is read, Draft too: a paused workflow's past sends still count.
+          const mapN = {}; for (const [n, l] of Object.entries(c.email_workflows || {})) if (/^\d+$/.test(n)) for (const id of l) mapN[id] = Number(n);
+          const isDel = w => w.deleted || w.status === 'deleted';
+          const extra = (wfs || []).filter(w => w.id !== c.workflow_id && !isDel(w) && (mapN[w.id] || (pre && clean(w.name).toLowerCase().startsWith(pre))));
+          const nOf = (w, k) => {   // k = the email step's place in its workflow (0 = first); 0 back = no email number found
+            if (mapN[w.id]) return mapN[w.id];
+            const m = /\bemails?\s*(\d+)(?:\s*(?:-|\u2013|\u2014|to|and|&)\s*(\d+))?/i.exec(w.name || ''); if (!m) return 0;
+            const a = Number(m[1]), z = m[2] ? Number(m[2]) : a; return m[2] ? (a + k <= z ? a + k : 0) : a;
+          };
+          const WL = [{ id: c.workflow_id, name: R.workflow.name, status: R.workflow.status, steps: steps.map(e => e.step_id), tpl }];
+          const missing = Object.keys(mapN).filter(id => !WL.some(w => w.id === id) && !extra.some(w => w.id === id));
           for (const w of extra) {
             const d2 = await safe(() => get(B + 'workflow/' + LOC + '/' + w.id));
-            WL.push({ id: w.id, name: clean(w.name), status: w.status, version: d2 ? d2.version : null, steps: ((d2 && d2.workflowData && d2.workflowData.templates) || []).filter(t => t.type === 'email').map(t => t.id) });
+            WL.push({ id: w.id, name: clean(w.name), status: w.status, version: d2 ? d2.version : null, tpl: (d2 && d2.workflowData && d2.workflowData.templates) || [], unread: !d2, steps: ((d2 && d2.workflowData && d2.workflowData.templates) || []).filter(t => t.type === 'email').map(t => t.id) });
           }
-          const stepN = {}; for (const w of WL) w.steps.forEach((id, i) => { stepN[id] = i + 1; });
+          const stepN = {}; for (const w of WL) w.steps.forEach((id, i) => { stepN[id] = nOf(w, i); });
           const allIds = new Set(ids);
           for (const w of WL.slice(1)) {
             const es2 = await safe(() => get(B + 'workflows/status/search/enroll-stats-cache', { workflowIds: [w.id], locationId: LOC }));
             const e2 = Array.isArray(es2) ? es2.find(x => x.workflowId === w.id) : null; w.enrolled = e2 ? { total: e2.total || 0, finished: e2.finished || 0 } : null;
             const st2 = await safe(() => get(B + 'workflows/status/search/workflow-with-filter', { workflowId: w.id, locationId: LOC }));
-            for (const x of (st2 && st2.statuses) || []) { if (x.contactId) allIds.add(x.contactId); if (x.status !== 'finished') w.active = (w.active || 0) + 1; }
+            for (const x of (st2 && st2.statuses) || []) if (x.contactId && x.status !== 'paused_due_to_draft_mode') allIds.add(x.contactId);
+          }
+          // where contacts are now, from the builder's own step counts (the status list stops at 20 to 100 rows), and what is still to send
+          const queue = []; let stepsOk = true;
+          for (const w of WL) {
+            const cs = await safe(() => get(B + 'workflows/status/search/count-per-step', { workflowId: w.id, locationId: LOC }));
+            if (!Array.isArray(cs)) { stepsOk = false; continue; }
+            const ord = w.tpl.map(t => t.id); w.active = cs.reduce((n, x) => n + (x.total || 0), 0);
+            for (const id of w.steps) {
+              const i = ord.indexOf(id), before = w.tpl.slice(0, i);
+              const n = cs.reduce((s, x) => { const k = ord.indexOf(x.currentStepId); return s + (k > -1 && k <= i ? x.total || 0 : 0); }, 0);
+              const dr = before.filter(t => t.type === 'drip').pop(), da = (dr && dr.attributes) || {}, iv = da.interval;
+              const wt = before.filter(t => t.type === 'wait' && t.attributes && t.attributes.specificDate).pop(), a = (wt && wt.attributes) || null;
+              let at = null;   // the fixed-date wait before this email, New York time
+              if (a) { const h = (Number(a.specificTimeHour) || 0) % 12 + (a.specificTimePeriod === 'PM' ? 12 : 0); at = a.specificDate.slice(0, 10) + 'T' + String(h).padStart(2, '0') + ':' + String(a.specificTimeMinute || 0).padStart(2, '0'); }
+              queue.push({ n: stepN[id], workflow_id: w.id, status: w.status, subject: clean((w.tpl[i].attributes || {}).subject), waiting: n, wait_until: at,
+                drip: dr ? { size: da.batchSize || null, every_h: iv ? (iv.timeUnit === 'minutes' ? iv.value / 60 : iv.timeUnit === 'days' ? iv.value * 24 : iv.value) : null } : null });
+            }
           }
           // every email record (GHL pages stop at 10,000: split the time window until each part fits)
           const recs = [];
@@ -408,6 +435,10 @@
             }
             if (got) gsize[tag] = got;
           }
+          // why people left early, over everyone this campaign reached (not just the short status list)
+          { const all = [...allIds], tagAll = async (f) => { let n = 0; for (let i = 0; i < all.length; i += 100) { const r = await cnt([{ field: 'id', operator: 'eq', value: all.slice(i, i + 100) }, f]); if (r == null) return null; n += r; } return n; };
+            for (const [k, tag] of Object.entries(T)) R.left[k] = await safe(() => tagAll({ field: 'tags', operator: 'eq', value: tag }));
+            R.left.dnd = await safe(() => tagAll({ field: 'dnd_settings.Email.status', operator: 'eq', value: 'active' })); }
           const none = G.none_label || 'No group tag';
           for (const id of allIds) if (!groupOf[id]) { gsize[none] = (gsize[none] || 0) + 1; }
           const provOf = (x) => { const d = String(x.metaRecipientDomainName || String(x.email || '').split('@')[1] || '').toLowerCase();
@@ -417,7 +448,7 @@
             t.tried++; if (x.eventsAccepted > 0) t.sent++; if (x.eventsDelivered > 0) t.delivered++; if (x.eventsOpened > 0) t.opened++; if (x.eventsClicked > 0) t.clicked++;
             if (x.eventsUnsubscribed > 0) t.unsub++; if (x.eventsComplained > 0) t.complaints++; if (bl) t.blocked++; if (hd) t.hard++; if (!bl && !hd && x.eventsTemporaryFail > 0) t.soft++;
             if (x.eventsFailed > 0 && !(x.eventsAccepted > 0)) t.failed++; };
-          const RW = { ok: rowsOk, read_at: now.toISOString(), records: recs.length, workflows: WL.map(w => ({ id: w.id, name: w.name, status: w.status, emails: w.steps.length, enrolled: w.enrolled || null, active: w.active || 0 })),
+          const RW = { ok: rowsOk && !WL.some(w => w.unread), queue, steps_ok: stepsOk, missing, unmatched: WL.filter(w => w.steps.some(id => !stepN[id])).map(w => clean(w.name)), read_at: now.toISOString(), records: recs.length, workflows: WL.map(w => ({ id: w.id, name: w.name, status: w.status, emails: w.steps.length, email_numbers: [...new Set(w.steps.map(id => stepN[id]))], enrolled: w.enrolled || null, active: w.active || 0 })),
             group_sizes: gsize, group_overlap: overlap, emails: {}, unique: { total: 0, by_day: {} }, gmail: { blocks: 0, checked: 0, low_rep: 0, low_rep_at: [] } };
           const seen = new Set(), byEmail = {};
           recs.sort((a, b) => (a.createdAt || '') < (b.createdAt || '') ? -1 : 1);
@@ -430,9 +461,9 @@
             const gg = E.groups[g] || (E.groups[g] = {}); put(gg[d] || (gg[d] = z()), x);
             const pp = E.providers[pv] || (E.providers[pv] = {}); put(pp[d] || (pp[d] = z()), x);
             // drip batches: records more than 20 minutes apart start a new batch
-            const t = new Date(x.createdAt).getTime(), L = byEmail[n];
-            if (!L || t - L.last > 20 * 60000) { const b = { at: new Date(t).toISOString(), stats: z(), groups: {}, providers: {} }; E.batches.push(b); byEmail[n] = { b, last: t }; }
-            const B1 = byEmail[n].b; byEmail[n].last = t; put(B1.stats, x); B1.groups[g] = (B1.groups[g] || 0) + 1; B1.providers[pv] = (B1.providers[pv] || 0) + 1;
+            const t = new Date(x.createdAt).getTime(), bk = n + '|' + sid, L = byEmail[bk];
+            if (!L || t - L.last > 20 * 60000) { const b = { at: new Date(t).toISOString(), stats: z(), groups: {}, providers: {} }; E.batches.push(b); byEmail[bk] = { b, last: t }; }
+            const B1 = byEmail[bk].b; byEmail[bk].last = t; put(B1.stats, x); B1.groups[g] = (B1.groups[g] || 0) + 1; B1.providers[pv] = (B1.providers[pv] || 0) + 1;
             const U = RW.unique.by_day[d] || (RW.unique.by_day[d] = { sent: 0, new: 0 }); U.sent++;
             if (x.contactId && !seen.has(x.contactId)) { seen.add(x.contactId); U.new++; }
             if (x.eventsEspIspBlocked > 0 && pv === 'Gmail') { RW.gmail.blocks++; (RW._gb = RW._gb || []).push(x); }
@@ -466,7 +497,8 @@
           }
           R.rows = RW;
         }
-        R.ok = true;
+        R.ok = !c.rows || !!(R.rows && R.rows.ok && R.rows.steps_ok);   // a partial read never replaces the last good one
+        if (!R.ok) R.error = 'some email records or step counts were not readable';
       }
     }
   }

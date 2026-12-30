@@ -1081,12 +1081,12 @@
         "short": "ISLA Wigs",
         "workflow_id": "26fcd71d-285d-44e9-b2e8-ccd1cdf2b048",
         "workflow_prefix": "ISLA Wigs 2026",
-        "_workflow_prefix": "Every PUBLISHED workflow whose name starts with this is read as part of the campaign (rows: true only). Its k-th email step counts as campaign Email k.",
+        "_workflow_prefix": "Every workflow whose name starts with this is read as part of the campaign, Draft ones too (their past sends count).",
         "start": "2026-12-21",
-        "end": "2026-12-31",
+        "end": "2027-01-03",
         "sender": "Danielle K. White | ISLA",
-        "audience": "ISLA Wigs Saturday",
-        "audience_size": 886,
+        "audience": "Saturday list + b and c groups",
+        "audience_size": null,
         "goal_contacts": 6000,
         "goal_label": "6,000+",
         "utm_campaign": null,
@@ -1099,7 +1099,7 @@
             "aa2",
             "ah1"
           ],
-          "pattern": "^(aa|ah)\\d+$",
+          "pattern": "^(aa|ah|b|c)\\d+$",
           "none_label": "AOL",
           "first": [
             "AOL"
@@ -1139,38 +1139,46 @@
         },
         "emails": [
           {
-            "subject": "Why aren’t more women wearing wigs?",
-            "send_at": "2026-12-21T13:12"
+            "subject": "Why aren’t more women wearing wigs?"
           },
           {
-            "subject": "Email 2 (subject not set yet)",
-            "send_at": "2026-12-23T07:00"
+            "subject": "Remember when hair extensions looked fake?"
           },
           {
-            "subject": "Email 3 (subject not set yet)",
-            "send_at": "2026-12-25T07:00",
-            "confirm": "Fri Dec 25 or Sat Dec 26 [CONFIRM]"
+            "subject": "Your wig should feel like YOU."
           },
           {
-            "subject": "Email 4 (subject not set yet)",
-            "send_at": "2026-12-27T07:00"
+            "subject": "Can you actually tell I’m wearing a wig?"
           },
           {
-            "subject": "Email 5 (subject not set yet)",
-            "send_at": "2026-12-29T07:00"
+            "subject": "Let’s talk about hair girl math…"
           },
           {
-            "subject": "Email 6 (subject not set yet)",
-            "send_at": "2026-12-31T07:00"
+            "subject": "You don’t need a reason to wear a wig."
           }
         ],
         "new_groups": "New tag groups join from Tue Dec 22 and start Email 1 at about 11:00 AM ET.",
         "plan": {
           "_how": "Workflow version the emails/send_at were set from. Emails not built in GHL yet show as planned; a newer version shows 'Plan out of date'.",
-          "version": 5,
-          "read_at": "2026-12-21T13:40:00-05:00"
+          "version": 6,
+          "read_at": "2026-12-30T10:34:00-05:00"
         },
-        "_audience": "Saturday list = tag isla_wigs:email1; new tag groups join from Dec 22."
+        "_audience": "Saturday list = tag isla_wigs:email1; new tag groups join from Dec 22.",
+        "email_workflows": {
+          "_how": "Which campaign email each workflow sends: email number -> workflow IDs. A workflow not listed here is matched by \"Email N\" (or \"Emails N–M\", in step order) in its name; with neither, the page shows a warning.",
+          "1": [
+            "26fcd71d-285d-44e9-b2e8-ccd1cdf2b048",
+            "ec38d5da-6ebb-4495-9aee-7b1fbd3c07e3",
+            "d3b04e38-7b07-4bbd-9500-61f1b6d37171"
+          ],
+          "2": [
+            "2f8788b1-17dd-46e4-8089-1366e1f679b0"
+          ],
+          "3": [
+            "7ecb249d-d441-48ad-a6b1-fa19848ad4d9"
+          ]
+        },
+        "_emails": "Subjects only: send dates come from GHL (first real send, or the workflow's fixed-date wait). No workflow yet = \"Planned, date to be confirmed\"."
       },
       {
         "key": "isla-holiday-2026",
