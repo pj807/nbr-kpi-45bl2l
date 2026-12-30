@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-30T07:27:58.980355-05:00",
- "updated_label": "Wed Dec 30, 7:27 AM ET",
+ "updated_at": "2026-12-30T09:11:32.252035-05:00",
+ "updated_label": "Wed Dec 30, 9:11 AM ET",
  "today": "2026-12-30",
  "yesterday": "2026-12-29",
  "parts": [
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-30T01:10:15.902016-05:00",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_at": "2026-12-30T09:11:32.252035-05:00",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -72,7 +72,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -91,7 +91,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
@@ -110,7 +110,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -129,7 +129,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Email 2",
@@ -148,7 +148,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Email 3",
@@ -167,7 +167,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (Saturday list)",
@@ -186,7 +186,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (b groups)",
@@ -205,7 +205,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -223,7 +223,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Wed Dec 30, 1:10 AM ET",
+   "read_label": "Wed Dec 30, 9:11 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -1571,7 +1571,7 @@
    "dnd_all": 7,
    "valid_checked": 18433,
    "cant": 9045,
-   "read_label": "Wed Dec 30, 7:25 AM ET"
+   "read_label": "Wed Dec 30, 9:11 AM ET"
   },
   "level": "grey"
  },
@@ -1625,7 +1625,7 @@
   "days": 548
  },
  "_api": {
-  "read_at": "2026-12-30T01:10:15.902016-05:00",
+  "read_at": "2026-12-30T09:11:32.252035-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5474,8 +5474,8 @@
    }
   ],
   "list": {
-   "total": 26961,
-   "can_email": 17916,
+   "total": 26963,
+   "can_email": 17918,
    "email_dnd": 8564,
    "invalid_email": 484,
    "no_email": 17,
@@ -5611,7 +5611,7 @@
      "sent": 3902
     },
     "complete": true,
-    "read_at": "2026-12-30T01:10:15.902016-05:00"
+    "read_at": "2026-12-30T09:11:32.252035-05:00"
    },
    "2026-12-29": {
     "total": 412,
@@ -5621,17 +5621,17 @@
      "sent": 412
     },
     "complete": true,
-    "read_at": "2026-12-30T01:10:15.902016-05:00"
+    "read_at": "2026-12-30T09:11:32.252035-05:00"
    },
    "2026-12-30": {
-    "total": 1,
-    "accepted": 1,
+    "total": 5,
+    "accepted": 5,
     "failed": 0,
     "statuses": {
-     "sent": 1
+     "sent": 5
     },
     "complete": false,
-    "read_at": "2026-12-30T01:10:15.902016-05:00"
+    "read_at": "2026-12-30T09:11:32.252035-05:00"
    }
   },
   "yesterday": "2026-12-29",
