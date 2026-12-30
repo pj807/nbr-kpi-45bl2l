@@ -1,9 +1,9 @@
 {
  "version": 2,
- "updated_at": "2026-12-29T18:35:56.885792-05:00",
- "updated_label": "Tue Dec 29, 6:35 PM ET",
- "today": "2026-12-29",
- "yesterday": "2026-12-28",
+ "updated_at": "2026-12-30T01:10:15.902016-05:00",
+ "updated_label": "Wed Dec 30, 1:10 AM ET",
+ "today": "2026-12-30",
+ "yesterday": "2026-12-29",
  "parts": [
   {
    "key": "ghl",
@@ -28,8 +28,8 @@
   {
    "key": "api",
    "label": "GHL API",
-   "read_at": "2026-12-29T18:35:56.885792-05:00",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_at": "2026-12-30T01:10:15.902016-05:00",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "stale": false,
    "how": "GitHub Action, every 6 hours (2 AM, 8 AM, 2 PM, 8 PM ET)",
    "amber_h": 8,
@@ -53,7 +53,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "vars": {
     "kind": "automation",
     "name": "3.0 - ISLA Application Approved > Shopify Access/Emails Sent",
@@ -72,7 +72,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "vars": {
     "kind": "automation",
     "name": "Danielle K. White Coaching Application",
@@ -91,7 +91,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Daily adds (Gmail/Yahoo)",
@@ -110,7 +110,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Holiday 2026 – Final Hurrah (Dec 15–19)",
@@ -129,7 +129,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Email 2",
@@ -148,7 +148,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Email 3",
@@ -167,7 +167,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (Saturday list)",
@@ -186,7 +186,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "vars": {
     "kind": "automation",
     "name": "ISLA Wigs 2026 – Warm-up (b groups)",
@@ -205,7 +205,7 @@
     "reach"
    ],
    "cmd": "plan_update",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "vars": {
     "kind": "automation",
     "name": "NBR Certification Host Application",
@@ -223,7 +223,7 @@
     "next"
    ],
    "cmd": "api_run",
-   "read_label": "Tue Dec 29, 6:35 PM ET",
+   "read_label": "Wed Dec 30, 1:10 AM ET",
    "vars": {
     "kind": "all",
     "gap": 7,
@@ -609,7 +609,7 @@
     "status": "pass",
     "label": "GHL is letting emails out",
     "short": "GHL letting emails out",
-    "detail": "No pause notice, and GHL hasn't held back any email for 6 days in a row."
+    "detail": "No pause notice, and GHL hasn't held back any email for 7 days in a row."
    },
    {
     "key": "volume",
@@ -921,29 +921,29 @@
   "yesterday_few": null,
   "tiles_day": null,
   "tiles_7d": {
-   "sent": 4945,
-   "delivered": 4922,
+   "sent": 2863,
+   "delivered": 2860,
    "failed": 0,
-   "tried": 4945,
+   "tried": 2863,
    "complaint_pct": 0.0,
-   "bounce_pct": 0.44,
-   "hard_pct": 0.44,
+   "bounce_pct": 0.1,
+   "hard_pct": 0.1,
    "soft_pct": 0.0,
    "block_pct": 0.0,
-   "unsub_pct": 0.041,
-   "click_pct": 0.33,
+   "unsub_pct": 0.07,
+   "click_pct": 0.31,
    "failed_pct": 0.0,
    "complained": 0,
    "unsubscribed": 2,
    "blocks": 0,
-   "hard": 22,
+   "hard": 3,
    "soft": 0,
-   "clicked": 16,
-   "opened": 2386,
-   "accepted": 4945,
-   "days": 6,
-   "from": "2026-12-22",
-   "to": "2026-12-28"
+   "clicked": 9,
+   "opened": 1287,
+   "accepted": 2863,
+   "days": 5,
+   "from": "2026-12-23",
+   "to": "2026-12-29"
   },
   "metrics": [
    {
@@ -1007,9 +1007,9 @@
     "how": "emails GHL did not send ÷ emails GHL tried",
     "value": 0.0,
     "level": "green",
-    "day_label": "Mon Dec 28",
+    "day_label": "Tue Dec 29",
     "thresholds": "green under 1% · amber 1–5% · red over 5%",
-    "note": "0 of 3,902 emails GHL tried were not sent (yesterday)",
+    "note": "0 of 412 emails GHL tried were not sent (yesterday)",
     "source": "GHL API (GitHub, every 6 h)"
    },
    {
@@ -1025,25 +1025,6 @@
    }
   ],
   "trend": [
-   {
-    "date": "2026-12-15",
-    "label": "Tue Dec 15",
-    "read": true,
-    "gmail_spam_pct": 0,
-    "sent": 259,
-    "delivered": 259,
-    "failed": 0,
-    "tried": 265,
-    "complaint_pct": 0.386,
-    "bounce_pct": 0.0,
-    "hard_pct": 0.0,
-    "soft_pct": 0.0,
-    "block_pct": 0.0,
-    "unsub_pct": 0.0,
-    "click_pct": 0.77,
-    "failed_pct": 0.0,
-    "failed_src": "api"
-   },
    {
     "date": "2026-12-16",
     "label": "Wed Dec 16",
@@ -1281,6 +1262,16 @@
     "tried": 3902,
     "failed_pct": 0.0,
     "failed_src": "api"
+   },
+   {
+    "date": "2026-12-29",
+    "label": "Tue Dec 29",
+    "read": false,
+    "gmail_spam_pct": null,
+    "failed": 0,
+    "tried": 412,
+    "failed_pct": 0.0,
+    "failed_src": "api"
    }
   ],
   "reasons": [],
@@ -1289,12 +1280,6 @@
    "total": 0
   },
   "fails_by_day": [
-   {
-    "date": "2026-12-15",
-    "label": "Tue Dec 15",
-    "failed": 0,
-    "top": "Cannot send message as DND is active for Email."
-   },
    {
     "date": "2026-12-16",
     "label": "Wed Dec 16",
@@ -1370,6 +1355,12 @@
    {
     "date": "2026-12-28",
     "label": "Mon Dec 28",
+    "failed": 0,
+    "top": null
+   },
+   {
+    "date": "2026-12-29",
+    "label": "Tue Dec 29",
     "failed": 0,
     "top": null
    }
@@ -1504,7 +1495,7 @@
    "dnd_all": 7,
    "valid_checked": 18437,
    "cant": 9045,
-   "read_label": "Tue Dec 29, 6:35 PM ET"
+   "read_label": "Wed Dec 30, 1:10 AM ET"
   },
   "level": "grey"
  },
@@ -1520,15 +1511,11 @@
    "name": "WU 5 – Warm-up Sequence",
    "status": "draft",
    "changed_label": "Tue Dec 15, 8:58 AM ET",
-   "yesterday": {
-    "total": 0,
-    "delivered": 0,
-    "failed": 0
-   },
+   "yesterday": null,
    "last_sent": "2026-12-15",
    "last_sent_label": "Tue Dec 15",
    "last_sent_count": 31,
-   "quiet_days": 13,
+   "quiet_days": 14,
    "active": 0,
    "total_enrolled": 6668,
    "enrolled_read_at": "2026-12-28T10:10:54.470Z",
@@ -1540,16 +1527,16 @@
  },
  "compare": {
   "state": "ok",
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "api_statuses": {
-   "sent": 3902
+   "sent": 412
   },
   "screen": {
-   "accepted": 2,
-   "delivered": 2,
-   "failed": 0,
-   "hard": 0,
-   "soft": 0
+   "accepted": null,
+   "delivered": null,
+   "failed": null,
+   "hard": null,
+   "soft": null
   }
  },
  "daily": {
@@ -1558,7 +1545,7 @@
   "days": 546
  },
  "_api": {
-  "read_at": "2026-12-29T18:35:56.885792-05:00",
+  "read_at": "2026-12-30T01:10:15.902016-05:00",
   "scheduled": [],
   "campaigns": [
    {
@@ -5415,17 +5402,6 @@
    "dnd_all": 7
   },
   "days": {
-   "2026-12-15": {
-    "total": 265,
-    "accepted": 259,
-    "failed": 0,
-    "statuses": {
-     "sent": 259,
-     "failed": 6
-    },
-    "complete": true,
-    "read_at": "2026-12-17T17:03:22.339758-05:00"
-   },
    "2026-12-16": {
     "total": 218,
     "accepted": 218,
@@ -5555,22 +5531,32 @@
      "sent": 3902
     },
     "complete": true,
-    "read_at": "2026-12-29T18:35:56.885792-05:00"
+    "read_at": "2026-12-30T01:10:15.902016-05:00"
    },
    "2026-12-29": {
-    "total": 411,
-    "accepted": 411,
+    "total": 412,
+    "accepted": 412,
     "failed": 0,
     "statuses": {
-     "sent": 411
+     "sent": 412
+    },
+    "complete": true,
+    "read_at": "2026-12-30T01:10:15.902016-05:00"
+   },
+   "2026-12-30": {
+    "total": 1,
+    "accepted": 1,
+    "failed": 0,
+    "statuses": {
+     "sent": 1
     },
     "complete": false,
-    "read_at": "2026-12-29T18:35:56.885792-05:00"
+    "read_at": "2026-12-30T01:10:15.902016-05:00"
    }
   },
-  "yesterday": "2026-12-28",
+  "yesterday": "2026-12-29",
   "yesterday_statuses": {
-   "sent": 3902
+   "sent": 412
   }
  },
  "report_date": "2026-12-29"
