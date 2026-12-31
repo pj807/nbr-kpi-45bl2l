@@ -1,7 +1,7 @@
 {
  "version": "2.3.0",
- "generated_at": "2026-12-31T14:24:53.512258+00:00",
- "as_of": "Thu Dec 31, 9:24 AM ET",
+ "generated_at": "2026-12-31T19:51:41.616952+00:00",
+ "as_of": "Thu Dec 31, 2:51 PM ET",
  "today": "2026-12-31",
  "yesterday": "2026-12-30",
  "update_times_et": [
@@ -6084,7 +6084,7 @@
          "Yahoo": 187
         },
         "over": false,
-        "recent": true
+        "recent": false
        },
        {
         "n": 2,
@@ -6117,7 +6117,7 @@
          "AOL": 90
         },
         "over": false,
-        "recent": true
+        "recent": false
        }
       ]
      }
@@ -9716,14 +9716,7 @@
    "left": {
     "dnd": 1
    },
-   "next": {
-    "n": 24,
-    "subject": "Email 10",
-    "at": "2026-12-31T15:41:00.000Z",
-    "contacts": 1,
-    "label": "Thu Dec 31, 10:41 AM ET",
-    "manila": "Thu Dec 31, 11:41 PM Manila"
-   },
+   "next": null,
    "all_sent": false,
    "status": "live",
    "emails_sent": 14,
