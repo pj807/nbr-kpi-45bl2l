@@ -1,7 +1,7 @@
 {
  "version": "2.3.0",
- "generated_at": "2027-01-01T06:44:38.287436+00:00",
- "as_of": "Fri Jan 1, 1:44 AM ET",
+ "generated_at": "2027-01-01T14:53:32.789324+00:00",
+ "as_of": "Fri Jan 1, 9:53 AM ET",
  "today": "2027-01-01",
  "yesterday": "2026-12-31",
  "update_times_et": [
@@ -1587,98 +1587,7 @@
       "failed": 0
      },
      "by_day": {},
-     "batches": [
-      {
-       "n": 1,
-       "at": "2027-01-01T12:00:00.000Z",
-       "time": "7:00 AM",
-       "manila": "8:00 PM Manila",
-       "status": "scheduled",
-       "stats": null,
-       "contacts": 300
-      },
-      {
-       "n": 2,
-       "at": "2027-01-01T13:00:00.000Z",
-       "time": "8:00 AM",
-       "manila": "9:00 PM Manila",
-       "status": "scheduled",
-       "stats": null,
-       "contacts": 300
-      },
-      {
-       "n": 3,
-       "at": "2027-01-01T14:00:00.000Z",
-       "time": "9:00 AM",
-       "manila": "10:00 PM Manila",
-       "status": "scheduled",
-       "stats": null,
-       "contacts": 300
-      },
-      {
-       "n": 4,
-       "at": "2027-01-01T15:00:00.000Z",
-       "time": "10:00 AM",
-       "manila": "11:00 PM Manila",
-       "status": "scheduled",
-       "stats": null,
-       "contacts": 300
-      },
-      {
-       "n": 5,
-       "at": "2027-01-01T16:00:00.000Z",
-       "time": "11:00 AM",
-       "manila": "12:00 AM Manila",
-       "status": "scheduled",
-       "stats": null,
-       "contacts": 300
-      },
-      {
-       "n": 6,
-       "at": "2027-01-01T17:00:00.000Z",
-       "time": "12:00 PM",
-       "manila": "1:00 AM Manila",
-       "status": "scheduled",
-       "stats": null,
-       "contacts": 300
-      },
-      {
-       "n": 7,
-       "at": "2027-01-01T18:00:00.000Z",
-       "time": "1:00 PM",
-       "manila": "2:00 AM Manila",
-       "status": "scheduled",
-       "stats": null,
-       "contacts": 300
-      },
-      {
-       "n": 8,
-       "at": "2027-01-01T19:00:00.000Z",
-       "time": "2:00 PM",
-       "manila": "3:00 AM Manila",
-       "status": "scheduled",
-       "stats": null,
-       "contacts": 300
-      },
-      {
-       "n": 9,
-       "at": "2027-01-01T20:00:00.000Z",
-       "time": "3:00 PM",
-       "manila": "4:00 AM Manila",
-       "status": "scheduled",
-       "stats": null,
-       "contacts": 300
-      },
-      {
-       "n": 10,
-       "at": "2027-01-01T21:00:00.000Z",
-       "time": "4:00 PM",
-       "manila": "5:00 AM Manila",
-       "status": "scheduled",
-       "stats": null,
-       "contacts": 79
-      }
-     ],
+     "batches": [],
      "levels": {
       "bounce": "ok",
       "block": "ok",
@@ -1840,12 +1749,12 @@
     "dnd": 7
    },
    "next": {
-    "n": 5,
-    "subject": "Let’s talk about hair girl math…",
-    "at": "2027-01-01T12:00:00.000Z",
+    "n": 6,
+    "subject": "You don’t need a reason to wear a wig.",
+    "at": "2027-01-03T12:00:00.000Z",
     "contacts": 300,
-    "label": "Fri Jan 1, 7:00 AM ET",
-    "manila": "Fri Jan 1, 8:00 PM Manila"
+    "label": "Sun Jan 3, 7:00 AM ET",
+    "manila": "Sun Jan 3, 8:00 PM Manila"
    },
    "paused_contacts": 180,
    "all_sent": false,
