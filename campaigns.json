@@ -1,9 +1,9 @@
 {
  "version": "2.3.0",
- "generated_at": "2026-12-31T23:36:20.591432+00:00",
- "as_of": "Thu Dec 31, 6:36 PM ET",
- "today": "2026-12-31",
- "yesterday": "2026-12-30",
+ "generated_at": "2027-01-01T06:44:38.287436+00:00",
+ "as_of": "Fri Jan 1, 1:44 AM ET",
+ "today": "2027-01-01",
+ "yesterday": "2026-12-31",
  "update_times_et": [
   "02:00",
   "08:00",
@@ -32,9 +32,9 @@
  "stale_hours": 8,
  "dates_label": "Dec 21–Jan 3",
  "health": {
-  "bounce_pct": 0.56,
+  "bounce_pct": 0.67,
   "block_pct": 0.0,
-  "sent_7d": 5566,
+  "sent_7d": 4352,
   "as_of": "2026-12-30T15:57:46.167Z",
   "as_of_label": "Wed Dec 30, 10:57 AM ET",
   "notice": "none",
@@ -6195,7 +6195,7 @@
    "name": "Home Study 50% off - Waitlist",
    "short": "Home Study waitlist",
    "start": "2026-03-20",
-   "end": "2026-12-31",
+   "end": "2027-01-01",
    "sender": "NBR® Education",
    "audience": null,
    "audience_size": null,
@@ -6203,7 +6203,7 @@
    "planned": 28,
    "auto": false,
    "ongoing": true,
-   "window_start": "2026-12-18",
+   "window_start": "2026-12-19",
    "window_days": 14,
    "report_rules": {
     "_how": "Anna's daily report. Daily: this sequence is added only when at least min_sent_day of its emails went out yesterday AND one of yesterday's numbers crossed a red line. Weekly (Monday's report, covering the 7 days to Sunday): one line when bounces or blocks over those 7 days are over the red line with at least min_sent_7d sent; the note is PJ's wording.",
